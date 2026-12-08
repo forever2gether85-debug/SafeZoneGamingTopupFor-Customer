@@ -9,39 +9,41 @@
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Myanmar:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-app: #120816;
-      --bg-surface: #1a0d20;
-      --bg-card: #22122a;
-      --bg-card-2: #2d1838;
-      --text-main: #f5f3f7;
-      --text-muted: #b8adc4;
-      --accent-primary: #a855f7;
-      --accent-primary-2: #9333ea;
+      --bg-app: #0b0d17;
+      --bg-surface: #121626;
+      --bg-card: #181d31;
+      --bg-card-2: #202742;
+      --text-main: #eef2ff;
+      --text-muted: #9aa5c4;
+      --accent-primary: #6366f1;
+      --accent-primary-2: #4f46e5;
+      --accent-sky: #38bdf8;
       --accent-secondary: #22c55e;
       --accent-warm: #f59e0b;
       --accent-danger: #f43f5e;
-      --border-subtle: rgba(192, 132, 252, 0.16);
-      --border-accent: rgba(168, 85, 247, 0.45);
-      --header-glass: rgba(24, 12, 30, 0.94);
-      --shadow-card: 0 8px 20px rgba(8, 3, 12, 0.45);
+      --border-subtle: rgba(148, 163, 184, 0.16);
+      --border-accent: rgba(99, 102, 241, 0.5);
+      --header-glass: rgba(18, 22, 38, 0.94);
+      --shadow-card: 0 8px 20px rgba(4, 6, 14, 0.45);
     }
 
     [data-theme="light"] {
-      --bg-app: #f4f1f8;
+      --bg-app: #f1f4fa;
       --bg-surface: #ffffff;
       --bg-card: #ffffff;
-      --bg-card-2: #f8f5fc;
-      --text-main: #181021;
-      --text-muted: #5c5269;
-      --accent-primary: #7e22ce;
-      --accent-primary-2: #9333ea;
+      --bg-card-2: #f5f7fc;
+      --text-main: #0f172a;
+      --text-muted: #55627a;
+      --accent-primary: #4f46e5;
+      --accent-primary-2: #4338ca;
+      --accent-sky: #0284c7;
       --accent-secondary: #16a34a;
       --accent-warm: #d97706;
       --accent-danger: #e11d48;
-      --border-subtle: rgba(24, 16, 33, 0.12);
-      --border-accent: rgba(126, 34, 206, 0.35);
+      --border-subtle: rgba(15, 23, 42, 0.12);
+      --border-accent: rgba(79, 70, 229, 0.4);
       --header-glass: rgba(255, 255, 255, 0.95);
-      --shadow-card: 0 6px 16px rgba(24, 16, 33, 0.07);
+      --shadow-card: 0 6px 16px rgba(15, 23, 42, 0.07);
     }
 
     * {
@@ -56,7 +58,7 @@
       background: var(--bg-app);
       color: var(--text-main);
       min-height: 100vh;
-      padding-bottom: 78px;
+      padding-bottom: 24px;
       transition: background-color 0.25s ease, color 0.25s ease;
     }
 
@@ -74,7 +76,6 @@
       vertical-align: middle;
       flex-shrink: 0;
     }
-    .ico-lg { width: 22px; height: 22px; }
 
     @keyframes spin360 {
       from { transform: rotate(0deg); }
@@ -82,7 +83,7 @@
     }
     .spinning { animation: spin360 0.75s linear infinite; }
 
-    /* Top Profile / Quick Action Header (12142 style) */
+    /* Top Bar */
     .home-profile-bar {
       position: sticky;
       top: 0;
@@ -106,22 +107,21 @@
     }
 
     .avatar-circle {
-      width: 40px;
-      height: 40px;
+      width: 38px;
+      height: 38px;
       border-radius: 50%;
-      background: linear-gradient(135deg, #ea580c, #f97316);
+      background: linear-gradient(135deg, var(--accent-primary), var(--accent-sky));
       color: #ffffff;
       font-weight: 800;
-      font-size: 16px;
+      font-size: 15px;
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
-      border: 2px solid rgba(168, 85, 247, 0.45);
     }
 
     .hello-sub {
-      font-size: 11px;
+      font-size: 10.5px;
       color: var(--text-muted);
       display: flex;
       align-items: center;
@@ -139,7 +139,7 @@
     .conn-dot.offline { background: var(--accent-danger); }
 
     .hello-name {
-      font-size: 14px;
+      font-size: 13.5px;
       font-weight: 700;
       white-space: nowrap;
       overflow: hidden;
@@ -149,7 +149,7 @@
     .quick-icon-row {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
       position: relative;
     }
 
@@ -159,7 +159,7 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 3px;
+      gap: 2px;
       background: transparent;
       border: none;
       color: var(--text-main);
@@ -171,8 +171,8 @@
     }
 
     .quick-icon-box {
-      width: 34px;
-      height: 34px;
+      width: 33px;
+      height: 33px;
       border-radius: 10px;
       background: var(--bg-card-2);
       border: 1px solid var(--border-subtle);
@@ -192,7 +192,7 @@
       border-radius: 999px;
       background: var(--accent-danger);
       color: #ffffff;
-      font-size: 9.5px;
+      font-size: 9px;
       font-weight: 700;
       display: none;
       align-items: center;
@@ -200,10 +200,10 @@
     }
     .mini-badge.show { display: inline-flex; }
 
-    /* Language Popover (12145 style) */
+    /* Language Popover */
     .lang-popover {
       position: absolute;
-      top: 46px;
+      top: 45px;
       right: 36px;
       background: var(--bg-card-2);
       border: 1px solid var(--border-accent);
@@ -212,7 +212,7 @@
       box-shadow: 0 14px 30px rgba(0, 0, 0, 0.55);
       z-index: 60;
       display: none;
-      min-width: 128px;
+      min-width: 132px;
     }
     .lang-popover.open { display: block; }
 
@@ -234,15 +234,15 @@
     }
     .lang-opt-btn:hover,
     .lang-opt-btn.active {
-      background: rgba(168, 85, 247, 0.22);
-      color: #e9d5ff;
+      background: rgba(99, 102, 241, 0.24);
+      color: #c7d2fe;
     }
 
     /* Views */
     .page-view {
       display: none;
       padding: 12px 14px;
-      animation: fadeIn 0.18s ease;
+      animation: fadeIn 0.16s ease;
     }
     .page-view.active { display: block; }
 
@@ -266,25 +266,24 @@
       line-height: 1.5;
     }
 
-    /* Notice Strip (12142 style) */
+    /* Clean Static Notice Strip (No overflow / no marquee) */
     .notice-strip {
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 8px;
+      gap: 9px;
       background: var(--bg-card);
       border: 1px solid var(--border-subtle);
       border-radius: 12px;
-      padding: 9px 11px;
+      padding: 9px 12px;
       margin-bottom: 12px;
       font-size: 12px;
+      cursor: pointer;
     }
     .notice-text {
       flex: 1;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
       color: var(--text-main);
+      line-height: 1.4;
+      word-break: break-word;
     }
 
     /* Banner Slider */
@@ -297,12 +296,12 @@
       margin-bottom: 14px;
     }
     .slide-item { display: none; }
-    .slide-item.active { display: block; animation: slowFade 0.5s ease; }
-    @keyframes slowFade { from { opacity: 0.35; } to { opacity: 1; } }
+    .slide-item.active { display: block; animation: slowFade 0.45s ease; }
+    @keyframes slowFade { from { opacity: 0.4; } to { opacity: 1; } }
 
     .slide-img {
       width: 100%;
-      height: 162px;
+      height: 158px;
       object-fit: cover;
       display: block;
       background: var(--bg-card-2);
@@ -325,7 +324,7 @@
       cursor: pointer;
       padding: 0;
     }
-    .dot.active { width: 18px; opacity: 1; background: var(--accent-primary); }
+    .dot.active { width: 18px; opacity: 1; background: var(--accent-sky); }
 
     .tag-pill {
       display: inline-block;
@@ -333,17 +332,18 @@
       font-weight: 700;
       padding: 2px 8px;
       border-radius: 999px;
-      background: rgba(168, 85, 247, 0.2);
-      color: #d8b4fe;
+      background: rgba(99, 102, 241, 0.22);
+      color: #a5b4fc;
       margin-bottom: 4px;
     }
 
-    /* Section Title with Vertical Accent Bar (12142 style) */
+    /* Section Title + Tiny Refresh Button */
     .sec-bar-title {
       display: flex;
       align-items: center;
       justify-content: space-between;
       margin-bottom: 10px;
+      gap: 8px;
     }
     .sec-bar-left {
       display: inline-flex;
@@ -357,14 +357,38 @@
       width: 3.5px;
       height: 16px;
       border-radius: 4px;
-      background: var(--accent-primary);
+      background: linear-gradient(180deg, var(--accent-sky), var(--accent-primary));
       display: inline-block;
     }
 
-    /* Popular Games Grid (12142 style) */
+    .sec-bar-right {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .tiny-refresh-btn {
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-card-2);
+      color: var(--text-muted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      padding: 0;
+    }
+    .tiny-refresh-btn:hover {
+      color: var(--text-main);
+      border-color: var(--border-accent);
+    }
+
+    /* Popular Games Grid */
     .popular-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(2, 1fr);
       gap: 10px;
       margin-bottom: 14px;
     }
@@ -385,7 +409,7 @@
 
     .game-tile-img-slot {
       width: 100%;
-      height: 104px;
+      height: 106px;
       background: var(--bg-card-2);
       display: flex;
       flex-direction: column;
@@ -393,7 +417,7 @@
       justify-content: center;
       gap: 4px;
       color: var(--text-muted);
-      font-size: 10px;
+      font-size: 10.5px;
       font-weight: 700;
       text-align: center;
       padding: 4px;
@@ -409,12 +433,12 @@
       position: absolute;
       top: 6px;
       right: 6px;
-      min-width: 19px;
-      height: 19px;
+      min-width: 20px;
+      height: 20px;
       padding: 0 5px;
       border-radius: 999px;
-      background: rgba(18, 8, 22, 0.82);
-      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(11, 13, 23, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.35);
       color: #ffffff;
       font-size: 10.5px;
       font-weight: 700;
@@ -424,8 +448,8 @@
     }
 
     .game-tile-label {
-      padding: 7px 6px;
-      font-size: 11.5px;
+      padding: 8px 7px;
+      font-size: 12px;
       font-weight: 700;
       text-align: center;
       white-space: nowrap;
@@ -433,7 +457,7 @@
       text-overflow: ellipsis;
     }
 
-    /* Sub-Header with Back Arrow (12140 style) */
+    /* Sub-Header with Back Arrow */
     .sub-page-header {
       display: flex;
       align-items: center;
@@ -464,7 +488,7 @@
       text-align: center;
     }
 
-    /* Server Boxes Grid (12140 style) */
+    /* Server Boxes Grid */
     .server-box-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -487,7 +511,7 @@
 
     .srv-img-slot {
       width: 100%;
-      height: 82px;
+      height: 80px;
       background: var(--bg-card-2);
       display: flex;
       flex-direction: column;
@@ -546,7 +570,7 @@
       font-weight: 600;
     }
 
-    /* Package Cards Grid (12141 style) */
+    /* Package Cards Grid */
     .pkg-grid-3 {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -578,8 +602,8 @@
       width: 34px;
       height: 34px;
       border-radius: 10px;
-      background: rgba(168, 85, 247, 0.18);
-      color: #d8b4fe;
+      background: rgba(56, 189, 248, 0.16);
+      color: var(--accent-sky);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -599,7 +623,7 @@
       font-weight: 700;
     }
 
-    /* Profile Menu Rows (12147 / 12149 style) */
+    /* Profile Menu Rows */
     .menu-group-card {
       background: var(--bg-card);
       border: 1px solid var(--border-subtle);
@@ -644,7 +668,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      color: #d8b4fe;
+      color: var(--accent-sky);
     }
 
     /* Buttons & Forms */
@@ -688,7 +712,7 @@
       font-family: inherit;
       outline: none;
     }
-    .ctrl:focus { border-color: var(--accent-primary); }
+    .ctrl:focus { border-color: var(--accent-sky); }
     .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
 
     .cart-row {
@@ -714,7 +738,7 @@
 
     .pay-box {
       background: var(--bg-card-2);
-      border: 1px dashed var(--accent-primary);
+      border: 1px dashed var(--accent-sky);
       border-radius: 12px;
       padding: 10px;
       margin-bottom: 10px;
@@ -739,8 +763,8 @@
       width: 26px;
       height: 26px;
       border-radius: 50%;
-      background: rgba(168, 85, 247, 0.22);
-      color: #e9d5ff;
+      background: rgba(99, 102, 241, 0.24);
+      color: #c7d2fe;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -749,81 +773,37 @@
       flex-shrink: 0;
     }
 
+    /* Full Admin Chat Box */
     .chat-box {
-      max-height: 200px;
+      height: 300px;
+      max-height: 52vh;
       overflow-y: auto;
       background: var(--bg-card-2);
-      border-radius: 11px;
-      padding: 10px;
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 11px;
       margin-bottom: 10px;
       display: flex;
       flex-direction: column;
-      gap: 7px;
+      gap: 8px;
     }
-    .msg { max-width: 82%; padding: 8px 10px; border-radius: 11px; font-size: 12px; }
-    .msg.me { align-self: flex-end; background: var(--accent-primary-2); color: #ffffff; }
+    .msg {
+      max-width: 82%;
+      padding: 9px 11px;
+      border-radius: 12px;
+      font-size: 12.5px;
+      line-height: 1.45;
+      word-break: break-word;
+    }
+    .msg.me { align-self: flex-end; background: var(--accent-primary); color: #ffffff; }
     .msg.admin { align-self: flex-start; background: var(--bg-card); border: 1px solid var(--border-subtle); }
-
-    /* Bottom Navigation */
-    .bottom-nav {
-      position: fixed;
-      bottom: 0;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 100%;
-      max-width: 430px;
-      background: var(--bg-surface);
-      border-top: 1px solid var(--border-subtle);
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      padding: 7px 4px;
-      z-index: 45;
-    }
-    .nav-btn {
-      background: transparent;
-      border: none;
-      color: var(--text-muted);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 3px;
-      font-size: 10.5px;
-      font-weight: 700;
-      cursor: pointer;
-      position: relative;
-      padding: 4px 2px;
-      border-radius: 8px;
-      font-family: inherit;
-    }
-    .nav-btn.active {
-      color: #d8b4fe;
-      background: rgba(168, 85, 247, 0.14);
-    }
-
-    .noti-badge {
-      position: absolute;
-      top: 1px;
-      right: 20%;
-      min-width: 15px;
-      height: 15px;
-      padding: 0 3px;
-      border-radius: 999px;
-      background: var(--accent-danger);
-      color: #ffffff;
-      font-size: 9.5px;
-      font-weight: 700;
-      display: none;
-      align-items: center;
-      justify-content: center;
-    }
-    .noti-badge.show { display: inline-flex; }
+    .msg-meta { font-size: 10px; opacity: 0.7; margin-top: 3px; }
 
     /* Modals */
     .modal-bg {
       position: fixed;
       inset: 0;
-      background: rgba(8, 3, 12, 0.78);
+      background: rgba(4, 6, 14, 0.78);
       backdrop-filter: blur(5px);
       z-index: 65;
       display: none;
@@ -868,22 +848,21 @@
       transform: translateX(-50%);
       background: var(--bg-surface);
       color: var(--text-main);
-      border: 1px solid var(--accent-primary);
-      padding: 8px 13px;
+      border: 1px solid var(--accent-sky);
+      padding: 8px 14px;
       border-radius: 11px;
-      font-size: 11.5px;
+      font-size: 12px;
       font-weight: 700;
       z-index: 85;
       display: none;
+      max-width: 90%;
+      text-align: center;
     }
     .toast.show { display: block; }
   </style>
 </head>
 <body>
   <svg xmlns="http://www.w3.org/2000/svg" style="display:none;" aria-hidden="true">
-    <symbol id="i-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5z"/>
-    </symbol>
     <symbol id="i-diamond" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
       <path d="M6 3h12l4 6-10 12L2 9l4-6z"/><path d="M2 9h20"/>
     </symbol>
@@ -929,17 +908,20 @@
     <symbol id="i-megaphone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
       <path d="M3 11l18-5v12L3 13v-2z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/>
     </symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+    </symbol>
   </svg>
 
   <div class="app-frame">
-    <!-- Top Header Bar (12142 / 12145 style) -->
+    <!-- Top Header Bar -->
     <header class="home-profile-bar">
       <div class="profile-left" onclick="navigateTo('menu')">
         <div id="avatarLetter" class="avatar-circle">T</div>
         <div style="min-width:0;">
           <div class="hello-sub">
             <span id="connDot" class="conn-dot"></span>
-            <span>Hello,</span>
+            <span data-i18n="helloLabel">Hello,</span>
           </div>
           <div id="helloDisplayName" class="hello-name">Thet</div>
         </div>
@@ -947,13 +929,18 @@
 
       <div class="quick-icon-row">
         <button type="button" class="quick-tile-btn" onclick="navigateTo('order')">
-          <span class="quick-icon-box"><svg class="ico"><use href="#i-order"/></svg></span>
+          <span class="quick-icon-box">
+            <svg class="ico"><use href="#i-order"/></svg>
+            <span id="orderNotiBadge" class="mini-badge">0</span>
+          </span>
           <span data-i18n="navOrder">History</span>
         </button>
 
         <button type="button" class="quick-tile-btn" onclick="openGiveawayModal()">
-          <span class="quick-icon-box"><svg class="ico"><use href="#i-gift"/></svg></span>
-          <span id="gaQuickBadge" class="mini-badge">0</span>
+          <span class="quick-icon-box">
+            <svg class="ico"><use href="#i-gift"/></svg>
+            <span id="gaQuickBadge" class="mini-badge">0</span>
+          </span>
           <span data-i18n="gaShort">Giveaway</span>
         </button>
 
@@ -963,18 +950,25 @@
         </button>
 
         <button type="button" class="quick-tile-btn" onclick="openNotiModal()">
-          <span class="quick-icon-box"><svg class="ico"><use href="#i-bell"/></svg></span>
-          <span id="bellBadge" class="mini-badge">0</span>
+          <span class="quick-icon-box">
+            <svg class="ico"><use href="#i-bell"/></svg>
+            <span id="bellBadge" class="mini-badge">0</span>
+          </span>
           <span data-i18n="inboxShort">Inbox</span>
         </button>
 
-        <!-- Language Popover (12145 style) -->
+        <button type="button" class="quick-tile-btn" onclick="navigateTo('menu')">
+          <span class="quick-icon-box"><svg class="ico"><use href="#i-menu"/></svg></span>
+          <span data-i18n="navMenu">Profile</span>
+        </button>
+
+        <!-- Language Popover -->
         <div id="langPopover" class="lang-popover" onclick="event.stopPropagation()">
           <button type="button" id="langOptEn" class="lang-opt-btn" onclick="selectLang('en')">
-            <span>🇺🇸 English</span><span>✓</span>
+            <span>English</span><span>✓</span>
           </button>
           <button type="button" id="langOptMy" class="lang-opt-btn" onclick="selectLang('my')">
-            <span>🇲🇲 Myanmar</span><span>✓</span>
+            <span>မြန်မာစာ</span><span>✓</span>
           </button>
         </div>
       </div>
@@ -982,27 +976,18 @@
 
     <div id="toast" class="toast"></div>
 
-    <!-- HOME TAB (12142 style) -->
+    <!-- HOME TAB -->
     <section id="view-home" class="page-view active">
+      <!-- Clean Static Notice Strip -->
       <div class="notice-strip" onclick="openNotiModal()">
-        <svg class="ico" style="color:#d8b4fe;"><use href="#i-megaphone"/></svg>
-        <span id="noticeStripText" class="notice-text">SafeZone Gaming Store မှ ကြိုဆိုပါသည်။ ဈေးနှုန်းများ Sync ဖြစ်နေပါသည်။</span>
-        <button type="button" class="btn btn-secondary btn-sm" onclick="event.stopPropagation(); triggerRefreshAll();">
-          <svg id="homeRefreshIco" class="ico" style="width:14px;height:14px;"><use href="#i-refresh"/></svg>
-        </button>
+        <svg class="ico" style="color:var(--accent-sky);"><use href="#i-megaphone"/></svg>
+        <span id="noticeStripText" class="notice-text"></span>
+        <svg class="ico" style="color:var(--text-muted); width:15px; height:15px;"><use href="#i-chevron-r"/></svg>
       </div>
 
       <!-- Banner Slider -->
       <div class="slider-card">
-        <div id="slidesBox">
-          <div class="slide-item active">
-            <div class="slide-body">
-              <span class="tag-pill">SAFEZONE</span>
-              <div style="font-weight:700; font-size:14px;">MLBB &amp; PUBG Top-Up</div>
-              <div class="muted">Fast server top-up, giveaways &amp; instant order updates.</div>
-            </div>
-          </div>
-        </div>
+        <div id="slidesBox"></div>
         <div class="slide-foot">
           <div id="slideDots" class="dots"></div>
           <div style="display:flex; gap:5px;">
@@ -1012,28 +997,27 @@
         </div>
       </div>
 
-      <!-- Popular Games Grid -->
+      <!-- Popular Games + Tiny Refresh Button -->
       <div class="sec-bar-title">
         <div class="sec-bar-left" data-i18n="popularGames">Popular Games</div>
-        <span id="syncStatusTxt" class="muted" style="font-size:11px;">Ready</span>
+        <div class="sec-bar-right">
+          <span id="syncStatusTxt" class="muted" style="font-size:10.5px;"></span>
+          <button type="button" class="tiny-refresh-btn" onclick="triggerRefreshAll()" title="Refresh">
+            <svg id="homeRefreshIco" class="ico" style="width:13px;height:13px;"><use href="#i-refresh"/></svg>
+          </button>
+        </div>
       </div>
 
       <div id="popularGamesGrid" class="popular-grid">
         <div class="game-tile-card" onclick="openGameServers('MLBB')">
           <span id="mlbbPkgCount" class="pkg-count-badge">0</span>
-          <div id="homeMlbbImgSlot" class="game-tile-img-slot">
-            <svg class="ico"><use href="#i-image"/></svg>
-            <span>MLBB ပုံ</span>
-          </div>
+          <div id="homeMlbbImgSlot" class="game-tile-img-slot"></div>
           <div class="game-tile-label">Mobile Legends</div>
         </div>
 
         <div class="game-tile-card" onclick="openGameServers('PUBG')">
           <span id="pubgPkgCount" class="pkg-count-badge">0</span>
-          <div id="homePubgImgSlot" class="game-tile-img-slot">
-            <svg class="ico"><use href="#i-image"/></svg>
-            <span>PUBG ပုံ</span>
-          </div>
+          <div id="homePubgImgSlot" class="game-tile-img-slot"></div>
           <div class="game-tile-label">PUBG MOBILE</div>
         </div>
       </div>
@@ -1051,7 +1035,7 @@
       </div>
     </section>
 
-    <!-- PACKAGE / SERVER / SUB-CATEGORY TAB (12140 & 12141 style) -->
+    <!-- PACKAGE / SERVER / SUB-CATEGORY TAB -->
     <section id="view-package" class="page-view">
       <div class="sub-page-header">
         <button type="button" class="back-arrow-btn" onclick="handleBackAction()" aria-label="Back">
@@ -1064,55 +1048,52 @@
       </div>
 
       <div id="discountInfoText" class="muted" style="font-weight:700; color:#4ade80; margin-bottom:8px;"></div>
-
       <div id="packageDynamicArea"></div>
     </section>
 
-    <!-- ORDER HISTORY TAB (12143 style + Chat) -->
+    <!-- ORDER HISTORY TAB -->
     <section id="view-order" class="page-view">
       <div class="sub-page-header">
         <button type="button" class="back-arrow-btn" onclick="handleBackAction()" aria-label="Back">
           <svg class="ico"><use href="#i-back"/></svg>
         </button>
         <div class="sub-page-title" data-i18n="ordTitle">Order History</div>
-        <div style="width:34px;"></div>
+        <button type="button" class="back-arrow-btn" onclick="navigateTo('home')" aria-label="Home">
+          <svg class="ico"><use href="#i-diamond"/></svg>
+        </button>
       </div>
 
       <div class="card">
-        <div id="orderList"><div class="muted" data-i18n="noOrd">You have no orders yet.</div></div>
-      </div>
-
-      <div class="card">
-        <h3 style="margin:0 0 8px 0; font-size:14px; font-weight:700;" data-i18n="chatTitle">Admin Chat</h3>
-        <div id="chatBox" class="chat-box"></div>
-        <div style="display:flex; gap:7px;">
-          <input id="chatInput" type="text" class="ctrl" placeholder="Message..." />
-          <button class="btn btn-primary" onclick="sendChat()" data-i18n="sendBtn">Send</button>
-        </div>
+        <div id="orderList"></div>
       </div>
     </section>
 
-    <!-- PROFILE / MENU TAB (12147 / 12148 / 12149 style) -->
+    <!-- PROFILE / MENU TAB -->
     <section id="view-menu" class="page-view">
       <div class="sub-page-header">
         <button type="button" class="back-arrow-btn" onclick="handleBackAction()" aria-label="Back">
           <svg class="ico"><use href="#i-back"/></svg>
         </button>
         <div class="sub-page-title" data-i18n="profileTitle">My Profile</div>
-        <div style="width:34px;"></div>
+        <button type="button" class="back-arrow-btn" onclick="navigateTo('home')" aria-label="Home">
+          <svg class="ico"><use href="#i-diamond"/></svg>
+        </button>
       </div>
 
       <!-- Profile Card -->
       <div class="card" style="display:flex; align-items:center; gap:12px;">
-        <div id="profileBigAvatar" class="avatar-circle" style="width:52px; height:52px; font-size:20px;">T</div>
+        <div id="profileBigAvatar" class="avatar-circle" style="width:50px; height:50px; font-size:19px;">T</div>
         <div style="min-width:0; flex:1;">
           <div id="profileDisplayName" style="font-weight:700; font-size:15px;">Thet Tun Zaw</div>
-          <div id="profileEmailSub" class="muted" style="word-break:break-all;">Guest Account</div>
+          <div id="profileEmailSub" class="muted" style="word-break:break-all;"></div>
         </div>
       </div>
 
       <!-- Login / Sign Up Box (when logged out) -->
       <div id="authLoggedOut" class="card">
+        <div class="muted" style="margin-bottom:10px; font-weight:600; color:var(--accent-warm);" data-i18n="loginRequiredHint">
+          Account Login ဝင်ထားမှ Package ဝယ်ယူနိုင်ပါမည်။
+        </div>
         <div class="row-2" style="margin-bottom:10px;">
           <button id="modeLogin" class="btn btn-primary" onclick="setAuthMode('login')" data-i18n="login">Login</button>
           <button id="modeSignup" class="btn btn-secondary" onclick="setAuthMode('signup')" data-i18n="signup">Sign Up</button>
@@ -1122,7 +1103,7 @@
           <input id="authEmail" type="email" class="ctrl" placeholder="name@example.com" />
         </div>
         <div class="field">
-          <label class="label">Password</label>
+          <label class="label" data-i18n="passwordLabel">Password</label>
           <input id="authPass" type="password" class="ctrl" placeholder="••••••••" />
         </div>
         <button id="authSubmitBtn" class="btn btn-primary btn-block" onclick="submitAuth()" data-i18n="login">Login</button>
@@ -1133,6 +1114,14 @@
 
       <!-- Menu List Group 1 -->
       <div class="menu-group-card">
+        <button type="button" class="menu-row-item" onclick="openAdminChatModal()">
+          <span class="menu-row-left">
+            <span class="menu-ico-sq"><svg class="ico"><use href="#i-chat"/></svg></span>
+            <span data-i18n="adminChatMenu">Admin Chat</span>
+          </span>
+          <span class="muted" style="font-size:11px;" data-i18n="chatSubLabel">Support / Feedback</span>
+        </button>
+
         <button type="button" class="menu-row-item" onclick="openEditProfileModal()">
           <span class="menu-row-left">
             <span class="menu-ico-sq">✎</span>
@@ -1162,7 +1151,7 @@
             <span class="menu-ico-sq"><svg class="ico"><use href="#i-lang"/></svg></span>
             <span data-i18n="langShort">Language</span>
           </span>
-          <span id="menuLangValue" class="muted" style="font-weight:700;">Myanmar</span>
+          <span id="menuLangValue" class="muted" style="font-weight:700;">မြန်မာစာ</span>
         </button>
 
         <button type="button" class="menu-row-item" onclick="toggleTheme()">
@@ -1174,69 +1163,64 @@
         </button>
       </div>
 
-      <!-- Menu List Group 2 (Links & Phone) -->
+      <!-- Menu List Group 2 -->
       <div class="menu-group-card">
         <a class="menu-row-item" href="https://t.me/safezonegamingoc" target="_blank" rel="noopener">
           <span class="menu-row-left">
             <span class="menu-ico-sq">✈</span>
-            <span>Telegram Channel</span>
+            <span data-i18n="tgChannel">Telegram Channel</span>
           </span>
           <svg class="ico"><use href="#i-chevron-r"/></svg>
         </a>
         <a class="menu-row-item" href="https://t.me/safezonegamingofficial" target="_blank" rel="noopener">
           <span class="menu-row-left">
             <span class="menu-ico-sq">✈</span>
-            <span>Telegram Admin</span>
+            <span data-i18n="tgAdmin">Telegram Admin</span>
           </span>
           <svg class="ico"><use href="#i-chevron-r"/></svg>
         </a>
         <button type="button" class="menu-row-item" onclick="copyText('09779877940')">
           <span class="menu-row-left">
             <span class="menu-ico-sq">📞</span>
-            <span>Phone: 09779877940</span>
+            <span>09779877940</span>
           </span>
           <span class="muted" style="font-size:11px; font-weight:700;" data-i18n="copy">Copy</span>
         </button>
       </div>
 
-      <!-- Logout Button (when logged in) -->
+      <!-- Logout Button -->
       <div id="authLoggedInBox" style="display:none;" class="menu-group-card">
         <button type="button" class="menu-row-item" style="color:#fb7185; justify-content:center;" onclick="logoutUser()">
           <span data-i18n="logout">Logout</span>
         </button>
       </div>
     </section>
-
-    <!-- Bottom Navigation -->
-    <nav class="bottom-nav">
-      <button id="nav-home" class="nav-btn active" onclick="navigateTo('home')">
-        <svg class="ico"><use href="#i-home"/></svg>
-        <span data-i18n="navHome">Home</span>
-      </button>
-      <button id="nav-package" class="nav-btn" onclick="navigateTo('package')">
-        <svg class="ico"><use href="#i-diamond"/></svg>
-        <span data-i18n="navPkg">Package</span>
-      </button>
-      <button id="nav-order" class="nav-btn" onclick="navigateTo('order')">
-        <span id="orderNotiBadge" class="noti-badge">0</span>
-        <svg class="ico"><use href="#i-order"/></svg>
-        <span data-i18n="navOrder">Order</span>
-      </button>
-      <button id="nav-menu" class="nav-btn" onclick="navigateTo('menu')">
-        <svg class="ico"><use href="#i-menu"/></svg>
-        <span data-i18n="navMenu">Profile</span>
-      </button>
-    </nav>
   </div>
 
-  <!-- Edit Profile Modal (12148 style) -->
+  <!-- Admin Chat Modal (Inside Profile Menu) -->
+  <div id="adminChatModal" class="modal-bg">
+    <div class="modal-box">
+      <button class="close-x" onclick="closeModalById('adminChatModal')">×</button>
+      <h3 style="margin:0 0 4px 0; font-size:15.5px; font-weight:700;" data-i18n="chatTitle">Admin Chat</h3>
+      <div class="muted" style="margin-bottom:10px;" data-i18n="chatDesc">
+        Error တက်တာ၊ အကြံပြုချက်ပေးတာ၊ သိလိုတာရှိရင် ဒီမှာ အသေးစိတ် ရေးပို့နိုင်ပါတယ်။
+      </div>
+      <div id="chatBox" class="chat-box"></div>
+      <div style="display:flex; gap:7px; align-items:flex-end;">
+        <textarea id="chatInput" rows="2" class="ctrl" style="resize:none;" placeholder="..."></textarea>
+        <button class="btn btn-primary" style="height:42px;" onclick="sendChat()" data-i18n="sendBtn">Send</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Edit Profile Modal -->
   <div id="editProfileModal" class="modal-bg">
     <div class="modal-box">
       <button class="close-x" onclick="closeModalById('editProfileModal')">×</button>
       <h3 style="margin:0 0 12px 0; font-size:15.5px; font-weight:700;" data-i18n="editProfile">Edit Profile</h3>
       <div class="field">
         <label class="label" data-i18n="displayName">Display Name</label>
-        <input id="editNameInput" type="text" class="ctrl" placeholder="Thet Tun Zaw" />
+        <input id="editNameInput" type="text" class="ctrl" />
       </div>
       <div class="field">
         <label class="label">Email</label>
@@ -1248,24 +1232,24 @@
     </div>
   </div>
 
-  <!-- Giveaway Modal (12144 style) -->
+  <!-- Giveaway Modal -->
   <div id="giveawayModal" class="modal-bg">
     <div class="modal-box">
       <button class="close-x" onclick="closeModalById('giveawayModal')">×</button>
       <h3 style="margin:0 0 10px 0; font-size:15.5px; font-weight:700;" data-i18n="giveawayArea">Giveaway Area</h3>
-      <div id="gaModalList"><div class="muted">No giveaways right now.</div></div>
+      <div id="gaModalList"></div>
     </div>
   </div>
 
-  <!-- Inbox / Notification Modal -->
+  <!-- Inbox Modal -->
   <div id="notiCenterModal" class="modal-bg">
     <div class="modal-box">
       <button class="close-x" onclick="closeModalById('notiCenterModal')">×</button>
       <h3 style="margin:0 0 10px 0; font-size:15.5px; font-weight:700;" data-i18n="inboxShort">Inbox</h3>
 
       <div class="row-2" style="margin-bottom:10px;">
-        <button id="ntTabMsg" class="btn btn-primary" onclick="switchNotiSubtab('messages')">Messages</button>
-        <button id="ntTabUpd" class="btn btn-secondary" onclick="switchNotiSubtab('update')">Update</button>
+        <button id="ntTabMsg" class="btn btn-primary" onclick="switchNotiSubtab('messages')" data-i18n="tabMessages">Messages</button>
+        <button id="ntTabUpd" class="btn btn-secondary" onclick="switchNotiSubtab('update')" data-i18n="tabUpdate">Update</button>
       </div>
 
       <div id="notiSubtabMessages"></div>
@@ -1299,7 +1283,7 @@
 
       <div class="field">
         <label class="label" data-i18n="ignLabel">In-Game Name (Optional)</label>
-        <input id="pmIgn" type="text" class="ctrl" placeholder="Optional" />
+        <input id="pmIgn" type="text" class="ctrl" />
       </div>
 
       <div style="display:flex; gap:8px; margin-top:10px; align-items:center;">
@@ -1332,12 +1316,12 @@
         </div>
         <div style="display:flex; justify-content:space-between; font-size:14.5px; font-weight:700; margin-top:6px;">
           <span data-i18n="total">Total</span>
-          <span id="cTotal" style="color:#d8b4fe;">0 MMK</span>
+          <span id="cTotal" style="color:var(--accent-sky);">0 MMK</span>
         </div>
       </div>
 
       <div class="pay-box">
-        <div style="font-size:11px; font-weight:700; color:#d8b4fe;">KBZPay / WavePay • Thet Tun Zaw</div>
+        <div style="font-size:11px; font-weight:700; color:var(--accent-sky);">KBZPay / WavePay • Thet Tun Zaw</div>
         <div style="display:flex; justify-content:space-between; align-items:center; margin-top:4px;">
           <strong style="font-size:14.5px;">09779877940</strong>
           <button type="button" class="btn btn-secondary btn-sm" onclick="copyText('09779877940')" data-i18n="copy">Copy</button>
@@ -1354,7 +1338,7 @@
         </div>
         <div class="field">
           <label class="label" data-i18n="slipRef">Last Digits / Ref</label>
-          <input id="cSlipRef" type="text" class="ctrl" placeholder="e.g. 1234" />
+          <input id="cSlipRef" type="text" class="ctrl" placeholder="1234" />
         </div>
       </div>
 
@@ -1417,91 +1401,147 @@
     ];
 
     const MLBB_SUBCATS = [
-      { key: "weekly_pass", label: "Weekly Pass" },
-      { key: "weekly_elite", label: "Weekly Elite" },
-      { key: "twilight_pass", label: "Twilight Pass" },
-      { key: "monthly_epic", label: "Monthly Epic" },
-      { key: "2x_diamond", label: "2x Diamond" },
-      { key: "simple_diamond", label: "Simple Diamond" }
+      { key: "weekly_pass", labelMy: "Weekly Pass", labelEn: "Weekly Pass" },
+      { key: "weekly_elite", labelMy: "Weekly Elite", labelEn: "Weekly Elite" },
+      { key: "twilight_pass", labelMy: "Twilight Pass", labelEn: "Twilight Pass" },
+      { key: "monthly_epic", labelMy: "Monthly Epic", labelEn: "Monthly Epic" },
+      { key: "2x_diamond", labelMy: "2x Diamond", labelEn: "2x Diamond" },
+      { key: "simple_diamond", labelMy: "Simple Diamond", labelEn: "Simple Diamond" }
     ];
 
     const PUBG_SUBCATS = [
-      { key: "uc_package", label: "UC Package" },
-      { key: "wow_coin", label: "WOW Coin" },
-      { key: "pack", label: "Pack" }
+      { key: "uc_package", labelMy: "UC Package", labelEn: "UC Package" },
+      { key: "wow_coin", labelMy: "WOW Coin", labelEn: "WOW Coin" },
+      { key: "pack", labelMy: "Pack", labelEn: "Pack" }
     ];
 
     const I18N = {
       my: {
-        popularGames: "Popular Games",
-        navOrder: "History",
-        gaShort: "Giveaway",
-        langShort: "Language",
-        inboxShort: "Inbox",
+        helloLabel: "မင်္ဂလာပါ၊",
+        guestAccount: "Guest အကောင့် (Login မဝင်ရသေးပါ)",
+        defaultNotice: "SafeZone Gaming Store မှ ကြိုဆိုပါသည်။",
+        defaultSlideTag: "အသစ်ထွက်",
+        defaultSlideTitle: "MLBB & PUBG Top-Up",
+        defaultSlideDesc: "Server အလိုက် ဈေးနှုန်းမှန်၊ မှာယူမှု အခြေအနေ တန်းသိနိုင်ပါသည်။",
+        popularGames: "ရေပန်းစား ဂိမ်းများ",
+        mlbbImgPlaceholder: "MLBB ပုံ",
+        pubgImgPlaceholder: "PUBG ပုံ",
+        serverImgPlaceholder: "Server ပုံ",
+        itemsCountSuffix: "ခု",
+        emptySubcatMsg: "ဤ Category အတွက် Package မရှိသေးပါ။",
+        loadingPkgs: "Package များ ခေါ်ယူနေပါသည်...",
         cartQuickTitle: "ဈေးဝယ်ခြင်း (Cart)",
+        cartEmpty: "Cart ထဲ Package မရှိသေးပါ။",
+        cartSummaryFmt: "{qty} ခု • {total} ကျပ်",
         openCart: "Cart",
-        ordTitle: "Order History",
+        ordTitle: "မှာယူမှု မှတ်တမ်း",
         noOrd: "Order မရှိသေးပါ။",
         chatTitle: "Admin Chat",
-        sendBtn: "ပို့",
-        profileTitle: "My Profile",
-        login: "Login",
-        signup: "Sign Up",
-        forgotPw: "Forgot Password",
-        editProfile: "Edit Profile",
-        displayName: "Display Name",
-        saveChanges: "Save Changes",
-        giveawayArea: "Giveaway Area",
+        chatDesc: "Error တက်တာ၊ အကြံပြုချက်ပေးတာ၊ သိလိုတာရှိရင် ဒီမှာ အသေးစိတ် ရေးပို့နိုင်ပါတယ်။",
+        chatPlaceholder: "အကြံပြုချက် သို့မဟုတ် Error အကြောင်းအရာ ရေးပါ...",
+        sendBtn: "ပို့မည်",
+        profileTitle: "ပရိုဖိုင်",
+        loginRequiredHint: "Account Login ဝင်ထားမှ Package ဝယ်ယူနိုင်ပါမည်။",
+        mustLoginToBuy: "အရင်ဆုံး Account Login ဝင်ပေးပါ။",
+        login: "Login ဝင်မည်",
+        signup: "အကောင့်ဖွင့်မည်",
+        passwordLabel: "စကားဝှက် (Password)",
+        forgotPw: "စကားဝှက် မေ့နေပါသလား",
+        adminChatMenu: "Admin Chat",
+        chatSubLabel: "အကြံပြုချက် / Error",
+        editProfile: "ပရိုဖိုင် ပြင်ရန်",
+        displayName: "အမည်",
+        saveChanges: "သိမ်းဆည်းမည်",
+        giveawayArea: "Giveaway အစီအစဉ်",
+        noGiveaway: "လက်ရှိ Giveaway မရှိသေးပါ။",
+        langShort: "ဘာသာစကား",
+        langName: "မြန်မာစာ",
         darkTheme: "Dark Theme",
-        copy: "Copy",
-        logout: "Logout",
-        navHome: "Home",
-        navPkg: "Package",
-        navMenu: "Profile",
+        tgChannel: "Telegram Channel",
+        tgAdmin: "Telegram Admin",
+        copy: "ကူးယူရန်",
+        logout: "ထွက်မည် (Logout)",
+        navOrder: "မှတ်တမ်း",
+        gaShort: "Giveaway",
+        inboxShort: "စာများ",
+        navMenu: "ပရိုဖိုင်",
+        tabMessages: "Order စာများ",
+        tabUpdate: "သတင်းအချက်အလက်",
+        noMsgYet: "Order မက်ဆေ့ချ် မရှိသေးပါ။",
+        noUpdateYet: "Update မရှိသေးပါ။",
         mlbbId: "MLBB User ID",
         serverId: "Server / Zone ID",
         pubgId: "PUBG Character / Player ID",
-        ignLabel: "In-Game Name (Optional)",
-        buyBtn: "Buy",
-        subtotal: "Subtotal",
-        discount: "Discount",
+        ignLabel: "ဂိမ်းထဲက နာမည် (မထည့်လည်းရသည်)",
+        ignPlaceholder: "မထည့်လည်း ရပါသည်",
+        buyBtn: "ဝယ်ယူမည်",
+        subtotal: "စုစုပေါင်း",
+        discount: "လျှော့ဈေး",
         total: "ကျသင့်ငွေ",
-        payMethod: "Payment",
-        slipRef: "Last Digits / Ref",
-        slipUpload: "Payment Slip Photo",
+        payMethod: "ငွေပေးချေမှု",
+        slipRef: "နောက်ဆုံး ဂဏန်း / Ref",
+        slipUpload: "ငွေလွှဲ Slip ပုံ",
         submitOrder: "Order တင်မည်"
       },
       en: {
+        helloLabel: "Hello,",
+        guestAccount: "Guest Account (Not logged in)",
+        defaultNotice: "Welcome to SafeZone Gaming Store.",
+        defaultSlideTag: "FEATURED",
+        defaultSlideTitle: "MLBB & PUBG Top-Up",
+        defaultSlideDesc: "Select your server, sub-category, and package with live price sync.",
         popularGames: "Popular Games",
-        navOrder: "History",
-        gaShort: "Giveaway",
-        langShort: "Language",
-        inboxShort: "Inbox",
+        mlbbImgPlaceholder: "MLBB Image",
+        pubgImgPlaceholder: "PUBG Image",
+        serverImgPlaceholder: "Server Image",
+        itemsCountSuffix: "items",
+        emptySubcatMsg: "No packages available in this category yet.",
+        loadingPkgs: "Loading packages...",
         cartQuickTitle: "Shopping Cart",
+        cartEmpty: "Your cart is empty.",
+        cartSummaryFmt: "{qty} items • {total} MMK",
         openCart: "Cart",
         ordTitle: "Order History",
         noOrd: "You have no orders yet.",
         chatTitle: "Admin Chat",
+        chatDesc: "Send feedback, ask questions, or report any error to admin here.",
+        chatPlaceholder: "Write feedback, questions, or error details...",
         sendBtn: "Send",
         profileTitle: "My Profile",
+        loginRequiredHint: "Please sign in to your account before purchasing packages.",
+        mustLoginToBuy: "Please log in to your account first.",
         login: "Login",
         signup: "Sign Up",
+        passwordLabel: "Password",
         forgotPw: "Forgot Password",
+        adminChatMenu: "Admin Chat",
+        chatSubLabel: "Support / Feedback",
         editProfile: "Edit Profile",
         displayName: "Display Name",
         saveChanges: "Save Changes",
         giveawayArea: "Giveaway Area",
+        noGiveaway: "No giveaways right now.",
+        langShort: "Language",
+        langName: "English",
         darkTheme: "Dark Theme",
+        tgChannel: "Telegram Channel",
+        tgAdmin: "Telegram Admin",
         copy: "Copy",
         logout: "Logout",
-        navHome: "Home",
-        navPkg: "Package",
+        navOrder: "History",
+        gaShort: "Giveaway",
+        inboxShort: "Inbox",
         navMenu: "Profile",
+        tabMessages: "Messages",
+        tabUpdate: "Update",
+        noMsgYet: "No order messages yet.",
+        noUpdateYet: "No updates yet.",
         mlbbId: "MLBB User ID",
         serverId: "Server / Zone ID",
         pubgId: "PUBG Character / Player ID",
         ignLabel: "In-Game Name (Optional)",
-        buyBtn: "Buy",
+        ignPlaceholder: "Optional",
+        buyBtn: "Buy Now",
         subtotal: "Subtotal",
         discount: "Discount",
         total: "Total",
@@ -1510,6 +1550,11 @@
         slipUpload: "Payment Slip Photo",
         submitOrder: "Submit Order"
       }
+    };
+
+    window.tStr = function(key) {
+      const lang = window.SZ?.lang === "en" ? "en" : "my";
+      return I18N[lang][key] ?? I18N.my[key] ?? key;
     };
 
     window.esc = function(s) {
@@ -1561,13 +1606,11 @@
         subcat: window.SZ.selectedSubcat || ""
       };
       if (push) {
-        try {
-          history.pushState(snapState, "");
-        } catch (_) {}
+        try { history.pushState(snapState, ""); } catch (_) {}
       }
     }
 
-    window.addEventListener("popstate", (e) => {
+    window.addEventListener("popstate", () => {
       const openModal = document.querySelector(".modal-bg.open");
       if (openModal) {
         openModal.classList.remove("open");
@@ -1606,7 +1649,6 @@
       window.SZ.tab = tab;
       ["home", "package", "order", "menu"].forEach(t => {
         document.getElementById("view-" + t)?.classList.toggle("active", t === tab);
-        document.getElementById("nav-" + t)?.classList.toggle("active", t === tab);
       });
       if (tab === "order" && typeof window.markSeen === "function") window.markSeen();
       if (tab === "package" && typeof window.renderPackageView === "function") window.renderPackageView();
@@ -1650,7 +1692,7 @@
     };
 
     window.copyText = function(t) {
-      navigator.clipboard?.writeText(t).then(() => showToast("Copied: " + t)).catch(() => showToast(t));
+      navigator.clipboard?.writeText(t).then(() => showToast(t)).catch(() => showToast(t));
     };
 
     window.toggleTheme = function() {
@@ -1672,6 +1714,7 @@
     window.selectLang = function(langCode) {
       window.SZ.lang = langCode === "en" ? "en" : "my";
       localStorage.setItem("sz_lang", window.SZ.lang);
+      document.documentElement.setAttribute("lang", window.SZ.lang);
       document.getElementById("langPopover")?.classList.remove("open");
       window.applyLang();
       showToast(window.SZ.lang === "my" ? "မြန်မာဘာသာ ပြောင်းပြီးပါပြီ" : "Switched to English");
@@ -1686,27 +1729,33 @@
       document.getElementById("profileBigAvatar").textContent = firstChar;
       document.getElementById("helloDisplayName").textContent = shortHello;
       document.getElementById("profileDisplayName").textContent = name;
-      document.getElementById("profileEmailSub").textContent = window.SZ.user?.email || "Guest Account";
-      document.getElementById("menuLangValue").textContent = window.SZ.lang === "my" ? "Myanmar" : "English";
+      document.getElementById("profileEmailSub").textContent = window.SZ.user?.email || tStr("guestAccount");
+      document.getElementById("menuLangValue").textContent = tStr("langName");
       document.getElementById("menuThemeValue").textContent = window.SZ.theme === "dark" ? "ON" : "OFF";
       document.getElementById("langOptEn")?.classList.toggle("active", window.SZ.lang === "en");
       document.getElementById("langOptMy")?.classList.toggle("active", window.SZ.lang === "my");
     }
 
+    window.openAdminChatModal = function() {
+      document.getElementById("adminChatModal")?.classList.add("open");
+      const box = document.getElementById("chatBox");
+      if (box) setTimeout(() => { box.scrollTop = box.scrollHeight; }, 60);
+    };
+
     window.openEditProfileModal = function() {
       document.getElementById("editNameInput").value = window.SZ.displayName || "";
-      document.getElementById("editEmailDisplay").value = window.SZ.user?.email || "Guest Account";
+      document.getElementById("editEmailDisplay").value = window.SZ.user?.email || tStr("guestAccount");
       document.getElementById("editProfileModal")?.classList.add("open");
     };
 
     window.saveProfileName = function() {
       const val = document.getElementById("editNameInput")?.value.trim();
-      if (!val) return showToast("Enter name");
+      if (!val) return;
       window.SZ.displayName = val;
       localStorage.setItem("sz_display_name", val);
       updateProfileUI();
       closeModalById("editProfileModal");
-      showToast("Saved");
+      showToast("✓");
     };
 
     window.openGiveawayModal = function() {
@@ -1725,12 +1774,12 @@
       if (mSlot) {
         mSlot.innerHTML = HOME_GAME_IMAGES.MLBB
           ? `<img src="${escAttr(HOME_GAME_IMAGES.MLBB)}" alt="Mobile Legends" />`
-          : `<svg class="ico"><use href="#i-image"/></svg><span>MLBB ပုံ</span>`;
+          : `<svg class="ico"><use href="#i-image"/></svg><span>${esc(tStr("mlbbImgPlaceholder"))}</span>`;
       }
       if (pSlot) {
         pSlot.innerHTML = HOME_GAME_IMAGES.PUBG
           ? `<img src="${escAttr(HOME_GAME_IMAGES.PUBG)}" alt="PUBG Mobile" />`
-          : `<svg class="ico"><use href="#i-image"/></svg><span>PUBG ပုံ</span>`;
+          : `<svg class="ico"><use href="#i-image"/></svg><span>${esc(tStr("pubgImgPlaceholder"))}</span>`;
       }
 
       const mlbbCnt = window.SZ.packages.filter(p => p.game === "MLBB").length;
@@ -1745,18 +1794,20 @@
       const slides = window.SZ.slides;
       const box = document.getElementById("slidesBox");
       const dots = document.getElementById("slideDots");
+      const stripTxt = document.getElementById("noticeStripText");
       if (!box) return;
 
       if (!slides.length) {
         box.innerHTML = `
           <div class="slide-item active">
             <div class="slide-body">
-              <span class="tag-pill">SAFEZONE</span>
-              <div style="font-weight:700; font-size:14px;">MLBB &amp; PUBG Top-Up</div>
-              <div class="muted">Fast server top-up, giveaways &amp; instant order updates.</div>
+              <span class="tag-pill">${esc(tStr("defaultSlideTag"))}</span>
+              <div style="font-weight:700; font-size:14px;">${esc(tStr("defaultSlideTitle"))}</div>
+              <div class="muted">${esc(tStr("defaultSlideDesc"))}</div>
             </div>
           </div>`;
         if (dots) dots.innerHTML = "";
+        if (stripTxt) stripTxt.textContent = tStr("defaultNotice");
         return;
       }
 
@@ -1765,7 +1816,7 @@
         <div class="slide-item ${i === idx ? "active" : ""}">
           ${s.imageUrl ? `<img class="slide-img" src="${escAttr(s.imageUrl)}" alt="" />` : ""}
           <div class="slide-body">
-            <span class="tag-pill">${esc(s.tag || "NEWS")}</span>
+            <span class="tag-pill">${esc(s.tag || tStr("defaultSlideTag"))}</span>
             <div style="font-weight:700; font-size:14px;">${esc(s.title || "")}</div>
             <div class="muted">${esc(s.description || "")}</div>
           </div>
@@ -1778,9 +1829,8 @@
           : "";
       }
 
-      const stripTxt = document.getElementById("noticeStripText");
-      if (stripTxt && slides[0]?.title) {
-        stripTxt.textContent = slides[0].title + (slides[0].description ? " — " + slides[0].description : "");
+      if (stripTxt) {
+        stripTxt.textContent = slides[0]?.title || tStr("defaultNotice");
       }
     };
 
@@ -1800,7 +1850,6 @@
     window.triggerRefreshAll = async function() {
       const ico = document.getElementById("homeRefreshIco");
       ico?.classList.add("spinning");
-      window.setSyncSign("Syncing...");
       if (typeof window.loadSheetPrices === "function") {
         await window.loadSheetPrices(true);
       }
@@ -1823,12 +1872,21 @@
         const k = el.getAttribute("data-i18n");
         if (d[k]) el.textContent = d[k];
       });
+      const chatInp = document.getElementById("chatInput");
+      if (chatInp) chatInp.placeholder = d.chatPlaceholder;
+      const ignInp = document.getElementById("pmIgn");
+      if (ignInp) ignInp.placeholder = d.ignPlaceholder;
       const authBtn = document.getElementById("authSubmitBtn");
       if (authBtn) authBtn.textContent = window.SZ.authMode === "login" ? d.login : d.signup;
+
       updateProfileUI();
       window.renderHomeSlots();
+      window.renderSlider();
       if (typeof window.renderPackageView === "function") window.renderPackageView();
       if (typeof window.renderCartModal === "function") window.renderCartModal();
+      if (typeof window.renderOrders === "function") window.renderOrders();
+      if (typeof window.renderGiveaways === "function") window.renderGiveaways();
+      if (typeof window.renderNotiCenterLists === "function") window.renderNotiCenterLists();
     };
 
     window.openNotiModal = function() {
@@ -1854,9 +1912,9 @@
 
     try {
       document.documentElement.setAttribute("data-theme", window.SZ.theme);
+      document.documentElement.setAttribute("lang", window.SZ.lang);
       try { history.replaceState({ szApp: true, tab: "home" }, ""); } catch (_) {}
       window.applyLang();
-      window.renderSlider();
       setInterval(() => {
         if (window.SZ.slides.length > 1) window.moveSlide(1);
       }, 6500);
@@ -1897,6 +1955,15 @@
     };
 
     const state = window.SZ;
+
+    function requireLoggedIn() {
+      if (!state.user) {
+        showToast(tStr("mustLoginToBuy"));
+        window.navigateTo("menu");
+        return false;
+      }
+      return true;
+    }
 
     try {
       const app = initializeApp(firebaseConfig);
@@ -1976,7 +2043,7 @@
         const msgBox = document.getElementById("notiSubtabMessages");
         if (msgBox) {
           if (!state.orders.length) {
-            msgBox.innerHTML = `<div class="muted">No order messages yet.</div>`;
+            msgBox.innerHTML = `<div class="muted">${esc(tStr("noMsgYet"))}</div>`;
           } else {
             msgBox.innerHTML = state.orders.map(o => `
               <div class="noti-card">
@@ -1995,13 +2062,13 @@
         const updBox = document.getElementById("notiSubtabUpdate");
         if (updBox) {
           if (!state.slides.length) {
-            updBox.innerHTML = `<div class="muted">No updates yet.</div>`;
+            updBox.innerHTML = `<div class="muted">${esc(tStr("noUpdateYet"))}</div>`;
           } else {
             updBox.innerHTML = state.slides.map(s => `
               <div class="noti-card">
                 <div class="noti-ico-circle">!</div>
                 <div>
-                  <div style="font-weight:700; font-size:12.5px;">${esc(s.title || "Update")}</div>
+                  <div style="font-weight:700; font-size:12.5px;">${esc(s.title || "")}</div>
                   <div class="muted">${esc(s.description || "")}</div>
                 </div>
               </div>
@@ -2105,15 +2172,16 @@
             window.renderPackageView();
             const nowStr = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
             window.setSyncSign(`✓ ${nowStr}`);
-            if (notify) showToast("Prices synced");
+            if (notify) showToast("✓");
           }
         } catch (e) {
-          window.setSyncSign("Sync failed");
+          window.setSyncSign("!");
           if (notify) showToast("Sync error");
         }
       };
 
       window.pickServerBox = function(srvName) {
+        if (!requireLoggedIn()) return;
         state.selectedServer[state.game] = srvName;
         state.selectedSubcat = "";
         state.pkgStage = "subcats";
@@ -2130,6 +2198,7 @@
       };
 
       window.pickSubcatBox = function(subKey) {
+        if (!requireLoggedIn()) return;
         state.selectedSubcat = subKey;
         state.pkgStage = "packages";
         window.renderPackageView();
@@ -2157,11 +2226,11 @@
 
         if (state.packages.length === 0) {
           if (titleEl) titleEl.textContent = gameTitle;
-          area.innerHTML = `<div class="card muted">Loading packages...</div>`;
+          area.innerHTML = `<div class="card muted">${esc(tStr("loadingPkgs"))}</div>`;
           return;
         }
 
-        // Stage 1: Server Boxes (12140 style)
+        // Stage 1: Server Boxes
         if (state.pkgStage === "servers" || !activeSrv) {
           if (titleEl) titleEl.textContent = gameTitle;
           area.innerHTML = `
@@ -2172,7 +2241,7 @@
                   <div class="srv-img-slot">
                     ${imgUrl
                       ? `<img src="${escAttr(imgUrl)}" alt="${escAttr(srv)}" />`
-                      : `<svg class="ico"><use href="#i-image"/></svg><span>Server ပုံ</span>`}
+                      : `<svg class="ico"><use href="#i-image"/></svg><span>${esc(tStr("serverImgPlaceholder"))}</span>`}
                   </div>
                   <div class="srv-box-label">${esc(srv)}</div>
                 </div>
@@ -2189,11 +2258,12 @@
           area.innerHTML = `
             <div class="subcat-box-grid">` + subcats.map(sc => {
               const cnt = srvPkgs.filter(p => p.subcat === sc.key).length;
+              const lbl = state.lang === "en" ? sc.labelEn : sc.labelMy;
               return `
                 <div class="subcat-box-card" onclick="pickSubcatBox('${escAttr(sc.key)}')">
-                  <div class="subcat-box-title">${esc(sc.label)}</div>
+                  <div class="subcat-box-title">${esc(lbl)}</div>
                   <div class="subcat-box-meta">
-                    <span>${cnt} items</span>
+                    <span>${cnt} ${esc(tStr("itemsCountSuffix"))}</span>
                     <svg class="ico"><use href="#i-chevron-r"/></svg>
                   </div>
                 </div>
@@ -2202,31 +2272,33 @@
           return;
         }
 
-        // Stage 3: Package Boxes (12141 style)
+        // Stage 3: Package Boxes
         const subObj = subcats.find(s => s.key === state.selectedSubcat);
-        const subLabel = subObj ? subObj.label : state.selectedSubcat;
+        const subLabel = subObj ? (state.lang === "en" ? subObj.labelEn : subObj.labelMy) : state.selectedSubcat;
         const list = srvPkgs.filter(p => p.subcat === state.selectedSubcat);
         if (titleEl) titleEl.textContent = `${activeSrv} • ${subLabel}`;
 
         if (!list.length) {
-          area.innerHTML = `<div class="card muted">ဤ Category အတွက် Package မရှိသေးပါ။</div>`;
+          area.innerHTML = `<div class="card muted">${esc(tStr("emptySubcatMsg"))}</div>`;
           return;
         }
 
         const symId = game === "PUBG" ? "#i-target" : "#i-diamond";
         const gemCls = game === "PUBG" ? "pkg-gem pubg" : "pkg-gem";
+        const unitStr = state.lang === "en" ? "MMK" : "ကျပ်";
 
         area.innerHTML = `
           <div class="pkg-grid-3">` + list.map(p => `
             <div class="pkg-tile ${p.soldOut ? "soldout" : ""}" onclick="openPkgSelect('${escAttr(p.id)}')">
               <div class="${gemCls}"><svg class="ico"><use href="${symId}"/></svg></div>
               <div class="pkg-label">${esc(p.name)}</div>
-              <div class="pkg-cost">${p.price.toLocaleString()} ကျပ်</div>
+              <div class="pkg-cost">${p.price.toLocaleString()} ${unitStr}</div>
             </div>
           `).join("") + `</div>`;
       };
 
       window.openPkgSelect = function(pkgId) {
+        if (!requireLoggedIn()) return;
         const p = state.packages.find(x => x.id === pkgId);
         if (!p || p.soldOut) return;
         state.selectedPkg = p;
@@ -2240,6 +2312,7 @@
       };
 
       function collectPackageSelection() {
+        if (!requireLoggedIn()) return null;
         const p = state.selectedPkg;
         if (!p) return null;
         const playerId = p.game === "MLBB"
@@ -2249,11 +2322,11 @@
         const ign = document.getElementById("pmIgn").value.trim();
 
         if (!playerId) {
-          showToast("Enter Player / User ID");
+          showToast(state.lang === "en" ? "Enter Player ID" : "Player / User ID ထည့်ပါ");
           return null;
         }
         if (p.game === "MLBB" && !serverId) {
-          showToast("Enter Server ID");
+          showToast(state.lang === "en" ? "Enter Server ID" : "Server ID ထည့်ပါ");
           return null;
         }
         return { p, playerId, serverId, ign };
@@ -2270,7 +2343,7 @@
 
         closeModalById("pkgDetailModal");
         window.renderCartModal();
-        showToast("Added to cart");
+        showToast("✓");
       };
 
       window.buyNowSinglePackage = function() {
@@ -2304,12 +2377,17 @@
         const { subtotal, discount, total } = getCartTotals();
 
         const homeSum = document.getElementById("homeCartSummary");
-        if (homeSum) homeSum.textContent = `${totalQty} items • ${total.toLocaleString()} MMK`;
+        if (homeSum) {
+          const unit = state.lang === "en" ? "MMK" : "ကျပ်";
+          homeSum.textContent = tStr("cartSummaryFmt")
+            .replace("{qty}", String(totalQty))
+            .replace("{total}", `${total.toLocaleString()} ${unit}`);
+        }
 
         const listBox = document.getElementById("cartItemsList");
         if (listBox) {
           if (state.cart.length === 0) {
-            listBox.innerHTML = `<div class="muted">Cart ထဲ Package မရှိသေးပါ။</div>`;
+            listBox.innerHTML = `<div class="muted">${esc(tStr("cartEmpty"))}</div>`;
           } else {
             listBox.innerHTML = state.cart.map((item, i) => `
               <div class="cart-row">
@@ -2356,8 +2434,9 @@
       });
 
       window.submitCartOrder = async function() {
-        if (state.cart.length === 0) return showToast("Add at least 1 package");
-        if (!state.slipBase64) return showToast("Please attach slip photo");
+        if (!requireLoggedIn()) return;
+        if (state.cart.length === 0) return showToast(tStr("cartEmpty"));
+        if (!state.slipBase64) return showToast(tStr("slipUpload"));
 
         const paymentMethod = document.getElementById("cPayMethod").value;
         const slipRef = document.getElementById("cSlipRef").value.trim();
@@ -2386,8 +2465,8 @@
             slipRef,
             status: "Pending",
             customerName: state.displayName || "",
-            userUid: state.user?.uid || "guest",
-            userEmail: state.user?.email || "guest",
+            userUid: state.user.uid,
+            userEmail: state.user.email || "",
             createdAt: Date.now()
           };
 
@@ -2413,7 +2492,7 @@
           document.getElementById("cSlipPreview").style.display = "none";
           window.renderCartModal();
           closeModalById("cartModal");
-          showToast("Order submitted!");
+          showToast("✓");
           window.navigateTo("order");
         } catch (err) {
           showToast("Error: " + err.message);
@@ -2466,7 +2545,7 @@
         const box = document.getElementById("gaModalList");
         if (!box) return;
         if (!state.giveaways.length) {
-          box.innerHTML = `<div class="muted">No giveaways right now.</div>`;
+          box.innerHTML = `<div class="muted">${esc(tStr("noGiveaway"))}</div>`;
           return;
         }
         box.innerHTML = state.giveaways.map(g => `
@@ -2483,16 +2562,20 @@
         const all = Object.values(v).filter(Boolean).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
         state.orders = state.user
           ? all.filter(o => o.userUid === state.user.uid || o.userEmail === state.user.email)
-          : all.slice(0, 15);
-        renderOrders();
+          : [];
+        window.renderOrders();
         renderBadge();
       });
 
-      function renderOrders() {
+      window.renderOrders = function() {
         const box = document.getElementById("orderList");
         if (!box) return;
+        if (!state.user) {
+          box.innerHTML = `<div class="muted">${esc(tStr("loginRequiredHint"))}</div>`;
+          return;
+        }
         if (!state.orders.length) {
-          box.innerHTML = `<div class="muted">${(I18N[state.lang] || I18N.my).noOrd}</div>`;
+          box.innerHTML = `<div class="muted">${esc(tStr("noOrd"))}</div>`;
           return;
         }
         box.innerHTML = state.orders.map(o => {
@@ -2509,7 +2592,7 @@
             </div>
           `;
         }).join("");
-      }
+      };
 
       let chatUnsub = null;
       function bindChat() {
@@ -2520,9 +2603,17 @@
           const msgs = Object.values(v).sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
           const box = document.getElementById("chatBox");
           if (!box) return;
-          box.innerHTML = msgs.map(m => `
-            <div class="msg ${m.sender === "admin" ? "admin" : "me"}">${esc(m.text || "")}</div>
-          `).join("");
+          box.innerHTML = msgs.map(m => {
+            const tm = m.createdAt
+              ? new Date(m.createdAt).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })
+              : "";
+            return `
+              <div class="msg ${m.sender === "admin" ? "admin" : "me"}">
+                <div>${esc(m.text || "")}</div>
+                ${tm ? `<div class="msg-meta">${esc(tm)}</div>` : ""}
+              </div>
+            `;
+          }).join("");
           box.scrollTop = box.scrollHeight;
         });
       }
@@ -2534,6 +2625,7 @@
         inp.value = "";
         await push(ref(db, `chats/${state.user ? state.user.uid : "guest_thread"}`), {
           sender: "customer",
+          senderName: state.displayName || "",
           userEmail: state.user?.email || "guest",
           text,
           createdAt: Date.now()
@@ -2552,14 +2644,14 @@
       window.submitAuth = async function() {
         const email = document.getElementById("authEmail").value.trim();
         const pass = document.getElementById("authPass").value;
-        if (!email || !pass) return showToast("Enter email & password");
+        if (!email || !pass) return;
         try {
           if (state.authMode === "login") {
             await signInWithEmailAndPassword(auth, email, pass);
-            showToast("Logged in");
+            showToast("✓");
           } else {
             await createUserWithEmailAndPassword(auth, email, pass);
-            showToast("Account created");
+            showToast("✓");
           }
         } catch (e) {
           showToast(e.message);
@@ -2568,10 +2660,10 @@
 
       window.resetPw = async function() {
         const email = document.getElementById("authEmail").value.trim();
-        if (!email) return showToast("Enter email first");
+        if (!email) return;
         try {
           await sendPasswordResetEmail(auth, email);
-          showToast("Reset email sent");
+          showToast("✓");
         } catch (e) {
           showToast(e.message);
         }
@@ -2579,7 +2671,7 @@
 
       window.logoutUser = async function() {
         await signOut(auth);
-        showToast("Logged out");
+        showToast("✓");
       };
 
       onAuthStateChanged(auth, u => {
@@ -2588,7 +2680,7 @@
         document.getElementById("authLoggedInBox").style.display = u ? "block" : "none";
         updateProfileUI();
         bindChat();
-        renderOrders();
+        window.renderOrders();
       });
 
       updateConn();
