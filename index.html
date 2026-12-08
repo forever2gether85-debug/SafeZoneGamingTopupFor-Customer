@@ -23,7 +23,7 @@
       --accent-danger: #f43f5e;
       --border-subtle: rgba(148, 163, 184, 0.16);
       --border-accent: rgba(99, 102, 241, 0.5);
-      --header-glass: rgba(18, 22, 38, 0.94);
+      --header-glass: rgba(18, 22, 38, 0.95);
       --shadow-card: 0 8px 20px rgba(4, 6, 14, 0.45);
     }
 
@@ -42,7 +42,7 @@
       --accent-danger: #e11d48;
       --border-subtle: rgba(15, 23, 42, 0.12);
       --border-accent: rgba(79, 70, 229, 0.4);
-      --header-glass: rgba(255, 255, 255, 0.95);
+      --header-glass: rgba(255, 255, 255, 0.96);
       --shadow-card: 0 6px 16px rgba(15, 23, 42, 0.07);
     }
 
@@ -58,6 +58,7 @@
       background: var(--bg-app);
       color: var(--text-main);
       min-height: 100vh;
+      line-height: 1.55;
       padding-bottom: 24px;
       transition: background-color 0.25s ease, color 0.25s ease;
     }
@@ -91,29 +92,30 @@
       background: var(--header-glass);
       backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--border-subtle);
-      padding: 10px 14px;
+      padding: 9px 12px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
+      gap: 6px;
     }
 
     .profile-left {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
       cursor: pointer;
       min-width: 0;
+      flex-shrink: 0;
     }
 
     .avatar-circle {
-      width: 38px;
-      height: 38px;
+      width: 36px;
+      height: 36px;
       border-radius: 50%;
       background: linear-gradient(135deg, var(--accent-primary), var(--accent-sky));
       color: #ffffff;
       font-weight: 800;
-      font-size: 15px;
+      font-size: 14px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -121,26 +123,31 @@
     }
 
     .hello-sub {
-      font-size: 10.5px;
+      font-size: 10px;
+      line-height: 1.3;
       color: var(--text-muted);
       display: flex;
       align-items: center;
-      gap: 5px;
+      gap: 4px;
+      white-space: nowrap;
     }
 
     .conn-dot {
-      width: 7px;
-      height: 7px;
+      width: 6.5px;
+      height: 6.5px;
       border-radius: 50%;
       background: var(--accent-warm);
       display: inline-block;
+      flex-shrink: 0;
     }
     .conn-dot.online { background: var(--accent-secondary); }
     .conn-dot.offline { background: var(--accent-danger); }
 
     .hello-name {
-      font-size: 13.5px;
+      font-size: 12.5px;
+      line-height: 1.35;
       font-weight: 700;
+      max-width: 72px;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -149,8 +156,9 @@
     .quick-icon-row {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 3px;
       position: relative;
+      min-width: 0;
     }
 
     .quick-tile-btn {
@@ -159,21 +167,23 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 2px;
+      gap: 3px;
       background: transparent;
       border: none;
       color: var(--text-main);
-      font-size: 10px;
+      font-size: 9.5px;
+      line-height: 1.25;
       font-weight: 600;
       cursor: pointer;
       padding: 2px 3px;
       font-family: inherit;
+      white-space: nowrap;
     }
 
     .quick-icon-box {
-      width: 33px;
-      height: 33px;
-      border-radius: 10px;
+      width: 31px;
+      height: 31px;
+      border-radius: 9px;
       background: var(--bg-card-2);
       border: 1px solid var(--border-subtle);
       display: flex;
@@ -203,8 +213,8 @@
     /* Language Popover */
     .lang-popover {
       position: absolute;
-      top: 45px;
-      right: 36px;
+      top: 44px;
+      right: 28px;
       background: var(--bg-card-2);
       border: 1px solid var(--border-accent);
       border-radius: 12px;
@@ -231,6 +241,7 @@
       align-items: center;
       justify-content: space-between;
       font-family: inherit;
+      white-space: nowrap;
     }
     .lang-opt-btn:hover,
     .lang-opt-btn.active {
@@ -263,27 +274,46 @@
     .muted {
       color: var(--text-muted);
       font-size: 12px;
-      line-height: 1.5;
+      line-height: 1.55;
     }
 
-    /* Clean Static Notice Strip (No overflow / no marquee) */
+    /* Scrolling Notice Strip */
     .notice-strip {
       display: flex;
       align-items: center;
-      gap: 9px;
+      gap: 8px;
       background: var(--bg-card);
       border: 1px solid var(--border-subtle);
       border-radius: 12px;
-      padding: 9px 12px;
+      padding: 8px 11px;
       margin-bottom: 12px;
       font-size: 12px;
       cursor: pointer;
+      overflow: hidden;
     }
-    .notice-text {
+    .notice-marquee-viewport {
       flex: 1;
+      overflow: hidden;
+      position: relative;
+      height: 22px;
+      display: flex;
+      align-items: center;
+    }
+    .notice-marquee-track {
+      display: inline-block;
+      white-space: nowrap;
+      padding-left: 100%;
+      animation: marqueeSlide 14s linear infinite;
       color: var(--text-main);
-      line-height: 1.4;
-      word-break: break-word;
+      font-weight: 600;
+      line-height: 22px;
+    }
+    .notice-strip:hover .notice-marquee-track {
+      animation-play-state: paused;
+    }
+    @keyframes marqueeSlide {
+      0%   { transform: translateX(0%); }
+      100% { transform: translateX(-200%); }
     }
 
     /* Banner Slider */
@@ -328,13 +358,14 @@
 
     .tag-pill {
       display: inline-block;
-      font-size: 10px;
+      font-size: 10.5px;
+      line-height: 1.4;
       font-weight: 700;
-      padding: 2px 8px;
+      padding: 2px 9px;
       border-radius: 999px;
       background: rgba(99, 102, 241, 0.22);
       color: #a5b4fc;
-      margin-bottom: 4px;
+      margin-bottom: 5px;
     }
 
     /* Section Title + Tiny Refresh Button */
@@ -349,7 +380,8 @@
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      font-size: 14.5px;
+      font-size: 14px;
+      line-height: 1.45;
       font-weight: 700;
     }
     .sec-bar-left::before {
@@ -359,6 +391,7 @@
       border-radius: 4px;
       background: linear-gradient(180deg, var(--accent-sky), var(--accent-primary));
       display: inline-block;
+      flex-shrink: 0;
     }
 
     .sec-bar-right {
@@ -379,6 +412,7 @@
       justify-content: center;
       cursor: pointer;
       padding: 0;
+      flex-shrink: 0;
     }
     .tiny-refresh-btn:hover {
       color: var(--text-main);
@@ -417,7 +451,7 @@
       justify-content: center;
       gap: 4px;
       color: var(--text-muted);
-      font-size: 10.5px;
+      font-size: 11px;
       font-weight: 700;
       text-align: center;
       padding: 4px;
@@ -478,11 +512,13 @@
       align-items: center;
       justify-content: center;
       cursor: pointer;
+      flex-shrink: 0;
     }
     .back-arrow-btn:active { transform: scale(0.95); }
 
     .sub-page-title {
-      font-size: 15px;
+      font-size: 14.5px;
+      line-height: 1.45;
       font-weight: 700;
       flex: 1;
       text-align: center;
@@ -612,7 +648,7 @@
       background: rgba(245, 158, 11, 0.18);
       color: #fcd34d;
     }
-    .pkg-label { font-size: 11.5px; font-weight: 700; line-height: 1.25; word-break: break-word; }
+    .pkg-label { font-size: 11.5px; font-weight: 700; line-height: 1.3; word-break: break-word; }
     .pkg-cost {
       width: 100%;
       padding: 5px 4px;
@@ -621,6 +657,7 @@
       color: #4ade80;
       font-size: 11px;
       font-weight: 700;
+      white-space: nowrap;
     }
 
     /* Profile Menu Rows */
@@ -646,6 +683,7 @@
       gap: 10px;
       cursor: pointer;
       font-size: 13px;
+      line-height: 1.45;
       font-weight: 600;
       text-decoration: none;
       font-family: inherit;
@@ -669,21 +707,24 @@
       align-items: center;
       justify-content: center;
       color: var(--accent-sky);
+      flex-shrink: 0;
     }
 
     /* Buttons & Forms */
     .btn {
       border: none;
       border-radius: 11px;
-      padding: 9px 12px;
+      padding: 9px 13px;
       font-weight: 700;
       font-size: 12px;
+      line-height: 1.4;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 6px;
       font-family: inherit;
+      white-space: nowrap;
     }
     .btn-primary { background: linear-gradient(135deg, var(--accent-primary-2), var(--accent-primary)); color: #ffffff; }
     .btn-success { background: linear-gradient(135deg, #15803d, var(--accent-secondary)); color: #ffffff; }
@@ -699,8 +740,15 @@
       flex-shrink: 0;
     }
 
-    .field { margin-bottom: 10px; }
-    .label { display: block; font-size: 11.5px; font-weight: 700; color: var(--text-muted); margin-bottom: 5px; }
+    .field { margin-bottom: 11px; }
+    .label {
+      display: block;
+      font-size: 11.5px;
+      line-height: 1.45;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 5px;
+    }
     .ctrl {
       width: 100%;
       padding: 9px 11px;
@@ -709,11 +757,29 @@
       background: var(--bg-card-2);
       color: var(--text-main);
       font-size: 12.5px;
+      line-height: 1.45;
       font-family: inherit;
       outline: none;
     }
     .ctrl:focus { border-color: var(--accent-sky); }
     .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+
+    .show-pw-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 6px;
+      font-size: 11.5px;
+      line-height: 1.4;
+      color: var(--text-muted);
+      cursor: pointer;
+      user-select: none;
+    }
+    .show-pw-row input {
+      accent-color: var(--accent-primary);
+      cursor: pointer;
+      margin: 0;
+    }
 
     .cart-row {
       display: flex;
@@ -744,7 +810,7 @@
       margin-bottom: 10px;
     }
 
-    .status-pill { padding: 3px 8px; border-radius: 999px; font-size: 10.5px; font-weight: 700; }
+    .status-pill { padding: 3px 8px; border-radius: 999px; font-size: 10.5px; font-weight: 700; white-space: nowrap; }
     .st-pending { background: rgba(245, 158, 11, 0.18); color: var(--accent-warm); }
     .st-approved { background: rgba(34, 197, 94, 0.18); color: #4ade80; }
     .st-rejected { background: rgba(244, 63, 94, 0.18); color: #fb7185; }
@@ -775,8 +841,8 @@
 
     /* Full Admin Chat Box */
     .chat-box {
-      height: 300px;
-      max-height: 52vh;
+      height: 290px;
+      max-height: 50vh;
       overflow-y: auto;
       background: var(--bg-card-2);
       border: 1px solid var(--border-subtle);
@@ -792,12 +858,23 @@
       padding: 9px 11px;
       border-radius: 12px;
       font-size: 12.5px;
-      line-height: 1.45;
+      line-height: 1.5;
       word-break: break-word;
     }
     .msg.me { align-self: flex-end; background: var(--accent-primary); color: #ffffff; }
     .msg.admin { align-self: flex-start; background: var(--bg-card); border: 1px solid var(--border-subtle); }
-    .msg-meta { font-size: 10px; opacity: 0.7; margin-top: 3px; }
+    .msg-meta { font-size: 10px; opacity: 0.72; margin-top: 3px; }
+
+    .chat-send-bar {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+    .chat-send-btn {
+      min-width: 76px;
+      height: 44px;
+      flex-shrink: 0;
+    }
 
     /* Modals */
     .modal-bg {
@@ -852,6 +929,7 @@
       padding: 8px 14px;
       border-radius: 11px;
       font-size: 12px;
+      line-height: 1.4;
       font-weight: 700;
       z-index: 85;
       display: none;
@@ -917,13 +995,13 @@
     <!-- Top Header Bar -->
     <header class="home-profile-bar">
       <div class="profile-left" onclick="navigateTo('menu')">
-        <div id="avatarLetter" class="avatar-circle">T</div>
+        <div id="avatarLetter" class="avatar-circle">G</div>
         <div style="min-width:0;">
           <div class="hello-sub">
             <span id="connDot" class="conn-dot"></span>
-            <span data-i18n="helloLabel">Hello,</span>
+            <span data-i18n="helloLabel">မင်္ဂလာ</span>
           </div>
-          <div id="helloDisplayName" class="hello-name">Thet</div>
+          <div id="helloDisplayName" class="hello-name">ဧည့်သည်</div>
         </div>
       </div>
 
@@ -933,7 +1011,7 @@
             <svg class="ico"><use href="#i-order"/></svg>
             <span id="orderNotiBadge" class="mini-badge">0</span>
           </span>
-          <span data-i18n="navOrder">History</span>
+          <span data-i18n="navOrder">မှတ်တမ်း</span>
         </button>
 
         <button type="button" class="quick-tile-btn" onclick="openGiveawayModal()">
@@ -946,7 +1024,7 @@
 
         <button type="button" class="quick-tile-btn" onclick="toggleLangPopover(event)">
           <span class="quick-icon-box"><svg class="ico"><use href="#i-lang"/></svg></span>
-          <span data-i18n="langShort">Language</span>
+          <span data-i18n="langShort">ဘာသာ</span>
         </button>
 
         <button type="button" class="quick-tile-btn" onclick="openNotiModal()">
@@ -954,12 +1032,12 @@
             <svg class="ico"><use href="#i-bell"/></svg>
             <span id="bellBadge" class="mini-badge">0</span>
           </span>
-          <span data-i18n="inboxShort">Inbox</span>
+          <span data-i18n="inboxShort">စာများ</span>
         </button>
 
         <button type="button" class="quick-tile-btn" onclick="navigateTo('menu')">
           <span class="quick-icon-box"><svg class="ico"><use href="#i-menu"/></svg></span>
-          <span data-i18n="navMenu">Profile</span>
+          <span data-i18n="navMenu">ပရိုဖိုင်</span>
         </button>
 
         <!-- Language Popover -->
@@ -978,11 +1056,13 @@
 
     <!-- HOME TAB -->
     <section id="view-home" class="page-view active">
-      <!-- Clean Static Notice Strip -->
+      <!-- Scrolling Notice Strip -->
       <div class="notice-strip" onclick="openNotiModal()">
         <svg class="ico" style="color:var(--accent-sky);"><use href="#i-megaphone"/></svg>
-        <span id="noticeStripText" class="notice-text"></span>
-        <svg class="ico" style="color:var(--text-muted); width:15px; height:15px;"><use href="#i-chevron-r"/></svg>
+        <div class="notice-marquee-viewport">
+          <span id="noticeStripText" class="notice-marquee-track"></span>
+        </div>
+        <svg class="ico" style="color:var(--text-muted); width:15px; height:15px; flex-shrink:0;"><use href="#i-chevron-r"/></svg>
       </div>
 
       <!-- Banner Slider -->
@@ -999,7 +1079,7 @@
 
       <!-- Popular Games + Tiny Refresh Button -->
       <div class="sec-bar-title">
-        <div class="sec-bar-left" data-i18n="popularGames">Popular Games</div>
+        <div class="sec-bar-left" data-i18n="popularGames">ရေပန်းစား ဂိမ်းများ</div>
         <div class="sec-bar-right">
           <span id="syncStatusTxt" class="muted" style="font-size:10.5px;"></span>
           <button type="button" class="tiny-refresh-btn" onclick="triggerRefreshAll()" title="Refresh">
@@ -1025,8 +1105,8 @@
       <!-- Cart Quick Bar -->
       <div class="card" style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
         <div>
-          <div style="font-weight:700; font-size:13px;" data-i18n="cartQuickTitle">Shopping Cart</div>
-          <div id="homeCartSummary" class="muted">0 items • 0 MMK</div>
+          <div style="font-weight:700; font-size:13px;" data-i18n="cartQuickTitle">ဈေးဝယ်ခြင်း (Cart)</div>
+          <div id="homeCartSummary" class="muted">0 ခု • 0 ကျပ်</div>
         </div>
         <button type="button" class="btn btn-primary btn-sm" onclick="openCartModal()">
           <svg class="ico"><use href="#i-cart"/></svg>
@@ -1057,7 +1137,7 @@
         <button type="button" class="back-arrow-btn" onclick="handleBackAction()" aria-label="Back">
           <svg class="ico"><use href="#i-back"/></svg>
         </button>
-        <div class="sub-page-title" data-i18n="ordTitle">Order History</div>
+        <div class="sub-page-title" data-i18n="ordTitle">မှာယူမှု မှတ်တမ်း</div>
         <button type="button" class="back-arrow-btn" onclick="navigateTo('home')" aria-label="Home">
           <svg class="ico"><use href="#i-diamond"/></svg>
         </button>
@@ -1074,7 +1154,7 @@
         <button type="button" class="back-arrow-btn" onclick="handleBackAction()" aria-label="Back">
           <svg class="ico"><use href="#i-back"/></svg>
         </button>
-        <div class="sub-page-title" data-i18n="profileTitle">My Profile</div>
+        <div class="sub-page-title" data-i18n="profileTitle">ပရိုဖိုင်</div>
         <button type="button" class="back-arrow-btn" onclick="navigateTo('home')" aria-label="Home">
           <svg class="ico"><use href="#i-diamond"/></svg>
         </button>
@@ -1082,9 +1162,9 @@
 
       <!-- Profile Card -->
       <div class="card" style="display:flex; align-items:center; gap:12px;">
-        <div id="profileBigAvatar" class="avatar-circle" style="width:50px; height:50px; font-size:19px;">T</div>
+        <div id="profileBigAvatar" class="avatar-circle" style="width:48px; height:48px; font-size:18px;">G</div>
         <div style="min-width:0; flex:1;">
-          <div id="profileDisplayName" style="font-weight:700; font-size:15px;">Thet Tun Zaw</div>
+          <div id="profileDisplayName" style="font-weight:700; font-size:14.5px;">ဧည့်သည်</div>
           <div id="profileEmailSub" class="muted" style="word-break:break-all;"></div>
         </div>
       </div>
@@ -1095,20 +1175,24 @@
           Account Login ဝင်ထားမှ Package ဝယ်ယူနိုင်ပါမည်။
         </div>
         <div class="row-2" style="margin-bottom:10px;">
-          <button id="modeLogin" class="btn btn-primary" onclick="setAuthMode('login')" data-i18n="login">Login</button>
-          <button id="modeSignup" class="btn btn-secondary" onclick="setAuthMode('signup')" data-i18n="signup">Sign Up</button>
+          <button id="modeLogin" class="btn btn-primary" onclick="setAuthMode('login')" data-i18n="login">Login ဝင်မည်</button>
+          <button id="modeSignup" class="btn btn-secondary" onclick="setAuthMode('signup')" data-i18n="signup">အကောင့်ဖွင့်မည်</button>
         </div>
         <div class="field">
           <label class="label">Email</label>
           <input id="authEmail" type="email" class="ctrl" placeholder="name@example.com" />
         </div>
         <div class="field">
-          <label class="label" data-i18n="passwordLabel">Password</label>
+          <label class="label" data-i18n="passwordLabel">စကားဝှက် (Password)</label>
           <input id="authPass" type="password" class="ctrl" placeholder="••••••••" />
+          <label class="show-pw-row">
+            <input id="toggleAuthPass" type="checkbox" onchange="togglePasswordVisibility('authPass', this.checked)" />
+            <span data-i18n="showPassword">Show Password</span>
+          </label>
         </div>
-        <button id="authSubmitBtn" class="btn btn-primary btn-block" onclick="submitAuth()" data-i18n="login">Login</button>
-        <button class="btn btn-secondary btn-block btn-sm" style="margin-top:8px;" onclick="resetPw()" data-i18n="forgotPw">
-          Forgot Password
+        <button id="authSubmitBtn" class="btn btn-primary btn-block" onclick="submitAuth()" data-i18n="login">Login ဝင်မည်</button>
+        <button type="button" class="btn btn-secondary btn-block btn-sm" style="margin-top:8px;" onclick="resetPw()" data-i18n="forgotPw">
+          စကားဝှက် မေ့နေပါသလား
         </button>
       </div>
 
@@ -1119,13 +1203,13 @@
             <span class="menu-ico-sq"><svg class="ico"><use href="#i-chat"/></svg></span>
             <span data-i18n="adminChatMenu">Admin Chat</span>
           </span>
-          <span class="muted" style="font-size:11px;" data-i18n="chatSubLabel">Support / Feedback</span>
+          <span class="muted" style="font-size:11px;" data-i18n="chatSubLabel">အကြံပြုချက် / Error</span>
         </button>
 
         <button type="button" class="menu-row-item" onclick="openEditProfileModal()">
           <span class="menu-row-left">
             <span class="menu-ico-sq">✎</span>
-            <span data-i18n="editProfile">Edit Profile</span>
+            <span data-i18n="editProfile">ပရိုဖိုင် ပြင်ရန်</span>
           </span>
           <svg class="ico"><use href="#i-chevron-r"/></svg>
         </button>
@@ -1133,7 +1217,7 @@
         <button type="button" class="menu-row-item" onclick="navigateTo('order')">
           <span class="menu-row-left">
             <span class="menu-ico-sq"><svg class="ico"><use href="#i-order"/></svg></span>
-            <span data-i18n="ordTitle">Order History</span>
+            <span data-i18n="ordTitle">မှာယူမှု မှတ်တမ်း</span>
           </span>
           <svg class="ico"><use href="#i-chevron-r"/></svg>
         </button>
@@ -1141,7 +1225,7 @@
         <button type="button" class="menu-row-item" onclick="openGiveawayModal()">
           <span class="menu-row-left">
             <span class="menu-ico-sq"><svg class="ico"><use href="#i-gift"/></svg></span>
-            <span data-i18n="giveawayArea">Giveaway Area</span>
+            <span data-i18n="giveawayArea">Giveaway အစီအစဉ်</span>
           </span>
           <svg class="ico"><use href="#i-chevron-r"/></svg>
         </button>
@@ -1149,7 +1233,7 @@
         <button type="button" class="menu-row-item" onclick="selectLang(window.SZ.lang === 'my' ? 'en' : 'my')">
           <span class="menu-row-left">
             <span class="menu-ico-sq"><svg class="ico"><use href="#i-lang"/></svg></span>
-            <span data-i18n="langShort">Language</span>
+            <span data-i18n="langFull">ဘာသာစကား</span>
           </span>
           <span id="menuLangValue" class="muted" style="font-weight:700;">မြန်မာစာ</span>
         </button>
@@ -1184,14 +1268,14 @@
             <span class="menu-ico-sq">📞</span>
             <span>09779877940</span>
           </span>
-          <span class="muted" style="font-size:11px; font-weight:700;" data-i18n="copy">Copy</span>
+          <span class="muted" style="font-size:11px; font-weight:700;" data-i18n="copy">ကူးယူရန်</span>
         </button>
       </div>
 
       <!-- Logout Button -->
       <div id="authLoggedInBox" style="display:none;" class="menu-group-card">
         <button type="button" class="menu-row-item" style="color:#fb7185; justify-content:center;" onclick="logoutUser()">
-          <span data-i18n="logout">Logout</span>
+          <span data-i18n="logout">ထွက်မည် (Logout)</span>
         </button>
       </div>
     </section>
@@ -1201,14 +1285,14 @@
   <div id="adminChatModal" class="modal-bg">
     <div class="modal-box">
       <button class="close-x" onclick="closeModalById('adminChatModal')">×</button>
-      <h3 style="margin:0 0 4px 0; font-size:15.5px; font-weight:700;" data-i18n="chatTitle">Admin Chat</h3>
+      <h3 style="margin:0 0 4px 0; font-size:15px; font-weight:700;" data-i18n="chatTitle">Admin Chat</h3>
       <div class="muted" style="margin-bottom:10px;" data-i18n="chatDesc">
         Error တက်တာ၊ အကြံပြုချက်ပေးတာ၊ သိလိုတာရှိရင် ဒီမှာ အသေးစိတ် ရေးပို့နိုင်ပါတယ်။
       </div>
       <div id="chatBox" class="chat-box"></div>
-      <div style="display:flex; gap:7px; align-items:flex-end;">
-        <textarea id="chatInput" rows="2" class="ctrl" style="resize:none;" placeholder="..."></textarea>
-        <button class="btn btn-primary" style="height:42px;" onclick="sendChat()" data-i18n="sendBtn">Send</button>
+      <div class="chat-send-bar">
+        <textarea id="chatInput" rows="2" class="ctrl" style="resize:none; flex:1;" placeholder="..."></textarea>
+        <button type="button" class="btn btn-primary chat-send-btn" onclick="sendChat()" data-i18n="sendBtn">ပို့မည်</button>
       </div>
     </div>
   </div>
@@ -1217,9 +1301,9 @@
   <div id="editProfileModal" class="modal-bg">
     <div class="modal-box">
       <button class="close-x" onclick="closeModalById('editProfileModal')">×</button>
-      <h3 style="margin:0 0 12px 0; font-size:15.5px; font-weight:700;" data-i18n="editProfile">Edit Profile</h3>
+      <h3 style="margin:0 0 12px 0; font-size:15px; font-weight:700;" data-i18n="editProfile">ပရိုဖိုင် ပြင်ရန်</h3>
       <div class="field">
-        <label class="label" data-i18n="displayName">Display Name</label>
+        <label class="label" data-i18n="displayName">အမည်</label>
         <input id="editNameInput" type="text" class="ctrl" />
       </div>
       <div class="field">
@@ -1227,7 +1311,7 @@
         <input id="editEmailDisplay" type="text" class="ctrl" disabled />
       </div>
       <button type="button" class="btn btn-primary btn-block" onclick="saveProfileName()" data-i18n="saveChanges">
-        Save Changes
+        သိမ်းဆည်းမည်
       </button>
     </div>
   </div>
@@ -1236,7 +1320,7 @@
   <div id="giveawayModal" class="modal-bg">
     <div class="modal-box">
       <button class="close-x" onclick="closeModalById('giveawayModal')">×</button>
-      <h3 style="margin:0 0 10px 0; font-size:15.5px; font-weight:700;" data-i18n="giveawayArea">Giveaway Area</h3>
+      <h3 style="margin:0 0 10px 0; font-size:15px; font-weight:700;" data-i18n="giveawayArea">Giveaway အစီအစဉ်</h3>
       <div id="gaModalList"></div>
     </div>
   </div>
@@ -1245,11 +1329,11 @@
   <div id="notiCenterModal" class="modal-bg">
     <div class="modal-box">
       <button class="close-x" onclick="closeModalById('notiCenterModal')">×</button>
-      <h3 style="margin:0 0 10px 0; font-size:15.5px; font-weight:700;" data-i18n="inboxShort">Inbox</h3>
+      <h3 style="margin:0 0 10px 0; font-size:15px; font-weight:700;" data-i18n="inboxShort">စာများ</h3>
 
       <div class="row-2" style="margin-bottom:10px;">
-        <button id="ntTabMsg" class="btn btn-primary" onclick="switchNotiSubtab('messages')" data-i18n="tabMessages">Messages</button>
-        <button id="ntTabUpd" class="btn btn-secondary" onclick="switchNotiSubtab('update')" data-i18n="tabUpdate">Update</button>
+        <button id="ntTabMsg" class="btn btn-primary" onclick="switchNotiSubtab('messages')" data-i18n="tabMessages">Order စာများ</button>
+        <button id="ntTabUpd" class="btn btn-secondary" onclick="switchNotiSubtab('update')" data-i18n="tabUpdate">သတင်းအချက်အလက်</button>
       </div>
 
       <div id="notiSubtabMessages"></div>
@@ -1262,7 +1346,7 @@
     <div class="modal-box">
       <button class="close-x" onclick="closeModalById('pkgDetailModal')">×</button>
       <span class="tag-pill" id="pmGameTag">MLBB</span>
-      <h3 id="pmTitle" style="margin:4px 0; font-size:16.5px; font-weight:700;"></h3>
+      <h3 id="pmTitle" style="margin:4px 0; font-size:16px; font-weight:700;"></h3>
       <div id="pmPrice" style="font-size:14.5px; font-weight:700; color:#4ade80; margin-bottom:11px;"></div>
 
       <div id="pmMlbbBox" class="row-2">
@@ -1282,13 +1366,13 @@
       </div>
 
       <div class="field">
-        <label class="label" data-i18n="ignLabel">In-Game Name (Optional)</label>
+        <label class="label" data-i18n="ignLabel">ဂိမ်းထဲက နာမည် (မထည့်လည်းရသည်)</label>
         <input id="pmIgn" type="text" class="ctrl" />
       </div>
 
       <div style="display:flex; gap:8px; margin-top:10px; align-items:center;">
         <button class="btn btn-primary" style="flex:1; height:38px;" onclick="buyNowSinglePackage()" data-i18n="buyBtn">
-          Buy
+          ဝယ်ယူမည်
         </button>
         <button type="button" class="btn btn-secondary btn-cart-icon" onclick="confirmAddPackageToCart()" aria-label="Add to Cart">
           <svg class="ico"><use href="#i-cart"/></svg>
@@ -1301,22 +1385,22 @@
   <div id="cartModal" class="modal-bg">
     <div class="modal-box">
       <button class="close-x" onclick="closeModalById('cartModal')">×</button>
-      <h3 style="margin:0 0 10px 0; font-size:15.5px; font-weight:700;" data-i18n="cartQuickTitle">Shopping Cart</h3>
+      <h3 style="margin:0 0 10px 0; font-size:15px; font-weight:700;" data-i18n="cartQuickTitle">ဈေးဝယ်ခြင်း (Cart)</h3>
 
       <div id="cartItemsList" style="margin-bottom:10px;"></div>
 
       <div style="background:var(--bg-card-2); border-radius:11px; padding:10px; margin-bottom:11px;">
         <div style="display:flex; justify-content:space-between; font-size:12px;" class="muted">
-          <span data-i18n="subtotal">Subtotal</span>
-          <span id="cSubtotal">0 MMK</span>
+          <span data-i18n="subtotal">စုစုပေါင်း</span>
+          <span id="cSubtotal">0 ကျပ်</span>
         </div>
         <div style="display:flex; justify-content:space-between; font-size:12px; color:#4ade80; margin-top:4px;">
-          <span data-i18n="discount">Discount</span>
-          <span id="cDiscount">- 0 MMK</span>
+          <span data-i18n="discount">လျှော့ဈေး</span>
+          <span id="cDiscount">- 0 ကျပ်</span>
         </div>
         <div style="display:flex; justify-content:space-between; font-size:14.5px; font-weight:700; margin-top:6px;">
-          <span data-i18n="total">Total</span>
-          <span id="cTotal" style="color:var(--accent-sky);">0 MMK</span>
+          <span data-i18n="total">ကျသင့်ငွေ</span>
+          <span id="cTotal" style="color:var(--accent-sky);">0 ကျပ်</span>
         </div>
       </div>
 
@@ -1324,32 +1408,32 @@
         <div style="font-size:11px; font-weight:700; color:var(--accent-sky);">KBZPay / WavePay • Thet Tun Zaw</div>
         <div style="display:flex; justify-content:space-between; align-items:center; margin-top:4px;">
           <strong style="font-size:14.5px;">09779877940</strong>
-          <button type="button" class="btn btn-secondary btn-sm" onclick="copyText('09779877940')" data-i18n="copy">Copy</button>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="copyText('09779877940')" data-i18n="copy">ကူးယူရန်</button>
         </div>
       </div>
 
       <div class="row-2">
         <div class="field">
-          <label class="label" data-i18n="payMethod">Payment</label>
+          <label class="label" data-i18n="payMethod">ငွေပေးချေမှု</label>
           <select id="cPayMethod" class="ctrl">
             <option value="KBZPay">KBZPay</option>
             <option value="WavePay">WavePay</option>
           </select>
         </div>
         <div class="field">
-          <label class="label" data-i18n="slipRef">Last Digits / Ref</label>
+          <label class="label" data-i18n="slipRef">နောက်ဆုံး ဂဏန်း / Ref</label>
           <input id="cSlipRef" type="text" class="ctrl" placeholder="1234" />
         </div>
       </div>
 
       <div class="field">
-        <label class="label" data-i18n="slipUpload">Payment Slip Photo</label>
+        <label class="label" data-i18n="slipUpload">ငွေလွှဲ Slip ပုံ</label>
         <input id="cSlipFile" type="file" accept="image/*" class="ctrl" />
         <img id="cSlipPreview" style="display:none; width:100%; max-height:160px; object-fit:contain; border-radius:10px; margin-top:8px;" />
       </div>
 
       <button id="cSubmitBtn" class="btn btn-success btn-block" onclick="submitCartOrder()" data-i18n="submitOrder">
-        Submit Order
+        Order တင်မည်
       </button>
     </div>
   </div>
@@ -1417,9 +1501,10 @@
 
     const I18N = {
       my: {
-        helloLabel: "မင်္ဂလာပါ၊",
+        helloLabel: "မင်္ဂလာ",
+        guestName: "ဧည့်သည်",
         guestAccount: "Guest အကောင့် (Login မဝင်ရသေးပါ)",
-        defaultNotice: "SafeZone Gaming Store မှ ကြိုဆိုပါသည်။",
+        defaultNotice: "SafeZone Gaming Store မှ ကြိုဆိုပါသည်။ Server အလိုက် Package များ ရွေးချယ်ဝယ်ယူနိုင်ပါသည်။",
         defaultSlideTag: "အသစ်ထွက်",
         defaultSlideTitle: "MLBB & PUBG Top-Up",
         defaultSlideDesc: "Server အလိုက် ဈေးနှုန်းမှန်၊ မှာယူမှု အခြေအနေ တန်းသိနိုင်ပါသည်။",
@@ -1430,9 +1515,12 @@
         itemsCountSuffix: "ခု",
         emptySubcatMsg: "ဤ Category အတွက် Package မရှိသေးပါ။",
         loadingPkgs: "Package များ ခေါ်ယူနေပါသည်...",
+        refreshingNoti: "ဈေးနှုန်းများ ပြန်လည်ရယူနေပါသည်...",
+        refreshedNoti: "ဈေးနှုန်းများ Update ဖြစ်သွားပါပြီ ✓",
+        refreshFailNoti: "ဈေးနှုန်း ပြန်ယူရာတွင် အမှားရှိနေပါသည်",
         cartQuickTitle: "ဈေးဝယ်ခြင်း (Cart)",
         cartEmpty: "Cart ထဲ Package မရှိသေးပါ။",
-        cartSummaryFmt: "{qty} ခု • {total} ကျပ်",
+        cartSummaryFmt: "{qty} ခု • {total}",
         openCart: "Cart",
         ordTitle: "မှာယူမှု မှတ်တမ်း",
         noOrd: "Order မရှိသေးပါ။",
@@ -1446,7 +1534,10 @@
         login: "Login ဝင်မည်",
         signup: "အကောင့်ဖွင့်မည်",
         passwordLabel: "စကားဝှက် (Password)",
+        showPassword: "စကားဝှက် ကြည့်ရန် (Show Password)",
         forgotPw: "စကားဝှက် မေ့နေပါသလား",
+        enterEmailFirst: "အရင်ဆုံး Email ထည့်ပေးပါ။",
+        resetSentMsg: "Password reset link ပို့ပြီးပါပြီ။ Email Inbox ကို စစ်ဆေးပါ။",
         adminChatMenu: "Admin Chat",
         chatSubLabel: "အကြံပြုချက် / Error",
         editProfile: "ပရိုဖိုင် ပြင်ရန်",
@@ -1454,7 +1545,8 @@
         saveChanges: "သိမ်းဆည်းမည်",
         giveawayArea: "Giveaway အစီအစဉ်",
         noGiveaway: "လက်ရှိ Giveaway မရှိသေးပါ။",
-        langShort: "ဘာသာစကား",
+        langShort: "ဘာသာ",
+        langFull: "ဘာသာစကား",
         langName: "မြန်မာစာ",
         darkTheme: "Dark Theme",
         tgChannel: "Telegram Channel",
@@ -1485,8 +1577,9 @@
       },
       en: {
         helloLabel: "Hello,",
+        guestName: "Guest",
         guestAccount: "Guest Account (Not logged in)",
-        defaultNotice: "Welcome to SafeZone Gaming Store.",
+        defaultNotice: "Welcome to SafeZone Gaming Store. Choose your server and package for instant top-up.",
         defaultSlideTag: "FEATURED",
         defaultSlideTitle: "MLBB & PUBG Top-Up",
         defaultSlideDesc: "Select your server, sub-category, and package with live price sync.",
@@ -1497,9 +1590,12 @@
         itemsCountSuffix: "items",
         emptySubcatMsg: "No packages available in this category yet.",
         loadingPkgs: "Loading packages...",
+        refreshingNoti: "Refreshing prices...",
+        refreshedNoti: "Prices updated ✓",
+        refreshFailNoti: "Failed to refresh prices",
         cartQuickTitle: "Shopping Cart",
         cartEmpty: "Your cart is empty.",
-        cartSummaryFmt: "{qty} items • {total} MMK",
+        cartSummaryFmt: "{qty} items • {total}",
         openCart: "Cart",
         ordTitle: "Order History",
         noOrd: "You have no orders yet.",
@@ -1513,7 +1609,10 @@
         login: "Login",
         signup: "Sign Up",
         passwordLabel: "Password",
+        showPassword: "Show Password",
         forgotPw: "Forgot Password",
+        enterEmailFirst: "Please enter your email address first.",
+        resetSentMsg: "Password reset email sent. Check your inbox.",
         adminChatMenu: "Admin Chat",
         chatSubLabel: "Support / Feedback",
         editProfile: "Edit Profile",
@@ -1522,6 +1621,7 @@
         giveawayArea: "Giveaway Area",
         noGiveaway: "No giveaways right now.",
         langShort: "Language",
+        langFull: "Language",
         langName: "English",
         darkTheme: "Dark Theme",
         tgChannel: "Telegram Channel",
@@ -1557,6 +1657,11 @@
       return I18N[lang][key] ?? I18N.my[key] ?? key;
     };
 
+    window.formatPrice = function(amount) {
+      const n = Number(amount || 0).toLocaleString();
+      return window.SZ?.lang === "en" ? `${n} MMK` : `${n} ကျပ်`;
+    };
+
     window.esc = function(s) {
       return String(s || "").replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
     };
@@ -1570,7 +1675,7 @@
       displayName: localStorage.getItem("sz_display_name") || "Thet Tun Zaw",
       tab: "home",
       game: "MLBB",
-      pkgStage: "servers", // "servers" | "subcats" | "packages"
+      pkgStage: "servers",
       selectedServer: { MLBB: "", PUBG: "" },
       selectedSubcat: "",
       packages: [],
@@ -1688,11 +1793,16 @@
       el.textContent = msg;
       el.classList.add("show");
       clearTimeout(window.__toastT);
-      window.__toastT = setTimeout(() => el.classList.remove("show"), 2400);
+      window.__toastT = setTimeout(() => el.classList.remove("show"), 2500);
     };
 
     window.copyText = function(t) {
       navigator.clipboard?.writeText(t).then(() => showToast(t)).catch(() => showToast(t));
+    };
+
+    window.togglePasswordVisibility = function(inputId, show) {
+      const el = document.getElementById(inputId);
+      if (el) el.type = show ? "text" : "password";
     };
 
     window.toggleTheme = function() {
@@ -1721,15 +1831,18 @@
     };
 
     function updateProfileUI() {
-      const name = window.SZ.displayName || "Thet Tun Zaw";
-      const firstChar = (name.trim()[0] || "T").toUpperCase();
-      const shortHello = name.trim().split(/\s+/)[0] || "Thet";
+      const isLoggedIn = Boolean(window.SZ.user);
+      const fullName = isLoggedIn
+        ? (window.SZ.displayName || window.SZ.user.email?.split("@")[0] || "User")
+        : tStr("guestName");
+      const firstChar = (fullName.trim()[0] || "G").toUpperCase();
+      const shortHello = isLoggedIn ? (fullName.trim().split(/\s+/)[0] || fullName) : tStr("guestName");
 
       document.getElementById("avatarLetter").textContent = firstChar;
       document.getElementById("profileBigAvatar").textContent = firstChar;
       document.getElementById("helloDisplayName").textContent = shortHello;
-      document.getElementById("profileDisplayName").textContent = name;
-      document.getElementById("profileEmailSub").textContent = window.SZ.user?.email || tStr("guestAccount");
+      document.getElementById("profileDisplayName").textContent = fullName;
+      document.getElementById("profileEmailSub").textContent = isLoggedIn ? (window.SZ.user.email || "") : tStr("guestAccount");
       document.getElementById("menuLangValue").textContent = tStr("langName");
       document.getElementById("menuThemeValue").textContent = window.SZ.theme === "dark" ? "ON" : "OFF";
       document.getElementById("langOptEn")?.classList.toggle("active", window.SZ.lang === "en");
@@ -1743,8 +1856,9 @@
     };
 
     window.openEditProfileModal = function() {
-      document.getElementById("editNameInput").value = window.SZ.displayName || "";
-      document.getElementById("editEmailDisplay").value = window.SZ.user?.email || tStr("guestAccount");
+      const isLoggedIn = Boolean(window.SZ.user);
+      document.getElementById("editNameInput").value = isLoggedIn ? (window.SZ.displayName || "") : "";
+      document.getElementById("editEmailDisplay").value = isLoggedIn ? (window.SZ.user.email || "") : tStr("guestAccount");
       document.getElementById("editProfileModal")?.classList.add("open");
     };
 
@@ -1830,7 +1944,8 @@
       }
 
       if (stripTxt) {
-        stripTxt.textContent = slides[0]?.title || tStr("defaultNotice");
+        const joined = slides.map(s => [s.title, s.description].filter(Boolean).join(" — ")).filter(Boolean).join("   •   ");
+        stripTxt.textContent = joined || tStr("defaultNotice");
       }
     };
 
@@ -1850,6 +1965,8 @@
     window.triggerRefreshAll = async function() {
       const ico = document.getElementById("homeRefreshIco");
       ico?.classList.add("spinning");
+      window.setSyncSign(tStr("refreshingNoti"));
+      showToast(tStr("refreshingNoti"));
       if (typeof window.loadSheetPrices === "function") {
         await window.loadSheetPrices(true);
       }
@@ -2052,7 +2169,7 @@
                   <div style="font-size:12.5px; line-height:1.45;">
                     Order <strong>#${esc(o.orderId)}</strong> (${esc(o.packageName)}) — <strong>${esc(o.status || "Pending")}</strong>
                   </div>
-                  <div class="muted" style="margin-top:2px;">ID: ${esc(o.playerId)}${o.ign ? ` (${esc(o.ign)})` : ""} • ${Number(o.price || 0).toLocaleString()} MMK</div>
+                  <div class="muted" style="margin-top:2px;">ID: ${esc(o.playerId)}${o.ign ? ` (${esc(o.ign)})` : ""} • ${formatPrice(o.price)}</div>
                 </div>
               </div>
             `).join("");
@@ -2172,11 +2289,11 @@
             window.renderPackageView();
             const nowStr = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
             window.setSyncSign(`✓ ${nowStr}`);
-            if (notify) showToast("✓");
+            if (notify) showToast(tStr("refreshedNoti"));
           }
         } catch (e) {
           window.setSyncSign("!");
-          if (notify) showToast("Sync error");
+          if (notify) showToast(tStr("refreshFailNoti"));
         }
       };
 
@@ -2230,7 +2347,6 @@
           return;
         }
 
-        // Stage 1: Server Boxes
         if (state.pkgStage === "servers" || !activeSrv) {
           if (titleEl) titleEl.textContent = gameTitle;
           area.innerHTML = `
@@ -2252,7 +2368,6 @@
 
         const srvPkgs = gamePkgs.filter(p => p.server === activeSrv);
 
-        // Stage 2: Sub-Category Boxes
         if (state.pkgStage === "subcats" || !state.selectedSubcat) {
           if (titleEl) titleEl.textContent = activeSrv;
           area.innerHTML = `
@@ -2272,7 +2387,6 @@
           return;
         }
 
-        // Stage 3: Package Boxes
         const subObj = subcats.find(s => s.key === state.selectedSubcat);
         const subLabel = subObj ? (state.lang === "en" ? subObj.labelEn : subObj.labelMy) : state.selectedSubcat;
         const list = srvPkgs.filter(p => p.subcat === state.selectedSubcat);
@@ -2285,14 +2399,13 @@
 
         const symId = game === "PUBG" ? "#i-target" : "#i-diamond";
         const gemCls = game === "PUBG" ? "pkg-gem pubg" : "pkg-gem";
-        const unitStr = state.lang === "en" ? "MMK" : "ကျပ်";
 
         area.innerHTML = `
           <div class="pkg-grid-3">` + list.map(p => `
             <div class="pkg-tile ${p.soldOut ? "soldout" : ""}" onclick="openPkgSelect('${escAttr(p.id)}')">
               <div class="${gemCls}"><svg class="ico"><use href="${symId}"/></svg></div>
               <div class="pkg-label">${esc(p.name)}</div>
-              <div class="pkg-cost">${p.price.toLocaleString()} ${unitStr}</div>
+              <div class="pkg-cost">${esc(formatPrice(p.price))}</div>
             </div>
           `).join("") + `</div>`;
       };
@@ -2304,7 +2417,7 @@
         state.selectedPkg = p;
         document.getElementById("pmGameTag").textContent = `${p.game} • ${p.server}`;
         document.getElementById("pmTitle").textContent = p.name;
-        document.getElementById("pmPrice").textContent = `${p.price.toLocaleString()} MMK`;
+        document.getElementById("pmPrice").textContent = formatPrice(p.price);
         document.getElementById("pmMlbbBox").style.display = p.game === "MLBB" ? "grid" : "none";
         document.getElementById("pmPubgBox").style.display = p.game === "PUBG" ? "block" : "none";
         document.getElementById("pmIgn").value = "";
@@ -2378,10 +2491,9 @@
 
         const homeSum = document.getElementById("homeCartSummary");
         if (homeSum) {
-          const unit = state.lang === "en" ? "MMK" : "ကျပ်";
           homeSum.textContent = tStr("cartSummaryFmt")
             .replace("{qty}", String(totalQty))
-            .replace("{total}", `${total.toLocaleString()} ${unit}`);
+            .replace("{total}", formatPrice(total));
         }
 
         const listBox = document.getElementById("cartItemsList");
@@ -2393,7 +2505,7 @@
               <div class="cart-row">
                 <div>
                   <div style="font-weight:700; font-size:12px;">${esc(item.name)} <span class="muted">(${esc(item.server || "")})</span></div>
-                  <div class="muted">ID: ${esc(item.playerId)}${item.serverId !== "-" ? ` (${esc(item.serverId)})` : ""}${item.ign ? ` • IGN: ${esc(item.ign)}` : ""} • ${(item.price * item.qty).toLocaleString()} MMK</div>
+                  <div class="muted">ID: ${esc(item.playerId)}${item.serverId !== "-" ? ` (${esc(item.serverId)})` : ""}${item.ign ? ` • IGN: ${esc(item.ign)}` : ""} • ${esc(formatPrice(item.price * item.qty))}</div>
                 </div>
                 <div class="qty-box">
                   <button class="qty-btn" onclick="adjCartQty(${i}, -1)">-</button>
@@ -2408,9 +2520,9 @@
         const subEl = document.getElementById("cSubtotal");
         const disEl = document.getElementById("cDiscount");
         const totEl = document.getElementById("cTotal");
-        if (subEl) subEl.textContent = `${subtotal.toLocaleString()} MMK`;
-        if (disEl) disEl.textContent = `- ${discount.toLocaleString()} MMK`;
-        if (totEl) totEl.textContent = `${total.toLocaleString()} MMK`;
+        if (subEl) subEl.textContent = formatPrice(subtotal);
+        if (disEl) disEl.textContent = `- ${formatPrice(discount)}`;
+        if (totEl) totEl.textContent = formatPrice(total);
 
         const discTxt = document.getElementById("discountInfoText");
         if (discTxt) discTxt.textContent = state.discountPercent > 0 ? `Discount: -${state.discountPercent}% OFF` : "";
@@ -2587,7 +2699,7 @@
                 <strong>#${esc(o.orderId || "")}</strong>
                 <span class="status-pill ${cls}">${esc(o.status || "Pending")}</span>
               </div>
-              <div style="font-size:12px; margin-top:4px;">${esc(o.packageName || "")} • <strong>${Number(o.price || 0).toLocaleString()} MMK</strong></div>
+              <div style="font-size:12px; margin-top:4px;">${esc(o.packageName || "")} • <strong>${esc(formatPrice(o.price))}</strong></div>
               <div class="muted">ID: ${esc(o.playerId || "")}${o.serverId && o.serverId !== "-" ? ` (${esc(o.serverId)})` : ""}${o.ign ? ` • IGN: ${esc(o.ign)}` : ""}</div>
             </div>
           `;
@@ -2625,7 +2737,7 @@
         inp.value = "";
         await push(ref(db, `chats/${state.user ? state.user.uid : "guest_thread"}`), {
           sender: "customer",
-          senderName: state.displayName || "",
+          senderName: state.user ? (state.displayName || "") : "Guest",
           userEmail: state.user?.email || "guest",
           text,
           createdAt: Date.now()
@@ -2660,10 +2772,14 @@
 
       window.resetPw = async function() {
         const email = document.getElementById("authEmail").value.trim();
-        if (!email) return;
+        if (!email) {
+          showToast(tStr("enterEmailFirst"));
+          document.getElementById("authEmail")?.focus();
+          return;
+        }
         try {
           await sendPasswordResetEmail(auth, email);
-          showToast("✓");
+          showToast(tStr("resetSentMsg"));
         } catch (e) {
           showToast(e.message);
         }
