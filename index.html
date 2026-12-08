@@ -61,11 +61,14 @@
       transition: background-color 0.25s ease, color 0.25s ease;
     }
 
+    /* Compact Frame Width */
     .app-frame {
-      max-width: 520px;
+      max-width: 430px;
       margin: 0 auto;
       min-height: 100vh;
       position: relative;
+      border-left: 1px solid var(--border-subtle);
+      border-right: 1px solid var(--border-subtle);
     }
 
     .ico {
@@ -91,23 +94,23 @@
       background: var(--header-glass);
       backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--border-subtle);
-      padding: 10px 14px;
+      padding: 9px 12px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
+      gap: 6px;
     }
 
     .brand-chip {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      padding: 6px 11px;
+      gap: 7px;
+      padding: 6px 10px;
       border-radius: 12px;
       background: var(--bg-card);
       border: 1px solid var(--border-subtle);
       font-weight: 700;
-      font-size: 13px;
+      font-size: 12.5px;
       cursor: pointer;
     }
 
@@ -120,17 +123,17 @@
     .conn-dot.online { background: var(--accent-secondary); box-shadow: 0 0 8px var(--accent-secondary); }
     .conn-dot.offline { background: var(--accent-danger); }
 
-    .top-actions { display: flex; align-items: center; gap: 6px; }
+    .top-actions { display: flex; align-items: center; gap: 5px; }
 
     .mini-btn {
       position: relative;
-      height: 34px;
-      padding: 0 10px;
+      height: 32px;
+      padding: 0 9px;
       border-radius: 10px;
       border: 1px solid var(--border-subtle);
       background: var(--bg-card);
       color: var(--text-main);
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 700;
       cursor: pointer;
       display: inline-flex;
@@ -143,13 +146,13 @@
       position: absolute;
       top: -4px;
       right: -4px;
-      min-width: 16px;
-      height: 16px;
-      padding: 0 4px;
+      min-width: 15px;
+      height: 15px;
+      padding: 0 3px;
       border-radius: 999px;
       background: var(--accent-danger);
       color: #ffffff;
-      font-size: 10px;
+      font-size: 9.5px;
       font-weight: 700;
       display: none;
       align-items: center;
@@ -160,7 +163,7 @@
     /* Views */
     .page-view {
       display: none;
-      padding: 12px 14px;
+      padding: 11px 12px;
       animation: fadeIn 0.2s ease;
     }
     .page-view.active { display: block; }
@@ -173,21 +176,56 @@
     .card {
       background: var(--bg-card);
       border: 1px solid var(--border-subtle);
-      border-radius: 16px;
-      padding: 13px;
-      margin-bottom: 13px;
+      border-radius: 15px;
+      padding: 12px;
+      margin-bottom: 12px;
       box-shadow: var(--shadow-card);
     }
 
     .muted {
       color: var(--text-muted);
-      font-size: 12.5px;
-      line-height: 1.55;
+      font-size: 12px;
+      line-height: 1.5;
+    }
+
+    /* Package Top Header with Back Key */
+    .pkg-top-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+      padding: 8px 10px;
+      border-radius: 12px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .back-key-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-card-2);
+      color: var(--text-main);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .back-key-btn:active { transform: scale(0.95); }
+
+    .pkg-crumb-title {
+      font-weight: 800;
+      font-size: 14px;
+      text-align: center;
+      flex: 1;
     }
 
     /* Slider */
     .slider-card {
-      border-radius: 16px;
+      border-radius: 15px;
       overflow: hidden;
       background: var(--bg-card);
       border: 1px solid var(--border-subtle);
@@ -200,36 +238,36 @@
 
     .slide-img {
       width: 100%;
-      height: 175px;
+      height: 156px;
       object-fit: cover;
       display: block;
       background: var(--bg-card-2);
     }
 
-    .slide-body { padding: 12px 14px; }
+    .slide-body { padding: 11px 13px; }
 
     .tag-pill {
       display: inline-block;
-      font-size: 10.5px;
+      font-size: 10px;
       font-weight: 700;
       padding: 2px 8px;
       border-radius: 999px;
       background: rgba(239, 68, 68, 0.16);
       color: var(--accent-primary);
-      margin-bottom: 5px;
+      margin-bottom: 4px;
     }
 
     .slider-foot {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 0 14px 12px 14px;
+      padding: 0 13px 11px 13px;
     }
 
-    .dots { display: flex; gap: 6px; }
+    .dots { display: flex; gap: 5px; }
     .dot {
-      width: 8px;
-      height: 8px;
+      width: 7px;
+      height: 7px;
       border-radius: 999px;
       border: none;
       background: var(--text-muted);
@@ -237,7 +275,7 @@
       cursor: pointer;
       padding: 0;
     }
-    .dot.active { width: 20px; opacity: 1; background: var(--accent-primary); }
+    .dot.active { width: 18px; opacity: 1; background: var(--accent-primary); }
 
     /* Search & Refresh Bar */
     .search-box-wrap {
@@ -246,19 +284,19 @@
     }
     .search-inp {
       width: 100%;
-      padding: 10px 12px 10px 36px;
+      padding: 9px 12px 9px 34px;
       border-radius: 12px;
       border: 1px solid var(--border-subtle);
       background: var(--bg-card);
       color: var(--text-main);
-      font-size: 13px;
+      font-size: 12.5px;
       font-family: inherit;
       outline: none;
     }
     .search-inp:focus { border-color: var(--accent-primary); }
     .search-ico {
       position: absolute;
-      left: 11px;
+      left: 10px;
       top: 50%;
       transform: translateY(-50%);
       color: var(--text-muted);
@@ -270,51 +308,50 @@
       justify-content: space-between;
       align-items: center;
       gap: 8px;
-      margin-bottom: 12px;
+      margin-bottom: 11px;
     }
     .sync-sign {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      font-size: 11.5px;
+      gap: 5px;
+      font-size: 11px;
       font-weight: 700;
       color: var(--text-muted);
     }
     .sync-sign.ok { color: var(--accent-secondary); }
     .sync-sign.err { color: var(--accent-danger); }
 
-    /* Home TOP UP GAMES Grid (Poster style with image slots) */
+    /* Home TOP UP GAMES Grid */
     .sec-head-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 10px;
+      margin-bottom: 9px;
     }
     .sec-title-inline {
       display: inline-flex;
       align-items: center;
-      gap: 7px;
-      font-size: 13.5px;
+      gap: 6px;
+      font-size: 13px;
       font-weight: 800;
-      letter-spacing: 0.03em;
     }
 
     .home-poster-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 11px;
-      margin-bottom: 13px;
+      gap: 10px;
+      margin-bottom: 12px;
     }
 
     .poster-card {
       background: var(--bg-card);
       border: 1px solid var(--border-subtle);
-      border-radius: 15px;
-      padding: 8px;
+      border-radius: 14px;
+      padding: 7px;
       box-shadow: var(--shadow-card);
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 7px;
       cursor: pointer;
       transition: transform 0.14s ease, border-color 0.18s ease;
     }
@@ -323,17 +360,17 @@
 
     .poster-img-slot {
       width: 100%;
-      height: 118px;
-      border-radius: 11px;
+      height: 102px;
+      border-radius: 10px;
       border: 1px dashed var(--border-accent);
       background: var(--bg-card-2);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 5px;
+      gap: 4px;
       color: var(--text-muted);
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 700;
       overflow: hidden;
     }
@@ -344,212 +381,179 @@
       display: block;
     }
 
-    .poster-name {
-      font-size: 13px;
-      font-weight: 700;
-      text-align: center;
-      padding: 0 4px;
-    }
+    .poster-name { font-size: 12.5px; font-weight: 700; text-align: center; }
 
     .poster-cta {
       width: 100%;
-      padding: 7px 8px;
-      border-radius: 9px;
+      padding: 6px 8px;
+      border-radius: 8px;
       border: none;
       background: linear-gradient(135deg, var(--accent-primary), var(--accent-primary-2));
       color: #ffffff;
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 800;
       cursor: pointer;
       font-family: inherit;
     }
 
-    /* Guide Cards with Image Slot */
+    /* Guide Cards */
     .guide-list-card {
       display: grid;
-      grid-template-columns: 1.35fr 0.9fr;
-      gap: 10px;
+      grid-template-columns: 1.35fr 0.85fr;
+      gap: 9px;
       align-items: center;
       background: var(--bg-card-2);
       border: 1px solid var(--border-subtle);
-      border-radius: 14px;
-      padding: 11px;
-      margin-bottom: 10px;
+      border-radius: 13px;
+      padding: 10px;
+      margin-bottom: 9px;
       cursor: pointer;
-      transition: border-color 0.2s ease, transform 0.14s ease;
     }
-    .guide-list-card:hover { border-color: var(--border-accent); }
-    .guide-list-card:active { transform: scale(0.98); }
-
     .guide-thumb-slot {
       width: 100%;
-      height: 82px;
-      border-radius: 11px;
+      height: 74px;
+      border-radius: 10px;
       border: 1px dashed var(--border-accent);
       background: var(--bg-card);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 4px;
+      gap: 3px;
       overflow: hidden;
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 700;
       color: var(--text-muted);
       text-align: center;
-      padding: 4px;
     }
-    .guide-thumb-slot img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
+    .guide-thumb-slot img { width: 100%; height: 100%; object-fit: cover; }
 
-    /* Game Switcher */
-    .game-tabs {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 9px;
-      margin-bottom: 12px;
-    }
-    .game-tab {
-      padding: 11px;
-      border-radius: 13px;
-      border: 1px solid var(--border-subtle);
-      background: var(--bg-card);
-      color: var(--text-main);
-      font-weight: 700;
-      font-size: 13px;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 7px;
-      font-family: inherit;
-    }
-    .game-tab.active.mlbb {
-      background: linear-gradient(135deg, #b91c1c, #ef4444);
-      color: #ffffff;
-      border-color: transparent;
-    }
-    .game-tab.active.pubg {
-      background: linear-gradient(135deg, #c2410c, #f59e0b);
-      color: #ffffff;
-      border-color: transparent;
-    }
-
-    /* Server Selector Boxes */
+    /* Server Boxes (12139.jpg inspired) */
     .server-box-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 8px;
-      margin-bottom: 10px;
-    }
-
-    .server-box-btn {
-      background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      border-radius: 12px;
-      padding: 9px 10px;
-      color: var(--text-main);
-      font-family: inherit;
-      font-size: 12px;
-      font-weight: 700;
-      text-align: left;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
-      transition: border-color 0.15s ease, background-color 0.15s ease;
-    }
-    .server-box-btn:hover { border-color: var(--border-accent); }
-    .server-box-btn.active {
-      background: rgba(239, 68, 68, 0.16);
-      border-color: var(--accent-primary);
-      color: var(--accent-primary);
-    }
-    .server-box-btn.active.pubg-srv {
-      background: rgba(245, 158, 11, 0.18);
-      border-color: var(--accent-warm);
-      color: var(--accent-warm);
-    }
-
-    .srv-count-pill {
-      font-size: 10.5px;
-      padding: 2px 6px;
-      border-radius: 999px;
-      background: var(--bg-card-2);
-      color: var(--text-muted);
-      flex-shrink: 0;
-    }
-
-    /* Sub-Package Quick Jump Chips */
-    .subcat-jump-bar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 7px;
+      gap: 9px;
       margin-bottom: 12px;
     }
 
-    .subcat-chip {
-      padding: 6px 10px;
-      border-radius: 10px;
+    .server-box-card {
+      background: var(--bg-card);
       border: 1px solid var(--border-subtle);
-      background: var(--bg-card-2);
-      color: var(--text-main);
-      font-size: 11.5px;
-      font-weight: 700;
+      border-radius: 13px;
+      padding: 7px;
       cursor: pointer;
-      font-family: inherit;
-      transition: border-color 0.15s ease, background-color 0.15s ease;
+      box-shadow: var(--shadow-card);
+      transition: transform 0.14s ease, border-color 0.18s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
     }
-    .subcat-chip:hover,
-    .subcat-chip.active {
-      border-color: var(--accent-primary);
-      background: rgba(239, 68, 68, 0.18);
-      color: var(--text-main);
+    .server-box-card:hover { border-color: var(--border-accent); }
+    .server-box-card:active { transform: scale(0.97); }
+
+    .srv-img-slot {
+      width: 100%;
+      height: 78px;
+      border-radius: 9px;
+      border: 1px dashed var(--border-accent);
+      background: var(--bg-card-2);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      color: var(--text-muted);
+      font-size: 10px;
+      font-weight: 700;
+      overflow: hidden;
+    }
+    .srv-img-slot img { width: 100%; height: 100%; object-fit: cover; }
+
+    .srv-box-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+      padding: 0 2px;
+    }
+    .srv-box-title { font-size: 11.5px; font-weight: 800; }
+    .srv-count-pill {
+      font-size: 10px;
+      padding: 2px 6px;
+      border-radius: 999px;
+      background: var(--bg-card-2);
+      color: var(--accent-primary);
+      font-weight: 800;
+    }
+
+    /* Sub-Category Boxes Grid */
+    .subcat-box-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 9px;
+      margin-bottom: 12px;
+    }
+
+    .subcat-box-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 13px;
+      padding: 11px 10px;
+      cursor: pointer;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 6px;
+      min-height: 78px;
+      transition: transform 0.14s ease, border-color 0.18s ease;
+    }
+    .subcat-box-card:hover { border-color: var(--border-accent); }
+    .subcat-box-card:active { transform: scale(0.97); }
+
+    .subcat-box-title { font-size: 12.5px; font-weight: 800; }
+    .subcat-box-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 10.5px;
+      color: var(--text-muted);
+      font-weight: 700;
     }
 
     .cat-banner {
       background: linear-gradient(90deg, rgba(225, 29, 72, 0.24), var(--bg-card));
       border-left: 4px solid var(--accent-primary);
       border-radius: 10px;
-      padding: 9px 12px;
+      padding: 8px 11px;
       font-weight: 700;
-      font-size: 13.5px;
-      margin: 12px 0 9px 0;
+      font-size: 13px;
+      margin: 4px 0 10px 0;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      scroll-margin-top: 66px;
-      transition: box-shadow 0.25s ease;
-    }
-    .cat-banner.flash-focus {
-      box-shadow: 0 0 0 2px var(--accent-primary);
     }
 
-    /* Clean 3-Column Package Grid */
+    /* 3-Column Package Grid */
     .pkg-grid-3 {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 9px;
+      gap: 8px;
       margin-bottom: 12px;
     }
     .pkg-tile {
       background: var(--bg-card);
       border: 1px solid var(--border-subtle);
-      border-radius: 14px;
-      padding: 10px 8px;
+      border-radius: 13px;
+      padding: 9px 7px;
       text-align: center;
       cursor: pointer;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: space-between;
-      gap: 7px;
-      min-height: 118px;
+      gap: 6px;
+      min-height: 112px;
       box-shadow: var(--shadow-card);
       transition: transform 0.14s ease, border-color 0.2s ease;
     }
@@ -558,9 +562,9 @@
     .pkg-tile.soldout { opacity: 0.45; pointer-events: none; }
 
     .pkg-gem {
-      width: 38px;
-      height: 38px;
-      border-radius: 11px;
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
       background: rgba(239, 68, 68, 0.15);
       color: var(--accent-primary);
       display: flex;
@@ -571,24 +575,24 @@
       background: rgba(245, 158, 11, 0.16);
       color: var(--accent-warm);
     }
-    .pkg-label { font-size: 12px; font-weight: 700; line-height: 1.25; word-break: break-word; }
+    .pkg-label { font-size: 11.5px; font-weight: 700; line-height: 1.25; word-break: break-word; }
     .pkg-cost {
       width: 100%;
       padding: 5px 4px;
-      border-radius: 9px;
+      border-radius: 8px;
       background: rgba(16, 185, 129, 0.16);
       color: var(--accent-secondary);
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 700;
     }
 
     /* Buttons & Forms */
     .btn {
       border: none;
-      border-radius: 12px;
-      padding: 10px 13px;
+      border-radius: 11px;
+      padding: 9px 12px;
       font-weight: 700;
-      font-size: 12.5px;
+      font-size: 12px;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
@@ -603,10 +607,10 @@
     .btn-block { width: 100%; }
 
     .btn-cart-icon {
-      width: 44px;
-      height: 40px;
+      width: 42px;
+      height: 38px;
       padding: 0;
-      border-radius: 12px;
+      border-radius: 11px;
       flex-shrink: 0;
     }
 
@@ -614,17 +618,17 @@
     .label { display: block; font-size: 11.5px; font-weight: 700; color: var(--text-muted); margin-bottom: 5px; }
     .ctrl {
       width: 100%;
-      padding: 10px 12px;
-      border-radius: 12px;
+      padding: 9px 11px;
+      border-radius: 11px;
       border: 1px solid var(--border-subtle);
       background: var(--bg-card-2);
       color: var(--text-main);
-      font-size: 13px;
+      font-size: 12.5px;
       font-family: inherit;
       outline: none;
     }
     .ctrl:focus { border-color: var(--accent-primary); }
-    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
 
     .cart-row {
       display: flex;
@@ -651,28 +655,28 @@
       background: var(--bg-card-2);
       border: 1px dashed var(--accent-primary);
       border-radius: 12px;
-      padding: 11px;
+      padding: 10px;
       margin-bottom: 10px;
     }
 
-    .status-pill { padding: 3px 9px; border-radius: 999px; font-size: 10.5px; font-weight: 700; }
+    .status-pill { padding: 3px 8px; border-radius: 999px; font-size: 10.5px; font-weight: 700; }
     .st-pending { background: rgba(245, 158, 11, 0.18); color: var(--accent-warm); }
     .st-approved { background: rgba(16, 185, 129, 0.18); color: var(--accent-secondary); }
     .st-rejected { background: rgba(239, 68, 68, 0.18); color: var(--accent-danger); }
 
     .noti-card {
       display: flex;
-      gap: 10px;
+      gap: 9px;
       align-items: flex-start;
-      padding: 11px;
-      border-radius: 13px;
+      padding: 10px;
+      border-radius: 12px;
       background: var(--bg-card-2);
       border: 1px solid var(--border-subtle);
-      margin-bottom: 9px;
+      margin-bottom: 8px;
     }
     .noti-ico-circle {
-      width: 28px;
-      height: 28px;
+      width: 26px;
+      height: 26px;
       border-radius: 50%;
       background: rgba(16, 185, 129, 0.18);
       color: var(--accent-secondary);
@@ -680,23 +684,22 @@
       align-items: center;
       justify-content: center;
       font-weight: 700;
-      font-size: 13px;
+      font-size: 12px;
       flex-shrink: 0;
-      margin-top: 2px;
     }
 
     .chat-box {
-      max-height: 220px;
+      max-height: 210px;
       overflow-y: auto;
       background: var(--bg-card-2);
-      border-radius: 12px;
+      border-radius: 11px;
       padding: 10px;
       margin-bottom: 10px;
       display: flex;
       flex-direction: column;
       gap: 7px;
     }
-    .msg { max-width: 82%; padding: 8px 11px; border-radius: 12px; font-size: 12.5px; }
+    .msg { max-width: 82%; padding: 8px 10px; border-radius: 11px; font-size: 12px; }
     .msg.me { align-self: flex-end; background: #b91c1c; color: #ffffff; }
     .msg.admin { align-self: flex-start; background: var(--bg-card); border: 1px solid var(--border-subtle); }
 
@@ -704,30 +707,30 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 11px 12px;
-      border-radius: 12px;
+      padding: 10px 12px;
+      border-radius: 11px;
       background: var(--bg-card-2);
       border: 1px solid var(--border-subtle);
       color: var(--text-main);
       text-decoration: none;
       font-weight: 700;
-      font-size: 12.5px;
+      font-size: 12px;
       margin-bottom: 8px;
     }
 
-    /* Simple Minimal Bottom Bar */
+    /* Compact Bottom Nav matching Frame Width */
     .bottom-nav {
       position: fixed;
       bottom: 0;
       left: 50%;
       transform: translateX(-50%);
       width: 100%;
-      max-width: 520px;
+      max-width: 430px;
       background: var(--bg-surface);
       border-top: 1px solid var(--border-subtle);
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      padding: 8px 6px;
+      padding: 7px 4px;
       z-index: 45;
     }
     .nav-btn {
@@ -738,8 +741,8 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 4px;
-      font-size: 11px;
+      gap: 3px;
+      font-size: 10.5px;
       font-weight: 700;
       cursor: pointer;
       position: relative;
@@ -780,76 +783,71 @@
       display: none;
       align-items: center;
       justify-content: center;
-      padding: 15px;
+      padding: 14px;
     }
     .modal-bg.open { display: flex; }
 
     .modal-box {
       width: 100%;
-      max-width: 440px;
+      max-width: 400px;
       max-height: 88vh;
       overflow-y: auto;
       background: var(--bg-surface);
       border: 1px solid var(--border-subtle);
-      border-radius: 18px;
-      padding: 16px;
+      border-radius: 16px;
+      padding: 15px;
       position: relative;
       box-shadow: 0 22px 48px rgba(0, 0, 0, 0.6);
     }
 
     .close-x {
       position: absolute;
-      top: 12px;
-      right: 12px;
-      width: 32px;
-      height: 32px;
+      top: 11px;
+      right: 11px;
+      width: 30px;
+      height: 30px;
       border-radius: 50%;
       border: 1px solid var(--border-subtle);
       background: var(--bg-card-2);
       color: var(--text-main);
-      font-size: 17px;
+      font-size: 16px;
       font-weight: 700;
       cursor: pointer;
     }
 
     .guide-detail-img-slot {
       width: 100%;
-      min-height: 165px;
-      max-height: 230px;
-      border-radius: 13px;
+      min-height: 150px;
+      max-height: 210px;
+      border-radius: 12px;
       border: 1px dashed var(--border-accent);
       background: var(--bg-card-2);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 6px;
+      gap: 5px;
       overflow: hidden;
-      margin-bottom: 12px;
+      margin-bottom: 11px;
       color: var(--text-muted);
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 700;
       text-align: center;
       padding: 8px;
     }
-    .guide-detail-img-slot img {
-      width: 100%;
-      max-height: 220px;
-      object-fit: cover;
-      display: block;
-    }
+    .guide-detail-img-slot img { width: 100%; max-height: 200px; object-fit: cover; }
 
     .toast {
       position: fixed;
-      top: 62px;
+      top: 58px;
       left: 50%;
       transform: translateX(-50%);
       background: var(--bg-surface);
       color: var(--text-main);
       border: 1px solid var(--accent-primary);
-      padding: 9px 14px;
-      border-radius: 12px;
-      font-size: 12px;
+      padding: 8px 13px;
+      border-radius: 11px;
+      font-size: 11.5px;
       font-weight: 700;
       z-index: 85;
       display: none;
@@ -883,9 +881,6 @@
       <circle cx="12" cy="12" r="4"/>
       <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
     </symbol>
-    <symbol id="i-sword" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M14.5 17.5L3 6V3h3l11.5 11.5"/><path d="M13 19l6-6M16 16l4 4M19 21l2-2"/>
-    </symbol>
     <symbol id="i-target" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
       <circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/>
     </symbol>
@@ -903,6 +898,12 @@
     </symbol>
     <symbol id="i-gamepad" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
       <rect x="2" y="6" width="20" height="12" rx="4"/><path d="M6 12h4M8 10v4M15 11h.01M18 13h.01"/>
+    </symbol>
+    <symbol id="i-back" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M15 18l-6-6 6-6"/>
+    </symbol>
+    <symbol id="i-chevron-r" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M9 18l6-6-6-6"/>
     </symbol>
   </svg>
 
@@ -938,7 +939,7 @@
           <div class="slide-item active">
             <div class="slide-body">
               <span class="tag-pill">SAFEZONE</span>
-              <div style="font-weight:700; font-size:15px;">MLBB &amp; PUBG Top-Up</div>
+              <div style="font-weight:700; font-size:14px;">MLBB &amp; PUBG Top-Up</div>
               <div class="muted">Updates, server maintenance &amp; giveaways appear here.</div>
             </div>
           </div>
@@ -952,13 +953,11 @@
         </div>
       </div>
 
-      <!-- Search Box -->
       <div class="search-box-wrap">
         <svg class="ico search-ico"><use href="#i-search"/></svg>
-        <input id="homeSearchInp" type="text" class="search-inp" placeholder="Search games, packages..." oninput="handleHomeSearch(this.value)" />
+        <input id="homeSearchInp" type="text" class="search-inp" placeholder="ဂိမ်း သို့မဟုတ် Package ရှာရန်..." oninput="handleHomeSearch(this.value)" />
       </div>
 
-      <!-- Refresh Button + Status Sign -->
       <div class="refresh-bar">
         <button id="homeRefreshBtn" class="btn btn-secondary btn-sm" onclick="triggerRefreshAll()">
           <svg id="homeRefreshIco" class="ico"><use href="#i-refresh"/></svg>
@@ -970,13 +969,12 @@
         </div>
       </div>
 
-      <!-- TOP UP GAMES Grid (Poster style with image slots) -->
       <div class="sec-head-row">
         <div class="sec-title-inline">
           <svg class="ico" style="color:var(--accent-primary);"><use href="#i-gamepad"/></svg>
           <span data-i18n="topUpGames">TOP UP GAMES</span>
         </div>
-        <span class="muted" style="font-size:11.5px; font-weight:700;" onclick="switchTab('package')">View All &gt;</span>
+        <span class="muted" style="font-size:11px; font-weight:700;" onclick="switchTab('package')">View All &gt;</span>
       </div>
 
       <div id="homeGamePosterGrid" class="home-poster-grid">
@@ -999,37 +997,35 @@
         </div>
       </div>
 
-      <!-- App Usage Guide -->
       <div class="card">
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-          <h2 style="margin:0; font-size:15px; font-weight:700;" data-i18n="guideHeading">App အသုံးပြုနည်း</h2>
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:9px;">
+          <h2 style="margin:0; font-size:14.5px; font-weight:700;" data-i18n="guideHeading">App အသုံးပြုနည်း</h2>
           <button class="btn btn-primary btn-sm" onclick="switchTab('package')" data-i18n="shopNow">Package ရွေးရန်</button>
         </div>
         <div id="guideCardsList"></div>
       </div>
     </section>
 
-    <!-- PACKAGE TAB -->
+    <!-- PACKAGE TAB (12135_2 + 12139 style: Back Key + Banner + Server Boxes -> Subcat Boxes -> Package Boxes) -->
     <section id="view-package" class="page-view">
-      <div class="game-tabs">
-        <button id="tabMlbb" class="game-tab mlbb active" onclick="chooseGame('MLBB')">
-          <svg class="ico"><use href="#i-sword"/></svg>
-          <span>MLBB</span>
+      <div class="pkg-top-nav">
+        <button type="button" class="back-key-btn" onclick="handlePackageBack()" aria-label="Back">
+          <svg class="ico"><use href="#i-back"/></svg>
         </button>
-        <button id="tabPubg" class="game-tab pubg" onclick="chooseGame('PUBG')">
-          <svg class="ico"><use href="#i-target"/></svg>
-          <span>PUBG Mobile</span>
+        <div id="pkgBreadcrumbTitle" class="pkg-crumb-title">Mobile Legends</div>
+        <button type="button" class="mini-btn" onclick="triggerRefreshAll()" aria-label="Refresh">
+          <svg class="ico"><use href="#i-refresh"/></svg>
         </button>
       </div>
 
-      <!-- Slide Box -->
+      <!-- Banner Slide Box (replaces top MLBB/PUBG switcher) -->
       <div class="slider-card">
         <div id="pkgSlidesBox">
           <div class="slide-item active">
             <div class="slide-body">
               <span class="tag-pill">SERVER TOP-UP</span>
-              <div style="font-weight:700; font-size:14.5px;">Select Your Game Server Below</div>
-              <div class="muted">Tap a server box and jump directly to any package section.</div>
+              <div style="font-weight:700; font-size:14px;">Choose Server &amp; Package Box</div>
+              <div class="muted">Tap a server box first, then choose a package category box.</div>
             </div>
           </div>
         </div>
@@ -1044,35 +1040,29 @@
 
       <div id="discountInfoText" class="muted" style="font-weight:700; color:var(--accent-secondary); margin-bottom:8px;"></div>
 
-      <!-- Server Boxes Grid -->
-      <div id="serverBoxesContainer" class="server-box-grid"></div>
-
-      <!-- Sub-Package Quick Jump Chips -->
-      <div id="subcatJumpBar" class="subcat-jump-bar"></div>
-
-      <!-- Packages Grouped by Sub-Category -->
-      <div id="packageSections"></div>
+      <!-- Dynamic Step Content: Server Boxes OR Sub-Category Boxes OR Selected Package Boxes -->
+      <div id="packageDynamicArea"></div>
     </section>
 
     <!-- ORDER TAB -->
     <section id="view-order" class="page-view">
       <div class="card">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-          <h2 style="margin:0; font-size:15px; font-weight:700;" data-i18n="gaTitle">Giveaway</h2>
+          <h2 style="margin:0; font-size:14.5px; font-weight:700;" data-i18n="gaTitle">Giveaway</h2>
           <span id="gaCountTag" class="tag-pill">0</span>
         </div>
         <div id="gaList"><div class="muted" data-i18n="noGa">လောလောဆယ် Giveaway မရှိသေးပါ။</div></div>
       </div>
 
       <div class="card">
-        <h2 style="margin:0 0 8px 0; font-size:15px; font-weight:700;" data-i18n="ordTitle">Order History</h2>
+        <h2 style="margin:0 0 8px 0; font-size:14.5px; font-weight:700;" data-i18n="ordTitle">Order History</h2>
         <div id="orderList"><div class="muted" data-i18n="noOrd">Order မရှိသေးပါ။</div></div>
       </div>
 
       <div class="card">
-        <h3 style="margin:0 0 8px 0; font-size:14.5px; font-weight:700;" data-i18n="chatTitle">Admin Chat</h3>
+        <h3 style="margin:0 0 8px 0; font-size:14px; font-weight:700;" data-i18n="chatTitle">Admin Chat</h3>
         <div id="chatBox" class="chat-box"></div>
-        <div style="display:flex; gap:8px;">
+        <div style="display:flex; gap:7px;">
           <input id="chatInput" type="text" class="ctrl" placeholder="Message..." />
           <button class="btn btn-primary" onclick="sendChat()" data-i18n="sendBtn">ပို့</button>
         </div>
@@ -1082,12 +1072,12 @@
     <!-- MENU TAB -->
     <section id="view-menu" class="page-view">
       <div class="card">
-        <h2 style="margin:0 0 10px 0; font-size:15px; font-weight:700;" data-i18n="accTitle">Account</h2>
+        <h2 style="margin:0 0 10px 0; font-size:14.5px; font-weight:700;" data-i18n="accTitle">Account</h2>
 
         <div id="authLoggedOut">
-          <div class="game-tabs" style="margin-bottom:10px;">
-            <button id="modeLogin" class="game-tab mlbb active" onclick="setAuthMode('login')" data-i18n="login">Login</button>
-            <button id="modeSignup" class="game-tab" onclick="setAuthMode('signup')" data-i18n="signup">Sign Up</button>
+          <div class="row-2" style="margin-bottom:10px;">
+            <button id="modeLogin" class="btn btn-primary" onclick="setAuthMode('login')" data-i18n="login">Login</button>
+            <button id="modeSignup" class="btn btn-secondary" onclick="setAuthMode('signup')" data-i18n="signup">Sign Up</button>
           </div>
           <div class="field">
             <label class="label">Email</label>
@@ -1104,9 +1094,9 @@
         </div>
 
         <div id="authLoggedIn" style="display:none;">
-          <div style="padding:10px; border-radius:12px; background:var(--bg-card-2); margin-bottom:10px;">
+          <div style="padding:10px; border-radius:11px; background:var(--bg-card-2); margin-bottom:10px;">
             <div class="muted" style="font-size:11px;" data-i18n="signedIn">Signed in as</div>
-            <div id="userEmailTxt" style="font-weight:700; font-size:13.5px; word-break:break-all;"></div>
+            <div id="userEmailTxt" style="font-weight:700; font-size:13px; word-break:break-all;"></div>
           </div>
           <div class="field">
             <label class="label" data-i18n="newPw">New Password</label>
@@ -1122,7 +1112,7 @@
       </div>
 
       <div class="card">
-        <h3 style="margin:0 0 10px 0; font-size:14.5px; font-weight:700;" data-i18n="linksTitle">Official Links</h3>
+        <h3 style="margin:0 0 10px 0; font-size:14px; font-weight:700;" data-i18n="linksTitle">Official Links</h3>
         <a class="social-link" href="https://t.me/safezonegamingoc" target="_blank" rel="noopener">
           <span>Telegram Channel</span><span>↗</span>
         </a>
@@ -1166,11 +1156,11 @@
   <div id="notiCenterModal" class="modal-bg">
     <div class="modal-box">
       <button class="close-x" onclick="closeNotiModal()">×</button>
-      <h3 style="margin:0 0 10px 0; font-size:16px; font-weight:700;" data-i18n="notiCenterTitle">Notifications</h3>
+      <h3 style="margin:0 0 10px 0; font-size:15.5px; font-weight:700;" data-i18n="notiCenterTitle">Notifications</h3>
 
-      <div class="game-tabs" style="margin-bottom:10px;">
-        <button id="ntTabMsg" class="game-tab mlbb active" onclick="switchNotiSubtab('messages')">Messages</button>
-        <button id="ntTabUpd" class="game-tab" onclick="switchNotiSubtab('update')">Update</button>
+      <div class="row-2" style="margin-bottom:10px;">
+        <button id="ntTabMsg" class="btn btn-primary" onclick="switchNotiSubtab('messages')">Messages</button>
+        <button id="ntTabUpd" class="btn btn-secondary" onclick="switchNotiSubtab('update')">Update</button>
       </div>
 
       <div id="notiSubtabMessages"></div>
@@ -1183,7 +1173,7 @@
     <div class="modal-box">
       <button class="close-x" onclick="closeGuideDetail()">×</button>
       <span class="tag-pill">GUIDE</span>
-      <h3 id="gdTitle" style="margin:4px 0 10px 0; font-size:16.5px; font-weight:700;"></h3>
+      <h3 id="gdTitle" style="margin:4px 0 9px 0; font-size:16px; font-weight:700;"></h3>
 
       <div id="gdImgSlot" class="guide-detail-img-slot">
         <svg class="ico ico-lg"><use href="#i-image"/></svg>
@@ -1200,8 +1190,8 @@
     <div class="modal-box">
       <button class="close-x" onclick="closePkgModal()">×</button>
       <span class="tag-pill" id="pmGameTag">MLBB</span>
-      <h3 id="pmTitle" style="margin:4px 0; font-size:17px; font-weight:700;"></h3>
-      <div id="pmPrice" style="font-size:15px; font-weight:700; color:var(--accent-secondary); margin-bottom:12px;"></div>
+      <h3 id="pmTitle" style="margin:4px 0; font-size:16.5px; font-weight:700;"></h3>
+      <div id="pmPrice" style="font-size:14.5px; font-weight:700; color:var(--accent-secondary); margin-bottom:11px;"></div>
 
       <div id="pmMlbbBox" class="row-2">
         <div class="field">
@@ -1225,7 +1215,7 @@
       </div>
 
       <div style="display:flex; gap:8px; margin-top:10px; align-items:center;">
-        <button class="btn btn-primary" style="flex:1; height:40px;" onclick="buyNowSinglePackage()" data-i18n="buyBtn">
+        <button class="btn btn-primary" style="flex:1; height:38px;" onclick="buyNowSinglePackage()" data-i18n="buyBtn">
           Buy
         </button>
         <button type="button" class="btn btn-secondary btn-cart-icon" onclick="confirmAddPackageToCart()" aria-label="Add to Cart" title="Add to Cart">
@@ -1239,29 +1229,29 @@
   <div id="cartModal" class="modal-bg">
     <div class="modal-box">
       <button class="close-x" onclick="closeCartModal()">×</button>
-      <h3 style="margin:0 0 10px 0; font-size:16px; font-weight:700;" data-i18n="cartHeading">ဈေးဝယ်ခြင်း (Cart)</h3>
+      <h3 style="margin:0 0 10px 0; font-size:15.5px; font-weight:700;" data-i18n="cartHeading">ဈေးဝယ်ခြင်း (Cart)</h3>
 
       <div id="cartItemsList" style="margin-bottom:10px;"></div>
 
-      <div style="background:var(--bg-card-2); border-radius:12px; padding:10px; margin-bottom:12px;">
-        <div style="display:flex; justify-content:space-between; font-size:12.5px;" class="muted">
+      <div style="background:var(--bg-card-2); border-radius:11px; padding:10px; margin-bottom:11px;">
+        <div style="display:flex; justify-content:space-between; font-size:12px;" class="muted">
           <span data-i18n="subtotal">Subtotal</span>
           <span id="cSubtotal">0 MMK</span>
         </div>
-        <div style="display:flex; justify-content:space-between; font-size:12.5px; color:var(--accent-secondary); margin-top:4px;">
+        <div style="display:flex; justify-content:space-between; font-size:12px; color:var(--accent-secondary); margin-top:4px;">
           <span data-i18n="discount">Discount</span>
           <span id="cDiscount">- 0 MMK</span>
         </div>
-        <div style="display:flex; justify-content:space-between; font-size:15px; font-weight:700; margin-top:6px;">
+        <div style="display:flex; justify-content:space-between; font-size:14.5px; font-weight:700; margin-top:6px;">
           <span data-i18n="total">ကျသင့်ငွေ</span>
           <span id="cTotal" style="color:var(--accent-primary);">0 MMK</span>
         </div>
       </div>
 
       <div class="pay-box">
-        <div style="font-size:11.5px; font-weight:700; color:var(--accent-primary);">KBZPay / WavePay • Thet Tun Zaw</div>
+        <div style="font-size:11px; font-weight:700; color:var(--accent-primary);">KBZPay / WavePay • Thet Tun Zaw</div>
         <div style="display:flex; justify-content:space-between; align-items:center; margin-top:4px;">
-          <strong style="font-size:15px;">09779877940</strong>
+          <strong style="font-size:14.5px;">09779877940</strong>
           <button type="button" class="btn btn-secondary btn-sm" onclick="copyText('09779877940')" data-i18n="copy">Copy</button>
         </div>
       </div>
@@ -1283,7 +1273,7 @@
       <div class="field">
         <label class="label" data-i18n="slipUpload">Payment Slip Photo</label>
         <input id="cSlipFile" type="file" accept="image/*" class="ctrl" />
-        <img id="cSlipPreview" style="display:none; width:100%; max-height:170px; object-fit:contain; border-radius:10px; margin-top:8px;" />
+        <img id="cSlipPreview" style="display:none; width:100%; max-height:160px; object-fit:contain; border-radius:10px; margin-top:8px;" />
       </div>
 
       <button id="cSubmitBtn" class="btn btn-success btn-block" onclick="submitCartOrder()" data-i18n="submitOrder">
@@ -1297,9 +1287,9 @@
     <div class="modal-box">
       <button class="close-x" onclick="closePopup()">×</button>
       <span id="popTag" class="tag-pill">UPDATE</span>
-      <h3 id="popTitle" style="margin:5px 0; font-size:16.5px; font-weight:700;"></h3>
-      <p id="popDesc" class="muted" style="margin:0 0 12px 0;"></p>
-      <img id="popImg" style="display:none; width:100%; max-height:260px; object-fit:cover; border-radius:12px; margin-bottom:12px;" />
+      <h3 id="popTitle" style="margin:5px 0; font-size:16px; font-weight:700;"></h3>
+      <p id="popDesc" class="muted" style="margin:0 0 11px 0;"></p>
+      <img id="popImg" style="display:none; width:100%; max-height:240px; object-fit:cover; border-radius:11px; margin-bottom:11px;" />
       <button class="btn btn-primary btn-block" onclick="closePopup()">OK</button>
     </div>
   </div>
@@ -1308,6 +1298,19 @@
     const HOME_GAME_IMAGES = {
       MLBB: "",
       PUBG: ""
+    };
+
+    // Optional image URLs for each Server Box
+    const SERVER_BOX_IMAGES = {
+      "Global Server": "",
+      "Malaysia Server": "",
+      "Singapore Server": "",
+      "Philippines Server": "",
+      "Indonesia Server": "",
+      "Russia Server": "",
+      "Myanmar Server": "",
+      "Turkey Server": "",
+      "Taiwan Server": ""
     };
 
     const GUIDES = {
@@ -1324,9 +1327,9 @@
           id: "order_guide",
           tag: "Guide",
           title: "ဈေးဝယ်နည်း",
-          summary: "Server နဲ့ Package ကို ရွေးပြီး Buy သို့မဟုတ် Cart Icon ဖြင့် မှာယူနိုင်ပါသည်...",
+          summary: "Server Box -> Package Box -> Package ကို ရွေးပြီး မှာယူနိုင်ပါသည်...",
           imageUrl: "",
-          steps: "1. Server Box ကို ရွေးပြီး Package Section ကို နှိပ်ကာ Package Card ကို ရွေးပါ။\n2. ID (နှင့် လိုပါက In-Game Name) ထည့်ပြီး Buy ဖြင့် တန်းဝယ်နိုင်သလို Cart Icon ဖြင့် ပေါင်းဝယ်နိုင်ပါသည်။\n3. KPay / WavePay (09779877940 - Thet Tun Zaw) သို့ လွှဲပြီး Slip ပုံတင်ကာ Order တင်ပါ။"
+          steps: "1. Server Box ကို ရွေးပြီး Package Box (Weekly Pass / UC Package စသည်) ကို နှိပ်ပါ။\n2. Package Card ကို နှိပ်ပြီး ID (နှင့် လိုပါက In-Game Name) ထည့်ကာ Buy သို့မဟုတ် Cart Icon ဖြင့် မှာယူပါ။\n3. KPay / WavePay (09779877940 - Thet Tun Zaw) သို့ လွှဲပြီး Slip ပုံတင်ကာ Order တင်ပါ။"
         }
       ],
       en: [
@@ -1342,9 +1345,9 @@
           id: "order_guide",
           tag: "Guide",
           title: "How To Buy Packages",
-          summary: "Select a server & package category, tap a package, and use Buy or Cart...",
+          summary: "Tap Server Box -> Package Box -> Package, then Buy or Cart...",
           imageUrl: "",
-          steps: "1. Pick a server box, jump to a package type, and tap any package card.\n2. Enter ID (optional In-Game Name), then tap Buy or Cart icon.\n3. Pay via 09779877940 (Thet Tun Zaw) and upload slip."
+          steps: "1. Tap a Server Box, then tap a Package Category Box.\n2. Tap any package card, enter ID (optional IGN), then Buy or Cart.\n3. Pay via 09779877940 (Thet Tun Zaw) and upload slip."
         }
       ]
     };
@@ -1472,15 +1475,17 @@
       return String(s || "").replace(/"/g, "&quot;");
     };
 
+    // pkgStage: "servers" -> "subcats" -> "packages"
     window.SZ = {
       lang: localStorage.getItem("sz_lang") || "my",
       theme: localStorage.getItem("sz_theme") || "dark",
       game: "MLBB",
+      pkgStage: "servers",
       selectedServer: {
-        MLBB: MLBB_SERVERS[0],
-        PUBG: PUBG_SERVERS[0]
+        MLBB: "",
+        PUBG: ""
       },
-      activeSubcat: "",
+      selectedSubcat: "",
       packages: [],
       selectedPkg: null,
       cart: [],
@@ -1552,8 +1557,8 @@
         <div class="guide-list-card" onclick="openGuideDetail(${idx})">
           <div>
             <span class="tag-pill">${esc(g.tag)}</span>
-            <div style="font-weight:700; font-size:14px; margin-bottom:4px;">${esc(g.title)}</div>
-            <div class="muted" style="font-size:12px;">${esc(g.summary)}</div>
+            <div style="font-weight:700; font-size:13.5px; margin-bottom:3px;">${esc(g.title)}</div>
+            <div class="muted" style="font-size:11.5px;">${esc(g.summary)}</div>
           </div>
           <div class="guide-thumb-slot">
             ${g.imageUrl
@@ -1587,7 +1592,7 @@
           <div class="slide-item active">
             <div class="slide-body">
               <span class="tag-pill">SAFEZONE</span>
-              <div style="font-weight:700; font-size:14.5px;">MLBB &amp; PUBG Top-Up</div>
+              <div style="font-weight:700; font-size:14px;">MLBB &amp; PUBG Top-Up</div>
               <div class="muted">Updates, server maintenance &amp; giveaways appear here.</div>
             </div>
           </div>`;
@@ -1597,7 +1602,7 @@
           ${s.imageUrl ? `<img class="slide-img" src="${escAttr(s.imageUrl)}" alt="" />` : ""}
           <div class="slide-body">
             <span class="tag-pill">${esc(s.tag || "NEWS")}</span>
-            <div style="font-weight:700; font-size:14.5px;">${esc(s.title || "")}</div>
+            <div style="font-weight:700; font-size:14px;">${esc(s.title || "")}</div>
             <div class="muted">${esc(s.description || "")}</div>
           </div>
         </div>
@@ -1685,7 +1690,7 @@
       if (authBtn) authBtn.textContent = window.SZ.authMode === "login" ? d.login : d.signup;
       window.renderHomeGameSlots();
       window.renderGuides();
-      if (typeof window.renderServerAndPackages === "function") window.renderServerAndPackages();
+      if (typeof window.renderPackageView === "function") window.renderPackageView();
       if (typeof window.renderCartModal === "function") window.renderCartModal();
     };
 
@@ -1706,8 +1711,27 @@
     };
 
     window.openGamePackageTab = function(gameCode) {
-      if (typeof window.chooseGame === "function") window.chooseGame(gameCode);
+      window.SZ.game = gameCode;
+      window.SZ.pkgStage = "servers";
+      window.SZ.selectedSubcat = "";
+      if (typeof window.renderPackageView === "function") window.renderPackageView();
       window.switchTab("package");
+    };
+
+    // Back Key Handler: packages -> subcats -> servers -> home
+    window.handlePackageBack = function() {
+      const s = window.SZ;
+      if (s.pkgStage === "packages") {
+        s.pkgStage = "subcats";
+        s.selectedSubcat = "";
+        window.renderPackageView();
+      } else if (s.pkgStage === "subcats") {
+        s.pkgStage = "servers";
+        s.selectedServer[s.game] = "";
+        window.renderPackageView();
+      } else {
+        window.switchTab("home");
+      }
     };
 
     window.openNotiModal = function() {
@@ -1722,8 +1746,10 @@
 
     window.switchNotiSubtab = function(sub) {
       const isMsg = sub === "messages";
-      document.getElementById("ntTabMsg")?.classList.toggle("active", isMsg);
-      document.getElementById("ntTabUpd")?.classList.toggle("active", !isMsg);
+      document.getElementById("ntTabMsg")?.classList.toggle("btn-primary", isMsg);
+      document.getElementById("ntTabMsg")?.classList.toggle("btn-secondary", !isMsg);
+      document.getElementById("ntTabUpd")?.classList.toggle("btn-primary", !isMsg);
+      document.getElementById("ntTabUpd")?.classList.toggle("btn-secondary", isMsg);
       const mBox = document.getElementById("notiSubtabMessages");
       const uBox = document.getElementById("notiSubtabUpdate");
       if (mBox) mBox.style.display = isMsg ? "block" : "none";
@@ -1870,10 +1896,10 @@
               <div class="noti-card">
                 <div class="noti-ico-circle">✓</div>
                 <div>
-                  <div style="font-size:13px; line-height:1.45;">
+                  <div style="font-size:12.5px; line-height:1.45;">
                     Order <strong>#${esc(o.orderId)}</strong> (${esc(o.packageName)}) — <strong>${esc(o.status || "Pending")}</strong>
                   </div>
-                  <div class="muted" style="margin-top:3px;">ID: ${esc(o.playerId)}${o.ign ? ` (${esc(o.ign)})` : ""} • ${Number(o.price || 0).toLocaleString()} MMK</div>
+                  <div class="muted" style="margin-top:2px;">ID: ${esc(o.playerId)}${o.ign ? ` (${esc(o.ign)})` : ""} • ${Number(o.price || 0).toLocaleString()} MMK</div>
                 </div>
               </div>
             `).join("");
@@ -1889,7 +1915,7 @@
               <div class="noti-card">
                 <div class="noti-ico-circle">!</div>
                 <div>
-                  <div style="font-weight:700; font-size:13px;">${esc(s.title || "Update")}</div>
+                  <div style="font-weight:700; font-size:12.5px;">${esc(s.title || "Update")}</div>
                   <div class="muted">${esc(s.description || "")}</div>
                 </div>
               </div>
@@ -1918,7 +1944,7 @@
           if (s.includes("malaysia") || s === "my") return "Malaysia Server";
           if (s.includes("singapore") || s === "sg") return "Singapore Server";
           if (s.includes("philippines") || s === "ph") return "Philippines Server";
-          if (s.includes("indonesia") || s.includes("indo") || s === "id") return "Indonesia Server";
+          if (s.includes("indonesia") || s === "indo" || s === "id") return "Indonesia Server";
           if (s.includes("russia") || s === "ru") return "Russia Server";
           if (s.includes("myanmar") || s === "mm") return "Myanmar Server";
           if (s.includes("turkey") || s === "tr") return "Turkey Server";
@@ -1989,7 +2015,7 @@
 
           if (items.length > 0) {
             state.packages = items;
-            window.renderServerAndPackages();
+            window.renderPackageView();
             const nowStr = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
             window.setSyncSign("ok", `Synced ${nowStr}`);
             if (notify) showToast("Prices synced from Google Sheet");
@@ -2000,85 +2026,95 @@
         }
       };
 
-      window.chooseGame = function(g) {
-        state.game = g;
-        state.activeSubcat = "";
-        document.getElementById("tabMlbb")?.classList.toggle("active", g === "MLBB");
-        document.getElementById("tabPubg")?.classList.toggle("active", g === "PUBG");
-        window.renderServerAndPackages();
-      };
-
-      window.selectServer = function(srvName) {
+      window.pickServerBox = function(srvName) {
         state.selectedServer[state.game] = srvName;
-        state.activeSubcat = "";
-        window.renderServerAndPackages();
+        state.selectedSubcat = "";
+        state.pkgStage = "subcats";
+        window.renderPackageView();
+        window.scrollTo({ top: 0, behavior: "smooth" });
       };
 
-      window.jumpToSubcat = function(subKey) {
-        state.activeSubcat = state.activeSubcat === subKey ? "" : subKey;
-        const bar = document.getElementById("subcatJumpBar");
-        if (bar) {
-          bar.querySelectorAll(".subcat-chip").forEach(btn => {
-            btn.classList.toggle("active", btn.getAttribute("data-subkey") === state.activeSubcat);
-          });
-        }
-        const targetBanner = document.getElementById("sec-banner-" + subKey);
-        if (targetBanner) {
-          targetBanner.scrollIntoView({ behavior: "smooth", block: "start" });
-          targetBanner.classList.add("flash-focus");
-          setTimeout(() => targetBanner.classList.remove("flash-focus"), 900);
-        }
+      window.pickSubcatBox = function(subKey) {
+        state.selectedSubcat = subKey;
+        state.pkgStage = "packages";
+        window.renderPackageView();
+        window.scrollTo({ top: 0, behavior: "smooth" });
       };
 
-      window.renderServerAndPackages = function() {
+      window.renderPackageView = function() {
         const game = state.game;
+        const gameTitle = game === "MLBB" ? "Mobile Legends" : "PUBG Mobile";
         const servers = game === "MLBB" ? MLBB_SERVERS : PUBG_SERVERS;
         const subcats = game === "MLBB" ? MLBB_SUBCATS : PUBG_SUBCATS;
-        const activeSrv = state.selectedServer[game] || servers[0];
+        const activeSrv = state.selectedServer[game] || "";
         const gamePkgs = state.packages.filter(p => p.game === game);
+        const area = document.getElementById("packageDynamicArea");
+        const crumb = document.getElementById("pkgBreadcrumbTitle");
+        if (!area) return;
 
-        const srvBox = document.getElementById("serverBoxesContainer");
-        if (srvBox) {
-          srvBox.innerHTML = servers.map(srv => {
-            const cnt = gamePkgs.filter(p => p.server === srv).length;
-            const isAct = srv === activeSrv;
-            const pubgCls = game === "PUBG" ? "pubg-srv" : "";
-            return `
-              <button type="button" class="server-box-btn ${isAct ? `active ${pubgCls}` : ""}" onclick="selectServer('${escAttr(srv)}')">
-                <span>${esc(srv)}</span>
-                <span class="srv-count-pill">${cnt}</span>
-              </button>
-            `;
-          }).join("");
+        if (state.packages.length === 0) {
+          if (crumb) crumb.textContent = gameTitle;
+          area.innerHTML = `<div class="card muted">Loading packages...</div>`;
+          return;
+        }
+
+        // Stage 1: Server Boxes Grid (12139.jpg style)
+        if (state.pkgStage === "servers" || !activeSrv) {
+          if (crumb) crumb.textContent = gameTitle;
+          area.innerHTML = `
+            <div class="cat-banner"><span>Select Server</span><span>${servers.length}</span></div>
+            <div class="server-box-grid">` + servers.map(srv => {
+              const cnt = gamePkgs.filter(p => p.server === srv).length;
+              const imgUrl = SERVER_BOX_IMAGES[srv] || "";
+              return `
+                <div class="server-box-card" onclick="pickServerBox('${escAttr(srv)}')">
+                  <div class="srv-img-slot">
+                    ${imgUrl
+                      ? `<img src="${escAttr(imgUrl)}" alt="${escAttr(srv)}" />`
+                      : `<svg class="ico"><use href="#i-image"/></svg><span>Server ပုံနေရာ</span>`}
+                  </div>
+                  <div class="srv-box-foot">
+                    <span class="srv-box-title">${esc(srv)}</span>
+                    <span class="srv-count-pill">${cnt}</span>
+                  </div>
+                </div>
+              `;
+            }).join("") + `</div>`;
+          return;
         }
 
         const srvPkgs = gamePkgs.filter(p => p.server === activeSrv);
 
-        const jumpBar = document.getElementById("subcatJumpBar");
-        if (jumpBar) {
-          jumpBar.innerHTML = subcats.map(sc => {
-            const cnt = srvPkgs.filter(p => p.subcat === sc.key).length;
-            const isAct = state.activeSubcat === sc.key;
-            return `
-              <button type="button" class="subcat-chip ${isAct ? "active" : ""}" data-subkey="${escAttr(sc.key)}" onclick="jumpToSubcat('${escAttr(sc.key)}')">
-                ${esc(sc.label)} (${cnt})
-              </button>
-            `;
-          }).join("");
-        }
-
-        const wrap = document.getElementById("packageSections");
-        if (!wrap) return;
-
-        if (state.packages.length === 0) {
-          wrap.innerHTML = `<div class="card muted">Loading server packages...</div>`;
+        // Stage 2: Sub-Category Boxes Grid
+        if (state.pkgStage === "subcats" || !state.selectedSubcat) {
+          if (crumb) crumb.textContent = `${gameTitle} • ${activeSrv}`;
+          area.innerHTML = `
+            <div class="cat-banner"><span>${esc(activeSrv)} — Package Type</span><span>${subcats.length}</span></div>
+            <div class="subcat-box-grid">` + subcats.map(sc => {
+              const cnt = srvPkgs.filter(p => p.subcat === sc.key).length;
+              return `
+                <div class="subcat-box-card" onclick="pickSubcatBox('${escAttr(sc.key)}')">
+                  <div class="subcat-box-title">${esc(sc.label)}</div>
+                  <div class="subcat-box-meta">
+                    <span>${cnt} items</span>
+                    <svg class="ico"><use href="#i-chevron-r"/></svg>
+                  </div>
+                </div>
+              `;
+            }).join("") + `</div>`;
           return;
         }
 
-        if (srvPkgs.length === 0) {
-          wrap.innerHTML = `
-            <div class="cat-banner"><span>${esc(activeSrv)}</span><span>0</span></div>
-            <div class="card muted">${esc(activeSrv)} အတွက် Package မရှိသေးပါ။</div>
+        // Stage 3: Package Price Boxes for Selected Server + Sub-Category
+        const subObj = subcats.find(s => s.key === state.selectedSubcat);
+        const subLabel = subObj ? subObj.label : state.selectedSubcat;
+        const list = srvPkgs.filter(p => p.subcat === state.selectedSubcat);
+        if (crumb) crumb.textContent = `${activeSrv} • ${subLabel}`;
+
+        if (!list.length) {
+          area.innerHTML = `
+            <div class="cat-banner"><span>${esc(activeSrv)} • ${esc(subLabel)}</span><span>0</span></div>
+            <div class="card muted">ဤ Category အတွက် Package မရှိသေးပါ။</div>
           `;
           return;
         }
@@ -2086,25 +2122,15 @@
         const symId = game === "PUBG" ? "#i-target" : "#i-diamond";
         const gemCls = game === "PUBG" ? "pkg-gem pubg" : "pkg-gem";
 
-        let html = "";
-        subcats.forEach(sc => {
-          const list = srvPkgs.filter(p => p.subcat === sc.key);
-          if (!list.length) return;
-          html += `
-            <div id="sec-banner-${escAttr(sc.key)}" class="cat-banner">
-              <span>${esc(activeSrv)} • ${esc(sc.label)}</span>
-              <span>${list.length}</span>
+        area.innerHTML = `
+          <div class="cat-banner"><span>${esc(activeSrv)} • ${esc(subLabel)}</span><span>${list.length}</span></div>
+          <div class="pkg-grid-3">` + list.map(p => `
+            <div class="pkg-tile ${p.soldOut ? "soldout" : ""}" onclick="openPkgSelect('${escAttr(p.id)}')">
+              <div class="${gemCls}"><svg class="ico"><use href="${symId}"/></svg></div>
+              <div class="pkg-label">${esc(p.name)}</div>
+              <div class="pkg-cost">${p.price.toLocaleString()} ကျပ်</div>
             </div>
-            <div class="pkg-grid-3">` + list.map(p => `
-              <div class="pkg-tile ${p.soldOut ? "soldout" : ""}" onclick="openPkgSelect('${escAttr(p.id)}')">
-                <div class="${gemCls}"><svg class="ico"><use href="${symId}"/></svg></div>
-                <div class="pkg-label">${esc(p.name)}</div>
-                <div class="pkg-cost">${p.price.toLocaleString()} ကျပ်</div>
-              </div>
-            `).join("") + `</div>`;
-        });
-
-        wrap.innerHTML = html;
+          `).join("") + `</div>`;
       };
 
       window.openPkgSelect = function(pkgId) {
@@ -2193,7 +2219,7 @@
             listBox.innerHTML = state.cart.map((item, i) => `
               <div class="cart-row">
                 <div>
-                  <div style="font-weight:700; font-size:12.5px;">${esc(item.name)} <span class="muted">(${esc(item.server || "")})</span></div>
+                  <div style="font-weight:700; font-size:12px;">${esc(item.name)} <span class="muted">(${esc(item.server || "")})</span></div>
                   <div class="muted">ID: ${esc(item.playerId)}${item.serverId !== "-" ? ` (${esc(item.serverId)})` : ""}${item.ign ? ` • IGN: ${esc(item.ign)}` : ""} • ${(item.price * item.qty).toLocaleString()} MMK</div>
                 </div>
                 <div class="qty-box">
@@ -2352,10 +2378,10 @@
           return;
         }
         box.innerHTML = state.giveaways.map(g => `
-          <div style="padding:10px; border-radius:12px; background:var(--bg-card-2); margin-bottom:8px;">
-            <div style="font-weight:700; font-size:13.5px;">${esc(g.title || "Giveaway")}</div>
+          <div style="padding:10px; border-radius:11px; background:var(--bg-card-2); margin-bottom:8px;">
+            <div style="font-weight:700; font-size:13px;">${esc(g.title || "Giveaway")}</div>
             <div class="muted">${esc(g.detail || "")}</div>
-            ${g.imageUrl ? `<img src="${escAttr(g.imageUrl)}" style="width:100%; max-height:165px; object-fit:cover; border-radius:10px; margin-top:6px;" />` : ""}
+            ${g.imageUrl ? `<img src="${escAttr(g.imageUrl)}" style="width:100%; max-height:155px; object-fit:cover; border-radius:9px; margin-top:6px;" />` : ""}
           </div>
         `).join("");
       }
@@ -2381,12 +2407,12 @@
           const s = (o.status || "Pending").toLowerCase();
           const cls = s.includes("approv") ? "st-approved" : s.includes("reject") ? "st-rejected" : "st-pending";
           return `
-            <div style="padding:10px; border-radius:12px; background:var(--bg-card-2); margin-bottom:8px;">
+            <div style="padding:10px; border-radius:11px; background:var(--bg-card-2); margin-bottom:8px;">
               <div style="display:flex; justify-content:space-between; align-items:center;">
                 <strong>#${esc(o.orderId || "")}</strong>
                 <span class="status-pill ${cls}">${esc(o.status || "Pending")}</span>
               </div>
-              <div style="font-size:12.5px; margin-top:4px;">${esc(o.packageName || "")} • <strong>${Number(o.price || 0).toLocaleString()} MMK</strong></div>
+              <div style="font-size:12px; margin-top:4px;">${esc(o.packageName || "")} • <strong>${Number(o.price || 0).toLocaleString()} MMK</strong></div>
               <div class="muted">ID: ${esc(o.playerId || "")}${o.serverId && o.serverId !== "-" ? ` (${esc(o.serverId)})` : ""}${o.ign ? ` • IGN: ${esc(o.ign)}` : ""}</div>
             </div>
           `;
@@ -2424,8 +2450,10 @@
 
       window.setAuthMode = function(m) {
         state.authMode = m;
-        document.getElementById("modeLogin")?.classList.toggle("active", m === "login");
-        document.getElementById("modeSignup")?.classList.toggle("active", m === "signup");
+        document.getElementById("modeLogin")?.classList.toggle("btn-primary", m === "login");
+        document.getElementById("modeLogin")?.classList.toggle("btn-secondary", m !== "login");
+        document.getElementById("modeSignup")?.classList.toggle("btn-primary", m === "signup");
+        document.getElementById("modeSignup")?.classList.toggle("btn-secondary", m !== "signup");
         window.applyLang();
       };
 
@@ -2485,7 +2513,7 @@
 
       updateConn();
       bindChat();
-      window.renderServerAndPackages();
+      window.renderPackageView();
       window.loadSheetPrices(false);
       setInterval(() => window.loadSheetPrices(false), 60000);
     } catch (err) {
