@@ -22,7 +22,7 @@
       --accent-crimson: #e11d48;
       --border-subtle: rgba(148, 163, 184, 0.16);
       --border-accent: rgba(56, 189, 248, 0.35);
-      --header-glass: rgba(10, 14, 23, 0.92);
+      --header-glass: rgba(10, 14, 23, 0.94);
       --shadow-card: 0 10px 24px rgba(0, 0, 0, 0.45);
     }
 
@@ -40,7 +40,7 @@
       --accent-crimson: #e11d48;
       --border-subtle: rgba(15, 23, 42, 0.12);
       --border-accent: rgba(2, 132, 199, 0.35);
-      --header-glass: rgba(255, 255, 255, 0.94);
+      --header-glass: rgba(255, 255, 255, 0.95);
       --shadow-card: 0 8px 20px rgba(15, 23, 42, 0.08);
     }
 
@@ -56,7 +56,7 @@
       background: var(--bg-app);
       color: var(--text-main);
       min-height: 100vh;
-      padding-bottom: 92px;
+      padding-bottom: 84px;
       transition: background-color 0.25s ease, color 0.25s ease;
     }
 
@@ -67,6 +67,20 @@
       position: relative;
     }
 
+    .ico {
+      width: 18px;
+      height: 18px;
+      display: inline-block;
+      vertical-align: middle;
+      flex-shrink: 0;
+    }
+
+    .ico-lg {
+      width: 22px;
+      height: 22px;
+    }
+
+    /* Top Bar */
     .topbar {
       position: sticky;
       top: 0;
@@ -143,6 +157,7 @@
     }
     .bell-dot.show { display: inline-flex; }
 
+    /* Views */
     .page-view {
       display: none;
       padding: 12px 14px;
@@ -170,6 +185,43 @@
       line-height: 1.5;
     }
 
+    /* Quick Game Cards on Home */
+    .home-game-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 13px;
+    }
+
+    .home-game-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 15px;
+      padding: 13px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      cursor: pointer;
+      box-shadow: var(--shadow-card);
+      transition: transform 0.14s ease, border-color 0.2s ease;
+    }
+    .home-game-card:hover { border-color: var(--border-accent); }
+    .home-game-card:active { transform: scale(0.97); }
+
+    .game-badge-ico {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .game-badge-ico.mlbb { background: rgba(56, 189, 248, 0.16); color: var(--accent-primary); }
+    .game-badge-ico.pubg { background: rgba(245, 158, 11, 0.18); color: var(--accent-warm); }
+
+    /* Slider */
     .slider-card {
       border-radius: 16px;
       overflow: hidden;
@@ -223,6 +275,7 @@
     }
     .dot.active { width: 20px; opacity: 1; background: var(--accent-primary); }
 
+    /* Guide Cards with Image Slot */
     .guide-list-card {
       display: grid;
       grid-template-columns: 1.35fr 0.9fr;
@@ -246,8 +299,10 @@
       border: 1px dashed var(--border-accent);
       background: var(--bg-card);
       display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
+      gap: 4px;
       overflow: hidden;
       font-size: 11px;
       font-weight: 800;
@@ -262,6 +317,7 @@
       display: block;
     }
 
+    /* Game Switcher */
     .game-tabs {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -277,6 +333,10 @@
       font-weight: 800;
       font-size: 13px;
       cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
     }
     .game-tab.active.mlbb {
       background: linear-gradient(135deg, #0284c7, #38bdf8);
@@ -302,6 +362,7 @@
       align-items: center;
     }
 
+    /* Clean 3-Column Package Grid */
     .pkg-grid-3 {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -333,10 +394,14 @@
       height: 38px;
       border-radius: 11px;
       background: rgba(56, 189, 248, 0.14);
+      color: var(--accent-primary);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 20px;
+    }
+    .pkg-gem.pubg {
+      background: rgba(245, 158, 11, 0.16);
+      color: var(--accent-warm);
     }
     .pkg-label { font-size: 12px; font-weight: 800; line-height: 1.25; word-break: break-word; }
     .pkg-cost {
@@ -349,6 +414,7 @@
       font-weight: 900;
     }
 
+    /* Buttons & Forms */
     .btn {
       border: none;
       border-radius: 12px;
@@ -366,6 +432,14 @@
     .btn-secondary { background: var(--bg-card-2); color: var(--text-main); border: 1px solid var(--border-subtle); }
     .btn-sm { padding: 7px 10px; font-size: 11.5px; border-radius: 9px; }
     .btn-block { width: 100%; }
+
+    .btn-cart-icon {
+      width: 44px;
+      height: 40px;
+      padding: 0;
+      border-radius: 12px;
+      flex-shrink: 0;
+    }
 
     .field { margin-bottom: 10px; }
     .label { display: block; font-size: 11.5px; font-weight: 800; color: var(--text-muted); margin-bottom: 5px; }
@@ -472,6 +546,7 @@
       margin-bottom: 8px;
     }
 
+    /* Simple Minimal Bottom Bar */
     .bottom-nav {
       position: fixed;
       bottom: 0;
@@ -479,42 +554,45 @@
       transform: translateX(-50%);
       width: 100%;
       max-width: 520px;
-      background: var(--header-glass);
-      backdrop-filter: blur(16px);
+      background: var(--bg-surface);
       border-top: 1px solid var(--border-subtle);
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      padding: 6px 4px 8px 4px;
+      padding: 8px 6px;
       z-index: 45;
     }
     .nav-btn {
-      background: none;
+      background: transparent;
       border: none;
       color: var(--text-muted);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 2px;
+      gap: 4px;
       font-size: 11px;
-      font-weight: 800;
+      font-weight: 700;
       cursor: pointer;
       position: relative;
       padding: 4px 2px;
+      border-radius: 8px;
     }
-    .nav-btn.active { color: var(--accent-primary); }
+    .nav-btn.active {
+      color: var(--accent-primary);
+      background: rgba(56, 189, 248, 0.08);
+    }
 
     .noti-badge {
       position: absolute;
-      top: 0;
-      right: 18%;
-      min-width: 16px;
-      height: 16px;
-      padding: 0 4px;
+      top: 1px;
+      right: 20%;
+      min-width: 15px;
+      height: 15px;
+      padding: 0 3px;
       border-radius: 999px;
       background: var(--accent-danger);
       color: #ffffff;
-      font-size: 10px;
+      font-size: 9.5px;
       font-weight: 900;
       display: none;
       align-items: center;
@@ -522,6 +600,7 @@
     }
     .noti-badge.show { display: inline-flex; }
 
+    /* Modals */
     .modal-bg {
       position: fixed;
       inset: 0;
@@ -571,8 +650,10 @@
       border: 1px dashed var(--border-accent);
       background: var(--bg-card-2);
       display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
+      gap: 6px;
       overflow: hidden;
       margin-bottom: 12px;
       color: var(--text-muted);
@@ -607,6 +688,58 @@
   </style>
 </head>
 <body>
+  <!-- Shared SVG Symbol Sprite -->
+  <svg xmlns="http://www.w3.org/2000/svg" style="display:none;" aria-hidden="true">
+    <symbol id="i-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5z"/>
+    </symbol>
+    <symbol id="i-diamond" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M6 3h12l4 6-10 12L2 9l4-6z"/>
+      <path d="M2 9h20"/>
+    </symbol>
+    <symbol id="i-order" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="4" y="3" width="16" height="18" rx="2"/>
+      <path d="M8 8h8M8 12h8M8 16h5"/>
+    </symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4 6h16M4 12h16M4 18h16"/>
+    </symbol>
+    <symbol id="i-cart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="9" cy="20" r="1.5"/>
+      <circle cx="18" cy="20" r="1.5"/>
+      <path d="M3 4h2l2.4 11.2a1 1 0 0 0 1 .8h9.7a1 1 0 0 0 1-.8L21 7H6"/>
+    </symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/>
+      <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+    </symbol>
+    <symbol id="i-theme" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="4"/>
+      <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+    </symbol>
+    <symbol id="i-sword" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M14.5 17.5L3 6V3h3l11.5 11.5"/>
+      <path d="M13 19l6-6M16 16l4 4M19 21l2-2"/>
+    </symbol>
+    <symbol id="i-target" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="9"/>
+      <circle cx="12" cy="12" r="5"/>
+      <circle cx="12" cy="12" r="1.5"/>
+    </symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M21 12a9 9 0 1 1-2.64-6.36"/>
+      <path d="M21 3v6h-6"/>
+    </symbol>
+    <symbol id="i-image" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="3" y="4" width="18" height="16" rx="2"/>
+      <circle cx="8.5" cy="9.5" r="1.5"/>
+      <path d="M21 15l-5-5L5 20"/>
+    </symbol>
+    <symbol id="i-chevron-r" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M9 18l6-6-6-6"/>
+    </symbol>
+  </svg>
+
   <div class="app-frame">
     <header class="topbar">
       <div class="brand-chip" onclick="openCartModal()">
@@ -616,12 +749,16 @@
       </div>
 
       <div class="top-actions">
-        <button class="mini-btn" onclick="openCartModal()">🛒</button>
+        <button class="mini-btn" onclick="openCartModal()" aria-label="Cart">
+          <svg class="ico"><use href="#i-cart"/></svg>
+        </button>
         <button class="mini-btn" onclick="openNotiModal()" aria-label="Notifications">
-          <span>🔔</span>
+          <svg class="ico"><use href="#i-bell"/></svg>
           <span id="bellBadge" class="bell-dot">0</span>
         </button>
-        <button class="mini-btn" onclick="toggleTheme()">☀️/🌙</button>
+        <button class="mini-btn" onclick="toggleTheme()" aria-label="Theme">
+          <svg class="ico"><use href="#i-theme"/></svg>
+        </button>
         <button id="langBtn" class="mini-btn" onclick="toggleLang()">ENG</button>
       </div>
     </header>
@@ -630,6 +767,36 @@
 
     <!-- HOME TAB -->
     <section id="view-home" class="page-view active">
+      <!-- Gamer Quick Game Switcher -->
+      <div class="home-game-grid">
+        <div class="home-game-card" onclick="openGamePackageTab('MLBB')">
+          <div style="display:flex; align-items:center; gap:9px;">
+            <div class="game-badge-ico mlbb">
+              <svg class="ico ico-lg"><use href="#i-sword"/></svg>
+            </div>
+            <div>
+              <div style="font-weight:900; font-size:13.5px;">MLBB</div>
+              <div class="muted" style="font-size:11px;">Diamonds</div>
+            </div>
+          </div>
+          <svg class="ico" style="color:var(--text-muted);"><use href="#i-chevron-r"/></svg>
+        </div>
+
+        <div class="home-game-card" onclick="openGamePackageTab('PUBG')">
+          <div style="display:flex; align-items:center; gap:9px;">
+            <div class="game-badge-ico pubg">
+              <svg class="ico ico-lg"><use href="#i-target"/></svg>
+            </div>
+            <div>
+              <div style="font-weight:900; font-size:13.5px;">PUBG</div>
+              <div class="muted" style="font-size:11px;">UC &amp; Servers</div>
+            </div>
+          </div>
+          <svg class="ico" style="color:var(--text-muted);"><use href="#i-chevron-r"/></svg>
+        </div>
+      </div>
+
+      <!-- Slider -->
       <div class="slider-card">
         <div id="slidesBox">
           <div class="slide-item active">
@@ -649,9 +816,10 @@
         </div>
       </div>
 
+      <!-- App Usage Guide Cards with Image Slots -->
       <div class="card">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-          <h2 style="margin:0; font-size:15px; font-weight:900;" data-i18n="guideHeading">📖 App အသုံးပြုနည်း</h2>
+          <h2 style="margin:0; font-size:15px; font-weight:900;" data-i18n="guideHeading">App အသုံးပြုနည်း</h2>
           <button class="btn btn-primary btn-sm" onclick="switchTab('package')" data-i18n="shopNow">Package ရွေးရန်</button>
         </div>
         <div id="guideCardsList"></div>
@@ -661,13 +829,22 @@
     <!-- PACKAGE TAB -->
     <section id="view-package" class="page-view">
       <div class="game-tabs">
-        <button id="tabMlbb" class="game-tab mlbb active" onclick="chooseGame('MLBB')">⚔️ Mobile Legends (MLBB)</button>
-        <button id="tabPubg" class="game-tab pubg" onclick="chooseGame('PUBG')">🎯 PUBG Mobile (UC)</button>
+        <button id="tabMlbb" class="game-tab mlbb active" onclick="chooseGame('MLBB')">
+          <svg class="ico"><use href="#i-sword"/></svg>
+          <span>MLBB</span>
+        </button>
+        <button id="tabPubg" class="game-tab pubg" onclick="chooseGame('PUBG')">
+          <svg class="ico"><use href="#i-target"/></svg>
+          <span>PUBG Mobile</span>
+        </button>
       </div>
 
       <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
         <div id="discountInfoText" class="muted" style="font-weight:700; color:var(--accent-secondary);"></div>
-        <button class="btn btn-secondary btn-sm" onclick="loadSheetPrices(true)" data-i18n="refreshBtn">🔄 Refresh</button>
+        <button class="btn btn-secondary btn-sm" onclick="loadSheetPrices(true)">
+          <svg class="ico"><use href="#i-refresh"/></svg>
+          <span data-i18n="refreshBtn">Refresh</span>
+        </button>
       </div>
 
       <div id="packageSections"></div>
@@ -677,19 +854,19 @@
     <section id="view-order" class="page-view">
       <div class="card">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-          <h2 style="margin:0; font-size:15px; font-weight:900;" data-i18n="gaTitle">🎁 Giveaway</h2>
+          <h2 style="margin:0; font-size:15px; font-weight:900;" data-i18n="gaTitle">Giveaway</h2>
           <span id="gaCountTag" class="tag-pill">0</span>
         </div>
         <div id="gaList"><div class="muted" data-i18n="noGa">လောလောဆယ် Giveaway မရှိသေးပါ။</div></div>
       </div>
 
       <div class="card">
-        <h2 style="margin:0 0 8px 0; font-size:15px; font-weight:900;" data-i18n="ordTitle">📦 Order History</h2>
+        <h2 style="margin:0 0 8px 0; font-size:15px; font-weight:900;" data-i18n="ordTitle">Order History</h2>
         <div id="orderList"><div class="muted" data-i18n="noOrd">Order မရှိသေးပါ။</div></div>
       </div>
 
       <div class="card">
-        <h3 style="margin:0 0 8px 0; font-size:14.5px; font-weight:900;" data-i18n="chatTitle">💬 Admin Chat</h3>
+        <h3 style="margin:0 0 8px 0; font-size:14.5px; font-weight:900;" data-i18n="chatTitle">Admin Chat</h3>
         <div id="chatBox" class="chat-box"></div>
         <div style="display:flex; gap:8px;">
           <input id="chatInput" type="text" class="ctrl" placeholder="Message..." />
@@ -701,7 +878,7 @@
     <!-- MENU TAB -->
     <section id="view-menu" class="page-view">
       <div class="card">
-        <h2 style="margin:0 0 10px 0; font-size:15px; font-weight:900;" data-i18n="accTitle">👤 Account</h2>
+        <h2 style="margin:0 0 10px 0; font-size:15px; font-weight:900;" data-i18n="accTitle">Account</h2>
 
         <div id="authLoggedOut">
           <div class="game-tabs" style="margin-bottom:10px;">
@@ -718,7 +895,7 @@
           </div>
           <button id="authSubmitBtn" class="btn btn-primary btn-block" onclick="submitAuth()" data-i18n="login">Login</button>
           <button class="btn btn-secondary btn-block btn-sm" style="margin-top:8px;" onclick="resetPw()" data-i18n="forgotPw">
-            🔑 Forgot Password (Reset Link)
+            Forgot Password (Reset Link)
           </button>
         </div>
 
@@ -732,7 +909,7 @@
             <input id="newPassInput" type="password" class="ctrl" placeholder="Min 6 characters" />
           </div>
           <button class="btn btn-success btn-block btn-sm" onclick="changePw()" data-i18n="changePw">
-            🔒 Password ပြောင်းမည်
+            Password ပြောင်းမည်
           </button>
           <button class="btn btn-secondary btn-block btn-sm" style="margin-top:8px;" onclick="logoutUser()" data-i18n="logout">
             Logout
@@ -741,41 +918,42 @@
       </div>
 
       <div class="card">
-        <h3 style="margin:0 0 10px 0; font-size:14.5px; font-weight:900;" data-i18n="linksTitle">🌐 Official Links</h3>
+        <h3 style="margin:0 0 10px 0; font-size:14.5px; font-weight:900;" data-i18n="linksTitle">Official Links</h3>
         <a class="social-link" href="https://t.me/safezonegamingoc" target="_blank" rel="noopener">
-          <span>📣 Telegram Channel</span><span>↗</span>
+          <span>Telegram Channel</span><span>↗</span>
         </a>
         <a class="social-link" href="https://t.me/safezonegamingofficial" target="_blank" rel="noopener">
-          <span>💬 Telegram Admin (@safezonegamingofficial)</span><span>↗</span>
+          <span>Telegram Admin (@safezonegamingofficial)</span><span>↗</span>
         </a>
         <a class="social-link" href="https://www.tiktok.com/@safezone.gaming0?_r=1&_t=ZS-9C36Ku6yk3Z" target="_blank" rel="noopener">
-          <span>🎵 TikTok Official</span><span>↗</span>
+          <span>TikTok Official</span><span>↗</span>
         </a>
         <a class="social-link" href="https://www.facebook.com/share/1DQmMnyX3V/" target="_blank" rel="noopener">
-          <span>📘 Facebook Page</span><span>↗</span>
+          <span>Facebook Page</span><span>↗</span>
         </a>
         <div class="social-link" style="cursor:pointer;" onclick="copyText('09779877940')">
-          <span>📞 Admin Phone: 09779877940</span><span data-i18n="copy">Copy</span>
+          <span>Admin Phone: 09779877940</span><span data-i18n="copy">Copy</span>
         </div>
       </div>
     </section>
 
+    <!-- Minimal Bottom Bar -->
     <nav class="bottom-nav">
       <button id="nav-home" class="nav-btn active" onclick="switchTab('home')">
-        <span style="font-size:18px;">🏠</span>
+        <svg class="ico"><use href="#i-home"/></svg>
         <span data-i18n="navHome">Home</span>
       </button>
       <button id="nav-package" class="nav-btn" onclick="switchTab('package')">
-        <span style="font-size:18px;">💎</span>
+        <svg class="ico"><use href="#i-diamond"/></svg>
         <span data-i18n="navPkg">Package</span>
       </button>
       <button id="nav-order" class="nav-btn" onclick="switchTab('order')">
         <span id="orderNotiBadge" class="noti-badge">0</span>
-        <span style="font-size:18px;">🧾</span>
+        <svg class="ico"><use href="#i-order"/></svg>
         <span data-i18n="navOrder">Order</span>
       </button>
       <button id="nav-menu" class="nav-btn" onclick="switchTab('menu')">
-        <span style="font-size:18px;">☰</span>
+        <svg class="ico"><use href="#i-menu"/></svg>
         <span data-i18n="navMenu">Menu</span>
       </button>
     </nav>
@@ -785,7 +963,7 @@
   <div id="notiCenterModal" class="modal-bg">
     <div class="modal-box">
       <button class="close-x" onclick="closeNotiModal()">×</button>
-      <h3 style="margin:0 0 10px 0; font-size:16px; font-weight:900;" data-i18n="notiCenterTitle">🔔 Notifications</h3>
+      <h3 style="margin:0 0 10px 0; font-size:16px; font-weight:900;" data-i18n="notiCenterTitle">Notifications</h3>
 
       <div class="game-tabs" style="margin-bottom:10px;">
         <button id="ntTabMsg" class="game-tab mlbb active" onclick="switchNotiSubtab('messages')">Messages</button>
@@ -805,7 +983,8 @@
       <h3 id="gdTitle" style="margin:4px 0 10px 0; font-size:16.5px; font-weight:900;"></h3>
 
       <div id="gdImgSlot" class="guide-detail-img-slot">
-        <span>🖼️ ပုံထည့်ရန် နေရာ (Guide Image Slot)</span>
+        <svg class="ico ico-lg"><use href="#i-image"/></svg>
+        <span>ပုံထည့်ရန် နေရာ (Guide Image Slot)</span>
       </div>
 
       <div id="gdStepsBody" class="muted" style="white-space:pre-line; margin-bottom:12px;"></div>
@@ -813,7 +992,7 @@
     </div>
   </div>
 
-  <!-- Selected Package Modal -->
+  <!-- Selected Package Modal (ID + Optional In-Game Name + Buy + Cart Icon) -->
   <div id="pkgDetailModal" class="modal-bg">
     <div class="modal-box">
       <button class="close-x" onclick="closePkgModal()">×</button>
@@ -837,10 +1016,17 @@
         <input id="pmPubgId" type="text" class="ctrl" placeholder="5123456789" />
       </div>
 
-      <div style="display:flex; gap:8px; margin-top:8px;">
-        <button class="btn btn-secondary" style="flex:1;" onclick="closePkgModal()" data-i18n="cancelBtn">မဝယ်သေးပါ</button>
-        <button class="btn btn-primary" style="flex:1.4;" onclick="confirmAddPackageToCart()" data-i18n="addCartBtn">
-          🛒 ဈေးဝယ်ခြင်းထဲ ထည့်မည်
+      <div class="field">
+        <label class="label" data-i18n="ignLabel">In-Game Name (Optional)</label>
+        <input id="pmIgn" type="text" class="ctrl" placeholder="Optional" />
+      </div>
+
+      <div style="display:flex; gap:8px; margin-top:10px; align-items:center;">
+        <button class="btn btn-primary" style="flex:1; height:40px;" onclick="buyNowSinglePackage()" data-i18n="buyBtn">
+          Buy
+        </button>
+        <button type="button" class="btn btn-secondary btn-cart-icon" onclick="confirmAddPackageToCart()" aria-label="Add to Cart" title="Add to Cart">
+          <svg class="ico"><use href="#i-cart"/></svg>
         </button>
       </div>
     </div>
@@ -850,7 +1036,7 @@
   <div id="cartModal" class="modal-bg">
     <div class="modal-box">
       <button class="close-x" onclick="closeCartModal()">×</button>
-      <h3 style="margin:0 0 10px 0; font-size:16px; font-weight:900;" data-i18n="cartHeading">🛒 ဈေးဝယ်ခြင်း (Cart)</h3>
+      <h3 style="margin:0 0 10px 0; font-size:16px; font-weight:900;" data-i18n="cartHeading">ဈေးဝယ်ခြင်း (Cart)</h3>
 
       <div id="cartItemsList" style="margin-bottom:10px;"></div>
 
@@ -898,7 +1084,7 @@
       </div>
 
       <button id="cSubmitBtn" class="btn btn-success btn-block" onclick="submitCartOrder()" data-i18n="submitOrder">
-        🚀 Order တင်မည်
+        Order တင်မည်
       </button>
     </div>
   </div>
@@ -916,7 +1102,6 @@
   </div>
 
   <script>
-    // Non-module global UI helpers so UI always renders cleanly even on slow/blocked module loads
     const GUIDES = {
       my: [
         {
@@ -925,15 +1110,15 @@
           title: "အကောင့်ဖွင့်နည်း",
           summary: "SafeZone Gaming — အကောင့်ဖွင့်နည်း: 1. Menu ထဲမှ Sign Up ကို နှိပ်ပါ...",
           imageUrl: "",
-          steps: "1. အောက်ဘားတန်းက Menu Tab ထဲ ဝင်ပြီး Sign Up ကို နှိပ်ပါ။\n2. ကိုယ့် Email နဲ့ Password (အနည်းဆုံး 6 လုံး) ရိုက်ထည့်ပါ။\n3. အကောင့်ဖွင့်ပြီးပါက Session သိမ်းထားသဖြင့် နောက်တစ်ခါ Password ထပ်ရိုက်စရာ မလိုတော့ပါ။\n4. Password မေ့ပါက Forgot Password မှ Reset Link တောင်းနိုင်ပါသည်။"
+          steps: "1. Menu Tab ထဲ ဝင်ပြီး Sign Up ကို နှိပ်ပါ။\n2. ကိုယ့် Email နဲ့ Password (အနည်းဆုံး 6 လုံး) ရိုက်ထည့်ပါ။\n3. Session သိမ်းထားသဖြင့် နောက်တစ်ခါ Password ထပ်ရိုက်စရာ မလိုပါ။\n4. Password မေ့ပါက Forgot Password မှ Reset Link တောင်းနိုင်ပါသည်။"
         },
         {
           id: "order_guide",
           tag: "Guide",
           title: "ဈေးဝယ်နည်း",
-          summary: "1. Package Tab မှ MLBB သို့မဟုတ် PUBG ကို ရွေးပါ 2. Package Card ကို နှိပ်ပြီး ဈေးဝယ်ခြင်းထဲ ထည့်ပါ...",
+          summary: "1. ဂိမ်း Server/Package ကို ရွေးပါ 2. Buy ဖြင့် တန်းဝယ်နိုင်သလို Cart Icon ဖြင့် ပေါင်းဝယ်နိုင်ပါသည်...",
           imageUrl: "",
-          steps: "1. Package Tab မှ MLBB သို့မဟုတ် PUBG ကို ရွေးပါ။\n2. လိုချင်တဲ့ Package Card ကို နှိပ်ပြီး Player ID / Server ID ထည့်ကာ ဈေးဝယ်ခြင်းထဲ ထည့်ပါ။\n3. Package ၂ မျိုး၊ ၃ မျိုး ပေါင်းထည့်နိုင်ပြီး Discount ရှိပါက တစ်ခါတည်း နှုတ်ပြပါမည်။\n4. KPay / WavePay (09779877940 - Thet Tun Zaw) သို့ လွှဲပြီး Slip ပုံတင်ကာ Order တင်ပါ။"
+          steps: "1. MLBB သို့မဟုတ် PUBG Package ကို နှိပ်ပါ။\n2. ID (နှင့် လိုပါက In-Game Name) ထည့်ပြီး Buy ဖြင့် တန်းဝယ်နိုင်သလို Cart Icon ဖြင့် ဈေးဝယ်ခြင်းထဲ ထည့်နိုင်ပါသည်။\n3. KPay / WavePay (09779877940 - Thet Tun Zaw) သို့ လွှဲပြီး Slip ပုံတင်ကာ Order တင်ပါ။"
         }
       ],
       en: [
@@ -943,39 +1128,39 @@
           title: "How To Create Account",
           summary: "SafeZone Gaming — Account guide: 1. Open Menu and tap Sign Up...",
           imageUrl: "",
-          steps: "1. Open Menu tab and switch to Sign Up.\n2. Enter your Email and Password (at least 6 characters).\n3. Your login session is saved automatically so you don't re-type passwords.\n4. Use Forgot Password if you ever need a reset link."
+          steps: "1. Open Menu tab and switch to Sign Up.\n2. Enter Email and Password (min 6 characters).\n3. Session is saved automatically.\n4. Use Forgot Password for a reset link if needed."
         },
         {
           id: "order_guide",
           tag: "Guide",
           title: "How To Buy Packages",
-          summary: "1. Pick MLBB or PUBG in Package tab 2. Tap any package card to add to Cart...",
+          summary: "1. Pick a package 2. Tap Buy for instant checkout or Cart icon to bundle...",
           imageUrl: "",
-          steps: "1. Select MLBB or PUBG in Package tab.\n2. Tap any package card, enter Player/Server ID, and add to Cart.\n3. Combine multiple packages with automatic discount calculation.\n4. Pay via 09779877940 (Thet Tun Zaw) and upload slip photo."
+          steps: "1. Tap any MLBB or PUBG package card.\n2. Enter ID (optional In-Game Name), then tap Buy or the Cart icon.\n3. Pay via 09779877940 (Thet Tun Zaw) and upload payment slip."
         }
       ]
     };
 
     const I18N = {
       my: {
-        guideHeading: "📖 App အသုံးပြုနည်း",
+        guideHeading: "App အသုံးပြုနည်း",
         shopNow: "Package ရွေးရန်",
-        refreshBtn: "🔄 Refresh",
-        gaTitle: "🎁 Giveaway",
+        refreshBtn: "Refresh",
+        gaTitle: "Giveaway",
         noGa: "လောလောဆယ် Giveaway မရှိသေးပါ။",
-        ordTitle: "📦 Order History",
+        ordTitle: "Order History",
         noOrd: "Order မရှိသေးပါ။",
-        chatTitle: "💬 Admin Chat",
+        chatTitle: "Admin Chat",
         sendBtn: "ပို့",
-        accTitle: "👤 Account",
+        accTitle: "Account",
         login: "Login",
         signup: "Sign Up",
-        forgotPw: "🔑 Forgot Password (Reset Link)",
+        forgotPw: "Forgot Password (Reset Link)",
         signedIn: "Signed in as",
         newPw: "New Password",
-        changePw: "🔒 Password ပြောင်းမည်",
+        changePw: "Password ပြောင်းမည်",
         logout: "Logout",
-        linksTitle: "🌐 Official Links",
+        linksTitle: "Official Links",
         copy: "Copy",
         navHome: "Home",
         navPkg: "Package",
@@ -984,37 +1169,37 @@
         mlbbId: "MLBB User ID",
         serverId: "Server / Zone ID",
         pubgId: "PUBG Character / Player ID",
-        cancelBtn: "မဝယ်သေးပါ",
-        addCartBtn: "🛒 ဈေးဝယ်ခြင်းထဲ ထည့်မည်",
-        cartHeading: "🛒 ဈေးဝယ်ခြင်း (Cart)",
+        ignLabel: "In-Game Name (Optional)",
+        buyBtn: "Buy",
+        cartHeading: "ဈေးဝယ်ခြင်း (Cart)",
         subtotal: "Subtotal",
         discount: "Discount",
         total: "ကျသင့်ငွေ",
         payMethod: "Payment",
         slipRef: "Last Digits / Ref",
         slipUpload: "Payment Slip Photo",
-        submitOrder: "🚀 Order တင်မည်",
-        notiCenterTitle: "🔔 Notifications"
+        submitOrder: "Order တင်မည်",
+        notiCenterTitle: "Notifications"
       },
       en: {
-        guideHeading: "📖 App Usage Guide",
+        guideHeading: "App Usage Guide",
         shopNow: "Pick Package",
-        refreshBtn: "🔄 Refresh",
-        gaTitle: "🎁 Giveaway",
+        refreshBtn: "Refresh",
+        gaTitle: "Giveaway",
         noGa: "No active giveaways right now.",
-        ordTitle: "📦 Order History",
+        ordTitle: "Order History",
         noOrd: "No orders yet.",
-        chatTitle: "💬 Admin Chat",
+        chatTitle: "Admin Chat",
         sendBtn: "Send",
-        accTitle: "👤 Account",
+        accTitle: "Account",
         login: "Login",
         signup: "Sign Up",
-        forgotPw: "🔑 Forgot Password (Reset Link)",
+        forgotPw: "Forgot Password (Reset Link)",
         signedIn: "Signed in as",
         newPw: "New Password",
-        changePw: "🔒 Update Password",
+        changePw: "Update Password",
         logout: "Logout",
-        linksTitle: "🌐 Official Links",
+        linksTitle: "Official Links",
         copy: "Copy",
         navHome: "Home",
         navPkg: "Package",
@@ -1023,17 +1208,17 @@
         mlbbId: "MLBB User ID",
         serverId: "Server / Zone ID",
         pubgId: "PUBG Character / Player ID",
-        cancelBtn: "Cancel",
-        addCartBtn: "🛒 Add to Cart",
-        cartHeading: "🛒 Shopping Cart",
+        ignLabel: "In-Game Name (Optional)",
+        buyBtn: "Buy",
+        cartHeading: "Shopping Cart",
         subtotal: "Subtotal",
         discount: "Discount",
         total: "Total",
         payMethod: "Payment",
         slipRef: "Last Digits / Ref",
         slipUpload: "Payment Slip Photo",
-        submitOrder: "🚀 Submit Order",
-        notiCenterTitle: "🔔 Notifications"
+        submitOrder: "Submit Order",
+        notiCenterTitle: "Notifications"
       }
     };
 
@@ -1105,7 +1290,9 @@
             <div class="muted" style="font-size:12px;">${esc(g.summary)}</div>
           </div>
           <div class="guide-thumb-slot">
-            ${g.imageUrl ? `<img src="${escAttr(g.imageUrl)}" alt="" />` : `<span>🖼️ ပုံနေရာ</span>`}
+            ${g.imageUrl
+              ? `<img src="${escAttr(g.imageUrl)}" alt="" />`
+              : `<svg class="ico"><use href="#i-image"/></svg><span>ပုံနေရာ</span>`}
           </div>
         </div>
       `).join("");
@@ -1120,7 +1307,7 @@
       const slot = document.getElementById("gdImgSlot");
       slot.innerHTML = item.imageUrl
         ? `<img src="${escAttr(item.imageUrl)}" alt="" />`
-        : `<span>🖼️ ပုံထည့်ရန် နေရာ (Guide Image Slot)</span>`;
+        : `<svg class="ico ico-lg"><use href="#i-image"/></svg><span>ပုံထည့်ရန် နေရာ (Guide Image Slot)</span>`;
       document.getElementById("guideDetailModal").classList.add("open");
     };
 
@@ -1195,6 +1382,11 @@
       window.scrollTo({ top: 0, behavior: "smooth" });
     };
 
+    window.openGamePackageTab = function(gameCode) {
+      if (typeof window.chooseGame === "function") window.chooseGame(gameCode);
+      window.switchTab("package");
+    };
+
     window.openNotiModal = function() {
       if (typeof window.renderNotiCenterLists === "function") window.renderNotiCenterLists();
       if (typeof window.markBellSeen === "function") window.markBellSeen();
@@ -1232,7 +1424,6 @@
       document.getElementById("popupModal")?.classList.remove("open");
     };
 
-    // Immediate safe initial render
     try {
       document.documentElement.setAttribute("data-theme", window.SZ.theme);
       window.applyLang();
@@ -1357,7 +1548,7 @@
                   <div style="font-size:13px; line-height:1.45;">
                     Order <strong>#${esc(o.orderId)}</strong> (${esc(o.packageName)}) — <strong>${esc(o.status || "Pending")}</strong>
                   </div>
-                  <div class="muted" style="margin-top:3px;">ID: ${esc(o.playerId)} • ${Number(o.price || 0).toLocaleString()} MMK</div>
+                  <div class="muted" style="margin-top:3px;">ID: ${esc(o.playerId)}${o.ign ? ` (${esc(o.ign)})` : ""} • ${Number(o.price || 0).toLocaleString()} MMK</div>
                 </div>
               </div>
             `).join("");
@@ -1404,7 +1595,7 @@
           if (lines.length < 2) return;
 
           const h = parseCsvLine(lines[0]).map(x => x.toLowerCase());
-          const gIdx = h.findIndex(x => x.includes("game"));
+          const gIdx = h.findIndex(x => x.includes("game") || x.includes("server"));
           const pIdx = h.findIndex(x => x.includes("pkg") || x.includes("package") || x.includes("name") || x.includes("item"));
           const prIdx = h.findIndex(x => x.includes("price") || x.includes("mmk") || x.includes("cost"));
           const stIdx = h.findIndex(x => x.includes("status") || x.includes("stock"));
@@ -1420,17 +1611,30 @@
 
             const game = gRaw.includes("PUBG") ? "PUBG" : "MLBB";
             const lower = name.toLowerCase();
-            let group = "normal";
-            if (lower.includes("pass") || lower.includes("twilight") || lower.includes("weekly") || lower.includes("monthly")) {
-              group = "pass";
-            } else if (lower.includes("2x") || lower.includes("+")) {
-              group = "double";
+
+            let serverGroup = "normal";
+            if (game === "MLBB") {
+              if (lower.includes("pass") || lower.includes("twilight") || lower.includes("weekly") || lower.includes("monthly")) {
+                serverGroup = "mlbb_pass";
+              } else if (lower.includes("2x") || lower.includes("+")) {
+                serverGroup = "mlbb_2x";
+              } else {
+                serverGroup = "mlbb_normal";
+              }
+            } else {
+              if (lower.includes("wow") || lower.includes("royal") || lower.includes("royale") || lower.includes("prime") || lower.includes("pass")) {
+                serverGroup = "pubg_special";
+              } else if (gRaw.includes("GLOBAL") || gRaw.includes("INTL")) {
+                serverGroup = "pubg_global";
+              } else {
+                serverGroup = "pubg_uc";
+              }
             }
 
             items.push({
               id: `${game}_${i}_${name}`,
               game,
-              group,
+              serverGroup,
               name,
               price,
               soldOut: st.includes("out") || st.includes("off") || st.includes("sold")
@@ -1454,10 +1658,12 @@
         window.renderPackageSections();
       };
 
-      function renderGridHtml(list, icon) {
+      function renderGridHtml(list, gameCode) {
+        const symId = gameCode === "PUBG" ? "#i-target" : "#i-diamond";
+        const gemCls = gameCode === "PUBG" ? "pkg-gem pubg" : "pkg-gem";
         return `<div class="pkg-grid-3">` + list.map(p => `
           <div class="pkg-tile ${p.soldOut ? "soldout" : ""}" onclick="openPkgSelect('${escAttr(p.id)}')">
-            <div class="pkg-gem">${icon}</div>
+            <div class="${gemCls}"><svg class="ico"><use href="${symId}"/></svg></div>
             <div class="pkg-label">${esc(p.name)}</div>
             <div class="pkg-cost">${p.price.toLocaleString()} ကျပ်</div>
           </div>
@@ -1474,26 +1680,43 @@
         }
 
         if (state.game === "MLBB") {
-          const passes = all.filter(p => p.group === "pass");
-          const doubles = all.filter(p => p.group === "double");
-          const normals = all.filter(p => p.group === "normal");
+          const passes = all.filter(p => p.serverGroup === "mlbb_pass");
+          const doubles = all.filter(p => p.serverGroup === "mlbb_2x");
+          const normals = all.filter(p => p.serverGroup === "mlbb_normal");
 
           let html = "";
           if (passes.length) {
-            html += `<div class="cat-banner"><span>ဝယ်ယူလိုသည့် Pass ကိုနှိပ်ပါ</span><span>${passes.length}</span></div>`;
-            html += renderGridHtml(passes, "🎟️");
+            html += `<div class="cat-banner"><span>Pass Server</span><span>${passes.length}</span></div>`;
+            html += renderGridHtml(passes, "MLBB");
           }
           if (doubles.length) {
-            html += `<div class="cat-banner"><span>2x Diamond Packages</span><span>${doubles.length}</span></div>`;
-            html += renderGridHtml(doubles, "⚡");
+            html += `<div class="cat-banner"><span>2x Bonus Server</span><span>${doubles.length}</span></div>`;
+            html += renderGridHtml(doubles, "MLBB");
           }
           if (normals.length) {
-            html += `<div class="cat-banner"><span>ဝယ်ယူလိုသည့် ပမာဏကိုနှိပ်ပါ</span><span>${normals.length}</span></div>`;
-            html += renderGridHtml(normals, "💎");
+            html += `<div class="cat-banner"><span>Standard Diamond Server</span><span>${normals.length}</span></div>`;
+            html += renderGridHtml(normals, "MLBB");
           }
           wrap.innerHTML = html;
         } else {
-          wrap.innerHTML = `<div class="cat-banner"><span>PUBG Mobile UC Packages</span><span>${all.length}</span></div>` + renderGridHtml(all, "🎯");
+          const ucMain = all.filter(p => p.serverGroup === "pubg_uc");
+          const ucGlobal = all.filter(p => p.serverGroup === "pubg_global");
+          const pubgSpecial = all.filter(p => p.serverGroup === "pubg_special");
+
+          let html = "";
+          if (ucMain.length) {
+            html += `<div class="cat-banner"><span>PUBG UC Server</span><span>${ucMain.length}</span></div>`;
+            html += renderGridHtml(ucMain, "PUBG");
+          }
+          if (ucGlobal.length) {
+            html += `<div class="cat-banner"><span>PUBG Global Server</span><span>${ucGlobal.length}</span></div>`;
+            html += renderGridHtml(ucGlobal, "PUBG");
+          }
+          if (pubgSpecial.length) {
+            html += `<div class="cat-banner"><span>WOW Coin &amp; Pass Server</span><span>${pubgSpecial.length}</span></div>`;
+            html += renderGridHtml(pubgSpecial, "PUBG");
+          }
+          wrap.innerHTML = html;
         }
       };
 
@@ -1506,27 +1729,53 @@
         document.getElementById("pmPrice").textContent = `${p.price.toLocaleString()} MMK`;
         document.getElementById("pmMlbbBox").style.display = p.game === "MLBB" ? "grid" : "none";
         document.getElementById("pmPubgBox").style.display = p.game === "PUBG" ? "block" : "none";
+        document.getElementById("pmIgn").value = "";
         document.getElementById("pkgDetailModal").classList.add("open");
       };
 
-      window.confirmAddPackageToCart = function() {
+      function collectPackageSelection() {
         const p = state.selectedPkg;
-        if (!p) return;
+        if (!p) return null;
         const playerId = p.game === "MLBB"
           ? document.getElementById("pmUserId").value.trim()
           : document.getElementById("pmPubgId").value.trim();
         const serverId = p.game === "MLBB" ? document.getElementById("pmServerId").value.trim() : "-";
+        const ign = document.getElementById("pmIgn").value.trim();
 
-        if (!playerId) return showToast("Enter Player / User ID");
-        if (p.game === "MLBB" && !serverId) return showToast("Enter Server ID");
+        if (!playerId) {
+          showToast("Enter Player / User ID");
+          return null;
+        }
+        if (p.game === "MLBB" && !serverId) {
+          showToast("Enter Server ID");
+          return null;
+        }
+        return { p, playerId, serverId, ign };
+      }
 
-        const existing = state.cart.find(c => c.id === p.id && c.playerId === playerId && c.serverId === serverId);
+      window.confirmAddPackageToCart = function() {
+        const sel = collectPackageSelection();
+        if (!sel) return;
+        const { p, playerId, serverId, ign } = sel;
+
+        const existing = state.cart.find(c => c.id === p.id && c.playerId === playerId && c.serverId === serverId && c.ign === ign);
         if (existing) existing.qty += 1;
-        else state.cart.push({ id: p.id, game: p.game, name: p.name, price: p.price, qty: 1, playerId, serverId });
+        else state.cart.push({ id: p.id, game: p.game, name: p.name, price: p.price, qty: 1, playerId, serverId, ign });
 
         closePkgModal();
         window.renderCartModal();
         showToast("Added to cart");
+      };
+
+      window.buyNowSinglePackage = function() {
+        const sel = collectPackageSelection();
+        if (!sel) return;
+        const { p, playerId, serverId, ign } = sel;
+
+        state.cart = [{ id: p.id, game: p.game, name: p.name, price: p.price, qty: 1, playerId, serverId, ign }];
+        closePkgModal();
+        window.renderCartModal();
+        window.openCartModal();
       };
 
       window.adjCartQty = function(idx, delta) {
@@ -1558,7 +1807,7 @@
               <div class="cart-row">
                 <div>
                   <div style="font-weight:800; font-size:12.5px;">${esc(item.name)}</div>
-                  <div class="muted">ID: ${esc(item.playerId)} ${item.serverId !== "-" ? `(${esc(item.serverId)})` : ""} • ${(item.price * item.qty).toLocaleString()} MMK</div>
+                  <div class="muted">ID: ${esc(item.playerId)}${item.serverId !== "-" ? ` (${esc(item.serverId)})` : ""}${item.ign ? ` • IGN: ${esc(item.ign)}` : ""} • ${(item.price * item.qty).toLocaleString()} MMK</div>
                 </div>
                 <div class="qty-box">
                   <button class="qty-btn" onclick="adjCartQty(${i}, -1)">-</button>
@@ -1621,6 +1870,7 @@
             items: state.cart,
             playerId: first.playerId,
             serverId: first.serverId,
+            ign: first.ign || "",
             discount,
             price: total,
             priceText: `${total.toLocaleString()} MMK`,
@@ -1748,7 +1998,7 @@
                 <span class="status-pill ${cls}">${esc(o.status || "Pending")}</span>
               </div>
               <div style="font-size:12.5px; margin-top:4px;">${esc(o.packageName || "")} • <strong>${Number(o.price || 0).toLocaleString()} MMK</strong></div>
-              <div class="muted">ID: ${esc(o.playerId || "")} ${o.serverId && o.serverId !== "-" ? `(${esc(o.serverId)})` : ""}</div>
+              <div class="muted">ID: ${esc(o.playerId || "")}${o.serverId && o.serverId !== "-" ? ` (${esc(o.serverId)})` : ""}${o.ign ? ` • IGN: ${esc(o.ign)}` : ""}</div>
             </div>
           `;
         }).join("");
