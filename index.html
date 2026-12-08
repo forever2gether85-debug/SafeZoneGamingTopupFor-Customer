@@ -819,7 +819,7 @@
       margin-bottom: 10px;
     }
 
-    /* New Order Status Badge Styles */
+    /* Order Status Badge Styles */
     .status-pill {
       padding: 4px 10px;
       border-radius: 8px;
@@ -1841,16 +1841,11 @@
       popupShownId: ""
     };
 
-    // Block contextmenu & drag/copy on protected elements
     document.addEventListener("contextmenu", e => {
-      if (e.target.closest(".no-copy-lock")) {
-        e.preventDefault();
-      }
+      if (e.target.closest(".no-copy-lock")) e.preventDefault();
     });
     document.addEventListener("dragstart", e => {
-      if (e.target.closest(".no-copy-lock")) {
-        e.preventDefault();
-      }
+      if (e.target.closest(".no-copy-lock")) e.preventDefault();
     });
 
     let suppressPopstate = false;
@@ -2364,19 +2359,24 @@
         }
       }
 
+      /* Inbox: Shows image ONLY when item itself has a clean imageUrl */
       function rebuildInboxItems() {
-        const mergedSlides = [...state.slides, ...state.inboxNotices];
         const list = [];
-        mergedSlides.forEach((s, idx) => {
-          const rawText = `${s.tag || ""} ${s.title || ""} ${s.description || ""} ${s.detail || ""}`.toLowerCase();
+
+        state.inboxNotices.forEach((s, idx) => {
+          const rawText = `${s.tag || ""} ${s.title || ""} ${s.description || ""} ${s.detail || ""} ${s.message || ""}`.toLowerCase();
           const isTopup = rawText.includes("top-up") || rawText.includes("topup") || rawText.includes("pay") || rawText.includes("ငွေဖြည့်") || rawText.includes("slip");
-          const imgUrl = s.imageUrl || s.image || s.imgUrl || s.bannerUrl || "";
+          const rawImg = s.imageUrl || s.image || s.imgUrl || "";
+          const cleanImg = window.isCleanMediaUrl(rawImg) ? rawImg.trim() : "";
+          const titleText = String(s.title || s.subject || "").trim() || (isTopup ? tStr("topupBadge") : tStr("maintBadge"));
+          const detailText = String(s.description || s.detail || s.message || s.body || "").trim();
+
           list.push({
-            id: s.id || `ann_${idx}`,
+            id: s.id || `inbox_${idx}`,
             kind: isTopup ? "topup" : "maint",
-            title: s.title || (isTopup ? tStr("topupBadge") : tStr("maintBadge")),
-            detail: s.description || s.detail || "",
-            imageUrl: window.isCleanMediaUrl(imgUrl) ? imgUrl.trim() : "",
+            title: titleText,
+            detail: detailText,
+            imageUrl: cleanImg,
             createdAt: s.createdAt || s.updatedAt || 0
           });
         });
@@ -2454,7 +2454,7 @@
                 <span class="muted" style="font-size:10px;">${esc(tStr("tapForDetail"))}</span>
               </div>
               <div style="font-weight:700; font-size:13px;">${esc(item.title)}</div>
-              <div class="muted" style="margin-top:3px;">${esc(item.detail)}</div>
+              ${item.detail ? `<div class="muted" style="margin-top:3px;">${esc(item.detail)}</div>` : ""}
               ${imgHtml}
             </div>
           `;
@@ -2926,71 +2926,31 @@
         applyOutOfStockToPackages();
       });
 
-      /* Banner & HomeBanners Sync (Supports adding multiple slides via homeBanners) */
-      const bannerListMap = { homeBanners: [], bannerImages: [] };
-      let singleBannerObj = null;
+      /* Banner Sync: Only valid active slides with text (title or description) are shown */
+      let homeBannerList = [];
+
+      function hasSlideText(item) {
+        if (!item || typeof item !== "object") return false;
+        if (item.active === false) return false;
+        const t = String(item.title || item.name || "").trim();
+        const d = String(item.description || item.desc || item.subtitle || item.detail || "").trim();
+        return Boolean(t || d);
+      }
 
       function rebuildBannerSlides() {
-        const list = [];
-        if (Array.isArray(bannerListMap.homeBanners)) {
-          bannerListMap.homeBanners.forEach(item => {
-            if (!item || item.active === false) return;
-            list.push(item);
-          });
-        }
-        if (Array.isArray(bannerListMap.bannerImages)) {
-          bannerListMap.bannerImages.forEach(item => {
-            if (!item || item.active === false) return;
-            if (typeof item === "string") list.push({ imageUrl: item, active: true });
-            else list.push(item);
-          });
-        }
-        if (!list.length && singleBannerObj && typeof singleBannerObj === "object" && singleBannerObj.active !== false) {
-          const url = singleBannerObj.imageUrl || singleBannerObj.image || "";
-          if (url) list.push(singleBannerObj);
-        }
-
-        state.slides = list.sort((a, b) => (b.createdAt || b.updatedAt || 0) - (a.createdAt || a.updatedAt || 0));
+        state.slides = homeBannerList
+          .filter(hasSlideText)
+          .sort((a, b) => (b.createdAt || b.updatedAt || 0) - (a.createdAt || a.updatedAt || 0));
         state.slideIndex = 0;
         window.renderSlider();
-        rebuildInboxItems();
       }
 
       onValue(ref(db, "homeBanners"), snap => {
         const v = snap.val() || {};
-        bannerListMap.homeBanners = Object.entries(v)
+        homeBannerList = Object.entries(v)
           .map(([id, item]) => (item && typeof item === "object" ? { id, ...item } : null))
           .filter(Boolean);
         rebuildBannerSlides();
-      });
-
-      onValue(ref(db, "banner"), snap => {
-        const v = snap.val();
-        if (v && typeof v === "object") {
-          singleBannerObj = { id: "banner_root", ...v };
-          if (v.images && typeof v.images === "object") {
-            bannerListMap.bannerImages = Object.entries(v.images)
-              .map(([id, item]) => (item && typeof item === "object" ? { id, ...item } : (typeof item === "string" ? { id, imageUrl: item } : null)))
-              .filter(Boolean);
-          } else {
-            bannerListMap.bannerImages = [];
-          }
-        } else {
-          singleBannerObj = null;
-          bannerListMap.bannerImages = [];
-        }
-        rebuildBannerSlides();
-      });
-
-      onValue(ref(db, "announcements"), snap => {
-        const v = snap.val() || {};
-        const arr = Object.entries(v)
-          .map(([id, item]) => (item && typeof item === "object" ? { id, ...item } : null))
-          .filter(Boolean);
-        if (arr.length) {
-          bannerListMap.homeBanners = [...bannerListMap.homeBanners, ...arr];
-          rebuildBannerSlides();
-        }
       });
 
       /* Ticker & TopTickers Sync */
