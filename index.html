@@ -491,6 +491,24 @@
       text-overflow: ellipsis;
     }
 
+    /* Package Stage Banner */
+    .pkg-stage-banner {
+      width: 100%;
+      height: 112px;
+      border-radius: 13px;
+      overflow: hidden;
+      margin-bottom: 10px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-card-2);
+      position: relative;
+    }
+    .pkg-stage-banner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
     /* Sub-Header with Back Arrow */
     .sub-page-header {
       display: flex;
@@ -1448,21 +1466,28 @@
   </div>
 
   <script>
+    const IMAGE_BASE_PATH = "./";
+
     const HOME_GAME_IMAGES = {
-      MLBB: "",
-      PUBG: ""
+      MLBB: `${IMAGE_BASE_PATH}MLBB.jpg`,
+      PUBG: `${IMAGE_BASE_PATH}PUBG.jpg`
+    };
+
+    const PACKAGE_BG_IMAGES = {
+      MLBB: `${IMAGE_BASE_PATH}MLBB.bg.jpg.jpg`,
+      PUBG: `${IMAGE_BASE_PATH}PUBG.bg.jpg`
     };
 
     const SERVER_BOX_IMAGES = {
-      "Global Server": "",
-      "Malaysia Server": "",
-      "Singapore Server": "",
-      "Philippines Server": "",
-      "Indonesia Server": "",
-      "Russia Server": "",
-      "Myanmar Server": "",
-      "Turkey Server": "",
-      "Taiwan Server": ""
+      "Global Server": `${IMAGE_BASE_PATH}MLBB.bg.jpg.jpg`,
+      "Malaysia Server": `${IMAGE_BASE_PATH}MLBB.bg.jpg.jpg`,
+      "Singapore Server": `${IMAGE_BASE_PATH}MLBB.bg.jpg.jpg`,
+      "Philippines Server": `${IMAGE_BASE_PATH}MLBB.bg.jpg.jpg`,
+      "Indonesia Server": `${IMAGE_BASE_PATH}MLBB.bg.jpg.jpg`,
+      "Russia Server": `${IMAGE_BASE_PATH}MLBB.bg.jpg.jpg`,
+      "Myanmar Server": `${IMAGE_BASE_PATH}MLBB.bg.jpg.jpg`,
+      "Turkey Server": `${IMAGE_BASE_PATH}MLBB.bg.jpg.jpg`,
+      "Taiwan Server": `${IMAGE_BASE_PATH}PUBG.bg.jpg`
     };
 
     const MLBB_SERVERS = [
@@ -1687,6 +1712,7 @@
       discountAmount: 0,
       slides: [],
       inboxNotices: [],
+      customTickerText: "",
       slideIndex: 0,
       giveaways: [],
       orders: [],
@@ -1889,12 +1915,12 @@
       const pSlot = document.getElementById("homePubgImgSlot");
       if (mSlot) {
         mSlot.innerHTML = HOME_GAME_IMAGES.MLBB
-          ? `<img src="${escAttr(HOME_GAME_IMAGES.MLBB)}" alt="Mobile Legends" />`
+          ? `<img src="${escAttr(HOME_GAME_IMAGES.MLBB)}" alt="Mobile Legends" onerror="this.style.display='none'" />`
           : `<svg class="ico"><use href="#i-image"/></svg><span>${esc(tStr("mlbbImgPlaceholder"))}</span>`;
       }
       if (pSlot) {
         pSlot.innerHTML = HOME_GAME_IMAGES.PUBG
-          ? `<img src="${escAttr(HOME_GAME_IMAGES.PUBG)}" alt="PUBG Mobile" />`
+          ? `<img src="${escAttr(HOME_GAME_IMAGES.PUBG)}" alt="PUBG Mobile" onerror="this.style.display='none'" />`
           : `<svg class="ico"><use href="#i-image"/></svg><span>${esc(tStr("pubgImgPlaceholder"))}</span>`;
       }
 
@@ -1913,6 +1939,8 @@
       const stripTxt = document.getElementById("noticeStripText");
       if (!box) return;
 
+      const hasValidUrl = (u) => typeof u === "string" && /^https?:\/\//i.test(u.trim());
+
       if (!slides.length) {
         box.innerHTML = `
           <div class="slide-item active">
@@ -1923,31 +1951,42 @@
             </div>
           </div>`;
         if (dots) dots.innerHTML = "";
-        if (stripTxt) stripTxt.textContent = tStr("defaultNotice");
-        return;
-      }
+      } else {
+        const idx = window.SZ.slideIndex % slides.length;
+        box.innerHTML = slides.map((s, i) => {
+          const imgHtml = hasValidUrl(s.imageUrl)
+            ? `<img class="slide-img" src="${escAttr(s.imageUrl.trim())}" alt="" onerror="this.remove()" />`
+            : "";
+          return `
+            <div class="slide-item ${i === idx ? "active" : ""}">
+              ${imgHtml}
+              <div class="slide-body">
+                <span class="tag-pill">${esc(s.tag || tStr("defaultSlideTag"))}</span>
+                <div style="font-weight:700; font-size:14px;">${esc(s.title || "")}</div>
+                <div class="muted">${esc(s.description || "")}</div>
+              </div>
+            </div>
+          `;
+        }).join("");
 
-      const idx = window.SZ.slideIndex % slides.length;
-      box.innerHTML = slides.map((s, i) => `
-        <div class="slide-item ${i === idx ? "active" : ""}">
-          ${s.imageUrl ? `<img class="slide-img" src="${escAttr(s.imageUrl)}" alt="" />` : ""}
-          <div class="slide-body">
-            <span class="tag-pill">${esc(s.tag || tStr("defaultSlideTag"))}</span>
-            <div style="font-weight:700; font-size:14px;">${esc(s.title || "")}</div>
-            <div class="muted">${esc(s.description || "")}</div>
-          </div>
-        </div>
-      `).join("");
-
-      if (dots) {
-        dots.innerHTML = slides.length > 1
-          ? slides.map((_, i) => `<button class="dot ${i === idx ? "active" : ""}" onclick="goSlide(${i})"></button>`).join("")
-          : "";
+        if (dots) {
+          dots.innerHTML = slides.length > 1
+            ? slides.map((_, i) => `<button class="dot ${i === idx ? "active" : ""}" onclick="goSlide(${i})"></button>`).join("")
+            : "";
+        }
       }
 
       if (stripTxt) {
-        const joined = slides.map(s => [s.title, s.description].filter(Boolean).join(" — ")).filter(Boolean).join("   •   ");
-        stripTxt.textContent = joined || tStr("defaultNotice");
+        const customTicker = String(window.SZ.customTickerText || "").trim();
+        if (customTicker) {
+          stripTxt.textContent = customTicker;
+        } else {
+          const joined = slides
+            .map(s => [s.title, s.description].filter(Boolean).join(" — "))
+            .filter(Boolean)
+            .join("   •   ");
+          stripTxt.textContent = joined || tStr("defaultNotice");
+        }
       }
     };
 
@@ -2385,22 +2424,27 @@
         const titleEl = document.getElementById("pkgHeaderTitle");
         if (!area) return;
 
+        const bgSrc = PACKAGE_BG_IMAGES[game] || "";
+        const bgBannerHtml = bgSrc
+          ? `<div class="pkg-stage-banner"><img src="${escAttr(bgSrc)}" alt="${escAttr(gameTitle)} background" onerror="this.parentElement.style.display='none'" /></div>`
+          : "";
+
         if (state.packages.length === 0) {
           if (titleEl) titleEl.textContent = gameTitle;
-          area.innerHTML = `<div class="card muted">${esc(tStr("loadingPkgs"))}</div>`;
+          area.innerHTML = `${bgBannerHtml}<div class="card muted">${esc(tStr("loadingPkgs"))}</div>`;
           return;
         }
 
         if (state.pkgStage === "servers" || !activeSrv) {
           if (titleEl) titleEl.textContent = gameTitle;
-          area.innerHTML = `
+          area.innerHTML = `${bgBannerHtml}
             <div class="server-box-grid">` + servers.map(srv => {
-              const imgUrl = SERVER_BOX_IMAGES[srv] || "";
+              const imgUrl = game === "PUBG" ? PACKAGE_BG_IMAGES.PUBG : (SERVER_BOX_IMAGES[srv] || PACKAGE_BG_IMAGES.MLBB || "");
               return `
                 <div class="server-box-card" onclick="pickServerBox('${escAttr(srv)}')">
                   <div class="srv-img-slot">
                     ${imgUrl
-                      ? `<img src="${escAttr(imgUrl)}" alt="${escAttr(srv)}" />`
+                      ? `<img src="${escAttr(imgUrl)}" alt="${escAttr(srv)}" onerror="this.style.display='none'" />`
                       : `<svg class="ico"><use href="#i-image"/></svg><span>${esc(tStr("serverImgPlaceholder"))}</span>`}
                   </div>
                   <div class="srv-box-label">${esc(srv)}</div>
@@ -2414,7 +2458,7 @@
 
         if (state.pkgStage === "subcats" || !state.selectedSubcat) {
           if (titleEl) titleEl.textContent = activeSrv;
-          area.innerHTML = `
+          area.innerHTML = `${bgBannerHtml}
             <div class="subcat-box-grid">` + subcats.map(sc => {
               const cnt = srvPkgs.filter(p => p.subcat === sc.key).length;
               const lbl = state.lang === "en" ? sc.labelEn : sc.labelMy;
@@ -2437,14 +2481,14 @@
         if (titleEl) titleEl.textContent = `${activeSrv} • ${subLabel}`;
 
         if (!list.length) {
-          area.innerHTML = `<div class="card muted">${esc(tStr("emptySubcatMsg"))}</div>`;
+          area.innerHTML = `${bgBannerHtml}<div class="card muted">${esc(tStr("emptySubcatMsg"))}</div>`;
           return;
         }
 
         const symId = game === "PUBG" ? "#i-target" : "#i-diamond";
         const gemCls = game === "PUBG" ? "pkg-gem pubg" : "pkg-gem";
 
-        area.innerHTML = `
+        area.innerHTML = `${bgBannerHtml}
           <div class="pkg-grid-3">` + list.map(p => `
             <div class="pkg-tile ${p.soldOut ? "soldout" : ""}" onclick="openPkgSelect('${escAttr(p.id)}')">
               <div class="${gemCls}"><svg class="ico"><use href="${symId}"/></svg></div>
@@ -2677,6 +2721,38 @@
         applyOutOfStockToPackages();
       });
 
+      const tickerPaths = ["ticker", "marquee", "runningText", "runningNotice", "notice"];
+      const tickerMap = {};
+
+      function syncCustomTicker() {
+        const found = tickerPaths.map(k => tickerMap[k]).find(v => typeof v === "string" && v.trim().length > 0);
+        state.customTickerText = found ? found.trim() : "";
+        window.renderSlider();
+      }
+
+      function extractTickerString(val) {
+        if (!val) return "";
+        if (typeof val === "string") return val.trim();
+        if (typeof val === "object") {
+          if (typeof val.text === "string" && val.text.trim()) return val.text.trim();
+          if (typeof val.message === "string" && val.message.trim()) return val.message.trim();
+          if (typeof val.title === "string" && val.title.trim()) return val.title.trim();
+          const items = Object.values(val)
+            .map(x => (typeof x === "string" ? x : (x?.text || x?.message || x?.title || "")))
+            .map(s => String(s || "").trim())
+            .filter(Boolean);
+          return items.join("   •   ");
+        }
+        return "";
+      }
+
+      tickerPaths.forEach(p => {
+        onValue(ref(db, p), snap => {
+          tickerMap[p] = extractTickerString(snap.val());
+          syncCustomTicker();
+        });
+      });
+
       onValue(ref(db, "announcements"), snap => {
         const v = snap.val() || {};
         state.slides = Object.entries(v)
@@ -2705,8 +2781,8 @@
           document.getElementById("popTitle").textContent = p.title || "";
           document.getElementById("popDesc").textContent = p.description || "";
           const img = document.getElementById("popImg");
-          if (p.imageUrl) {
-            img.src = p.imageUrl;
+          if (p.imageUrl && /^https?:\/\//i.test(String(p.imageUrl).trim())) {
+            img.src = String(p.imageUrl).trim();
             img.style.display = "block";
           } else {
             img.style.display = "none";
@@ -2740,7 +2816,9 @@
           <div style="padding:11px; border-radius:12px; background:var(--bg-card-2); border:1px solid var(--border-subtle); margin-bottom:9px;">
             <div style="font-weight:700; font-size:13.5px;">${esc(g.title || "Giveaway")}</div>
             <div class="muted" style="margin-top:3px;">${esc(g.detail || "")}</div>
-            ${g.imageUrl ? `<img src="${escAttr(g.imageUrl)}" style="width:100%; max-height:190px; object-fit:cover; border-radius:10px; margin-top:8px;" />` : ""}
+            ${g.imageUrl && /^https?:\/\//i.test(String(g.imageUrl).trim())
+              ? `<img src="${escAttr(String(g.imageUrl).trim())}" style="width:100%; max-height:190px; object-fit:cover; border-radius:10px; margin-top:8px;" onerror="this.remove()" />`
+              : ""}
           </div>
         `).join("");
       };
