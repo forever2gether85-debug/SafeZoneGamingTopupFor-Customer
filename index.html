@@ -67,7 +67,6 @@
       position: relative;
     }
 
-    /* Top Bar */
     .topbar {
       position: sticky;
       top: 0;
@@ -144,7 +143,6 @@
     }
     .bell-dot.show { display: inline-flex; }
 
-    /* Views */
     .page-view {
       display: none;
       padding: 12px 14px;
@@ -172,7 +170,6 @@
       line-height: 1.5;
     }
 
-    /* Slider */
     .slider-card {
       border-radius: 16px;
       overflow: hidden;
@@ -226,7 +223,6 @@
     }
     .dot.active { width: 20px; opacity: 1; background: var(--accent-primary); }
 
-    /* Guide Cards with Image Thumbnail Slot */
     .guide-list-card {
       display: grid;
       grid-template-columns: 1.35fr 0.9fr;
@@ -266,7 +262,6 @@
       display: block;
     }
 
-    /* Game Switcher */
     .game-tabs {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -307,7 +302,6 @@
       align-items: center;
     }
 
-    /* Clean 3-Column Package Grid (Whole card clickable, no inner buttons) */
     .pkg-grid-3 {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -355,7 +349,6 @@
       font-weight: 900;
     }
 
-    /* Buttons & Forms */
     .btn {
       border: none;
       border-radius: 12px;
@@ -424,7 +417,6 @@
     .st-approved { background: rgba(16, 185, 129, 0.18); color: var(--accent-secondary); }
     .st-rejected { background: rgba(239, 68, 68, 0.18); color: var(--accent-danger); }
 
-    /* Notification Feed Items */
     .noti-card {
       display: flex;
       gap: 10px;
@@ -480,7 +472,6 @@
       margin-bottom: 8px;
     }
 
-    /* Bottom Nav */
     .bottom-nav {
       position: fixed;
       bottom: 0;
@@ -531,7 +522,6 @@
     }
     .noti-badge.show { display: inline-flex; }
 
-    /* Modals */
     .modal-bg {
       position: fixed;
       inset: 0;
@@ -618,7 +608,6 @@
 </head>
 <body>
   <div class="app-frame">
-    <!-- Top Header -->
     <header class="topbar">
       <div class="brand-chip" onclick="openCartModal()">
         <span id="connDot" class="conn-dot"></span>
@@ -642,7 +631,15 @@
     <!-- HOME TAB -->
     <section id="view-home" class="page-view active">
       <div class="slider-card">
-        <div id="slidesBox"></div>
+        <div id="slidesBox">
+          <div class="slide-item active">
+            <div class="slide-body">
+              <span class="tag-pill">SAFEZONE</span>
+              <div style="font-weight:900; font-size:14.5px;">MLBB &amp; PUBG Top-Up</div>
+              <div class="muted">Updates, server maintenance &amp; giveaways appear here.</div>
+            </div>
+          </div>
+        </div>
         <div class="slider-foot">
           <div id="slideDots" class="dots"></div>
           <div style="display:flex; gap:6px;">
@@ -652,7 +649,6 @@
         </div>
       </div>
 
-      <!-- App Guides with Image Slots -->
       <div class="card">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
           <h2 style="margin:0; font-size:15px; font-weight:900;" data-i18n="guideHeading">📖 App အသုံးပြုနည်း</h2>
@@ -764,7 +760,6 @@
       </div>
     </section>
 
-    <!-- Bottom Navigation -->
     <nav class="bottom-nav">
       <button id="nav-home" class="nav-btn active" onclick="switchTab('home')">
         <span style="font-size:18px;">🏠</span>
@@ -786,7 +781,7 @@
     </nav>
   </div>
 
-  <!-- Notification Center Modal (Messages / Update Tabs) -->
+  <!-- Notification Center Modal -->
   <div id="notiCenterModal" class="modal-bg">
     <div class="modal-box">
       <button class="close-x" onclick="closeNotiModal()">×</button>
@@ -802,7 +797,7 @@
     </div>
   </div>
 
-  <!-- Guide Detail Modal (Image Slot + Detailed Steps) -->
+  <!-- Guide Detail Modal -->
   <div id="guideDetailModal" class="modal-bg">
     <div class="modal-box">
       <button class="close-x" onclick="closeGuideDetail()">×</button>
@@ -920,43 +915,8 @@
     </div>
   </div>
 
-  <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
-    import {
-      getAuth,
-      onAuthStateChanged,
-      createUserWithEmailAndPassword,
-      signInWithEmailAndPassword,
-      signOut,
-      updatePassword,
-      sendPasswordResetEmail
-    } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
-    import {
-      getDatabase,
-      ref,
-      onValue,
-      push,
-      set
-    } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
-
-    const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxHyePuNprzJEsGC5zFG8XlEvnQoC8nNWA3lYMdLsjskvgDyp-SDI-Voa-fXmMuFA9N5w/exec";
-    const SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vT7KisnEu-HMQwldWqd7iPPwBUTUX1B1Kl7VzsA4OpfLTmoJLWA7Uf1vw2gj-uNEW3B4En4wyiQ1nBW/pub?gid=0&single=true&output=csv";
-
-    const firebaseConfig = {
-      apiKey: "AIzaSyBUEwgRmtusopMstEQQPwW3mD9GoLfA75g",
-      authDomain: "safezone-topup-v1.firebaseapp.com",
-      databaseURL: "https://safezone-topup-v1-default-rtdb.asia-southeast1.firebasedatabase.app",
-      projectId: "safezone-topup-v1",
-      storageBucket: "safezone-topup-v1.firebasestorage.app",
-      messagingSenderId: "211664000412",
-      appId: "1:211664000412:web:3356cf5c9f363cfecd2459"
-    };
-
-    const app = initializeApp(firebaseConfig);
-    const auth = getAuth(app);
-    const db = getDatabase(app);
-
-    // Guide items with customizable imageUrl slots (leave "" to show image slot placeholder)
+  <script>
+    // Non-module global UI helpers so UI always renders cleanly even on slow/blocked module loads
     const GUIDES = {
       my: [
         {
@@ -1077,7 +1037,7 @@
       }
     };
 
-    const state = {
+    window.SZ = {
       lang: localStorage.getItem("sz_lang") || "my",
       theme: localStorage.getItem("sz_theme") || "dark",
       game: "MLBB",
@@ -1101,163 +1061,42 @@
       popupShownId: ""
     };
 
-    function showToast(msg) {
+    window.esc = function(s) {
+      return String(s || "").replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+    };
+    window.escAttr = function(s) {
+      return String(s || "").replace(/"/g, "&quot;");
+    };
+
+    window.showToast = function(msg) {
       const el = document.getElementById("toast");
+      if (!el) return;
       el.textContent = msg;
       el.classList.add("show");
       clearTimeout(window.__toastT);
       window.__toastT = setTimeout(() => el.classList.remove("show"), 2500);
-    }
+    };
 
     window.copyText = function(t) {
-      navigator.clipboard?.writeText(t).then(() => showToast("Copied: " + t));
+      navigator.clipboard?.writeText(t).then(() => showToast("Copied: " + t)).catch(() => showToast(t));
     };
 
     window.toggleTheme = function() {
-      state.theme = state.theme === "dark" ? "light" : "dark";
-      document.documentElement.setAttribute("data-theme", state.theme);
-      localStorage.setItem("sz_theme", state.theme);
+      window.SZ.theme = window.SZ.theme === "dark" ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", window.SZ.theme);
+      localStorage.setItem("sz_theme", window.SZ.theme);
     };
 
     window.toggleLang = function() {
-      state.lang = state.lang === "my" ? "en" : "my";
-      localStorage.setItem("sz_lang", state.lang);
-      applyLang();
+      window.SZ.lang = window.SZ.lang === "my" ? "en" : "my";
+      localStorage.setItem("sz_lang", window.SZ.lang);
+      window.applyLang();
     };
 
-    function applyLang() {
-      const d = I18N[state.lang] || I18N.my;
-      document.querySelectorAll("[data-i18n]").forEach(el => {
-        const k = el.getAttribute("data-i18n");
-        if (d[k]) el.textContent = d[k];
-      });
-      document.getElementById("langBtn").textContent = state.lang === "my" ? "ENG" : "မြန်မာ";
-      document.getElementById("authSubmitBtn").textContent = state.authMode === "login" ? d.login : d.signup;
-      renderGuides();
-      renderPackageSections();
-      renderCartModal();
-    }
-
-    function updateConn() {
-      const dot = document.getElementById("connDot");
-      dot.classList.remove("online", "offline");
-      if (navigator.onLine && state.dbConnected) dot.classList.add("online");
-      else if (!navigator.onLine) dot.classList.add("offline");
-    }
-
-    window.addEventListener("online", updateConn);
-    window.addEventListener("offline", updateConn);
-    onValue(ref(db, ".info/connected"), snap => {
-      state.dbConnected = Boolean(snap.val());
-      updateConn();
-    });
-
-    window.switchTab = function(tab) {
-      ["home", "package", "order", "menu"].forEach(t => {
-        document.getElementById("view-" + t).classList.toggle("active", t === tab);
-        document.getElementById("nav-" + t).classList.toggle("active", t === tab);
-      });
-      if (tab === "order") markSeen();
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    };
-
-    function getTotalNotiFeedCount() {
-      return state.orders.length + state.slides.length;
-    }
-
-    function markSeen() {
-      if (state.orders.length > 0) {
-        const top = state.orders[0];
-        const sig = `${top.orderId}_${top.status || "Pending"}`;
-        state.seenOrderSig = sig;
-        localStorage.setItem("sz_seen_order_sig", sig);
-      }
-      state.seenGaCount = state.giveaways.length;
-      localStorage.setItem("sz_seen_ga_count", String(state.giveaways.length));
-      renderBadge();
-    }
-
-    function markBellSeen() {
-      state.seenNotiTotal = getTotalNotiFeedCount();
-      localStorage.setItem("sz_seen_noti_total", String(state.seenNotiTotal));
-      renderBadge();
-    }
-
-    function renderBadge() {
-      let n = 0;
-      if (state.orders.length > 0) {
-        const top = state.orders[0];
-        const sig = `${top.orderId}_${top.status || "Pending"}`;
-        if (sig !== state.seenOrderSig) n += 1;
-      }
-      if (state.giveaways.length > state.seenGaCount) n += (state.giveaways.length - state.seenGaCount);
-      const b = document.getElementById("orderNotiBadge");
-      b.textContent = String(n);
-      b.classList.toggle("show", n > 0);
-
-      const bellUnread = Math.max(0, getTotalNotiFeedCount() - state.seenNotiTotal);
-      const bell = document.getElementById("bellBadge");
-      bell.textContent = String(bellUnread);
-      bell.classList.toggle("show", bellUnread > 0);
-    }
-
-    // Notification Center Modal
-    window.openNotiModal = function() {
-      renderNotiCenterLists();
-      markBellSeen();
-      document.getElementById("notiCenterModal").classList.add("open");
-    };
-
-    window.closeNotiModal = function() {
-      document.getElementById("notiCenterModal").classList.remove("open");
-    };
-
-    window.switchNotiSubtab = function(sub) {
-      const isMsg = sub === "messages";
-      document.getElementById("ntTabMsg").classList.toggle("active", isMsg);
-      document.getElementById("ntTabUpd").classList.toggle("active", !isMsg);
-      document.getElementById("notiSubtabMessages").style.display = isMsg ? "block" : "none";
-      document.getElementById("notiSubtabUpdate").style.display = isMsg ? "none" : "block";
-    };
-
-    function renderNotiCenterLists() {
-      const msgBox = document.getElementById("notiSubtabMessages");
-      if (!state.orders.length) {
-        msgBox.innerHTML = `<div class="muted">No order messages yet.</div>`;
-      } else {
-        msgBox.innerHTML = state.orders.map(o => `
-          <div class="noti-card">
-            <div class="noti-ico-circle">✓</div>
-            <div>
-              <div style="font-size:13px; line-height:1.45;">
-                Order <strong>#${esc(o.orderId)}</strong> (${esc(o.packageName)}) — <strong>${esc(o.status || "Pending")}</strong>
-              </div>
-              <div class="muted" style="margin-top:3px;">ID: ${esc(o.playerId)} • ${Number(o.price || 0).toLocaleString()} MMK</div>
-            </div>
-          </div>
-        `).join("");
-      }
-
-      const updBox = document.getElementById("notiSubtabUpdate");
-      if (!state.slides.length) {
-        updBox.innerHTML = `<div class="muted">No updates yet.</div>`;
-      } else {
-        updBox.innerHTML = state.slides.map(s => `
-          <div class="noti-card">
-            <div class="noti-ico-circle">!</div>
-            <div>
-              <div style="font-weight:800; font-size:13px;">${esc(s.title || "Update")}</div>
-              <div class="muted">${esc(s.description || "")}</div>
-            </div>
-          </div>
-        `).join("");
-      }
-    }
-
-    // Guide Cards & Detail Modal
-    function renderGuides() {
-      const list = GUIDES[state.lang] || GUIDES.my;
+    window.renderGuides = function() {
+      const list = GUIDES[window.SZ.lang] || GUIDES.my;
       const box = document.getElementById("guideCardsList");
+      if (!box) return;
       box.innerHTML = list.map((g, idx) => `
         <div class="guide-list-card" onclick="openGuideDetail(${idx})">
           <div>
@@ -1270,10 +1109,10 @@
           </div>
         </div>
       `).join("");
-    }
+    };
 
     window.openGuideDetail = function(idx) {
-      const list = GUIDES[state.lang] || GUIDES.my;
+      const list = GUIDES[window.SZ.lang] || GUIDES.my;
       const item = list[idx];
       if (!item) return;
       document.getElementById("gdTitle").textContent = item.title;
@@ -1289,305 +1128,12 @@
       document.getElementById("guideDetailModal").classList.remove("open");
     };
 
-    // CSV Prices
-    function parseCsvLine(line) {
-      const res = [];
-      let cur = "";
-      let q = false;
-      for (let i = 0; i < line.length; i++) {
-        const ch = line[i];
-        if (ch === '"') q = !q;
-        else if (ch === "," && !q) { res.push(cur.trim()); cur = ""; }
-        else cur += ch;
-      }
-      res.push(cur.trim());
-      return res;
-    }
-
-    window.loadSheetPrices = async function(notify = false) {
-      try {
-        const r = await fetch(`${SHEET_CSV_URL}&_t=${Date.now()}`, { cache: "no-store" });
-        const txt = await r.text();
-        const lines = txt.split(/\r?\n/).filter(x => x.trim());
-        if (lines.length < 2) return;
-
-        const h = parseCsvLine(lines[0]).map(x => x.toLowerCase());
-        const gIdx = h.findIndex(x => x.includes("game"));
-        const pIdx = h.findIndex(x => x.includes("pkg") || x.includes("package") || x.includes("name") || x.includes("item"));
-        const prIdx = h.findIndex(x => x.includes("price") || x.includes("mmk") || x.includes("cost"));
-        const stIdx = h.findIndex(x => x.includes("status") || x.includes("stock"));
-
-        const items = [];
-        for (let i = 1; i < lines.length; i++) {
-          const cols = parseCsvLine(lines[i]);
-          const gRaw = (cols[gIdx >= 0 ? gIdx : 0] || "").toUpperCase();
-          const name = cols[pIdx >= 0 ? pIdx : 1] || "";
-          const price = Number(String(cols[prIdx >= 0 ? prIdx : 2] || "0").replace(/[^0-9.]/g, "")) || 0;
-          const st = String(cols[stIdx >= 0 ? stIdx : 3] || "available").toLowerCase();
-          if (!name || price <= 0) continue;
-
-          const game = gRaw.includes("PUBG") ? "PUBG" : "MLBB";
-          const lower = name.toLowerCase();
-          let group = "normal";
-          if (lower.includes("pass") || lower.includes("twilight") || lower.includes("weekly") || lower.includes("monthly")) {
-            group = "pass";
-          } else if (lower.includes("2x") || lower.includes("+")) {
-            group = "double";
-          }
-
-          items.push({
-            id: `${game}_${i}_${name}`,
-            game,
-            group,
-            name,
-            price,
-            soldOut: st.includes("out") || st.includes("off") || st.includes("sold")
-          });
-        }
-
-        if (items.length > 0) {
-          state.packages = items;
-          renderPackageSections();
-          if (notify) showToast("Prices updated");
-        }
-      } catch (e) {
-        if (notify) showToast("Sync error");
-      }
-    };
-
-    window.chooseGame = function(g) {
-      state.game = g;
-      document.getElementById("tabMlbb").classList.toggle("active", g === "MLBB");
-      document.getElementById("tabPubg").classList.toggle("active", g === "PUBG");
-      renderPackageSections();
-    };
-
-    function renderGridHtml(list, icon) {
-      return `<div class="pkg-grid-3">` + list.map(p => `
-        <div class="pkg-tile ${p.soldOut ? "soldout" : ""}" onclick="openPkgSelect('${escAttr(p.id)}')">
-          <div class="pkg-gem">${icon}</div>
-          <div class="pkg-label">${esc(p.name)}</div>
-          <div class="pkg-cost">${p.price.toLocaleString()} ကျပ်</div>
-        </div>
-      `).join("") + `</div>`;
-    }
-
-    function renderPackageSections() {
-      const wrap = document.getElementById("packageSections");
-      const all = state.packages.filter(p => p.game === state.game);
-      if (all.length === 0) {
-        wrap.innerHTML = `<div class="card muted" style="margin-top:10px;">Loading packages...</div>`;
-        return;
-      }
-
-      if (state.game === "MLBB") {
-        const passes = all.filter(p => p.group === "pass");
-        const doubles = all.filter(p => p.group === "double");
-        const normals = all.filter(p => p.group === "normal");
-
-        let html = "";
-        if (passes.length) {
-          html += `<div class="cat-banner"><span>ဝယ်ယူလိုသည့် Pass ကိုနှိပ်ပါ</span><span>${passes.length}</span></div>`;
-          html += renderGridHtml(passes, "🎟️");
-        }
-        if (doubles.length) {
-          html += `<div class="cat-banner"><span>2x Diamond Packages</span><span>${doubles.length}</span></div>`;
-          html += renderGridHtml(doubles, "⚡");
-        }
-        if (normals.length) {
-          html += `<div class="cat-banner"><span>ဝယ်ယူလိုသည့် ပမာဏကိုနှိပ်ပါ</span><span>${normals.length}</span></div>`;
-          html += renderGridHtml(normals, "💎");
-        }
-        wrap.innerHTML = html;
-      } else {
-        wrap.innerHTML = `<div class="cat-banner"><span>PUBG Mobile UC Packages</span><span>${all.length}</span></div>` + renderGridHtml(all, "🎯");
-      }
-    }
-
-    window.openPkgSelect = function(pkgId) {
-      const p = state.packages.find(x => x.id === pkgId);
-      if (!p || p.soldOut) return;
-      state.selectedPkg = p;
-      document.getElementById("pmGameTag").textContent = p.game;
-      document.getElementById("pmTitle").textContent = p.name;
-      document.getElementById("pmPrice").textContent = `${p.price.toLocaleString()} MMK`;
-      document.getElementById("pmMlbbBox").style.display = p.game === "MLBB" ? "grid" : "none";
-      document.getElementById("pmPubgBox").style.display = p.game === "PUBG" ? "block" : "none";
-      document.getElementById("pkgDetailModal").classList.add("open");
-    };
-
-    window.closePkgModal = function() {
-      document.getElementById("pkgDetailModal").classList.remove("open");
-    };
-
-    window.confirmAddPackageToCart = function() {
-      const p = state.selectedPkg;
-      if (!p) return;
-      const playerId = p.game === "MLBB"
-        ? document.getElementById("pmUserId").value.trim()
-        : document.getElementById("pmPubgId").value.trim();
-      const serverId = p.game === "MLBB" ? document.getElementById("pmServerId").value.trim() : "-";
-
-      if (!playerId) return showToast("Enter Player / User ID");
-      if (p.game === "MLBB" && !serverId) return showToast("Enter Server ID");
-
-      const existing = state.cart.find(c => c.id === p.id && c.playerId === playerId && c.serverId === serverId);
-      if (existing) existing.qty += 1;
-      else state.cart.push({ id: p.id, game: p.game, name: p.name, price: p.price, qty: 1, playerId, serverId });
-
-      closePkgModal();
-      renderCartModal();
-      showToast("Added to cart");
-    };
-
-    window.adjCartQty = function(idx, delta) {
-      if (!state.cart[idx]) return;
-      state.cart[idx].qty += delta;
-      if (state.cart[idx].qty <= 0) state.cart.splice(idx, 1);
-      renderCartModal();
-    };
-
-    function getCartTotals() {
-      const subtotal = state.cart.reduce((s, i) => s + i.price * i.qty, 0);
-      const pct = Math.round((subtotal * (state.discountPercent || 0)) / 100);
-      const discount = Math.min(subtotal, pct + (state.discountAmount || 0));
-      const total = Math.max(0, subtotal - discount);
-      return { subtotal, discount, total };
-    }
-
-    function renderCartModal() {
-      const totalQty = state.cart.reduce((s, i) => s + i.qty, 0);
-      document.getElementById("topCartCount").textContent = `(${totalQty})`;
-
-      const listBox = document.getElementById("cartItemsList");
-      if (state.cart.length === 0) {
-        listBox.innerHTML = `<div class="muted">ဈေးဝယ်ခြင်းထဲ Package မရှိသေးပါ။</div>`;
-      } else {
-        listBox.innerHTML = state.cart.map((item, i) => `
-          <div class="cart-row">
-            <div>
-              <div style="font-weight:800; font-size:12.5px;">${esc(item.name)}</div>
-              <div class="muted">ID: ${esc(item.playerId)} ${item.serverId !== "-" ? `(${esc(item.serverId)})` : ""} • ${(item.price * item.qty).toLocaleString()} MMK</div>
-            </div>
-            <div class="qty-box">
-              <button class="qty-btn" onclick="adjCartQty(${i}, -1)">-</button>
-              <span style="font-weight:900; min-width:16px; text-align:center;">${item.qty}</span>
-              <button class="qty-btn" onclick="adjCartQty(${i}, 1)">+</button>
-            </div>
-          </div>
-        `).join("");
-      }
-
-      const { subtotal, discount, total } = getCartTotals();
-      document.getElementById("cSubtotal").textContent = `${subtotal.toLocaleString()} MMK`;
-      document.getElementById("cDiscount").textContent = `- ${discount.toLocaleString()} MMK`;
-      document.getElementById("cTotal").textContent = `${total.toLocaleString()} MMK`;
-
-      const discTxt = document.getElementById("discountInfoText");
-      discTxt.textContent = state.discountPercent > 0 ? `Discount: -${state.discountPercent}% OFF` : "";
-    }
-
-    window.openCartModal = function() {
-      renderCartModal();
-      document.getElementById("cartModal").classList.add("open");
-    };
-
-    window.closeCartModal = function() {
-      document.getElementById("cartModal").classList.remove("open");
-    };
-
-    document.getElementById("cSlipFile").addEventListener("change", e => {
-      const f = e.target.files?.[0];
-      if (!f) return;
-      state.slipMime = f.type || "image/jpeg";
-      const reader = new FileReader();
-      reader.onload = () => {
-        const url = String(reader.result || "");
-        const img = document.getElementById("cSlipPreview");
-        img.src = url;
-        img.style.display = "block";
-        state.slipBase64 = url.split(",")[1] || "";
-      };
-      reader.readAsDataURL(f);
-    });
-
-    window.submitCartOrder = async function() {
-      if (state.cart.length === 0) return showToast("Add at least 1 package");
-      if (!state.slipBase64) return showToast("Please attach slip photo");
-
-      const paymentMethod = document.getElementById("cPayMethod").value;
-      const slipRef = document.getElementById("cSlipRef").value.trim();
-      const btn = document.getElementById("cSubmitBtn");
-      btn.disabled = true;
-
-      try {
-        const { total, discount } = getCartTotals();
-        const orderId = "SZ-" + Date.now().toString().slice(-8);
-        const first = state.cart[0];
-        const pkgSummary = state.cart.map(c => `${c.name} x${c.qty}`).join(", ");
-
-        const payload = {
-          orderId,
-          game: first.game,
-          packageName: pkgSummary,
-          items: state.cart,
-          playerId: first.playerId,
-          serverId: first.serverId,
-          discount,
-          price: total,
-          priceText: `${total.toLocaleString()} MMK`,
-          paymentMethod,
-          slipRef,
-          status: "Pending",
-          userUid: state.user?.uid || "guest",
-          userEmail: state.user?.email || "guest",
-          createdAt: Date.now()
-        };
-
-        let driveUrl = "";
-        const resp = await fetch(APPS_SCRIPT_URL, {
-          method: "POST",
-          body: JSON.stringify({
-            orderId,
-            slipBase64: state.slipBase64,
-            slipMimeType: state.slipMime,
-            order: payload
-          })
-        });
-        const j = await resp.json().catch(() => ({}));
-        if (j?.driveUrl) driveUrl = j.driveUrl;
-
-        payload.slipUrl = driveUrl;
-        await set(ref(db, `orders/${orderId}`), payload);
-
-        state.cart = [];
-        state.slipBase64 = "";
-        document.getElementById("cSlipFile").value = "";
-        document.getElementById("cSlipPreview").style.display = "none";
-        renderCartModal();
-        closeCartModal();
-        showToast("Order submitted!");
-        switchTab("order");
-      } catch (err) {
-        showToast("Error: " + err.message);
-      } finally {
-        btn.disabled = false;
-      }
-    };
-
-    // Realtime Sync
-    onValue(ref(db, "announcements"), snap => {
-      const v = snap.val() || {};
-      state.slides = Object.values(v).filter(Boolean).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
-      state.slideIndex = 0;
-      renderSlider();
-      renderBadge();
-    });
-
-    function renderSlider() {
+    window.renderSlider = function() {
       const box = document.getElementById("slidesBox");
       const dots = document.getElementById("slideDots");
-      if (!state.slides.length) {
+      if (!box || !dots) return;
+      const slides = window.SZ.slides;
+      if (!slides.length) {
         box.innerHTML = `
           <div class="slide-item active">
             <div class="slide-body">
@@ -1599,9 +1145,8 @@
         dots.innerHTML = "";
         return;
       }
-
-      box.innerHTML = state.slides.map((s, i) => `
-        <div class="slide-item ${i === state.slideIndex ? "active" : ""}">
+      box.innerHTML = slides.map((s, i) => `
+        <div class="slide-item ${i === window.SZ.slideIndex ? "active" : ""}">
           ${s.imageUrl ? `<img class="slide-img" src="${escAttr(s.imageUrl)}" alt="" />` : ""}
           <div class="slide-body">
             <span class="tag-pill">${esc(s.tag || "NEWS")}</span>
@@ -1610,214 +1155,702 @@
           </div>
         </div>
       `).join("");
-
-      dots.innerHTML = state.slides.map((_, i) => `
-        <button class="dot ${i === state.slideIndex ? "active" : ""}" onclick="goSlide(${i})"></button>
+      dots.innerHTML = slides.map((_, i) => `
+        <button class="dot ${i === window.SZ.slideIndex ? "active" : ""}" onclick="goSlide(${i})"></button>
       `).join("");
-    }
+    };
 
     window.goSlide = function(i) {
-      if (!state.slides.length) return;
-      state.slideIndex = (i + state.slides.length) % state.slides.length;
-      renderSlider();
+      const len = window.SZ.slides.length;
+      if (!len) return;
+      window.SZ.slideIndex = (i + len) % len;
+      window.renderSlider();
     };
 
     window.moveSlide = function(d) {
-      goSlide(state.slideIndex + d);
+      window.goSlide(window.SZ.slideIndex + d);
     };
 
-    setInterval(() => {
-      if (state.slides.length > 1) moveSlide(1);
-    }, 6500);
+    window.applyLang = function() {
+      const d = I18N[window.SZ.lang] || I18N.my;
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const k = el.getAttribute("data-i18n");
+        if (d[k]) el.textContent = d[k];
+      });
+      const langBtn = document.getElementById("langBtn");
+      if (langBtn) langBtn.textContent = window.SZ.lang === "my" ? "ENG" : "မြန်မာ";
+      const authBtn = document.getElementById("authSubmitBtn");
+      if (authBtn) authBtn.textContent = window.SZ.authMode === "login" ? d.login : d.signup;
+      window.renderGuides();
+      if (typeof window.renderPackageSections === "function") window.renderPackageSections();
+      if (typeof window.renderCartModal === "function") window.renderCartModal();
+    };
 
-    onValue(ref(db, "popup"), snap => {
-      const p = snap.val();
-      if (p && p.active && p.id && p.id !== state.popupShownId) {
-        state.popupShownId = p.id;
-        document.getElementById("popTag").textContent = p.tag || "UPDATE";
-        document.getElementById("popTitle").textContent = p.title || "";
-        document.getElementById("popDesc").textContent = p.description || "";
-        const img = document.getElementById("popImg");
-        if (p.imageUrl) {
-          img.src = p.imageUrl;
-          img.style.display = "block";
-        } else {
-          img.style.display = "none";
-        }
-        document.getElementById("popupModal").classList.add("open");
-      }
-    });
+    window.switchTab = function(tab) {
+      ["home", "package", "order", "menu"].forEach(t => {
+        document.getElementById("view-" + t)?.classList.toggle("active", t === tab);
+        document.getElementById("nav-" + t)?.classList.toggle("active", t === tab);
+      });
+      if (tab === "order" && typeof window.markSeen === "function") window.markSeen();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    };
+
+    window.openNotiModal = function() {
+      if (typeof window.renderNotiCenterLists === "function") window.renderNotiCenterLists();
+      if (typeof window.markBellSeen === "function") window.markBellSeen();
+      document.getElementById("notiCenterModal")?.classList.add("open");
+    };
+
+    window.closeNotiModal = function() {
+      document.getElementById("notiCenterModal")?.classList.remove("open");
+    };
+
+    window.switchNotiSubtab = function(sub) {
+      const isMsg = sub === "messages";
+      document.getElementById("ntTabMsg")?.classList.toggle("active", isMsg);
+      document.getElementById("ntTabUpd")?.classList.toggle("active", !isMsg);
+      const mBox = document.getElementById("notiSubtabMessages");
+      const uBox = document.getElementById("notiSubtabUpdate");
+      if (mBox) mBox.style.display = isMsg ? "block" : "none";
+      if (uBox) uBox.style.display = isMsg ? "none" : "block";
+    };
+
+    window.openCartModal = function() {
+      if (typeof window.renderCartModal === "function") window.renderCartModal();
+      document.getElementById("cartModal")?.classList.add("open");
+    };
+
+    window.closeCartModal = function() {
+      document.getElementById("cartModal")?.classList.remove("open");
+    };
+
+    window.closePkgModal = function() {
+      document.getElementById("pkgDetailModal")?.classList.remove("open");
+    };
 
     window.closePopup = function() {
-      document.getElementById("popupModal").classList.remove("open");
+      document.getElementById("popupModal")?.classList.remove("open");
     };
 
-    onValue(ref(db, "discount"), snap => {
-      const d = snap.val() || {};
-      state.discountPercent = Number(d.percent || 0);
-      state.discountAmount = Number(d.amount || 0);
-      renderCartModal();
-    });
+    // Immediate safe initial render
+    try {
+      document.documentElement.setAttribute("data-theme", window.SZ.theme);
+      window.applyLang();
+      window.renderSlider();
+      window.renderGuides();
+      setInterval(() => {
+        if (window.SZ.slides.length > 1) window.moveSlide(1);
+      }, 6500);
+    } catch (e) {
+      console.error(e);
+    }
+  </script>
 
-    onValue(ref(db, "giveaways"), snap => {
-      const v = snap.val() || {};
-      state.giveaways = Object.entries(v).map(([id, g]) => ({ id, ...g })).reverse();
-      renderGiveaways();
-      renderBadge();
-    });
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+    import {
+      getAuth,
+      onAuthStateChanged,
+      createUserWithEmailAndPassword,
+      signInWithEmailAndPassword,
+      signOut,
+      updatePassword,
+      sendPasswordResetEmail
+    } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+    import {
+      getDatabase,
+      ref,
+      onValue,
+      push,
+      set
+    } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
 
-    function renderGiveaways() {
-      const box = document.getElementById("gaList");
-      document.getElementById("gaCountTag").textContent = String(state.giveaways.length);
-      if (!state.giveaways.length) {
-        box.innerHTML = `<div class="muted">${I18N[state.lang].noGa}</div>`;
-        return;
+    const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxHyePuNprzJEsGC5zFG8XlEvnQoC8nNWA3lYMdLsjskvgDyp-SDI-Voa-fXmMuFA9N5w/exec";
+    const SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vT7KisnEu-HMQwldWqd7iPPwBUTUX1B1Kl7VzsA4OpfLTmoJLWA7Uf1vw2gj-uNEW3B4En4wyiQ1nBW/pub?gid=0&single=true&output=csv";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyBUEwgRmtusopMstEQQPwW3mD9GoLfA75g",
+      authDomain: "safezone-topup-v1.firebaseapp.com",
+      databaseURL: "https://safezone-topup-v1-default-rtdb.asia-southeast1.firebasedatabase.app",
+      projectId: "safezone-topup-v1",
+      storageBucket: "safezone-topup-v1.firebasestorage.app",
+      messagingSenderId: "211664000412",
+      appId: "1:211664000412:web:3356cf5c9f363cfecd2459"
+    };
+
+    const state = window.SZ;
+
+    try {
+      const app = initializeApp(firebaseConfig);
+      const auth = getAuth(app);
+      const db = getDatabase(app);
+
+      function updateConn() {
+        const dot = document.getElementById("connDot");
+        if (!dot) return;
+        dot.classList.remove("online", "offline");
+        if (navigator.onLine && state.dbConnected) dot.classList.add("online");
+        else if (!navigator.onLine) dot.classList.add("offline");
       }
-      box.innerHTML = state.giveaways.map(g => `
-        <div style="padding:10px; border-radius:12px; background:var(--bg-card-2); margin-bottom:8px;">
-          <div style="font-weight:900; font-size:13.5px;">${esc(g.title || "Giveaway")}</div>
-          <div class="muted">${esc(g.detail || "")}</div>
-          ${g.imageUrl ? `<img src="${escAttr(g.imageUrl)}" style="width:100%; max-height:165px; object-fit:cover; border-radius:10px; margin-top:6px;" />` : ""}
-        </div>
-      `).join("");
-    }
 
-    onValue(ref(db, "orders"), snap => {
-      const v = snap.val() || {};
-      const all = Object.values(v).filter(Boolean).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
-      state.orders = state.user
-        ? all.filter(o => o.userUid === state.user.uid || o.userEmail === state.user.email)
-        : all.slice(0, 15);
-      renderOrders();
-      renderBadge();
-    });
+      window.addEventListener("online", updateConn);
+      window.addEventListener("offline", updateConn);
+      onValue(ref(db, ".info/connected"), snap => {
+        state.dbConnected = Boolean(snap.val());
+        updateConn();
+      });
 
-    function renderOrders() {
-      const box = document.getElementById("orderList");
-      if (!state.orders.length) {
-        box.innerHTML = `<div class="muted">${I18N[state.lang].noOrd}</div>`;
-        return;
+      function getTotalNotiFeedCount() {
+        return state.orders.length + state.slides.length;
       }
-      box.innerHTML = state.orders.map(o => {
-        const s = (o.status || "Pending").toLowerCase();
-        const cls = s.includes("approv") ? "st-approved" : s.includes("reject") ? "st-rejected" : "st-pending";
-        return `
-          <div style="padding:10px; border-radius:12px; background:var(--bg-card-2); margin-bottom:8px;">
-            <div style="display:flex; justify-content:space-between; align-items:center;">
-              <strong>#${esc(o.orderId || "")}</strong>
-              <span class="status-pill ${cls}">${esc(o.status || "Pending")}</span>
-            </div>
-            <div style="font-size:12.5px; margin-top:4px;">${esc(o.packageName || "")} • <strong>${Number(o.price || 0).toLocaleString()} MMK</strong></div>
-            <div class="muted">ID: ${esc(o.playerId || "")} ${o.serverId && o.serverId !== "-" ? `(${esc(o.serverId)})` : ""}</div>
-          </div>
-        `;
-      }).join("");
-    }
 
-    // Chat
-    let chatUnsub = null;
-    function bindChat() {
-      if (typeof chatUnsub === "function") chatUnsub();
-      const tid = state.user ? state.user.uid : "guest_thread";
-      chatUnsub = onValue(ref(db, `chats/${tid}`), snap => {
-        const v = snap.val() || {};
-        const msgs = Object.values(v).sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
-        const box = document.getElementById("chatBox");
-        box.innerHTML = msgs.map(m => `
-          <div class="msg ${m.sender === "admin" ? "admin" : "me"}">${esc(m.text || "")}</div>
-        `).join("");
-        box.scrollTop = box.scrollHeight;
-      });
-    }
-
-    window.sendChat = async function() {
-      const inp = document.getElementById("chatInput");
-      const text = inp.value.trim();
-      if (!text) return;
-      inp.value = "";
-      await push(ref(db, `chats/${state.user ? state.user.uid : "guest_thread"}`), {
-        sender: "customer",
-        userEmail: state.user?.email || "guest",
-        text,
-        createdAt: Date.now()
-      });
-    };
-
-    // Auth
-    window.setAuthMode = function(m) {
-      state.authMode = m;
-      document.getElementById("modeLogin").classList.toggle("active", m === "login");
-      document.getElementById("modeSignup").classList.toggle("active", m === "signup");
-      applyLang();
-    };
-
-    window.submitAuth = async function() {
-      const email = document.getElementById("authEmail").value.trim();
-      const pass = document.getElementById("authPass").value;
-      if (!email || !pass) return showToast("Enter email & password");
-      try {
-        if (state.authMode === "login") {
-          await signInWithEmailAndPassword(auth, email, pass);
-          showToast("Logged in");
-        } else {
-          await createUserWithEmailAndPassword(auth, email, pass);
-          showToast("Account created");
+      window.markSeen = function() {
+        if (state.orders.length > 0) {
+          const top = state.orders[0];
+          const sig = `${top.orderId}_${top.status || "Pending"}`;
+          state.seenOrderSig = sig;
+          localStorage.setItem("sz_seen_order_sig", sig);
         }
-      } catch (e) {
-        showToast(e.message);
+        state.seenGaCount = state.giveaways.length;
+        localStorage.setItem("sz_seen_ga_count", String(state.giveaways.length));
+        renderBadge();
+      };
+
+      window.markBellSeen = function() {
+        state.seenNotiTotal = getTotalNotiFeedCount();
+        localStorage.setItem("sz_seen_noti_total", String(state.seenNotiTotal));
+        renderBadge();
+      };
+
+      function renderBadge() {
+        let n = 0;
+        if (state.orders.length > 0) {
+          const top = state.orders[0];
+          const sig = `${top.orderId}_${top.status || "Pending"}`;
+          if (sig !== state.seenOrderSig) n += 1;
+        }
+        if (state.giveaways.length > state.seenGaCount) n += (state.giveaways.length - state.seenGaCount);
+        const b = document.getElementById("orderNotiBadge");
+        if (b) {
+          b.textContent = String(n);
+          b.classList.toggle("show", n > 0);
+        }
+
+        const bellUnread = Math.max(0, getTotalNotiFeedCount() - state.seenNotiTotal);
+        const bell = document.getElementById("bellBadge");
+        if (bell) {
+          bell.textContent = String(bellUnread);
+          bell.classList.toggle("show", bellUnread > 0);
+        }
       }
-    };
 
-    window.resetPw = async function() {
-      const email = document.getElementById("authEmail").value.trim();
-      if (!email) return showToast("Enter email first");
-      try {
-        await sendPasswordResetEmail(auth, email);
-        showToast("Reset email sent");
-      } catch (e) {
-        showToast(e.message);
+      window.renderNotiCenterLists = function() {
+        const msgBox = document.getElementById("notiSubtabMessages");
+        if (msgBox) {
+          if (!state.orders.length) {
+            msgBox.innerHTML = `<div class="muted">No order messages yet.</div>`;
+          } else {
+            msgBox.innerHTML = state.orders.map(o => `
+              <div class="noti-card">
+                <div class="noti-ico-circle">✓</div>
+                <div>
+                  <div style="font-size:13px; line-height:1.45;">
+                    Order <strong>#${esc(o.orderId)}</strong> (${esc(o.packageName)}) — <strong>${esc(o.status || "Pending")}</strong>
+                  </div>
+                  <div class="muted" style="margin-top:3px;">ID: ${esc(o.playerId)} • ${Number(o.price || 0).toLocaleString()} MMK</div>
+                </div>
+              </div>
+            `).join("");
+          }
+        }
+
+        const updBox = document.getElementById("notiSubtabUpdate");
+        if (updBox) {
+          if (!state.slides.length) {
+            updBox.innerHTML = `<div class="muted">No updates yet.</div>`;
+          } else {
+            updBox.innerHTML = state.slides.map(s => `
+              <div class="noti-card">
+                <div class="noti-ico-circle">!</div>
+                <div>
+                  <div style="font-weight:800; font-size:13px;">${esc(s.title || "Update")}</div>
+                  <div class="muted">${esc(s.description || "")}</div>
+                </div>
+              </div>
+            `).join("");
+          }
+        }
+      };
+
+      function parseCsvLine(line) {
+        const res = [];
+        let cur = "";
+        let q = false;
+        for (let i = 0; i < line.length; i++) {
+          const ch = line[i];
+          if (ch === '"') q = !q;
+          else if (ch === "," && !q) { res.push(cur.trim()); cur = ""; }
+          else cur += ch;
+        }
+        res.push(cur.trim());
+        return res;
       }
-    };
 
-    window.changePw = async function() {
-      const np = document.getElementById("newPassInput").value;
-      if (!auth.currentUser || !np || np.length < 6) return showToast("Min 6 chars");
-      try {
-        await updatePassword(auth.currentUser, np);
-        document.getElementById("newPassInput").value = "";
-        showToast("Password updated");
-      } catch (e) {
-        showToast(e.message);
+      window.loadSheetPrices = async function(notify = false) {
+        try {
+          const r = await fetch(`${SHEET_CSV_URL}&_t=${Date.now()}`, { cache: "no-store" });
+          const txt = await r.text();
+          const lines = txt.split(/\r?\n/).filter(x => x.trim());
+          if (lines.length < 2) return;
+
+          const h = parseCsvLine(lines[0]).map(x => x.toLowerCase());
+          const gIdx = h.findIndex(x => x.includes("game"));
+          const pIdx = h.findIndex(x => x.includes("pkg") || x.includes("package") || x.includes("name") || x.includes("item"));
+          const prIdx = h.findIndex(x => x.includes("price") || x.includes("mmk") || x.includes("cost"));
+          const stIdx = h.findIndex(x => x.includes("status") || x.includes("stock"));
+
+          const items = [];
+          for (let i = 1; i < lines.length; i++) {
+            const cols = parseCsvLine(lines[i]);
+            const gRaw = (cols[gIdx >= 0 ? gIdx : 0] || "").toUpperCase();
+            const name = cols[pIdx >= 0 ? pIdx : 1] || "";
+            const price = Number(String(cols[prIdx >= 0 ? prIdx : 2] || "0").replace(/[^0-9.]/g, "")) || 0;
+            const st = String(cols[stIdx >= 0 ? stIdx : 3] || "available").toLowerCase();
+            if (!name || price <= 0) continue;
+
+            const game = gRaw.includes("PUBG") ? "PUBG" : "MLBB";
+            const lower = name.toLowerCase();
+            let group = "normal";
+            if (lower.includes("pass") || lower.includes("twilight") || lower.includes("weekly") || lower.includes("monthly")) {
+              group = "pass";
+            } else if (lower.includes("2x") || lower.includes("+")) {
+              group = "double";
+            }
+
+            items.push({
+              id: `${game}_${i}_${name}`,
+              game,
+              group,
+              name,
+              price,
+              soldOut: st.includes("out") || st.includes("off") || st.includes("sold")
+            });
+          }
+
+          if (items.length > 0) {
+            state.packages = items;
+            window.renderPackageSections();
+            if (notify) showToast("Prices updated");
+          }
+        } catch (e) {
+          if (notify) showToast("Sync error");
+        }
+      };
+
+      window.chooseGame = function(g) {
+        state.game = g;
+        document.getElementById("tabMlbb")?.classList.toggle("active", g === "MLBB");
+        document.getElementById("tabPubg")?.classList.toggle("active", g === "PUBG");
+        window.renderPackageSections();
+      };
+
+      function renderGridHtml(list, icon) {
+        return `<div class="pkg-grid-3">` + list.map(p => `
+          <div class="pkg-tile ${p.soldOut ? "soldout" : ""}" onclick="openPkgSelect('${escAttr(p.id)}')">
+            <div class="pkg-gem">${icon}</div>
+            <div class="pkg-label">${esc(p.name)}</div>
+            <div class="pkg-cost">${p.price.toLocaleString()} ကျပ်</div>
+          </div>
+        `).join("") + `</div>`;
       }
-    };
 
-    window.logoutUser = async function() {
-      await signOut(auth);
-      showToast("Logged out");
-    };
+      window.renderPackageSections = function() {
+        const wrap = document.getElementById("packageSections");
+        if (!wrap) return;
+        const all = state.packages.filter(p => p.game === state.game);
+        if (all.length === 0) {
+          wrap.innerHTML = `<div class="card muted" style="margin-top:10px;">Loading packages...</div>`;
+          return;
+        }
 
-    onAuthStateChanged(auth, u => {
-      state.user = u || null;
-      document.getElementById("authLoggedOut").style.display = u ? "none" : "block";
-      document.getElementById("authLoggedIn").style.display = u ? "block" : "none";
-      if (u) document.getElementById("userEmailTxt").textContent = u.email;
+        if (state.game === "MLBB") {
+          const passes = all.filter(p => p.group === "pass");
+          const doubles = all.filter(p => p.group === "double");
+          const normals = all.filter(p => p.group === "normal");
+
+          let html = "";
+          if (passes.length) {
+            html += `<div class="cat-banner"><span>ဝယ်ယူလိုသည့် Pass ကိုနှိပ်ပါ</span><span>${passes.length}</span></div>`;
+            html += renderGridHtml(passes, "🎟️");
+          }
+          if (doubles.length) {
+            html += `<div class="cat-banner"><span>2x Diamond Packages</span><span>${doubles.length}</span></div>`;
+            html += renderGridHtml(doubles, "⚡");
+          }
+          if (normals.length) {
+            html += `<div class="cat-banner"><span>ဝယ်ယူလိုသည့် ပမာဏကိုနှိပ်ပါ</span><span>${normals.length}</span></div>`;
+            html += renderGridHtml(normals, "💎");
+          }
+          wrap.innerHTML = html;
+        } else {
+          wrap.innerHTML = `<div class="cat-banner"><span>PUBG Mobile UC Packages</span><span>${all.length}</span></div>` + renderGridHtml(all, "🎯");
+        }
+      };
+
+      window.openPkgSelect = function(pkgId) {
+        const p = state.packages.find(x => x.id === pkgId);
+        if (!p || p.soldOut) return;
+        state.selectedPkg = p;
+        document.getElementById("pmGameTag").textContent = p.game;
+        document.getElementById("pmTitle").textContent = p.name;
+        document.getElementById("pmPrice").textContent = `${p.price.toLocaleString()} MMK`;
+        document.getElementById("pmMlbbBox").style.display = p.game === "MLBB" ? "grid" : "none";
+        document.getElementById("pmPubgBox").style.display = p.game === "PUBG" ? "block" : "none";
+        document.getElementById("pkgDetailModal").classList.add("open");
+      };
+
+      window.confirmAddPackageToCart = function() {
+        const p = state.selectedPkg;
+        if (!p) return;
+        const playerId = p.game === "MLBB"
+          ? document.getElementById("pmUserId").value.trim()
+          : document.getElementById("pmPubgId").value.trim();
+        const serverId = p.game === "MLBB" ? document.getElementById("pmServerId").value.trim() : "-";
+
+        if (!playerId) return showToast("Enter Player / User ID");
+        if (p.game === "MLBB" && !serverId) return showToast("Enter Server ID");
+
+        const existing = state.cart.find(c => c.id === p.id && c.playerId === playerId && c.serverId === serverId);
+        if (existing) existing.qty += 1;
+        else state.cart.push({ id: p.id, game: p.game, name: p.name, price: p.price, qty: 1, playerId, serverId });
+
+        closePkgModal();
+        window.renderCartModal();
+        showToast("Added to cart");
+      };
+
+      window.adjCartQty = function(idx, delta) {
+        if (!state.cart[idx]) return;
+        state.cart[idx].qty += delta;
+        if (state.cart[idx].qty <= 0) state.cart.splice(idx, 1);
+        window.renderCartModal();
+      };
+
+      function getCartTotals() {
+        const subtotal = state.cart.reduce((s, i) => s + i.price * i.qty, 0);
+        const pct = Math.round((subtotal * (state.discountPercent || 0)) / 100);
+        const discount = Math.min(subtotal, pct + (state.discountAmount || 0));
+        const total = Math.max(0, subtotal - discount);
+        return { subtotal, discount, total };
+      }
+
+      window.renderCartModal = function() {
+        const totalQty = state.cart.reduce((s, i) => s + i.qty, 0);
+        const topCnt = document.getElementById("topCartCount");
+        if (topCnt) topCnt.textContent = `(${totalQty})`;
+
+        const listBox = document.getElementById("cartItemsList");
+        if (listBox) {
+          if (state.cart.length === 0) {
+            listBox.innerHTML = `<div class="muted">ဈေးဝယ်ခြင်းထဲ Package မရှိသေးပါ။</div>`;
+          } else {
+            listBox.innerHTML = state.cart.map((item, i) => `
+              <div class="cart-row">
+                <div>
+                  <div style="font-weight:800; font-size:12.5px;">${esc(item.name)}</div>
+                  <div class="muted">ID: ${esc(item.playerId)} ${item.serverId !== "-" ? `(${esc(item.serverId)})` : ""} • ${(item.price * item.qty).toLocaleString()} MMK</div>
+                </div>
+                <div class="qty-box">
+                  <button class="qty-btn" onclick="adjCartQty(${i}, -1)">-</button>
+                  <span style="font-weight:900; min-width:16px; text-align:center;">${item.qty}</span>
+                  <button class="qty-btn" onclick="adjCartQty(${i}, 1)">+</button>
+                </div>
+              </div>
+            `).join("");
+          }
+        }
+
+        const { subtotal, discount, total } = getCartTotals();
+        const subEl = document.getElementById("cSubtotal");
+        const disEl = document.getElementById("cDiscount");
+        const totEl = document.getElementById("cTotal");
+        if (subEl) subEl.textContent = `${subtotal.toLocaleString()} MMK`;
+        if (disEl) disEl.textContent = `- ${discount.toLocaleString()} MMK`;
+        if (totEl) totEl.textContent = `${total.toLocaleString()} MMK`;
+
+        const discTxt = document.getElementById("discountInfoText");
+        if (discTxt) discTxt.textContent = state.discountPercent > 0 ? `Discount: -${state.discountPercent}% OFF` : "";
+      };
+
+      document.getElementById("cSlipFile")?.addEventListener("change", e => {
+        const f = e.target.files?.[0];
+        if (!f) return;
+        state.slipMime = f.type || "image/jpeg";
+        const reader = new FileReader();
+        reader.onload = () => {
+          const url = String(reader.result || "");
+          const img = document.getElementById("cSlipPreview");
+          if (img) {
+            img.src = url;
+            img.style.display = "block";
+          }
+          state.slipBase64 = url.split(",")[1] || "";
+        };
+        reader.readAsDataURL(f);
+      });
+
+      window.submitCartOrder = async function() {
+        if (state.cart.length === 0) return showToast("Add at least 1 package");
+        if (!state.slipBase64) return showToast("Please attach slip photo");
+
+        const paymentMethod = document.getElementById("cPayMethod").value;
+        const slipRef = document.getElementById("cSlipRef").value.trim();
+        const btn = document.getElementById("cSubmitBtn");
+        btn.disabled = true;
+
+        try {
+          const { total, discount } = getCartTotals();
+          const orderId = "SZ-" + Date.now().toString().slice(-8);
+          const first = state.cart[0];
+          const pkgSummary = state.cart.map(c => `${c.name} x${c.qty}`).join(", ");
+
+          const payload = {
+            orderId,
+            game: first.game,
+            packageName: pkgSummary,
+            items: state.cart,
+            playerId: first.playerId,
+            serverId: first.serverId,
+            discount,
+            price: total,
+            priceText: `${total.toLocaleString()} MMK`,
+            paymentMethod,
+            slipRef,
+            status: "Pending",
+            userUid: state.user?.uid || "guest",
+            userEmail: state.user?.email || "guest",
+            createdAt: Date.now()
+          };
+
+          let driveUrl = "";
+          const resp = await fetch(APPS_SCRIPT_URL, {
+            method: "POST",
+            body: JSON.stringify({
+              orderId,
+              slipBase64: state.slipBase64,
+              slipMimeType: state.slipMime,
+              order: payload
+            })
+          });
+          const j = await resp.json().catch(() => ({}));
+          if (j?.driveUrl) driveUrl = j.driveUrl;
+
+          payload.slipUrl = driveUrl;
+          await set(ref(db, `orders/${orderId}`), payload);
+
+          state.cart = [];
+          state.slipBase64 = "";
+          document.getElementById("cSlipFile").value = "";
+          document.getElementById("cSlipPreview").style.display = "none";
+          window.renderCartModal();
+          closeCartModal();
+          showToast("Order submitted!");
+          switchTab("order");
+        } catch (err) {
+          showToast("Error: " + err.message);
+        } finally {
+          btn.disabled = false;
+        }
+      };
+
+      onValue(ref(db, "announcements"), snap => {
+        const v = snap.val() || {};
+        state.slides = Object.values(v).filter(Boolean).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+        state.slideIndex = 0;
+        window.renderSlider();
+        renderBadge();
+      });
+
+      onValue(ref(db, "popup"), snap => {
+        const p = snap.val();
+        if (p && p.active && p.id && p.id !== state.popupShownId) {
+          state.popupShownId = p.id;
+          document.getElementById("popTag").textContent = p.tag || "UPDATE";
+          document.getElementById("popTitle").textContent = p.title || "";
+          document.getElementById("popDesc").textContent = p.description || "";
+          const img = document.getElementById("popImg");
+          if (p.imageUrl) {
+            img.src = p.imageUrl;
+            img.style.display = "block";
+          } else {
+            img.style.display = "none";
+          }
+          document.getElementById("popupModal").classList.add("open");
+        }
+      });
+
+      onValue(ref(db, "discount"), snap => {
+        const d = snap.val() || {};
+        state.discountPercent = Number(d.percent || 0);
+        state.discountAmount = Number(d.amount || 0);
+        window.renderCartModal();
+      });
+
+      onValue(ref(db, "giveaways"), snap => {
+        const v = snap.val() || {};
+        state.giveaways = Object.entries(v).map(([id, g]) => ({ id, ...g })).reverse();
+        renderGiveaways();
+        renderBadge();
+      });
+
+      function renderGiveaways() {
+        const box = document.getElementById("gaList");
+        const tag = document.getElementById("gaCountTag");
+        if (tag) tag.textContent = String(state.giveaways.length);
+        if (!box) return;
+        if (!state.giveaways.length) {
+          box.innerHTML = `<div class="muted">${(I18N[state.lang] || I18N.my).noGa}</div>`;
+          return;
+        }
+        box.innerHTML = state.giveaways.map(g => `
+          <div style="padding:10px; border-radius:12px; background:var(--bg-card-2); margin-bottom:8px;">
+            <div style="font-weight:900; font-size:13.5px;">${esc(g.title || "Giveaway")}</div>
+            <div class="muted">${esc(g.detail || "")}</div>
+            ${g.imageUrl ? `<img src="${escAttr(g.imageUrl)}" style="width:100%; max-height:165px; object-fit:cover; border-radius:10px; margin-top:6px;" />` : ""}
+          </div>
+        `).join("");
+      }
+
+      onValue(ref(db, "orders"), snap => {
+        const v = snap.val() || {};
+        const all = Object.values(v).filter(Boolean).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+        state.orders = state.user
+          ? all.filter(o => o.userUid === state.user.uid || o.userEmail === state.user.email)
+          : all.slice(0, 15);
+        renderOrders();
+        renderBadge();
+      });
+
+      function renderOrders() {
+        const box = document.getElementById("orderList");
+        if (!box) return;
+        if (!state.orders.length) {
+          box.innerHTML = `<div class="muted">${(I18N[state.lang] || I18N.my).noOrd}</div>`;
+          return;
+        }
+        box.innerHTML = state.orders.map(o => {
+          const s = (o.status || "Pending").toLowerCase();
+          const cls = s.includes("approv") ? "st-approved" : s.includes("reject") ? "st-rejected" : "st-pending";
+          return `
+            <div style="padding:10px; border-radius:12px; background:var(--bg-card-2); margin-bottom:8px;">
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <strong>#${esc(o.orderId || "")}</strong>
+                <span class="status-pill ${cls}">${esc(o.status || "Pending")}</span>
+              </div>
+              <div style="font-size:12.5px; margin-top:4px;">${esc(o.packageName || "")} • <strong>${Number(o.price || 0).toLocaleString()} MMK</strong></div>
+              <div class="muted">ID: ${esc(o.playerId || "")} ${o.serverId && o.serverId !== "-" ? `(${esc(o.serverId)})` : ""}</div>
+            </div>
+          `;
+        }).join("");
+      }
+
+      let chatUnsub = null;
+      function bindChat() {
+        if (typeof chatUnsub === "function") chatUnsub();
+        const tid = state.user ? state.user.uid : "guest_thread";
+        chatUnsub = onValue(ref(db, `chats/${tid}`), snap => {
+          const v = snap.val() || {};
+          const msgs = Object.values(v).sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
+          const box = document.getElementById("chatBox");
+          if (!box) return;
+          box.innerHTML = msgs.map(m => `
+            <div class="msg ${m.sender === "admin" ? "admin" : "me"}">${esc(m.text || "")}</div>
+          `).join("");
+          box.scrollTop = box.scrollHeight;
+        });
+      }
+
+      window.sendChat = async function() {
+        const inp = document.getElementById("chatInput");
+        const text = inp?.value.trim() || "";
+        if (!text) return;
+        inp.value = "";
+        await push(ref(db, `chats/${state.user ? state.user.uid : "guest_thread"}`), {
+          sender: "customer",
+          userEmail: state.user?.email || "guest",
+          text,
+          createdAt: Date.now()
+        });
+      };
+
+      window.setAuthMode = function(m) {
+        state.authMode = m;
+        document.getElementById("modeLogin")?.classList.toggle("active", m === "login");
+        document.getElementById("modeSignup")?.classList.toggle("active", m === "signup");
+        window.applyLang();
+      };
+
+      window.submitAuth = async function() {
+        const email = document.getElementById("authEmail").value.trim();
+        const pass = document.getElementById("authPass").value;
+        if (!email || !pass) return showToast("Enter email & password");
+        try {
+          if (state.authMode === "login") {
+            await signInWithEmailAndPassword(auth, email, pass);
+            showToast("Logged in");
+          } else {
+            await createUserWithEmailAndPassword(auth, email, pass);
+            showToast("Account created");
+          }
+        } catch (e) {
+          showToast(e.message);
+        }
+      };
+
+      window.resetPw = async function() {
+        const email = document.getElementById("authEmail").value.trim();
+        if (!email) return showToast("Enter email first");
+        try {
+          await sendPasswordResetEmail(auth, email);
+          showToast("Reset email sent");
+        } catch (e) {
+          showToast(e.message);
+        }
+      };
+
+      window.changePw = async function() {
+        const np = document.getElementById("newPassInput").value;
+        if (!auth.currentUser || !np || np.length < 6) return showToast("Min 6 chars");
+        try {
+          await updatePassword(auth.currentUser, np);
+          document.getElementById("newPassInput").value = "";
+          showToast("Password updated");
+        } catch (e) {
+          showToast(e.message);
+        }
+      };
+
+      window.logoutUser = async function() {
+        await signOut(auth);
+        showToast("Logged out");
+      };
+
+      onAuthStateChanged(auth, u => {
+        state.user = u || null;
+        document.getElementById("authLoggedOut").style.display = u ? "none" : "block";
+        document.getElementById("authLoggedIn").style.display = u ? "block" : "none";
+        if (u) document.getElementById("userEmailTxt").textContent = u.email;
+        bindChat();
+        renderOrders();
+      });
+
+      updateConn();
       bindChat();
-      renderOrders();
-    });
-
-    function esc(s) {
-      return String(s).replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+      window.loadSheetPrices(false);
+      setInterval(() => window.loadSheetPrices(false), 60000);
+    } catch (err) {
+      console.error(err);
     }
-    function escAttr(s) {
-      return String(s).replace(/"/g, "&quot;");
-    }
-
-    document.documentElement.setAttribute("data-theme", state.theme);
-    applyLang();
-    updateConn();
-    bindChat();
-    loadSheetPrices(false);
-    setInterval(() => loadSheetPrices(false), 60000);
   </script>
 </body>
 </html>
