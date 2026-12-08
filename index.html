@@ -6,40 +6,42 @@
   <title>SafeZone Gaming Store — MLBB & PUBG Top-Up</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Myanmar:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Myanmar:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-app: #070d19;
-      --bg-elevated: #0e172a;
-      --bg-card: #131f38;
-      --bg-soft: #1a2947;
+      --bg-app: #07090f;
+      --bg-surface: #0f131d;
+      --bg-card: #141926;
+      --bg-card-2: #1b2234;
       --text-main: #f8fafc;
       --text-muted: #94a3b8;
-      --border-subtle: rgba(148, 163, 184, 0.16);
-      --accent-primary: #06b6d4;
+      --accent-primary: #38bdf8;
       --accent-secondary: #10b981;
       --accent-warm: #f59e0b;
       --accent-danger: #ef4444;
-      --accent-purple: #8b5cf6;
-      --shadow-card: 0 10px 25px -5px rgba(0, 0, 0, 0.45);
-      --glass-bg: rgba(14, 23, 42, 0.88);
+      --accent-crimson: #e11d48;
+      --border-subtle: rgba(148, 163, 184, 0.16);
+      --border-accent: rgba(56, 189, 248, 0.35);
+      --header-glass: rgba(10, 14, 23, 0.92);
+      --shadow-card: 0 10px 24px rgba(0, 0, 0, 0.45);
     }
 
     [data-theme="light"] {
-      --bg-app: #f1f5f9;
-      --bg-elevated: #ffffff;
+      --bg-app: #eef2f7;
+      --bg-surface: #ffffff;
       --bg-card: #ffffff;
-      --bg-soft: #e2e8f0;
+      --bg-card-2: #f1f5f9;
       --text-main: #0f172a;
       --text-muted: #475569;
-      --border-subtle: rgba(15, 23, 42, 0.12);
       --accent-primary: #0284c7;
       --accent-secondary: #059669;
       --accent-warm: #d97706;
       --accent-danger: #dc2626;
-      --accent-purple: #7c3aed;
-      --shadow-card: 0 8px 20px -6px rgba(15, 23, 42, 0.12);
-      --glass-bg: rgba(255, 255, 255, 0.92);
+      --accent-crimson: #e11d48;
+      --border-subtle: rgba(15, 23, 42, 0.12);
+      --border-accent: rgba(2, 132, 199, 0.35);
+      --header-glass: rgba(255, 255, 255, 0.94);
+      --shadow-card: 0 8px 20px rgba(15, 23, 42, 0.08);
     }
 
     * {
@@ -54,23 +56,23 @@
       background: var(--bg-app);
       color: var(--text-main);
       min-height: 100vh;
-      padding-bottom: 84px;
+      padding-bottom: 92px;
       transition: background-color 0.25s ease, color 0.25s ease;
     }
 
-    .app-shell {
-      max-width: 540px;
+    .app-frame {
+      max-width: 520px;
       margin: 0 auto;
       min-height: 100vh;
       position: relative;
     }
 
-    /* Top Header */
+    /* Top Bar */
     .topbar {
       position: sticky;
       top: 0;
       z-index: 40;
-      background: var(--glass-bg);
+      background: var(--header-glass);
       backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--border-subtle);
       padding: 10px 14px;
@@ -80,115 +82,78 @@
       gap: 8px;
     }
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      min-width: 0;
-    }
-
-    .brand-badge {
-      width: 36px;
-      height: 36px;
-      border-radius: 11px;
-      background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 800;
-      color: #ffffff;
-      font-size: 15px;
-      flex-shrink: 0;
-      box-shadow: 0 4px 12px rgba(6, 182, 212, 0.35);
-    }
-
-    .brand-title {
-      font-weight: 800;
-      font-size: 15px;
-      letter-spacing: 0.2px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .conn-pill {
+    .brand-chip {
       display: inline-flex;
       align-items: center;
-      gap: 5px;
-      font-size: 11px;
-      font-weight: 600;
-      padding: 3px 8px;
-      border-radius: 999px;
-      background: var(--bg-soft);
-      color: var(--text-muted);
-      margin-top: 2px;
+      gap: 8px;
+      padding: 6px 11px;
+      border-radius: 12px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      font-weight: 800;
+      font-size: 12.5px;
+      cursor: pointer;
     }
 
     .conn-dot {
-      width: 7px;
-      height: 7px;
+      width: 8px;
+      height: 8px;
       border-radius: 50%;
       background: var(--accent-warm);
     }
-
-    .conn-pill.online .conn-dot {
-      background: var(--accent-secondary);
-      box-shadow: 0 0 8px var(--accent-secondary);
-    }
-
-    .conn-pill.online {
-      color: var(--accent-secondary);
-    }
-
-    .conn-pill.offline .conn-dot {
-      background: var(--accent-danger);
-    }
-
-    .conn-pill.offline {
-      color: var(--accent-danger);
-    }
+    .conn-dot.online { background: var(--accent-secondary); box-shadow: 0 0 8px var(--accent-secondary); }
+    .conn-dot.offline { background: var(--accent-danger); }
 
     .top-actions {
       display: flex;
       align-items: center;
       gap: 6px;
-      flex-shrink: 0;
     }
 
-    .icon-btn {
+    .mini-btn {
+      position: relative;
+      height: 34px;
+      padding: 0 10px;
+      border-radius: 10px;
       border: 1px solid var(--border-subtle);
       background: var(--bg-card);
       color: var(--text-main);
-      border-radius: 10px;
-      height: 34px;
-      padding: 0 10px;
       font-size: 12px;
-      font-weight: 700;
+      font-weight: 800;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 4px;
-      transition: transform 0.15s ease, background 0.2s ease;
     }
 
-    .icon-btn:active {
-      transform: scale(0.96);
-    }
-
-    /* Sections / Views */
-    .view-section {
+    .bell-dot {
+      position: absolute;
+      top: -4px;
+      right: -4px;
+      min-width: 16px;
+      height: 16px;
+      padding: 0 4px;
+      border-radius: 999px;
+      background: var(--accent-danger);
+      color: #ffffff;
+      font-size: 10px;
+      font-weight: 900;
       display: none;
-      padding: 14px;
+      align-items: center;
+      justify-content: center;
+    }
+    .bell-dot.show { display: inline-flex; }
+
+    /* Views */
+    .page-view {
+      display: none;
+      padding: 12px 14px;
       animation: fadeIn 0.2s ease;
     }
-
-    .view-section.active {
-      display: block;
-    }
+    .page-view.active { display: block; }
 
     @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(4px); }
+      from { opacity: 0; transform: translateY(5px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
@@ -196,36 +161,19 @@
       background: var(--bg-card);
       border: 1px solid var(--border-subtle);
       border-radius: 16px;
-      padding: 14px;
-      margin-bottom: 14px;
+      padding: 13px;
+      margin-bottom: 13px;
       box-shadow: var(--shadow-card);
-    }
-
-    .section-heading {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 10px;
-    }
-
-    .section-title {
-      font-size: 15px;
-      font-weight: 800;
-      margin: 0;
-      display: flex;
-      align-items: center;
-      gap: 6px;
     }
 
     .muted {
       color: var(--text-muted);
       font-size: 12.5px;
+      line-height: 1.5;
     }
 
     /* Slider */
-    .slider-box {
-      position: relative;
+    .slider-card {
       border-radius: 16px;
       overflow: hidden;
       background: var(--bg-card);
@@ -233,379 +181,314 @@
       box-shadow: var(--shadow-card);
       margin-bottom: 14px;
     }
-
-    .slide-item {
-      display: none;
-    }
-
-    .slide-item.active {
-      display: block;
-      animation: slideFade 0.55s ease;
-    }
-
-    @keyframes slideFade {
-      from { opacity: 0.35; }
-      to { opacity: 1; }
-    }
+    .slide-item { display: none; }
+    .slide-item.active { display: block; animation: slowFade 0.55s ease; }
+    @keyframes slowFade { from { opacity: 0.3; } to { opacity: 1; } }
 
     .slide-img {
       width: 100%;
-      height: 215px;
+      height: 185px;
       object-fit: cover;
       display: block;
-      background: var(--bg-soft);
+      background: var(--bg-card-2);
     }
 
-    .slide-body {
-      padding: 12px 14px;
-    }
+    .slide-body { padding: 12px 14px; }
 
-    .slide-tag {
+    .tag-pill {
       display: inline-block;
       font-size: 10.5px;
-      font-weight: 700;
+      font-weight: 800;
       padding: 2px 8px;
       border-radius: 999px;
-      background: rgba(6, 182, 212, 0.16);
+      background: rgba(56, 189, 248, 0.16);
       color: var(--accent-primary);
-      margin-bottom: 6px;
+      margin-bottom: 5px;
     }
 
-    .slide-title {
-      font-size: 15px;
-      font-weight: 800;
-      margin: 0 0 4px 0;
-    }
-
-    .slider-controls {
+    .slider-foot {
       display: flex;
-      align-items: center;
       justify-content: space-between;
-      padding: 0 14px 12px 14px;
-      gap: 8px;
-    }
-
-    .slide-dots {
-      display: flex;
-      gap: 6px;
       align-items: center;
-      flex-wrap: wrap;
+      padding: 0 14px 12px 14px;
     }
 
+    .dots { display: flex; gap: 6px; }
     .dot {
       width: 8px;
       height: 8px;
       border-radius: 999px;
+      border: none;
       background: var(--text-muted);
       opacity: 0.4;
-      border: none;
-      padding: 0;
       cursor: pointer;
-      transition: all 0.25s ease;
+      padding: 0;
+    }
+    .dot.active { width: 20px; opacity: 1; background: var(--accent-primary); }
+
+    /* Guide Cards with Image Thumbnail Slot */
+    .guide-list-card {
+      display: grid;
+      grid-template-columns: 1.35fr 0.9fr;
+      gap: 10px;
+      align-items: center;
+      background: var(--bg-card-2);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 11px;
+      margin-bottom: 10px;
+      cursor: pointer;
+      transition: border-color 0.2s ease, transform 0.14s ease;
+    }
+    .guide-list-card:hover { border-color: var(--border-accent); }
+    .guide-list-card:active { transform: scale(0.98); }
+
+    .guide-thumb-slot {
+      width: 100%;
+      height: 82px;
+      border-radius: 11px;
+      border: 1px dashed var(--border-accent);
+      background: var(--bg-card);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--text-muted);
+      text-align: center;
+      padding: 4px;
+    }
+    .guide-thumb-slot img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
     }
 
-    .dot.active {
-      width: 22px;
-      opacity: 1;
-      background: var(--accent-primary);
-    }
-
-    /* Game Tabs & Packages */
-    .pill-tabs {
+    /* Game Switcher */
+    .game-tabs {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 8px;
+      gap: 9px;
       margin-bottom: 12px;
     }
-
-    .pill-tab {
-      padding: 10px 12px;
-      border-radius: 12px;
+    .game-tab {
+      padding: 11px;
+      border-radius: 13px;
       border: 1px solid var(--border-subtle);
       background: var(--bg-card);
       color: var(--text-main);
       font-weight: 800;
       font-size: 13px;
       cursor: pointer;
-      transition: all 0.2s ease;
     }
-
-    .pill-tab.active.mlbb {
-      background: linear-gradient(135deg, #0284c7, #06b6d4);
+    .game-tab.active.mlbb {
+      background: linear-gradient(135deg, #0284c7, #38bdf8);
       color: #ffffff;
       border-color: transparent;
     }
-
-    .pill-tab.active.pubg {
+    .game-tab.active.pubg {
       background: linear-gradient(135deg, #d97706, #f59e0b);
       color: #ffffff;
       border-color: transparent;
     }
 
-    .pkg-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-      margin-bottom: 14px;
+    .cat-banner {
+      background: linear-gradient(90deg, rgba(225, 29, 72, 0.24), var(--bg-card));
+      border-left: 4px solid var(--accent-crimson);
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-weight: 800;
+      font-size: 13.5px;
+      margin: 12px 0 10px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
     }
 
-    .pkg-card {
+    /* Clean 3-Column Package Grid (Whole card clickable, no inner buttons) */
+    .pkg-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 9px;
+      margin-bottom: 12px;
+    }
+    .pkg-tile {
       background: var(--bg-card);
       border: 1px solid var(--border-subtle);
       border-radius: 14px;
-      padding: 12px;
+      padding: 10px 8px;
+      text-align: center;
+      cursor: pointer;
       display: flex;
       flex-direction: column;
+      align-items: center;
       justify-content: space-between;
-      gap: 8px;
-      position: relative;
+      gap: 7px;
+      min-height: 118px;
+      box-shadow: var(--shadow-card);
+      transition: transform 0.14s ease, border-color 0.2s ease;
     }
+    .pkg-tile:hover { border-color: var(--border-accent); }
+    .pkg-tile:active { transform: scale(0.96); }
+    .pkg-tile.soldout { opacity: 0.45; pointer-events: none; }
 
-    .pkg-name {
-      font-weight: 800;
-      font-size: 13.5px;
-      line-height: 1.35;
+    .pkg-gem {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: rgba(56, 189, 248, 0.14);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
     }
-
-    .pkg-price {
-      font-weight: 800;
-      font-size: 14px;
+    .pkg-label { font-size: 12px; font-weight: 800; line-height: 1.25; word-break: break-word; }
+    .pkg-cost {
+      width: 100%;
+      padding: 5px 4px;
+      border-radius: 9px;
+      background: rgba(16, 185, 129, 0.16);
       color: var(--accent-secondary);
+      font-size: 11.5px;
+      font-weight: 900;
     }
 
-    .pkg-out {
-      opacity: 0.55;
-      pointer-events: none;
-    }
-
+    /* Buttons & Forms */
     .btn {
       border: none;
-      border-radius: 11px;
-      padding: 10px 14px;
-      font-weight: 700;
-      font-size: 13px;
+      border-radius: 12px;
+      padding: 10px 13px;
+      font-weight: 800;
+      font-size: 12.5px;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 6px;
-      transition: transform 0.15s ease, opacity 0.2s ease;
     }
+    .btn-primary { background: linear-gradient(135deg, #0284c7, var(--accent-primary)); color: #ffffff; }
+    .btn-success { background: linear-gradient(135deg, #059669, var(--accent-secondary)); color: #ffffff; }
+    .btn-secondary { background: var(--bg-card-2); color: var(--text-main); border: 1px solid var(--border-subtle); }
+    .btn-sm { padding: 7px 10px; font-size: 11.5px; border-radius: 9px; }
+    .btn-block { width: 100%; }
 
-    .btn:active {
-      transform: scale(0.97);
-    }
-
-    .btn-primary {
-      background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
-      color: #ffffff;
-    }
-
-    .btn-secondary {
-      background: var(--bg-soft);
-      color: var(--text-main);
-      border: 1px solid var(--border-subtle);
-    }
-
-    .btn-warm {
-      background: linear-gradient(135deg, #f59e0b, #ea580c);
-      color: #ffffff;
-    }
-
-    .btn-sm {
-      padding: 7px 10px;
-      font-size: 12px;
-      border-radius: 9px;
-    }
-
-    .btn-block {
-      width: 100%;
-    }
-
-    /* Inputs */
-    .form-group {
-      margin-bottom: 10px;
-    }
-
-    .form-label {
-      display: block;
-      font-size: 12px;
-      font-weight: 700;
-      margin-bottom: 5px;
-      color: var(--text-muted);
-    }
-
-    .input, .select, .textarea {
+    .field { margin-bottom: 10px; }
+    .label { display: block; font-size: 11.5px; font-weight: 800; color: var(--text-muted); margin-bottom: 5px; }
+    .ctrl {
       width: 100%;
       padding: 10px 12px;
-      border-radius: 11px;
+      border-radius: 12px;
       border: 1px solid var(--border-subtle);
-      background: var(--bg-soft);
+      background: var(--bg-card-2);
       color: var(--text-main);
-      font-size: 13.5px;
+      font-size: 13px;
       font-family: inherit;
       outline: none;
     }
+    .ctrl:focus { border-color: var(--accent-primary); }
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 
-    .input:focus, .select:focus, .textarea:focus {
-      border-color: var(--accent-primary);
-    }
-
-    .grid-2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
-
-    /* Cart Items */
     .cart-row {
       display: flex;
-      align-items: center;
       justify-content: space-between;
+      align-items: center;
       gap: 8px;
-      padding: 9px 0;
+      padding: 8px 0;
       border-bottom: 1px solid var(--border-subtle);
     }
-
-    .cart-row:last-child {
-      border-bottom: none;
-    }
-
-    .qty-box {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-
+    .cart-row:last-child { border-bottom: none; }
+    .qty-box { display: inline-flex; align-items: center; gap: 6px; }
     .qty-btn {
       width: 26px;
       height: 26px;
       border-radius: 8px;
       border: 1px solid var(--border-subtle);
-      background: var(--bg-soft);
+      background: var(--bg-card-2);
       color: var(--text-main);
-      font-weight: 800;
+      font-weight: 900;
       cursor: pointer;
     }
 
-    /* Payment Box */
     .pay-box {
-      background: var(--bg-soft);
+      background: var(--bg-card-2);
       border: 1px dashed var(--accent-primary);
       border-radius: 12px;
       padding: 11px;
       margin-bottom: 10px;
     }
 
-    /* Orders & Giveaway */
-    .status-pill {
-      padding: 3px 9px;
-      border-radius: 999px;
-      font-size: 11px;
-      font-weight: 800;
-      text-transform: uppercase;
-    }
+    .status-pill { padding: 3px 9px; border-radius: 999px; font-size: 10.5px; font-weight: 900; }
+    .st-pending { background: rgba(245, 158, 11, 0.18); color: var(--accent-warm); }
+    .st-approved { background: rgba(16, 185, 129, 0.18); color: var(--accent-secondary); }
+    .st-rejected { background: rgba(239, 68, 68, 0.18); color: var(--accent-danger); }
 
-    .st-pending {
-      background: rgba(245, 158, 11, 0.18);
-      color: #f59e0b;
+    /* Notification Feed Items */
+    .noti-card {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      padding: 11px;
+      border-radius: 13px;
+      background: var(--bg-card-2);
+      border: 1px solid var(--border-subtle);
+      margin-bottom: 9px;
     }
-
-    .st-approved {
+    .noti-ico-circle {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
       background: rgba(16, 185, 129, 0.18);
-      color: #10b981;
+      color: var(--accent-secondary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 13px;
+      flex-shrink: 0;
+      margin-top: 2px;
     }
 
-    .st-rejected {
-      background: rgba(239, 68, 68, 0.18);
-      color: #ef4444;
-    }
-
-    /* Chat */
     .chat-box {
-      max-height: 250px;
+      max-height: 220px;
       overflow-y: auto;
-      background: var(--bg-soft);
+      background: var(--bg-card-2);
       border-radius: 12px;
       padding: 10px;
       margin-bottom: 10px;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 7px;
     }
+    .msg { max-width: 82%; padding: 8px 11px; border-radius: 12px; font-size: 12.5px; }
+    .msg.me { align-self: flex-end; background: #0284c7; color: #ffffff; }
+    .msg.admin { align-self: flex-start; background: var(--bg-card); border: 1px solid var(--border-subtle); }
 
-    .chat-msg {
-      max-width: 82%;
-      padding: 8px 11px;
-      border-radius: 12px;
-      font-size: 13px;
-      line-height: 1.4;
-    }
-
-    .chat-msg.user {
-      align-self: flex-end;
-      background: var(--accent-primary);
-      color: #ffffff;
-    }
-
-    .chat-msg.admin {
-      align-self: flex-start;
-      background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-    }
-
-    /* Social Links */
-    .link-item {
+    .social-link {
       display: flex;
-      align-items: center;
       justify-content: space-between;
+      align-items: center;
       padding: 11px 12px;
       border-radius: 12px;
-      background: var(--bg-soft);
+      background: var(--bg-card-2);
+      border: 1px solid var(--border-subtle);
       color: var(--text-main);
       text-decoration: none;
-      font-weight: 700;
-      font-size: 13px;
-      margin-bottom: 8px;
-      border: 1px solid var(--border-subtle);
-    }
-
-    /* Guide Steps */
-    .step-item {
-      display: flex;
-      gap: 10px;
-      padding: 9px 0;
-      border-bottom: 1px solid var(--border-subtle);
-    }
-
-    .step-item:last-child {
-      border-bottom: none;
-    }
-
-    .step-num {
-      width: 24px;
-      height: 24px;
-      border-radius: 50%;
-      background: var(--accent-primary);
-      color: #ffffff;
-      font-size: 12px;
       font-weight: 800;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      margin-top: 2px;
+      font-size: 12.5px;
+      margin-bottom: 8px;
     }
 
-    /* Bottom Navigation */
+    /* Bottom Nav */
     .bottom-nav {
       position: fixed;
       bottom: 0;
       left: 50%;
       transform: translateX(-50%);
       width: 100%;
-      max-width: 540px;
-      background: var(--glass-bg);
+      max-width: 520px;
+      background: var(--header-glass);
       backdrop-filter: blur(16px);
       border-top: 1px solid var(--border-subtle);
       display: grid;
@@ -613,7 +496,6 @@
       padding: 6px 4px 8px 4px;
       z-index: 45;
     }
-
     .nav-btn {
       background: none;
       border: none;
@@ -624,73 +506,59 @@
       justify-content: center;
       gap: 2px;
       font-size: 11px;
-      font-weight: 700;
+      font-weight: 800;
       cursor: pointer;
       position: relative;
       padding: 4px 2px;
     }
-
-    .nav-btn.active {
-      color: var(--accent-primary);
-    }
-
-    .nav-icon {
-      font-size: 18px;
-      line-height: 1.1;
-    }
+    .nav-btn.active { color: var(--accent-primary); }
 
     .noti-badge {
       position: absolute;
       top: 0;
       right: 18%;
-      min-width: 17px;
-      height: 17px;
+      min-width: 16px;
+      height: 16px;
       padding: 0 4px;
       border-radius: 999px;
       background: var(--accent-danger);
       color: #ffffff;
       font-size: 10px;
-      font-weight: 800;
+      font-weight: 900;
       display: none;
       align-items: center;
       justify-content: center;
     }
+    .noti-badge.show { display: inline-flex; }
 
-    .noti-badge.show {
-      display: inline-flex;
-    }
-
-    /* Popup Modal */
-    .modal-backdrop {
+    /* Modals */
+    .modal-bg {
       position: fixed;
       inset: 0;
-      background: rgba(2, 6, 23, 0.76);
+      background: rgba(2, 6, 23, 0.78);
       backdrop-filter: blur(5px);
-      z-index: 60;
+      z-index: 65;
       display: none;
       align-items: center;
       justify-content: center;
-      padding: 16px;
+      padding: 15px;
     }
+    .modal-bg.open { display: flex; }
 
-    .modal-backdrop.open {
-      display: flex;
-    }
-
-    .modal-card {
+    .modal-box {
       width: 100%;
-      max-width: 430px;
-      max-height: 86vh;
+      max-width: 440px;
+      max-height: 88vh;
       overflow-y: auto;
-      background: var(--bg-elevated);
+      background: var(--bg-surface);
       border: 1px solid var(--border-subtle);
       border-radius: 18px;
       padding: 16px;
-      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.6);
       position: relative;
+      box-shadow: 0 22px 48px rgba(0, 0, 0, 0.6);
     }
 
-    .modal-close {
+    .close-x {
       position: absolute;
       top: 12px;
       right: 12px;
@@ -698,300 +566,200 @@
       height: 32px;
       border-radius: 50%;
       border: 1px solid var(--border-subtle);
-      background: var(--bg-soft);
+      background: var(--bg-card-2);
       color: var(--text-main);
       font-size: 17px;
-      font-weight: 800;
+      font-weight: 900;
       cursor: pointer;
+    }
+
+    .guide-detail-img-slot {
+      width: 100%;
+      min-height: 165px;
+      max-height: 230px;
+      border-radius: 13px;
+      border: 1px dashed var(--border-accent);
+      background: var(--bg-card-2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      margin-bottom: 12px;
+      color: var(--text-muted);
+      font-size: 12px;
+      font-weight: 800;
+      text-align: center;
+      padding: 8px;
+    }
+    .guide-detail-img-slot img {
+      width: 100%;
+      max-height: 220px;
+      object-fit: cover;
+      display: block;
     }
 
     .toast {
       position: fixed;
-      top: 64px;
+      top: 62px;
       left: 50%;
       transform: translateX(-50%);
-      background: var(--bg-elevated);
+      background: var(--bg-surface);
       color: var(--text-main);
       border: 1px solid var(--accent-primary);
       padding: 9px 14px;
       border-radius: 12px;
-      font-size: 12.5px;
-      font-weight: 700;
-      z-index: 80;
+      font-size: 12px;
+      font-weight: 800;
+      z-index: 85;
       display: none;
-      box-shadow: var(--shadow-card);
     }
-
-    .toast.show {
-      display: block;
-    }
+    .toast.show { display: block; }
   </style>
 </head>
 <body>
-  <div class="app-shell">
-    <!-- Top Bar -->
+  <div class="app-frame">
+    <!-- Top Header -->
     <header class="topbar">
-      <div class="brand">
-        <div class="brand-badge">SZ</div>
-        <div>
-          <div class="brand-title">SafeZone Gaming</div>
-          <div id="connPill" class="conn-pill">
-            <span class="conn-dot"></span>
-            <span id="connText">Connecting...</span>
-          </div>
-        </div>
+      <div class="brand-chip" onclick="openCartModal()">
+        <span id="connDot" class="conn-dot"></span>
+        <span>SafeZone</span>
+        <span style="color:var(--accent-primary);" id="topCartCount">(0)</span>
       </div>
+
       <div class="top-actions">
-        <button id="themeBtn" class="icon-btn" title="Theme">☀️/🌙</button>
-        <button id="langBtn" class="icon-btn" title="Language">ENG</button>
+        <button class="mini-btn" onclick="openCartModal()">🛒</button>
+        <button class="mini-btn" onclick="openNotiModal()" aria-label="Notifications">
+          <span>🔔</span>
+          <span id="bellBadge" class="bell-dot">0</span>
+        </button>
+        <button class="mini-btn" onclick="toggleTheme()">☀️/🌙</button>
+        <button id="langBtn" class="mini-btn" onclick="toggleLang()">ENG</button>
       </div>
     </header>
 
     <div id="toast" class="toast"></div>
 
     <!-- HOME TAB -->
-    <section id="view-home" class="view-section active">
-      <div class="slider-box" id="homeSlider">
-        <div id="slidesContainer"></div>
-        <div class="slider-controls">
-          <div id="slideDots" class="slide-dots"></div>
+    <section id="view-home" class="page-view active">
+      <div class="slider-card">
+        <div id="slidesBox"></div>
+        <div class="slider-foot">
+          <div id="slideDots" class="dots"></div>
           <div style="display:flex; gap:6px;">
-            <button id="prevSlideBtn" class="btn btn-secondary btn-sm">◀</button>
-            <button id="nextSlideBtn" class="btn btn-secondary btn-sm">▶</button>
+            <button class="btn btn-secondary btn-sm" onclick="moveSlide(-1)">◀</button>
+            <button class="btn btn-secondary btn-sm" onclick="moveSlide(1)">▶</button>
           </div>
         </div>
       </div>
 
+      <!-- App Guides with Image Slots -->
       <div class="card">
-        <div class="section-heading">
-          <h2 class="section-title" data-i18n="guideTitle">📖 အသုံးပြုပုံ လမ်းညွှန်</h2>
-          <button class="btn btn-primary btn-sm" onclick="switchTab('package')" data-i18n="goShop">ဝယ်ယူရန်</button>
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+          <h2 style="margin:0; font-size:15px; font-weight:900;" data-i18n="guideHeading">📖 App အသုံးပြုနည်း</h2>
+          <button class="btn btn-primary btn-sm" onclick="switchTab('package')" data-i18n="shopNow">Package ရွေးရန်</button>
         </div>
-
-        <div class="step-item">
-          <div class="step-num">1</div>
-          <div>
-            <strong data-i18n="step1Title">အကောင့်ဝင်ပါ (Account)</strong>
-            <div class="muted" data-i18n="step1Desc">Menu ထဲတွင် Email/Password ဖြင့် Login ဝင်ထားပါ (တစ်ခါဝင်ထားလျှင် နောက်တစ်ခါ ထပ်ရိုက်ရန် မလိုပါ)။</div>
-          </div>
-        </div>
-
-        <div class="step-item">
-          <div class="step-num">2</div>
-          <div>
-            <strong data-i18n="step2Title">Game & Package ရွေးချယ်ပါ</strong>
-            <div class="muted" data-i18n="step2Desc">Package Tab မှ MLBB သို့မဟုတ် PUBG ကို ရွေးပြီး ဈေးဝယ်ခြင်း (Cart) ထဲ ထည့်ပါ။</div>
-          </div>
-        </div>
-
-        <div class="step-item">
-          <div class="step-num">3</div>
-          <div>
-            <strong data-i18n="step3Title">ငွေလွှဲပြီး Slip တင်ပါ</strong>
-            <div class="muted" data-i18n="step3Desc">KPay / WavePay (09779877940 - Thet Tun Zaw) သို့ ကျသင့်ငွေ လွှဲပြီး Player ID နှင့် Slip ပုံကို တင်ပါ။</div>
-          </div>
-        </div>
-
-        <div class="step-item">
-          <div class="step-num">4</div>
-          <div>
-            <strong data-i18n="step4Title">Order History တွင် စစ်ဆေးပါ</strong>
-            <div class="muted" data-i18n="step4Desc">Order တင်ပြီးသည်နှင့် Order Tab ထဲသို့ သွားမည်ဖြစ်ပြီး Approved / Rejected အခြေအနေကို ကြည့်နိုင်ပါသည်။</div>
-          </div>
-        </div>
+        <div id="guideCardsList"></div>
       </div>
     </section>
 
     <!-- PACKAGE TAB -->
-    <section id="view-package" class="view-section">
-      <div class="pill-tabs">
-        <button id="gameTabMlbb" class="pill-tab mlbb active" onclick="selectGame('MLBB')">⚔️ Mobile Legends (MLBB)</button>
-        <button id="gameTabPubg" class="pill-tab pubg" onclick="selectGame('PUBG')">🎯 PUBG Mobile (UC)</button>
+    <section id="view-package" class="page-view">
+      <div class="game-tabs">
+        <button id="tabMlbb" class="game-tab mlbb active" onclick="chooseGame('MLBB')">⚔️ Mobile Legends (MLBB)</button>
+        <button id="tabPubg" class="game-tab pubg" onclick="chooseGame('PUBG')">🎯 PUBG Mobile (UC)</button>
       </div>
 
-      <div class="section-heading">
-        <h2 id="currentGameHeading" class="section-title">MLBB Packages</h2>
-        <button class="btn btn-secondary btn-sm" onclick="loadPricesFromSheet(true)" data-i18n="refreshPrice">🔄 Refresh</button>
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+        <div id="discountInfoText" class="muted" style="font-weight:700; color:var(--accent-secondary);"></div>
+        <button class="btn btn-secondary btn-sm" onclick="loadSheetPrices(true)" data-i18n="refreshBtn">🔄 Refresh</button>
       </div>
 
-      <div id="packagesGrid" class="pkg-grid"></div>
-
-      <!-- Shopping Cart -->
-      <div class="card">
-        <div class="section-heading">
-          <h3 class="section-title" data-i18n="cartTitle">🛒 ဈေးဝယ်ခြင်း (Cart)</h3>
-          <span id="discountBadge" class="slide-tag" style="display:none;"></span>
-        </div>
-        <div id="cartItems"><div class="muted" data-i18n="emptyCart">Package မရွေးရသေးပါ။</div></div>
-
-        <div style="margin-top:10px; padding-top:10px; border-top:1px solid var(--border-subtle);">
-          <div style="display:flex; justify-content:space-between; font-size:13px;" class="muted">
-            <span data-i18n="subtotal">Subtotal</span>
-            <span id="subtotalText">0 MMK</span>
-          </div>
-          <div style="display:flex; justify-content:space-between; font-size:13px; color:var(--accent-secondary); margin-top:4px;">
-            <span data-i18n="discountLabel">Discount</span>
-            <span id="discountText">- 0 MMK</span>
-          </div>
-          <div style="display:flex; justify-content:space-between; font-size:16px; font-weight:800; margin-top:6px;">
-            <span data-i18n="totalPay">ကျသင့်ငွေ</span>
-            <span id="totalText" style="color:var(--accent-primary);">0 MMK</span>
-          </div>
-        </div>
-      </div>
-
-      <!-- Checkout Form -->
-      <div class="card">
-        <h3 class="section-title" style="margin-bottom:10px;" data-i18n="checkoutTitle">💳 မှာယူရန် အချက်အလက်</h3>
-
-        <div id="mlbbIdFields" class="grid-2">
-          <div class="form-group">
-            <label class="form-label" data-i18n="mlbbUserId">MLBB User ID</label>
-            <input id="playerIdInput" type="text" class="input" placeholder="123456789" />
-          </div>
-          <div class="form-group">
-            <label class="form-label" data-i18n="mlbbServerId">Server / Zone ID</label>
-            <input id="serverIdInput" type="text" class="input" placeholder="2045" />
-          </div>
-        </div>
-
-        <div id="pubgIdField" class="form-group" style="display:none;">
-          <label class="form-label" data-i18n="pubgPlayerId">PUBG Character / Player ID</label>
-          <input id="pubgIdInput" type="text" class="input" placeholder="5123456789" />
-        </div>
-
-        <div class="pay-box">
-          <div style="font-size:12px; font-weight:800; color:var(--accent-primary); margin-bottom:4px;">
-            KBZPay / WavePay (Thet Tun Zaw)
-          </div>
-          <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
-            <strong style="font-size:15px;">09779877940</strong>
-            <button type="button" class="btn btn-secondary btn-sm" onclick="copyText('09779877940')" data-i18n="copyBtn">Copy</button>
-          </div>
-        </div>
-
-        <div class="grid-2">
-          <div class="form-group">
-            <label class="form-label" data-i18n="paymentMethod">Payment</label>
-            <select id="paymentMethodSelect" class="select">
-              <option value="KBZPay">KBZPay</option>
-              <option value="WavePay">WavePay</option>
-            </select>
-          </div>
-          <div class="form-group">
-            <label class="form-label" data-i18n="slipRef">Last Digits / Ref</label>
-            <input id="slipRefInput" type="text" class="input" placeholder="e.g. 1234" />
-          </div>
-        </div>
-
-        <div class="form-group">
-          <label class="form-label" data-i18n="slipUpload">Payment Slip Photo</label>
-          <input id="slipFileInput" type="file" accept="image/*" class="input" />
-          <img id="slipPreview" style="display:none; width:100%; max-height:190px; object-fit:contain; border-radius:10px; margin-top:8px; background:var(--bg-soft);" />
-        </div>
-
-        <button id="submitOrderBtn" class="btn btn-primary btn-block" onclick="submitOrder()" data-i18n="submitOrder">
-          🚀 Order တင်မည်
-        </button>
-      </div>
+      <div id="packageSections"></div>
     </section>
 
     <!-- ORDER TAB -->
-    <section id="view-order" class="view-section">
-      <!-- Giveaway Box -->
+    <section id="view-order" class="page-view">
       <div class="card">
-        <div class="section-heading">
-          <h2 class="section-title" data-i18n="giveawayTitle">🎁 Giveaway</h2>
-          <span id="giveawayCountTag" class="slide-tag">0</span>
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+          <h2 style="margin:0; font-size:15px; font-weight:900;" data-i18n="gaTitle">🎁 Giveaway</h2>
+          <span id="gaCountTag" class="tag-pill">0</span>
         </div>
-        <div id="giveawayList"><div class="muted" data-i18n="noGiveaway">လောလောဆယ် Giveaway မရှိသေးပါ။</div></div>
+        <div id="gaList"><div class="muted" data-i18n="noGa">လောလောဆယ် Giveaway မရှိသေးပါ။</div></div>
       </div>
 
-      <!-- Order History -->
       <div class="card">
-        <div class="section-heading">
-          <h2 class="section-title" data-i18n="orderHistoryTitle">📦 Order History</h2>
-        </div>
-        <div id="orderHistoryList"><div class="muted" data-i18n="noOrders">Order မရှိသေးပါ။</div></div>
+        <h2 style="margin:0 0 8px 0; font-size:15px; font-weight:900;" data-i18n="ordTitle">📦 Order History</h2>
+        <div id="orderList"><div class="muted" data-i18n="noOrd">Order မရှိသေးပါ။</div></div>
       </div>
 
-      <!-- Admin Chat -->
       <div class="card">
-        <h3 class="section-title" style="margin-bottom:8px;" data-i18n="chatTitle">💬 Admin Chat</h3>
+        <h3 style="margin:0 0 8px 0; font-size:14.5px; font-weight:900;" data-i18n="chatTitle">💬 Admin Chat</h3>
         <div id="chatBox" class="chat-box"></div>
         <div style="display:flex; gap:8px;">
-          <input id="chatInput" type="text" class="input" placeholder="Message..." />
-          <button class="btn btn-primary" onclick="sendChatMessage()" data-i18n="sendBtn">ပို့</button>
+          <input id="chatInput" type="text" class="ctrl" placeholder="Message..." />
+          <button class="btn btn-primary" onclick="sendChat()" data-i18n="sendBtn">ပို့</button>
         </div>
       </div>
     </section>
 
     <!-- MENU TAB -->
-    <section id="view-menu" class="view-section">
-      <!-- Account Auth -->
+    <section id="view-menu" class="page-view">
       <div class="card">
-        <h2 class="section-title" style="margin-bottom:10px;" data-i18n="accountTitle">👤 Account</h2>
+        <h2 style="margin:0 0 10px 0; font-size:15px; font-weight:900;" data-i18n="accTitle">👤 Account</h2>
 
-        <div id="authGuestBox">
-          <div class="pill-tabs" style="margin-bottom:10px;">
-            <button id="modeLoginBtn" class="pill-tab mlbb active" onclick="setAuthMode('login')" data-i18n="loginTab">Login</button>
-            <button id="modeSignupBtn" class="pill-tab" onclick="setAuthMode('signup')" data-i18n="signupTab">Sign Up</button>
+        <div id="authLoggedOut">
+          <div class="game-tabs" style="margin-bottom:10px;">
+            <button id="modeLogin" class="game-tab mlbb active" onclick="setAuthMode('login')" data-i18n="login">Login</button>
+            <button id="modeSignup" class="game-tab" onclick="setAuthMode('signup')" data-i18n="signup">Sign Up</button>
           </div>
-          <div class="form-group">
-            <label class="form-label">Email</label>
-            <input id="authEmail" type="email" class="input" placeholder="name@example.com" />
+          <div class="field">
+            <label class="label">Email</label>
+            <input id="authEmail" type="email" class="ctrl" placeholder="name@example.com" />
           </div>
-          <div class="form-group">
-            <label class="form-label">Password</label>
-            <input id="authPassword" type="password" class="input" placeholder="••••••••" />
+          <div class="field">
+            <label class="label">Password</label>
+            <input id="authPass" type="password" class="ctrl" placeholder="••••••••" />
           </div>
-          <button id="authSubmitBtn" class="btn btn-primary btn-block" onclick="handleAuthSubmit()" data-i18n="loginBtn">Login ဝင်မည်</button>
-          <button class="btn btn-secondary btn-block btn-sm" style="margin-top:8px;" onclick="handleForgotPassword()" data-i18n="forgotPwBtn">
+          <button id="authSubmitBtn" class="btn btn-primary btn-block" onclick="submitAuth()" data-i18n="login">Login</button>
+          <button class="btn btn-secondary btn-block btn-sm" style="margin-top:8px;" onclick="resetPw()" data-i18n="forgotPw">
             🔑 Forgot Password (Reset Link)
           </button>
         </div>
 
-        <div id="authLoggedInBox" style="display:none;">
-          <div style="padding:10px; border-radius:12px; background:var(--bg-soft); margin-bottom:10px;">
-            <div style="font-size:12px;" class="muted" data-i18n="signedInAs">Logged in as</div>
-            <div id="userEmailDisplay" style="font-weight:800; font-size:14px; word-break:break-all;"></div>
+        <div id="authLoggedIn" style="display:none;">
+          <div style="padding:10px; border-radius:12px; background:var(--bg-card-2); margin-bottom:10px;">
+            <div class="muted" style="font-size:11px;" data-i18n="signedIn">Signed in as</div>
+            <div id="userEmailTxt" style="font-weight:900; font-size:13.5px; word-break:break-all;"></div>
           </div>
-
-          <div class="form-group">
-            <label class="form-label" data-i18n="newPwLabel">New Password (Change Password)</label>
-            <input id="newPasswordInput" type="password" class="input" placeholder="Min 6 characters" />
+          <div class="field">
+            <label class="label" data-i18n="newPw">New Password</label>
+            <input id="newPassInput" type="password" class="ctrl" placeholder="Min 6 characters" />
           </div>
-          <button class="btn btn-warm btn-block btn-sm" onclick="handleChangePassword()" data-i18n="changePwBtn">
+          <button class="btn btn-success btn-block btn-sm" onclick="changePw()" data-i18n="changePw">
             🔒 Password ပြောင်းမည်
           </button>
-          <button class="btn btn-secondary btn-block btn-sm" style="margin-top:8px;" onclick="handleLogout()" data-i18n="logoutBtn">
+          <button class="btn btn-secondary btn-block btn-sm" style="margin-top:8px;" onclick="logoutUser()" data-i18n="logout">
             Logout
           </button>
         </div>
       </div>
 
-      <!-- Official Channels & Social Links -->
       <div class="card">
-        <h3 class="section-title" style="margin-bottom:10px;" data-i18n="officialLinks">🌐 Official Links</h3>
-        <a class="link-item" href="https://t.me/safezonegamingoc" target="_blank" rel="noopener">
-          <span>📣 Telegram Channel</span>
-          <span>↗</span>
+        <h3 style="margin:0 0 10px 0; font-size:14.5px; font-weight:900;" data-i18n="linksTitle">🌐 Official Links</h3>
+        <a class="social-link" href="https://t.me/safezonegamingoc" target="_blank" rel="noopener">
+          <span>📣 Telegram Channel</span><span>↗</span>
         </a>
-        <a class="link-item" href="https://t.me/safezonegamingofficial" target="_blank" rel="noopener">
-          <span>💬 Telegram Admin (@safezonegamingofficial)</span>
-          <span>↗</span>
+        <a class="social-link" href="https://t.me/safezonegamingofficial" target="_blank" rel="noopener">
+          <span>💬 Telegram Admin (@safezonegamingofficial)</span><span>↗</span>
         </a>
-        <a class="link-item" href="https://www.tiktok.com/@safezone.gaming0?_r=1&_t=ZS-9C36Ku6yk3Z" target="_blank" rel="noopener">
-          <span>🎵 TikTok Official</span>
-          <span>↗</span>
+        <a class="social-link" href="https://www.tiktok.com/@safezone.gaming0?_r=1&_t=ZS-9C36Ku6yk3Z" target="_blank" rel="noopener">
+          <span>🎵 TikTok Official</span><span>↗</span>
         </a>
-        <a class="link-item" href="https://www.facebook.com/share/1DQmMnyX3V/" target="_blank" rel="noopener">
-          <span>📘 Facebook Page</span>
-          <span>↗</span>
+        <a class="social-link" href="https://www.facebook.com/share/1DQmMnyX3V/" target="_blank" rel="noopener">
+          <span>📘 Facebook Page</span><span>↗</span>
         </a>
-        <div class="link-item" style="cursor:pointer;" onclick="copyText('09779877940')">
-          <span>📞 Admin Phone: 09779877940</span>
-          <span data-i18n="copyBtn">Copy</span>
+        <div class="social-link" style="cursor:pointer;" onclick="copyText('09779877940')">
+          <span>📞 Admin Phone: 09779877940</span><span data-i18n="copy">Copy</span>
         </div>
       </div>
     </section>
@@ -999,34 +767,156 @@
     <!-- Bottom Navigation -->
     <nav class="bottom-nav">
       <button id="nav-home" class="nav-btn active" onclick="switchTab('home')">
-        <span class="nav-icon">🏠</span>
+        <span style="font-size:18px;">🏠</span>
         <span data-i18n="navHome">Home</span>
       </button>
       <button id="nav-package" class="nav-btn" onclick="switchTab('package')">
-        <span class="nav-icon">💎</span>
-        <span data-i18n="navPackage">Package</span>
+        <span style="font-size:18px;">💎</span>
+        <span data-i18n="navPkg">Package</span>
       </button>
       <button id="nav-order" class="nav-btn" onclick="switchTab('order')">
         <span id="orderNotiBadge" class="noti-badge">0</span>
-        <span class="nav-icon">🧾</span>
+        <span style="font-size:18px;">🧾</span>
         <span data-i18n="navOrder">Order</span>
       </button>
       <button id="nav-menu" class="nav-btn" onclick="switchTab('menu')">
-        <span class="nav-icon">☰</span>
+        <span style="font-size:18px;">☰</span>
         <span data-i18n="navMenu">Menu</span>
       </button>
     </nav>
   </div>
 
-  <!-- Announcement Popup Modal -->
-  <div id="popupModal" class="modal-backdrop">
-    <div class="modal-card">
-      <button class="modal-close" onclick="closePopupModal()">×</button>
-      <div id="popupTag" class="slide-tag" style="margin-bottom:8px;">ANNOUNCEMENT</div>
-      <h3 id="popupTitle" style="margin:0 0 8px 0; font-size:17px; font-weight:800;"></h3>
-      <p id="popupDesc" class="muted" style="margin:0 0 12px 0; line-height:1.55;"></p>
-      <img id="popupImg" style="display:none; width:100%; border-radius:12px; max-height:280px; object-fit:cover; margin-bottom:12px;" />
-      <button class="btn btn-primary btn-block" onclick="closePopupModal()" data-i18n="gotIt">OK</button>
+  <!-- Notification Center Modal (Messages / Update Tabs) -->
+  <div id="notiCenterModal" class="modal-bg">
+    <div class="modal-box">
+      <button class="close-x" onclick="closeNotiModal()">×</button>
+      <h3 style="margin:0 0 10px 0; font-size:16px; font-weight:900;" data-i18n="notiCenterTitle">🔔 Notifications</h3>
+
+      <div class="game-tabs" style="margin-bottom:10px;">
+        <button id="ntTabMsg" class="game-tab mlbb active" onclick="switchNotiSubtab('messages')">Messages</button>
+        <button id="ntTabUpd" class="game-tab" onclick="switchNotiSubtab('update')">Update</button>
+      </div>
+
+      <div id="notiSubtabMessages"></div>
+      <div id="notiSubtabUpdate" style="display:none;"></div>
+    </div>
+  </div>
+
+  <!-- Guide Detail Modal (Image Slot + Detailed Steps) -->
+  <div id="guideDetailModal" class="modal-bg">
+    <div class="modal-box">
+      <button class="close-x" onclick="closeGuideDetail()">×</button>
+      <span class="tag-pill">GUIDE</span>
+      <h3 id="gdTitle" style="margin:4px 0 10px 0; font-size:16.5px; font-weight:900;"></h3>
+
+      <div id="gdImgSlot" class="guide-detail-img-slot">
+        <span>🖼️ ပုံထည့်ရန် နေရာ (Guide Image Slot)</span>
+      </div>
+
+      <div id="gdStepsBody" class="muted" style="white-space:pre-line; margin-bottom:12px;"></div>
+      <button class="btn btn-primary btn-block" onclick="closeGuideDetail()">OK</button>
+    </div>
+  </div>
+
+  <!-- Selected Package Modal -->
+  <div id="pkgDetailModal" class="modal-bg">
+    <div class="modal-box">
+      <button class="close-x" onclick="closePkgModal()">×</button>
+      <span class="tag-pill" id="pmGameTag">MLBB</span>
+      <h3 id="pmTitle" style="margin:4px 0; font-size:17px; font-weight:900;"></h3>
+      <div id="pmPrice" style="font-size:15px; font-weight:900; color:var(--accent-secondary); margin-bottom:12px;"></div>
+
+      <div id="pmMlbbBox" class="row-2">
+        <div class="field">
+          <label class="label" data-i18n="mlbbId">MLBB User ID</label>
+          <input id="pmUserId" type="text" class="ctrl" placeholder="123456789" />
+        </div>
+        <div class="field">
+          <label class="label" data-i18n="serverId">Server / Zone ID</label>
+          <input id="pmServerId" type="text" class="ctrl" placeholder="2045" />
+        </div>
+      </div>
+
+      <div id="pmPubgBox" class="field" style="display:none;">
+        <label class="label" data-i18n="pubgId">PUBG Character / Player ID</label>
+        <input id="pmPubgId" type="text" class="ctrl" placeholder="5123456789" />
+      </div>
+
+      <div style="display:flex; gap:8px; margin-top:8px;">
+        <button class="btn btn-secondary" style="flex:1;" onclick="closePkgModal()" data-i18n="cancelBtn">မဝယ်သေးပါ</button>
+        <button class="btn btn-primary" style="flex:1.4;" onclick="confirmAddPackageToCart()" data-i18n="addCartBtn">
+          🛒 ဈေးဝယ်ခြင်းထဲ ထည့်မည်
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cart & Checkout Modal -->
+  <div id="cartModal" class="modal-bg">
+    <div class="modal-box">
+      <button class="close-x" onclick="closeCartModal()">×</button>
+      <h3 style="margin:0 0 10px 0; font-size:16px; font-weight:900;" data-i18n="cartHeading">🛒 ဈေးဝယ်ခြင်း (Cart)</h3>
+
+      <div id="cartItemsList" style="margin-bottom:10px;"></div>
+
+      <div style="background:var(--bg-card-2); border-radius:12px; padding:10px; margin-bottom:12px;">
+        <div style="display:flex; justify-content:space-between; font-size:12.5px;" class="muted">
+          <span data-i18n="subtotal">Subtotal</span>
+          <span id="cSubtotal">0 MMK</span>
+        </div>
+        <div style="display:flex; justify-content:space-between; font-size:12.5px; color:var(--accent-secondary); margin-top:4px;">
+          <span data-i18n="discount">Discount</span>
+          <span id="cDiscount">- 0 MMK</span>
+        </div>
+        <div style="display:flex; justify-content:space-between; font-size:15px; font-weight:900; margin-top:6px;">
+          <span data-i18n="total">ကျသင့်ငွေ</span>
+          <span id="cTotal" style="color:var(--accent-primary);">0 MMK</span>
+        </div>
+      </div>
+
+      <div class="pay-box">
+        <div style="font-size:11.5px; font-weight:900; color:var(--accent-primary);">KBZPay / WavePay • Thet Tun Zaw</div>
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-top:4px;">
+          <strong style="font-size:15px;">09779877940</strong>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="copyText('09779877940')" data-i18n="copy">Copy</button>
+        </div>
+      </div>
+
+      <div class="row-2">
+        <div class="field">
+          <label class="label" data-i18n="payMethod">Payment</label>
+          <select id="cPayMethod" class="ctrl">
+            <option value="KBZPay">KBZPay</option>
+            <option value="WavePay">WavePay</option>
+          </select>
+        </div>
+        <div class="field">
+          <label class="label" data-i18n="slipRef">Last Digits / Ref</label>
+          <input id="cSlipRef" type="text" class="ctrl" placeholder="e.g. 1234" />
+        </div>
+      </div>
+
+      <div class="field">
+        <label class="label" data-i18n="slipUpload">Payment Slip Photo</label>
+        <input id="cSlipFile" type="file" accept="image/*" class="ctrl" />
+        <img id="cSlipPreview" style="display:none; width:100%; max-height:170px; object-fit:contain; border-radius:10px; margin-top:8px;" />
+      </div>
+
+      <button id="cSubmitBtn" class="btn btn-success btn-block" onclick="submitCartOrder()" data-i18n="submitOrder">
+        🚀 Order တင်မည်
+      </button>
+    </div>
+  </div>
+
+  <!-- Entry Popup Modal -->
+  <div id="popupModal" class="modal-bg">
+    <div class="modal-box">
+      <button class="close-x" onclick="closePopup()">×</button>
+      <span id="popTag" class="tag-pill">UPDATE</span>
+      <h3 id="popTitle" style="margin:5px 0; font-size:16.5px; font-weight:900;"></h3>
+      <p id="popDesc" class="muted" style="margin:0 0 12px 0;"></p>
+      <img id="popImg" style="display:none; width:100%; max-height:260px; object-fit:cover; border-radius:12px; margin-bottom:12px;" />
+      <button class="btn btn-primary btn-block" onclick="closePopup()">OK</button>
     </div>
   </div>
 
@@ -1046,8 +936,7 @@
       ref,
       onValue,
       push,
-      set,
-      update
+      set
     } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
 
     const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxHyePuNprzJEsGC5zFG8XlEvnQoC8nNWA3lYMdLsjskvgDyp-SDI-Voa-fXmMuFA9N5w/exec";
@@ -1067,114 +956,133 @@
     const auth = getAuth(app);
     const db = getDatabase(app);
 
+    // Guide items with customizable imageUrl slots (leave "" to show image slot placeholder)
+    const GUIDES = {
+      my: [
+        {
+          id: "account_guide",
+          tag: "Guide",
+          title: "အကောင့်ဖွင့်နည်း",
+          summary: "SafeZone Gaming — အကောင့်ဖွင့်နည်း: 1. Menu ထဲမှ Sign Up ကို နှိပ်ပါ...",
+          imageUrl: "",
+          steps: "1. အောက်ဘားတန်းက Menu Tab ထဲ ဝင်ပြီး Sign Up ကို နှိပ်ပါ။\n2. ကိုယ့် Email နဲ့ Password (အနည်းဆုံး 6 လုံး) ရိုက်ထည့်ပါ။\n3. အကောင့်ဖွင့်ပြီးပါက Session သိမ်းထားသဖြင့် နောက်တစ်ခါ Password ထပ်ရိုက်စရာ မလိုတော့ပါ။\n4. Password မေ့ပါက Forgot Password မှ Reset Link တောင်းနိုင်ပါသည်။"
+        },
+        {
+          id: "order_guide",
+          tag: "Guide",
+          title: "ဈေးဝယ်နည်း",
+          summary: "1. Package Tab မှ MLBB သို့မဟုတ် PUBG ကို ရွေးပါ 2. Package Card ကို နှိပ်ပြီး ဈေးဝယ်ခြင်းထဲ ထည့်ပါ...",
+          imageUrl: "",
+          steps: "1. Package Tab မှ MLBB သို့မဟုတ် PUBG ကို ရွေးပါ။\n2. လိုချင်တဲ့ Package Card ကို နှိပ်ပြီး Player ID / Server ID ထည့်ကာ ဈေးဝယ်ခြင်းထဲ ထည့်ပါ။\n3. Package ၂ မျိုး၊ ၃ မျိုး ပေါင်းထည့်နိုင်ပြီး Discount ရှိပါက တစ်ခါတည်း နှုတ်ပြပါမည်။\n4. KPay / WavePay (09779877940 - Thet Tun Zaw) သို့ လွှဲပြီး Slip ပုံတင်ကာ Order တင်ပါ။"
+        }
+      ],
+      en: [
+        {
+          id: "account_guide",
+          tag: "Guide",
+          title: "How To Create Account",
+          summary: "SafeZone Gaming — Account guide: 1. Open Menu and tap Sign Up...",
+          imageUrl: "",
+          steps: "1. Open Menu tab and switch to Sign Up.\n2. Enter your Email and Password (at least 6 characters).\n3. Your login session is saved automatically so you don't re-type passwords.\n4. Use Forgot Password if you ever need a reset link."
+        },
+        {
+          id: "order_guide",
+          tag: "Guide",
+          title: "How To Buy Packages",
+          summary: "1. Pick MLBB or PUBG in Package tab 2. Tap any package card to add to Cart...",
+          imageUrl: "",
+          steps: "1. Select MLBB or PUBG in Package tab.\n2. Tap any package card, enter Player/Server ID, and add to Cart.\n3. Combine multiple packages with automatic discount calculation.\n4. Pay via 09779877940 (Thet Tun Zaw) and upload slip photo."
+        }
+      ]
+    };
+
     const I18N = {
       my: {
-        guideTitle: "📖 အသုံးပြုပုံ လမ်းညွှန်",
-        goShop: "ဝယ်ယူရန်",
-        step1Title: "အကောင့်ဝင်ပါ (Account)",
-        step1Desc: "Menu ထဲတွင် Email/Password ဖြင့် Login ဝင်ထားပါ (တစ်ခါဝင်ထားလျှင် နောက်တစ်ခါ ထပ်ရိုက်ရန် မလိုပါ)။",
-        step2Title: "Game & Package ရွေးချယ်ပါ",
-        step2Desc: "Package Tab မှ MLBB သို့မဟုတ် PUBG ကို ရွေးပြီး ဈေးဝယ်ခြင်း (Cart) ထဲ ထည့်ပါ။",
-        step3Title: "ငွေလွှဲပြီး Slip တင်ပါ",
-        step3Desc: "KPay / WavePay (09779877940 - Thet Tun Zaw) သို့ ကျသင့်ငွေ လွှဲပြီး Player ID နှင့် Slip ပုံကို တင်ပါ။",
-        step4Title: "Order History တွင် စစ်ဆေးပါ",
-        step4Desc: "Order တင်ပြီးသည်နှင့် Order Tab ထဲသို့ သွားမည်ဖြစ်ပြီး Approved / Rejected အခြေအနေကို ကြည့်နိုင်ပါသည်။",
-        refreshPrice: "🔄 Refresh",
-        cartTitle: "🛒 ဈေးဝယ်ခြင်း (Cart)",
-        emptyCart: "Package မရွေးရသေးပါ။",
+        guideHeading: "📖 App အသုံးပြုနည်း",
+        shopNow: "Package ရွေးရန်",
+        refreshBtn: "🔄 Refresh",
+        gaTitle: "🎁 Giveaway",
+        noGa: "လောလောဆယ် Giveaway မရှိသေးပါ။",
+        ordTitle: "📦 Order History",
+        noOrd: "Order မရှိသေးပါ။",
+        chatTitle: "💬 Admin Chat",
+        sendBtn: "ပို့",
+        accTitle: "👤 Account",
+        login: "Login",
+        signup: "Sign Up",
+        forgotPw: "🔑 Forgot Password (Reset Link)",
+        signedIn: "Signed in as",
+        newPw: "New Password",
+        changePw: "🔒 Password ပြောင်းမည်",
+        logout: "Logout",
+        linksTitle: "🌐 Official Links",
+        copy: "Copy",
+        navHome: "Home",
+        navPkg: "Package",
+        navOrder: "Order",
+        navMenu: "Menu",
+        mlbbId: "MLBB User ID",
+        serverId: "Server / Zone ID",
+        pubgId: "PUBG Character / Player ID",
+        cancelBtn: "မဝယ်သေးပါ",
+        addCartBtn: "🛒 ဈေးဝယ်ခြင်းထဲ ထည့်မည်",
+        cartHeading: "🛒 ဈေးဝယ်ခြင်း (Cart)",
         subtotal: "Subtotal",
-        discountLabel: "Discount",
-        totalPay: "ကျသင့်ငွေ",
-        checkoutTitle: "💳 မှာယူရန် အချက်အလက်",
-        mlbbUserId: "MLBB User ID",
-        mlbbServerId: "Server / Zone ID",
-        pubgPlayerId: "PUBG Character / Player ID",
-        copyBtn: "Copy",
-        paymentMethod: "Payment",
+        discount: "Discount",
+        total: "ကျသင့်ငွေ",
+        payMethod: "Payment",
         slipRef: "Last Digits / Ref",
         slipUpload: "Payment Slip Photo",
         submitOrder: "🚀 Order တင်မည်",
-        giveawayTitle: "🎁 Giveaway",
-        noGiveaway: "လောလောဆယ် Giveaway မရှိသေးပါ။",
-        orderHistoryTitle: "📦 Order History",
-        noOrders: "Order မရှိသေးပါ။",
-        chatTitle: "💬 Admin Chat",
-        sendBtn: "ပို့",
-        accountTitle: "👤 Account",
-        loginTab: "Login",
-        signupTab: "Sign Up",
-        loginBtn: "Login ဝင်မည်",
-        signupBtn: "အကောင့်ဖွင့်မည်",
-        forgotPwBtn: "🔑 Forgot Password (Reset Link)",
-        signedInAs: "Logged in as",
-        newPwLabel: "New Password (Change Password)",
-        changePwBtn: "🔒 Password ပြောင်းမည်",
-        logoutBtn: "Logout",
-        officialLinks: "🌐 Official Links",
-        navHome: "Home",
-        navPackage: "Package",
-        navOrder: "Order",
-        navMenu: "Menu",
-        gotIt: "OK",
-        addCart: "+ Add to Cart"
+        notiCenterTitle: "🔔 Notifications"
       },
       en: {
-        guideTitle: "📖 How To Use Guide",
-        goShop: "Shop Now",
-        step1Title: "Sign In Account",
-        step1Desc: "Sign in with Email/Password in Menu once; your session stays saved automatically.",
-        step2Title: "Choose Game & Packages",
-        step2Desc: "Pick MLBB or PUBG in Package tab and add one or multiple packages to Cart.",
-        step3Title: "Pay & Upload Slip",
-        step3Desc: "Transfer via KPay / WavePay (09779877940 - Thet Tun Zaw), enter Player ID, and upload slip.",
-        step4Title: "Track in Order History",
-        step4Desc: "After submitting, you go straight to Order tab to monitor status & chat with Admin.",
-        refreshPrice: "🔄 Refresh",
-        cartTitle: "🛒 Shopping Cart",
-        emptyCart: "No package selected yet.",
+        guideHeading: "📖 App Usage Guide",
+        shopNow: "Pick Package",
+        refreshBtn: "🔄 Refresh",
+        gaTitle: "🎁 Giveaway",
+        noGa: "No active giveaways right now.",
+        ordTitle: "📦 Order History",
+        noOrd: "No orders yet.",
+        chatTitle: "💬 Admin Chat",
+        sendBtn: "Send",
+        accTitle: "👤 Account",
+        login: "Login",
+        signup: "Sign Up",
+        forgotPw: "🔑 Forgot Password (Reset Link)",
+        signedIn: "Signed in as",
+        newPw: "New Password",
+        changePw: "🔒 Update Password",
+        logout: "Logout",
+        linksTitle: "🌐 Official Links",
+        copy: "Copy",
+        navHome: "Home",
+        navPkg: "Package",
+        navOrder: "Order",
+        navMenu: "Menu",
+        mlbbId: "MLBB User ID",
+        serverId: "Server / Zone ID",
+        pubgId: "PUBG Character / Player ID",
+        cancelBtn: "Cancel",
+        addCartBtn: "🛒 Add to Cart",
+        cartHeading: "🛒 Shopping Cart",
         subtotal: "Subtotal",
-        discountLabel: "Discount",
-        totalPay: "Total Amount",
-        checkoutTitle: "💳 Order Details",
-        mlbbUserId: "MLBB User ID",
-        mlbbServerId: "Server / Zone ID",
-        pubgPlayerId: "PUBG Character / Player ID",
-        copyBtn: "Copy",
-        paymentMethod: "Payment",
+        discount: "Discount",
+        total: "Total",
+        payMethod: "Payment",
         slipRef: "Last Digits / Ref",
         slipUpload: "Payment Slip Photo",
         submitOrder: "🚀 Submit Order",
-        giveawayTitle: "🎁 Giveaway",
-        noGiveaway: "No active giveaways right now.",
-        orderHistoryTitle: "📦 Order History",
-        noOrders: "No orders yet.",
-        chatTitle: "💬 Admin Chat",
-        sendBtn: "Send",
-        accountTitle: "👤 Account",
-        loginTab: "Login",
-        signupTab: "Sign Up",
-        loginBtn: "Sign In",
-        signupBtn: "Create Account",
-        forgotPwBtn: "🔑 Forgot Password (Reset Link)",
-        signedInAs: "Logged in as",
-        newPwLabel: "New Password (Change Password)",
-        changePwBtn: "🔒 Update Password",
-        logoutBtn: "Logout",
-        officialLinks: "🌐 Official Links",
-        navHome: "Home",
-        navPackage: "Package",
-        navOrder: "Order",
-        navMenu: "Menu",
-        gotIt: "OK",
-        addCart: "+ Add to Cart"
+        notiCenterTitle: "🔔 Notifications"
       }
     };
 
-    let state = {
+    const state = {
       lang: localStorage.getItem("sz_lang") || "my",
       theme: localStorage.getItem("sz_theme") || "dark",
       game: "MLBB",
       packages: [],
+      selectedPkg: null,
       cart: [],
       discountPercent: 0,
       discountAmount: 0,
@@ -1182,12 +1090,13 @@
       slideIndex: 0,
       giveaways: [],
       orders: [],
-      currentUser: null,
+      user: null,
       authMode: "login",
       slipBase64: "",
-      slipMimeType: "image/jpeg",
-      lastSeenOrderKey: localStorage.getItem("sz_seen_order_key") || "",
-      lastSeenGiveawayCount: Number(localStorage.getItem("sz_seen_ga_count") || "0"),
+      slipMime: "image/jpeg",
+      seenOrderSig: localStorage.getItem("sz_seen_order_sig") || "",
+      seenGaCount: Number(localStorage.getItem("sz_seen_ga_count") || "0"),
+      seenNotiTotal: Number(localStorage.getItem("sz_seen_noti_total") || "0"),
       dbConnected: false,
       popupShownId: ""
     };
@@ -1196,380 +1105,541 @@
       const el = document.getElementById("toast");
       el.textContent = msg;
       el.classList.add("show");
-      clearTimeout(window.__toastTimer);
-      window.__toastTimer = setTimeout(() => el.classList.remove("show"), 2600);
+      clearTimeout(window.__toastT);
+      window.__toastT = setTimeout(() => el.classList.remove("show"), 2500);
     }
 
-    window.copyText = function(txt) {
-      navigator.clipboard?.writeText(txt).then(() => showToast("Copied: " + txt));
+    window.copyText = function(t) {
+      navigator.clipboard?.writeText(t).then(() => showToast("Copied: " + t));
     };
 
-    function applyLanguage() {
-      const dict = I18N[state.lang] || I18N.my;
-      document.querySelectorAll("[data-i18n]").forEach(el => {
-        const key = el.getAttribute("data-i18n");
-        if (dict[key]) el.textContent = dict[key];
-      });
-      document.getElementById("langBtn").textContent = state.lang === "my" ? "ENG" : "မြန်မာ";
-      document.getElementById("authSubmitBtn").textContent = state.authMode === "login" ? dict.loginBtn : dict.signupBtn;
-      renderPackages();
-      renderCart();
-    }
-
-    function applyTheme() {
+    window.toggleTheme = function() {
+      state.theme = state.theme === "dark" ? "light" : "dark";
       document.documentElement.setAttribute("data-theme", state.theme);
       localStorage.setItem("sz_theme", state.theme);
-    }
+    };
 
-    document.getElementById("langBtn").addEventListener("click", () => {
+    window.toggleLang = function() {
       state.lang = state.lang === "my" ? "en" : "my";
       localStorage.setItem("sz_lang", state.lang);
-      applyLanguage();
-    });
+      applyLang();
+    };
 
-    document.getElementById("themeBtn").addEventListener("click", () => {
-      state.theme = state.theme === "dark" ? "light" : "dark";
-      applyTheme();
-    });
-
-    function updateConnectionUI() {
-      const pill = document.getElementById("connPill");
-      const txt = document.getElementById("connText");
-      const netOk = navigator.onLine;
-      pill.classList.remove("online", "offline");
-      if (netOk && state.dbConnected) {
-        pill.classList.add("online");
-        txt.textContent = "Online • Synced";
-      } else if (!netOk) {
-        pill.classList.add("offline");
-        txt.textContent = "Offline";
-      } else {
-        txt.textContent = "Connecting...";
-      }
+    function applyLang() {
+      const d = I18N[state.lang] || I18N.my;
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const k = el.getAttribute("data-i18n");
+        if (d[k]) el.textContent = d[k];
+      });
+      document.getElementById("langBtn").textContent = state.lang === "my" ? "ENG" : "မြန်မာ";
+      document.getElementById("authSubmitBtn").textContent = state.authMode === "login" ? d.login : d.signup;
+      renderGuides();
+      renderPackageSections();
+      renderCartModal();
     }
 
-    window.addEventListener("online", updateConnectionUI);
-    window.addEventListener("offline", updateConnectionUI);
+    function updateConn() {
+      const dot = document.getElementById("connDot");
+      dot.classList.remove("online", "offline");
+      if (navigator.onLine && state.dbConnected) dot.classList.add("online");
+      else if (!navigator.onLine) dot.classList.add("offline");
+    }
 
+    window.addEventListener("online", updateConn);
+    window.addEventListener("offline", updateConn);
     onValue(ref(db, ".info/connected"), snap => {
       state.dbConnected = Boolean(snap.val());
-      updateConnectionUI();
+      updateConn();
     });
 
-    window.switchTab = function(tabName) {
+    window.switchTab = function(tab) {
       ["home", "package", "order", "menu"].forEach(t => {
-        document.getElementById("view-" + t).classList.toggle("active", t === tabName);
-        document.getElementById("nav-" + t).classList.toggle("active", t === tabName);
+        document.getElementById("view-" + t).classList.toggle("active", t === tab);
+        document.getElementById("nav-" + t).classList.toggle("active", t === tab);
       });
-
-      if (tabName === "order") {
-        markOrderAndGiveawaySeen();
-      }
+      if (tab === "order") markSeen();
       window.scrollTo({ top: 0, behavior: "smooth" });
     };
 
-    function markOrderAndGiveawaySeen() {
+    function getTotalNotiFeedCount() {
+      return state.orders.length + state.slides.length;
+    }
+
+    function markSeen() {
       if (state.orders.length > 0) {
-        const latest = state.orders[0];
-        const marker = `${latest.id}_${latest.status || "Pending"}`;
-        state.lastSeenOrderKey = marker;
-        localStorage.setItem("sz_seen_order_key", marker);
+        const top = state.orders[0];
+        const sig = `${top.orderId}_${top.status || "Pending"}`;
+        state.seenOrderSig = sig;
+        localStorage.setItem("sz_seen_order_sig", sig);
       }
-      state.lastSeenGiveawayCount = state.giveaways.length;
+      state.seenGaCount = state.giveaways.length;
       localStorage.setItem("sz_seen_ga_count", String(state.giveaways.length));
-      updateNotiBadge();
+      renderBadge();
     }
 
-    function updateNotiBadge() {
-      let unread = 0;
+    function markBellSeen() {
+      state.seenNotiTotal = getTotalNotiFeedCount();
+      localStorage.setItem("sz_seen_noti_total", String(state.seenNotiTotal));
+      renderBadge();
+    }
+
+    function renderBadge() {
+      let n = 0;
       if (state.orders.length > 0) {
-        const latest = state.orders[0];
-        const marker = `${latest.id}_${latest.status || "Pending"}`;
-        if (marker !== state.lastSeenOrderKey) unread += 1;
+        const top = state.orders[0];
+        const sig = `${top.orderId}_${top.status || "Pending"}`;
+        if (sig !== state.seenOrderSig) n += 1;
       }
-      if (state.giveaways.length > state.lastSeenGiveawayCount) {
-        unread += (state.giveaways.length - state.lastSeenGiveawayCount);
-      }
-      const badge = document.getElementById("orderNotiBadge");
-      badge.textContent = String(unread);
-      badge.classList.toggle("show", unread > 0);
+      if (state.giveaways.length > state.seenGaCount) n += (state.giveaways.length - state.seenGaCount);
+      const b = document.getElementById("orderNotiBadge");
+      b.textContent = String(n);
+      b.classList.toggle("show", n > 0);
+
+      const bellUnread = Math.max(0, getTotalNotiFeedCount() - state.seenNotiTotal);
+      const bell = document.getElementById("bellBadge");
+      bell.textContent = String(bellUnread);
+      bell.classList.toggle("show", bellUnread > 0);
     }
 
-    // Google Sheet CSV Price Loader
-    function parseCsvLine(line) {
-      const out = [];
-      let cur = "";
-      let inQ = false;
-      for (let i = 0; i < line.length; i++) {
-        const ch = line[i];
-        if (ch === '"') {
-          inQ = !inQ;
-        } else if (ch === "," && !inQ) {
-          out.push(cur.trim());
-          cur = "";
-        } else {
-          cur += ch;
-        }
-      }
-      out.push(cur.trim());
-      return out;
-    }
-
-    window.loadPricesFromSheet = async function(notify = false) {
-      try {
-        const res = await fetch(`${SHEET_CSV_URL}&_t=${Date.now()}`, { cache: "no-store" });
-        const csvText = await res.text();
-        const lines = csvText.split(/\r?\n/).filter(l => l.trim().length > 0);
-        if (lines.length < 2) return;
-
-        const headers = parseCsvLine(lines[0]).map(h => h.toLowerCase());
-        const gameIdx = headers.findIndex(h => h.includes("game"));
-        const pkgIdx = headers.findIndex(h => h.includes("pkg") || h.includes("package") || h.includes("item") || h.includes("name"));
-        const priceIdx = headers.findIndex(h => h.includes("price") || h.includes("mmk") || h.includes("cost"));
-        const statusIdx = headers.findIndex(h => h.includes("status") || h.includes("stock") || h.includes("avail"));
-
-        const parsed = [];
-        for (let i = 1; i < lines.length; i++) {
-          const cols = parseCsvLine(lines[i]);
-          const rawGame = (cols[gameIdx >= 0 ? gameIdx : 0] || "").toUpperCase();
-          const pkgName = cols[pkgIdx >= 0 ? pkgIdx : 1] || "";
-          const priceNum = Number(String(cols[priceIdx >= 0 ? priceIdx : 2] || "0").replace(/[^0-9.]/g, "")) || 0;
-          const statusVal = String(cols[statusIdx >= 0 ? statusIdx : 3] || "available").toLowerCase();
-
-          if (!pkgName || priceNum <= 0) continue;
-          const gameCode = rawGame.includes("PUBG") ? "PUBG" : "MLBB";
-          const isOut = statusVal.includes("out") || statusVal.includes("off") || statusVal.includes("sold");
-
-          parsed.push({
-            id: `${gameCode}_${i}_${pkgName.slice(0, 12)}`,
-            game: gameCode,
-            name: pkgName,
-            price: priceNum,
-            outOfStock: isOut
-          });
-        }
-
-        if (parsed.length > 0) {
-          state.packages = parsed;
-          renderPackages();
-          if (notify) showToast("Prices updated");
-        }
-      } catch (err) {
-        if (notify) showToast("Price sync failed");
-      }
+    // Notification Center Modal
+    window.openNotiModal = function() {
+      renderNotiCenterLists();
+      markBellSeen();
+      document.getElementById("notiCenterModal").classList.add("open");
     };
 
-    window.selectGame = function(gameName) {
-      state.game = gameName;
-      document.getElementById("gameTabMlbb").classList.toggle("active", gameName === "MLBB");
-      document.getElementById("gameTabPubg").classList.toggle("active", gameName === "PUBG");
-      document.getElementById("mlbbIdFields").style.display = gameName === "MLBB" ? "grid" : "none";
-      document.getElementById("pubgIdField").style.display = gameName === "PUBG" ? "block" : "none";
-      document.getElementById("currentGameHeading").textContent = gameName === "MLBB" ? "⚔️ MLBB Packages" : "🎯 PUBG Mobile Packages";
-      renderPackages();
+    window.closeNotiModal = function() {
+      document.getElementById("notiCenterModal").classList.remove("open");
     };
 
-    function renderPackages() {
-      const grid = document.getElementById("packagesGrid");
-      const dict = I18N[state.lang] || I18N.my;
-      const list = state.packages.filter(p => p.game === state.game);
+    window.switchNotiSubtab = function(sub) {
+      const isMsg = sub === "messages";
+      document.getElementById("ntTabMsg").classList.toggle("active", isMsg);
+      document.getElementById("ntTabUpd").classList.toggle("active", !isMsg);
+      document.getElementById("notiSubtabMessages").style.display = isMsg ? "block" : "none";
+      document.getElementById("notiSubtabUpdate").style.display = isMsg ? "none" : "block";
+    };
 
-      if (list.length === 0) {
-        grid.innerHTML = `<div class="card muted" style="grid-column:1/-1;">No packages found for ${state.game}.</div>`;
-        return;
-      }
-
-      grid.innerHTML = list.map(pkg => `
-        <div class="pkg-card ${pkg.outOfStock ? "pkg-out" : ""}">
-          <div>
-            <div class="pkg-name">${escapeHtml(pkg.name)}</div>
-            <div class="pkg-price">${pkg.price.toLocaleString()} MMK</div>
-          </div>
-          <button class="btn btn-primary btn-sm" ${pkg.outOfStock ? "disabled" : ""} onclick="addToCart('${escapeAttr(pkg.id)}')">
-            ${pkg.outOfStock ? "Out of Stock" : dict.addCart}
-          </button>
-        </div>
-      `).join("");
-    }
-
-    window.addToCart = function(pkgId) {
-      const pkg = state.packages.find(p => p.id === pkgId);
-      if (!pkg || pkg.outOfStock) return;
-      const existing = state.cart.find(c => c.id === pkg.id);
-      if (existing) {
-        existing.qty += 1;
+    function renderNotiCenterLists() {
+      const msgBox = document.getElementById("notiSubtabMessages");
+      if (!state.orders.length) {
+        msgBox.innerHTML = `<div class="muted">No order messages yet.</div>`;
       } else {
-        state.cart.push({ id: pkg.id, game: pkg.game, name: pkg.name, price: pkg.price, qty: 1 });
-      }
-      renderCart();
-      showToast(`${pkg.name} added`);
-    };
-
-    window.changeQty = function(idx, delta) {
-      if (!state.cart[idx]) return;
-      state.cart[idx].qty += delta;
-      if (state.cart[idx].qty <= 0) state.cart.splice(idx, 1);
-      renderCart();
-    };
-
-    function computeTotals() {
-      const subtotal = state.cart.reduce((sum, item) => sum + item.price * item.qty, 0);
-      const pctDiscount = Math.round((subtotal * (state.discountPercent || 0)) / 100);
-      const discount = Math.min(subtotal, pctDiscount + (state.discountAmount || 0));
-      const total = Math.max(0, subtotal - discount);
-      return { subtotal, discount, total };
-    }
-
-    function renderCart() {
-      const box = document.getElementById("cartItems");
-      const dict = I18N[state.lang] || I18N.my;
-
-      if (state.cart.length === 0) {
-        box.innerHTML = `<div class="muted">${dict.emptyCart}</div>`;
-      } else {
-        box.innerHTML = state.cart.map((item, idx) => `
-          <div class="cart-row">
+        msgBox.innerHTML = state.orders.map(o => `
+          <div class="noti-card">
+            <div class="noti-ico-circle">✓</div>
             <div>
-              <div style="font-weight:700; font-size:13px;">${escapeHtml(item.name)}</div>
-              <div class="muted">${item.game} • ${(item.price * item.qty).toLocaleString()} MMK</div>
-            </div>
-            <div class="qty-box">
-              <button class="qty-btn" onclick="changeQty(${idx}, -1)">-</button>
-              <span style="font-weight:800; min-width:18px; text-align:center;">${item.qty}</span>
-              <button class="qty-btn" onclick="changeQty(${idx}, 1)">+</button>
+              <div style="font-size:13px; line-height:1.45;">
+                Order <strong>#${esc(o.orderId)}</strong> (${esc(o.packageName)}) — <strong>${esc(o.status || "Pending")}</strong>
+              </div>
+              <div class="muted" style="margin-top:3px;">ID: ${esc(o.playerId)} • ${Number(o.price || 0).toLocaleString()} MMK</div>
             </div>
           </div>
         `).join("");
       }
 
-      const { subtotal, discount, total } = computeTotals();
-      document.getElementById("subtotalText").textContent = `${subtotal.toLocaleString()} MMK`;
-      document.getElementById("discountText").textContent = `- ${discount.toLocaleString()} MMK`;
-      document.getElementById("totalText").textContent = `${total.toLocaleString()} MMK`;
-
-      const discBadge = document.getElementById("discountBadge");
-      if (state.discountPercent > 0) {
-        discBadge.style.display = "inline-block";
-        discBadge.textContent = `-${state.discountPercent}% OFF`;
+      const updBox = document.getElementById("notiSubtabUpdate");
+      if (!state.slides.length) {
+        updBox.innerHTML = `<div class="muted">No updates yet.</div>`;
       } else {
-        discBadge.style.display = "none";
+        updBox.innerHTML = state.slides.map(s => `
+          <div class="noti-card">
+            <div class="noti-ico-circle">!</div>
+            <div>
+              <div style="font-weight:800; font-size:13px;">${esc(s.title || "Update")}</div>
+              <div class="muted">${esc(s.description || "")}</div>
+            </div>
+          </div>
+        `).join("");
       }
     }
 
-    // Slip File Reader
-    document.getElementById("slipFileInput").addEventListener("change", (e) => {
-      const file = e.target.files?.[0];
-      if (!file) return;
-      state.slipMimeType = file.type || "image/jpeg";
+    // Guide Cards & Detail Modal
+    function renderGuides() {
+      const list = GUIDES[state.lang] || GUIDES.my;
+      const box = document.getElementById("guideCardsList");
+      box.innerHTML = list.map((g, idx) => `
+        <div class="guide-list-card" onclick="openGuideDetail(${idx})">
+          <div>
+            <span class="tag-pill">${esc(g.tag)}</span>
+            <div style="font-weight:900; font-size:14px; margin-bottom:4px;">${esc(g.title)}</div>
+            <div class="muted" style="font-size:12px;">${esc(g.summary)}</div>
+          </div>
+          <div class="guide-thumb-slot">
+            ${g.imageUrl ? `<img src="${escAttr(g.imageUrl)}" alt="" />` : `<span>🖼️ ပုံနေရာ</span>`}
+          </div>
+        </div>
+      `).join("");
+    }
+
+    window.openGuideDetail = function(idx) {
+      const list = GUIDES[state.lang] || GUIDES.my;
+      const item = list[idx];
+      if (!item) return;
+      document.getElementById("gdTitle").textContent = item.title;
+      document.getElementById("gdStepsBody").textContent = item.steps;
+      const slot = document.getElementById("gdImgSlot");
+      slot.innerHTML = item.imageUrl
+        ? `<img src="${escAttr(item.imageUrl)}" alt="" />`
+        : `<span>🖼️ ပုံထည့်ရန် နေရာ (Guide Image Slot)</span>`;
+      document.getElementById("guideDetailModal").classList.add("open");
+    };
+
+    window.closeGuideDetail = function() {
+      document.getElementById("guideDetailModal").classList.remove("open");
+    };
+
+    // CSV Prices
+    function parseCsvLine(line) {
+      const res = [];
+      let cur = "";
+      let q = false;
+      for (let i = 0; i < line.length; i++) {
+        const ch = line[i];
+        if (ch === '"') q = !q;
+        else if (ch === "," && !q) { res.push(cur.trim()); cur = ""; }
+        else cur += ch;
+      }
+      res.push(cur.trim());
+      return res;
+    }
+
+    window.loadSheetPrices = async function(notify = false) {
+      try {
+        const r = await fetch(`${SHEET_CSV_URL}&_t=${Date.now()}`, { cache: "no-store" });
+        const txt = await r.text();
+        const lines = txt.split(/\r?\n/).filter(x => x.trim());
+        if (lines.length < 2) return;
+
+        const h = parseCsvLine(lines[0]).map(x => x.toLowerCase());
+        const gIdx = h.findIndex(x => x.includes("game"));
+        const pIdx = h.findIndex(x => x.includes("pkg") || x.includes("package") || x.includes("name") || x.includes("item"));
+        const prIdx = h.findIndex(x => x.includes("price") || x.includes("mmk") || x.includes("cost"));
+        const stIdx = h.findIndex(x => x.includes("status") || x.includes("stock"));
+
+        const items = [];
+        for (let i = 1; i < lines.length; i++) {
+          const cols = parseCsvLine(lines[i]);
+          const gRaw = (cols[gIdx >= 0 ? gIdx : 0] || "").toUpperCase();
+          const name = cols[pIdx >= 0 ? pIdx : 1] || "";
+          const price = Number(String(cols[prIdx >= 0 ? prIdx : 2] || "0").replace(/[^0-9.]/g, "")) || 0;
+          const st = String(cols[stIdx >= 0 ? stIdx : 3] || "available").toLowerCase();
+          if (!name || price <= 0) continue;
+
+          const game = gRaw.includes("PUBG") ? "PUBG" : "MLBB";
+          const lower = name.toLowerCase();
+          let group = "normal";
+          if (lower.includes("pass") || lower.includes("twilight") || lower.includes("weekly") || lower.includes("monthly")) {
+            group = "pass";
+          } else if (lower.includes("2x") || lower.includes("+")) {
+            group = "double";
+          }
+
+          items.push({
+            id: `${game}_${i}_${name}`,
+            game,
+            group,
+            name,
+            price,
+            soldOut: st.includes("out") || st.includes("off") || st.includes("sold")
+          });
+        }
+
+        if (items.length > 0) {
+          state.packages = items;
+          renderPackageSections();
+          if (notify) showToast("Prices updated");
+        }
+      } catch (e) {
+        if (notify) showToast("Sync error");
+      }
+    };
+
+    window.chooseGame = function(g) {
+      state.game = g;
+      document.getElementById("tabMlbb").classList.toggle("active", g === "MLBB");
+      document.getElementById("tabPubg").classList.toggle("active", g === "PUBG");
+      renderPackageSections();
+    };
+
+    function renderGridHtml(list, icon) {
+      return `<div class="pkg-grid-3">` + list.map(p => `
+        <div class="pkg-tile ${p.soldOut ? "soldout" : ""}" onclick="openPkgSelect('${escAttr(p.id)}')">
+          <div class="pkg-gem">${icon}</div>
+          <div class="pkg-label">${esc(p.name)}</div>
+          <div class="pkg-cost">${p.price.toLocaleString()} ကျပ်</div>
+        </div>
+      `).join("") + `</div>`;
+    }
+
+    function renderPackageSections() {
+      const wrap = document.getElementById("packageSections");
+      const all = state.packages.filter(p => p.game === state.game);
+      if (all.length === 0) {
+        wrap.innerHTML = `<div class="card muted" style="margin-top:10px;">Loading packages...</div>`;
+        return;
+      }
+
+      if (state.game === "MLBB") {
+        const passes = all.filter(p => p.group === "pass");
+        const doubles = all.filter(p => p.group === "double");
+        const normals = all.filter(p => p.group === "normal");
+
+        let html = "";
+        if (passes.length) {
+          html += `<div class="cat-banner"><span>ဝယ်ယူလိုသည့် Pass ကိုနှိပ်ပါ</span><span>${passes.length}</span></div>`;
+          html += renderGridHtml(passes, "🎟️");
+        }
+        if (doubles.length) {
+          html += `<div class="cat-banner"><span>2x Diamond Packages</span><span>${doubles.length}</span></div>`;
+          html += renderGridHtml(doubles, "⚡");
+        }
+        if (normals.length) {
+          html += `<div class="cat-banner"><span>ဝယ်ယူလိုသည့် ပမာဏကိုနှိပ်ပါ</span><span>${normals.length}</span></div>`;
+          html += renderGridHtml(normals, "💎");
+        }
+        wrap.innerHTML = html;
+      } else {
+        wrap.innerHTML = `<div class="cat-banner"><span>PUBG Mobile UC Packages</span><span>${all.length}</span></div>` + renderGridHtml(all, "🎯");
+      }
+    }
+
+    window.openPkgSelect = function(pkgId) {
+      const p = state.packages.find(x => x.id === pkgId);
+      if (!p || p.soldOut) return;
+      state.selectedPkg = p;
+      document.getElementById("pmGameTag").textContent = p.game;
+      document.getElementById("pmTitle").textContent = p.name;
+      document.getElementById("pmPrice").textContent = `${p.price.toLocaleString()} MMK`;
+      document.getElementById("pmMlbbBox").style.display = p.game === "MLBB" ? "grid" : "none";
+      document.getElementById("pmPubgBox").style.display = p.game === "PUBG" ? "block" : "none";
+      document.getElementById("pkgDetailModal").classList.add("open");
+    };
+
+    window.closePkgModal = function() {
+      document.getElementById("pkgDetailModal").classList.remove("open");
+    };
+
+    window.confirmAddPackageToCart = function() {
+      const p = state.selectedPkg;
+      if (!p) return;
+      const playerId = p.game === "MLBB"
+        ? document.getElementById("pmUserId").value.trim()
+        : document.getElementById("pmPubgId").value.trim();
+      const serverId = p.game === "MLBB" ? document.getElementById("pmServerId").value.trim() : "-";
+
+      if (!playerId) return showToast("Enter Player / User ID");
+      if (p.game === "MLBB" && !serverId) return showToast("Enter Server ID");
+
+      const existing = state.cart.find(c => c.id === p.id && c.playerId === playerId && c.serverId === serverId);
+      if (existing) existing.qty += 1;
+      else state.cart.push({ id: p.id, game: p.game, name: p.name, price: p.price, qty: 1, playerId, serverId });
+
+      closePkgModal();
+      renderCartModal();
+      showToast("Added to cart");
+    };
+
+    window.adjCartQty = function(idx, delta) {
+      if (!state.cart[idx]) return;
+      state.cart[idx].qty += delta;
+      if (state.cart[idx].qty <= 0) state.cart.splice(idx, 1);
+      renderCartModal();
+    };
+
+    function getCartTotals() {
+      const subtotal = state.cart.reduce((s, i) => s + i.price * i.qty, 0);
+      const pct = Math.round((subtotal * (state.discountPercent || 0)) / 100);
+      const discount = Math.min(subtotal, pct + (state.discountAmount || 0));
+      const total = Math.max(0, subtotal - discount);
+      return { subtotal, discount, total };
+    }
+
+    function renderCartModal() {
+      const totalQty = state.cart.reduce((s, i) => s + i.qty, 0);
+      document.getElementById("topCartCount").textContent = `(${totalQty})`;
+
+      const listBox = document.getElementById("cartItemsList");
+      if (state.cart.length === 0) {
+        listBox.innerHTML = `<div class="muted">ဈေးဝယ်ခြင်းထဲ Package မရှိသေးပါ။</div>`;
+      } else {
+        listBox.innerHTML = state.cart.map((item, i) => `
+          <div class="cart-row">
+            <div>
+              <div style="font-weight:800; font-size:12.5px;">${esc(item.name)}</div>
+              <div class="muted">ID: ${esc(item.playerId)} ${item.serverId !== "-" ? `(${esc(item.serverId)})` : ""} • ${(item.price * item.qty).toLocaleString()} MMK</div>
+            </div>
+            <div class="qty-box">
+              <button class="qty-btn" onclick="adjCartQty(${i}, -1)">-</button>
+              <span style="font-weight:900; min-width:16px; text-align:center;">${item.qty}</span>
+              <button class="qty-btn" onclick="adjCartQty(${i}, 1)">+</button>
+            </div>
+          </div>
+        `).join("");
+      }
+
+      const { subtotal, discount, total } = getCartTotals();
+      document.getElementById("cSubtotal").textContent = `${subtotal.toLocaleString()} MMK`;
+      document.getElementById("cDiscount").textContent = `- ${discount.toLocaleString()} MMK`;
+      document.getElementById("cTotal").textContent = `${total.toLocaleString()} MMK`;
+
+      const discTxt = document.getElementById("discountInfoText");
+      discTxt.textContent = state.discountPercent > 0 ? `Discount: -${state.discountPercent}% OFF` : "";
+    }
+
+    window.openCartModal = function() {
+      renderCartModal();
+      document.getElementById("cartModal").classList.add("open");
+    };
+
+    window.closeCartModal = function() {
+      document.getElementById("cartModal").classList.remove("open");
+    };
+
+    document.getElementById("cSlipFile").addEventListener("change", e => {
+      const f = e.target.files?.[0];
+      if (!f) return;
+      state.slipMime = f.type || "image/jpeg";
       const reader = new FileReader();
       reader.onload = () => {
-        const dataUrl = String(reader.result || "");
-        const prev = document.getElementById("slipPreview");
-        prev.src = dataUrl;
-        prev.style.display = "block";
-        const base64Part = dataUrl.split(",")[1] || "";
-        state.slipBase64 = base64Part;
+        const url = String(reader.result || "");
+        const img = document.getElementById("cSlipPreview");
+        img.src = url;
+        img.style.display = "block";
+        state.slipBase64 = url.split(",")[1] || "";
       };
-      reader.readAsDataURL(file);
+      reader.readAsDataURL(f);
     });
 
-    window.submitOrder = async function() {
-      if (state.cart.length === 0) {
-        showToast("Please add at least 1 package");
-        return;
-      }
+    window.submitCartOrder = async function() {
+      if (state.cart.length === 0) return showToast("Add at least 1 package");
+      if (!state.slipBase64) return showToast("Please attach slip photo");
 
-      const playerId = state.game === "MLBB"
-        ? document.getElementById("playerIdInput").value.trim()
-        : document.getElementById("pubgIdInput").value.trim();
-      const serverId = state.game === "MLBB" ? document.getElementById("serverIdInput").value.trim() : "-";
-      const paymentMethod = document.getElementById("paymentMethodSelect").value;
-      const slipRef = document.getElementById("slipRefInput").value.trim();
-
-      if (!playerId) {
-        showToast("Enter Player ID");
-        return;
-      }
-      if (!state.slipBase64) {
-        showToast("Please attach payment slip");
-        return;
-      }
-
-      const btn = document.getElementById("submitOrderBtn");
+      const paymentMethod = document.getElementById("cPayMethod").value;
+      const slipRef = document.getElementById("cSlipRef").value.trim();
+      const btn = document.getElementById("cSubmitBtn");
       btn.disabled = true;
 
       try {
-        const { total, discount } = computeTotals();
+        const { total, discount } = getCartTotals();
         const orderId = "SZ-" + Date.now().toString().slice(-8);
-        const packageSummary = state.cart.map(i => `${i.name} x${i.qty}`).join(", ");
+        const first = state.cart[0];
+        const pkgSummary = state.cart.map(c => `${c.name} x${c.qty}`).join(", ");
 
-        const orderPayload = {
+        const payload = {
           orderId,
-          game: state.game,
-          packageName: packageSummary,
+          game: first.game,
+          packageName: pkgSummary,
           items: state.cart,
-          playerId,
-          serverId,
+          playerId: first.playerId,
+          serverId: first.serverId,
           discount,
           price: total,
           priceText: `${total.toLocaleString()} MMK`,
           paymentMethod,
           slipRef,
           status: "Pending",
-          userEmail: state.currentUser?.email || "guest",
-          userUid: state.currentUser?.uid || "guest",
+          userUid: state.user?.uid || "guest",
+          userEmail: state.user?.email || "guest",
           createdAt: Date.now()
         };
 
         let driveUrl = "";
-        const bridgeRes = await fetch(APPS_SCRIPT_URL, {
+        const resp = await fetch(APPS_SCRIPT_URL, {
           method: "POST",
           body: JSON.stringify({
             orderId,
             slipBase64: state.slipBase64,
-            slipMimeType: state.slipMimeType,
-            order: orderPayload
+            slipMimeType: state.slipMime,
+            order: payload
           })
         });
-        const bridgeJson = await bridgeRes.json().catch(() => ({}));
-        if (bridgeJson?.driveUrl) driveUrl = bridgeJson.driveUrl;
+        const j = await resp.json().catch(() => ({}));
+        if (j?.driveUrl) driveUrl = j.driveUrl;
 
-        orderPayload.slipUrl = driveUrl;
-        await set(ref(db, `orders/${orderId}`), orderPayload);
+        payload.slipUrl = driveUrl;
+        await set(ref(db, `orders/${orderId}`), payload);
 
         state.cart = [];
         state.slipBase64 = "";
-        document.getElementById("slipFileInput").value = "";
-        document.getElementById("slipPreview").style.display = "none";
-        renderCart();
-
+        document.getElementById("cSlipFile").value = "";
+        document.getElementById("cSlipPreview").style.display = "none";
+        renderCartModal();
+        closeCartModal();
         showToast("Order submitted!");
         switchTab("order");
       } catch (err) {
-        showToast("Submit error: " + err.message);
+        showToast("Error: " + err.message);
       } finally {
         btn.disabled = false;
       }
     };
 
-    // Realtime Listeners: News/Slider, Popup, Discount, Giveaways, Orders
+    // Realtime Sync
     onValue(ref(db, "announcements"), snap => {
-      const val = snap.val() || {};
-      state.slides = Object.values(val).filter(Boolean).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+      const v = snap.val() || {};
+      state.slides = Object.values(v).filter(Boolean).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
       state.slideIndex = 0;
       renderSlider();
+      renderBadge();
     });
 
+    function renderSlider() {
+      const box = document.getElementById("slidesBox");
+      const dots = document.getElementById("slideDots");
+      if (!state.slides.length) {
+        box.innerHTML = `
+          <div class="slide-item active">
+            <div class="slide-body">
+              <span class="tag-pill">SAFEZONE</span>
+              <div style="font-weight:900; font-size:14.5px;">MLBB &amp; PUBG Top-Up</div>
+              <div class="muted">Updates, server maintenance &amp; giveaways appear here.</div>
+            </div>
+          </div>`;
+        dots.innerHTML = "";
+        return;
+      }
+
+      box.innerHTML = state.slides.map((s, i) => `
+        <div class="slide-item ${i === state.slideIndex ? "active" : ""}">
+          ${s.imageUrl ? `<img class="slide-img" src="${escAttr(s.imageUrl)}" alt="" />` : ""}
+          <div class="slide-body">
+            <span class="tag-pill">${esc(s.tag || "NEWS")}</span>
+            <div style="font-weight:900; font-size:14.5px;">${esc(s.title || "")}</div>
+            <div class="muted">${esc(s.description || "")}</div>
+          </div>
+        </div>
+      `).join("");
+
+      dots.innerHTML = state.slides.map((_, i) => `
+        <button class="dot ${i === state.slideIndex ? "active" : ""}" onclick="goSlide(${i})"></button>
+      `).join("");
+    }
+
+    window.goSlide = function(i) {
+      if (!state.slides.length) return;
+      state.slideIndex = (i + state.slides.length) % state.slides.length;
+      renderSlider();
+    };
+
+    window.moveSlide = function(d) {
+      goSlide(state.slideIndex + d);
+    };
+
+    setInterval(() => {
+      if (state.slides.length > 1) moveSlide(1);
+    }, 6500);
+
     onValue(ref(db, "popup"), snap => {
-      const pop = snap.val();
-      if (pop && pop.active && pop.id && pop.id !== state.popupShownId) {
-        state.popupShownId = pop.id;
-        document.getElementById("popupTag").textContent = pop.tag || "UPDATE";
-        document.getElementById("popupTitle").textContent = pop.title || "";
-        document.getElementById("popupDesc").textContent = pop.description || "";
-        const img = document.getElementById("popupImg");
-        if (pop.imageUrl) {
-          img.src = pop.imageUrl;
+      const p = snap.val();
+      if (p && p.active && p.id && p.id !== state.popupShownId) {
+        state.popupShownId = p.id;
+        document.getElementById("popTag").textContent = p.tag || "UPDATE";
+        document.getElementById("popTitle").textContent = p.title || "";
+        document.getElementById("popDesc").textContent = p.description || "";
+        const img = document.getElementById("popImg");
+        if (p.imageUrl) {
+          img.src = p.imageUrl;
           img.style.display = "block";
         } else {
           img.style.display = "none";
@@ -1578,7 +1648,7 @@
       }
     });
 
-    window.closePopupModal = function() {
+    window.closePopup = function() {
       document.getElementById("popupModal").classList.remove("open");
     };
 
@@ -1586,228 +1656,168 @@
       const d = snap.val() || {};
       state.discountPercent = Number(d.percent || 0);
       state.discountAmount = Number(d.amount || 0);
-      renderCart();
+      renderCartModal();
     });
 
     onValue(ref(db, "giveaways"), snap => {
-      const val = snap.val() || {};
-      state.giveaways = Object.entries(val).map(([id, g]) => ({ id, ...g })).reverse();
+      const v = snap.val() || {};
+      state.giveaways = Object.entries(v).map(([id, g]) => ({ id, ...g })).reverse();
       renderGiveaways();
-      updateNotiBadge();
+      renderBadge();
     });
 
     function renderGiveaways() {
-      const box = document.getElementById("giveawayList");
-      document.getElementById("giveawayCountTag").textContent = String(state.giveaways.length);
-      if (state.giveaways.length === 0) {
-        box.innerHTML = `<div class="muted">${I18N[state.lang].noGiveaway}</div>`;
+      const box = document.getElementById("gaList");
+      document.getElementById("gaCountTag").textContent = String(state.giveaways.length);
+      if (!state.giveaways.length) {
+        box.innerHTML = `<div class="muted">${I18N[state.lang].noGa}</div>`;
         return;
       }
       box.innerHTML = state.giveaways.map(g => `
-        <div style="padding:10px; border-radius:12px; background:var(--bg-soft); margin-bottom:8px;">
-          <div style="font-weight:800; font-size:14px;">${escapeHtml(g.title || "Giveaway")}</div>
-          <div class="muted" style="margin:4px 0;">${escapeHtml(g.detail || "")}</div>
-          ${g.imageUrl ? `<img src="${escapeAttr(g.imageUrl)}" style="width:100%; max-height:170px; object-fit:cover; border-radius:10px; margin-top:6px;" />` : ""}
+        <div style="padding:10px; border-radius:12px; background:var(--bg-card-2); margin-bottom:8px;">
+          <div style="font-weight:900; font-size:13.5px;">${esc(g.title || "Giveaway")}</div>
+          <div class="muted">${esc(g.detail || "")}</div>
+          ${g.imageUrl ? `<img src="${escAttr(g.imageUrl)}" style="width:100%; max-height:165px; object-fit:cover; border-radius:10px; margin-top:6px;" />` : ""}
         </div>
       `).join("");
     }
 
     onValue(ref(db, "orders"), snap => {
-      const val = snap.val() || {};
-      const all = Object.values(val).filter(Boolean).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
-      state.orders = state.currentUser
-        ? all.filter(o => o.userUid === state.currentUser.uid || o.userEmail === state.currentUser.email)
+      const v = snap.val() || {};
+      const all = Object.values(v).filter(Boolean).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+      state.orders = state.user
+        ? all.filter(o => o.userUid === state.user.uid || o.userEmail === state.user.email)
         : all.slice(0, 15);
       renderOrders();
-      updateNotiBadge();
+      renderBadge();
     });
 
     function renderOrders() {
-      const box = document.getElementById("orderHistoryList");
-      if (state.orders.length === 0) {
-        box.innerHTML = `<div class="muted">${I18N[state.lang].noOrders}</div>`;
+      const box = document.getElementById("orderList");
+      if (!state.orders.length) {
+        box.innerHTML = `<div class="muted">${I18N[state.lang].noOrd}</div>`;
         return;
       }
       box.innerHTML = state.orders.map(o => {
-        const st = (o.status || "Pending").toLowerCase();
-        const pillClass = st.includes("approv") ? "st-approved" : st.includes("reject") ? "st-rejected" : "st-pending";
+        const s = (o.status || "Pending").toLowerCase();
+        const cls = s.includes("approv") ? "st-approved" : s.includes("reject") ? "st-rejected" : "st-pending";
         return `
-          <div style="padding:10px; border-radius:12px; background:var(--bg-soft); margin-bottom:8px;">
-            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
-              <strong>#${escapeHtml(o.orderId || "")}</strong>
-              <span class="status-pill ${pillClass}">${escapeHtml(o.status || "Pending")}</span>
+          <div style="padding:10px; border-radius:12px; background:var(--bg-card-2); margin-bottom:8px;">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <strong>#${esc(o.orderId || "")}</strong>
+              <span class="status-pill ${cls}">${esc(o.status || "Pending")}</span>
             </div>
-            <div style="font-size:13px; margin-top:4px;">${escapeHtml(o.packageName || "")} • <strong>${Number(o.price || 0).toLocaleString()} MMK</strong></div>
-            <div class="muted" style="margin-top:2px;">ID: ${escapeHtml(o.playerId || "")} ${o.serverId && o.serverId !== "-" ? `(${escapeHtml(o.serverId)})` : ""}</div>
+            <div style="font-size:12.5px; margin-top:4px;">${esc(o.packageName || "")} • <strong>${Number(o.price || 0).toLocaleString()} MMK</strong></div>
+            <div class="muted">ID: ${esc(o.playerId || "")} ${o.serverId && o.serverId !== "-" ? `(${esc(o.serverId)})` : ""}</div>
           </div>
         `;
       }).join("");
     }
 
-    // Slow Slide Carousel
-    function renderSlider() {
-      const container = document.getElementById("slidesContainer");
-      const dots = document.getElementById("slideDots");
-      if (state.slides.length === 0) {
-        container.innerHTML = `
-          <div class="slide-item active">
-            <div class="slide-body">
-              <span class="slide-tag">SAFEZONE</span>
-              <h3 class="slide-title">MLBB & PUBG Instant Top-Up</h3>
-              <p class="muted" style="margin:0;">Admin updates & giveaways will appear smoothly here.</p>
-            </div>
-          </div>`;
-        dots.innerHTML = "";
-        return;
-      }
-
-      container.innerHTML = state.slides.map((s, idx) => `
-        <div class="slide-item ${idx === state.slideIndex ? "active" : ""}">
-          ${s.imageUrl ? `<img class="slide-img" src="${escapeAttr(s.imageUrl)}" alt="" />` : ""}
-          <div class="slide-body">
-            <span class="slide-tag">${escapeHtml(s.tag || "NEWS")}</span>
-            <h3 class="slide-title">${escapeHtml(s.title || "")}</h3>
-            <p class="muted" style="margin:0;">${escapeHtml(s.description || "")}</p>
-          </div>
-        </div>
-      `).join("");
-
-      dots.innerHTML = state.slides.map((_, idx) => `
-        <button class="dot ${idx === state.slideIndex ? "active" : ""}" onclick="goSlide(${idx})"></button>
-      `).join("");
-    }
-
-    window.goSlide = function(idx) {
-      if (state.slides.length === 0) return;
-      state.slideIndex = (idx + state.slides.length) % state.slides.length;
-      renderSlider();
-    };
-
-    document.getElementById("prevSlideBtn").addEventListener("click", () => goSlide(state.slideIndex - 1));
-    document.getElementById("nextSlideBtn").addEventListener("click", () => goSlide(state.slideIndex + 1));
-
-    setInterval(() => {
-      if (state.slides.length > 1) {
-        goSlide(state.slideIndex + 1);
-      }
-    }, 6500);
-
     // Chat
-    function getChatThreadId() {
-      return state.currentUser ? state.currentUser.uid : "guest_thread";
-    }
-
     let chatUnsub = null;
-    function bindChatListener() {
+    function bindChat() {
       if (typeof chatUnsub === "function") chatUnsub();
-      const threadId = getChatThreadId();
-      chatUnsub = onValue(ref(db, `chats/${threadId}`), snap => {
-        const val = snap.val() || {};
-        const msgs = Object.values(val).sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
+      const tid = state.user ? state.user.uid : "guest_thread";
+      chatUnsub = onValue(ref(db, `chats/${tid}`), snap => {
+        const v = snap.val() || {};
+        const msgs = Object.values(v).sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
         const box = document.getElementById("chatBox");
         box.innerHTML = msgs.map(m => `
-          <div class="chat-msg ${m.sender === "admin" ? "admin" : "user"}">
-            ${escapeHtml(m.text || "")}
-          </div>
+          <div class="msg ${m.sender === "admin" ? "admin" : "me"}">${esc(m.text || "")}</div>
         `).join("");
         box.scrollTop = box.scrollHeight;
       });
     }
 
-    window.sendChatMessage = async function() {
+    window.sendChat = async function() {
       const inp = document.getElementById("chatInput");
       const text = inp.value.trim();
       if (!text) return;
       inp.value = "";
-      await push(ref(db, `chats/${getChatThreadId()}`), {
+      await push(ref(db, `chats/${state.user ? state.user.uid : "guest_thread"}`), {
         sender: "customer",
-        userEmail: state.currentUser?.email || "guest",
+        userEmail: state.user?.email || "guest",
         text,
         createdAt: Date.now()
       });
     };
 
     // Auth
-    window.setAuthMode = function(mode) {
-      state.authMode = mode;
-      document.getElementById("modeLoginBtn").classList.toggle("active", mode === "login");
-      document.getElementById("modeSignupBtn").classList.toggle("active", mode === "signup");
-      applyLanguage();
+    window.setAuthMode = function(m) {
+      state.authMode = m;
+      document.getElementById("modeLogin").classList.toggle("active", m === "login");
+      document.getElementById("modeSignup").classList.toggle("active", m === "signup");
+      applyLang();
     };
 
-    window.handleAuthSubmit = async function() {
+    window.submitAuth = async function() {
       const email = document.getElementById("authEmail").value.trim();
-      const pw = document.getElementById("authPassword").value;
-      if (!email || !pw) return showToast("Enter email & password");
-
+      const pass = document.getElementById("authPass").value;
+      if (!email || !pass) return showToast("Enter email & password");
       try {
         if (state.authMode === "login") {
-          await signInWithEmailAndPassword(auth, email, pw);
+          await signInWithEmailAndPassword(auth, email, pass);
           showToast("Logged in");
         } else {
-          await createUserWithEmailAndPassword(auth, email, pw);
+          await createUserWithEmailAndPassword(auth, email, pass);
           showToast("Account created");
         }
-      } catch (err) {
-        showToast(err.message);
+      } catch (e) {
+        showToast(e.message);
       }
     };
 
-    window.handleForgotPassword = async function() {
+    window.resetPw = async function() {
       const email = document.getElementById("authEmail").value.trim();
-      if (!email) return showToast("Enter your email first");
+      if (!email) return showToast("Enter email first");
       try {
         await sendPasswordResetEmail(auth, email);
-        showToast("Reset link sent to email");
-      } catch (err) {
-        showToast(err.message);
+        showToast("Reset email sent");
+      } catch (e) {
+        showToast(e.message);
       }
     };
 
-    window.handleChangePassword = async function() {
-      const newPw = document.getElementById("newPasswordInput").value;
-      if (!auth.currentUser) return;
-      if (!newPw || newPw.length < 6) return showToast("Min 6 characters");
+    window.changePw = async function() {
+      const np = document.getElementById("newPassInput").value;
+      if (!auth.currentUser || !np || np.length < 6) return showToast("Min 6 chars");
       try {
-        await updatePassword(auth.currentUser, newPw);
-        document.getElementById("newPasswordInput").value = "";
+        await updatePassword(auth.currentUser, np);
+        document.getElementById("newPassInput").value = "";
         showToast("Password updated");
-      } catch (err) {
-        showToast(err.message);
+      } catch (e) {
+        showToast(e.message);
       }
     };
 
-    window.handleLogout = async function() {
+    window.logoutUser = async function() {
       await signOut(auth);
       showToast("Logged out");
     };
 
-    onAuthStateChanged(auth, (user) => {
-      state.currentUser = user || null;
-      document.getElementById("authGuestBox").style.display = user ? "none" : "block";
-      document.getElementById("authLoggedInBox").style.display = user ? "block" : "none";
-      if (user) {
-        document.getElementById("userEmailDisplay").textContent = user.email;
-      }
-      bindChatListener();
+    onAuthStateChanged(auth, u => {
+      state.user = u || null;
+      document.getElementById("authLoggedOut").style.display = u ? "none" : "block";
+      document.getElementById("authLoggedIn").style.display = u ? "block" : "none";
+      if (u) document.getElementById("userEmailTxt").textContent = u.email;
+      bindChat();
       renderOrders();
     });
 
-    function escapeHtml(str) {
-      return String(str).replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+    function esc(s) {
+      return String(s).replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+    }
+    function escAttr(s) {
+      return String(s).replace(/"/g, "&quot;");
     }
 
-    function escapeAttr(str) {
-      return String(str).replace(/"/g, "&quot;");
-    }
-
-    // Init
-    applyTheme();
-    applyLanguage();
-    updateConnectionUI();
-    bindChatListener();
-    loadPricesFromSheet(false);
-    setInterval(() => loadPricesFromSheet(false), 60000);
+    document.documentElement.setAttribute("data-theme", state.theme);
+    applyLang();
+    updateConn();
+    bindChat();
+    loadSheetPrices(false);
+    setInterval(() => loadSheetPrices(false), 60000);
   </script>
 </body>
 </html>
