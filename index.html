@@ -987,7 +987,7 @@
   </svg>
 
   <div class="app-frame">
-    <!-- Top Header Bar (Left: Profile trigger, Right: History / Giveaway / Language / Inbox) -->
+    <!-- Top Header Bar -->
     <header class="home-profile-bar">
       <div class="profile-left" onclick="navigateTo('menu')">
         <div id="avatarLetter" class="avatar-circle">G</div>
@@ -1030,7 +1030,6 @@
           <span data-i18n="inboxShort">စာများ</span>
         </button>
 
-        <!-- Language Popover -->
         <div id="langPopover" class="lang-popover" onclick="event.stopPropagation()">
           <button type="button" id="langOptEn" class="lang-opt-btn" onclick="selectLang('en')">
             <span>English</span><span>✓</span>
@@ -1046,7 +1045,6 @@
 
     <!-- HOME FULL VIEW -->
     <section id="view-home" class="page-view active">
-      <!-- Scrolling Notice Strip -->
       <div class="notice-strip" onclick="navigateTo('inbox')">
         <svg class="ico" style="color:var(--accent-sky);"><use href="#i-megaphone"/></svg>
         <div class="notice-marquee-viewport">
@@ -1055,7 +1053,6 @@
         <svg class="ico" style="color:var(--text-muted); width:15px; height:15px; flex-shrink:0;"><use href="#i-chevron-r"/></svg>
       </div>
 
-      <!-- Banner Slider -->
       <div class="slider-card">
         <div id="slidesBox"></div>
         <div class="slide-foot">
@@ -1067,7 +1064,6 @@
         </div>
       </div>
 
-      <!-- Popular Games + Tiny Refresh Button -->
       <div class="sec-bar-title">
         <div class="sec-bar-left" data-i18n="popularGames">ရေပန်းစား ဂိမ်းများ</div>
         <div class="sec-bar-right">
@@ -1092,7 +1088,6 @@
         </div>
       </div>
 
-      <!-- Cart Quick Bar -->
       <div class="card" style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
         <div>
           <div style="font-weight:700; font-size:13px;" data-i18n="cartQuickTitle">ဈေးဝယ်ခြင်း (Cart)</div>
@@ -1155,7 +1150,7 @@
       </div>
     </section>
 
-    <!-- INBOX FULL VIEW (Top-up & Server Maintenance / Admin Notices Only) -->
+    <!-- INBOX FULL VIEW -->
     <section id="view-inbox" class="page-view">
       <div class="sub-page-header">
         <button type="button" class="back-arrow-btn" onclick="handleBackAction()" aria-label="Back">
@@ -1184,7 +1179,6 @@
         </button>
       </div>
 
-      <!-- Profile Card -->
       <div class="card" style="display:flex; align-items:center; gap:12px;">
         <div id="profileBigAvatar" class="avatar-circle" style="width:48px; height:48px; font-size:18px;">G</div>
         <div style="min-width:0; flex:1;">
@@ -1193,7 +1187,6 @@
         </div>
       </div>
 
-      <!-- Login / Sign Up Box (when logged out) -->
       <div id="authLoggedOut" class="card">
         <div class="muted" style="margin-bottom:10px; font-weight:600; color:var(--accent-warm);" data-i18n="loginRequiredHint">
           Account Login ဝင်ထားမှ Package ဝယ်ယူနိုင်ပါမည်။
@@ -1220,7 +1213,6 @@
         </button>
       </div>
 
-      <!-- Menu List Group 1 -->
       <div class="menu-group-card">
         <button type="button" class="menu-row-item" onclick="openAdminChatModal()">
           <span class="menu-row-left">
@@ -1279,7 +1271,6 @@
         </button>
       </div>
 
-      <!-- Menu List Group 2 -->
       <div class="menu-group-card">
         <a class="menu-row-item" href="https://t.me/safezonegamingoc" target="_blank" rel="noopener">
           <span class="menu-row-left">
@@ -1304,7 +1295,6 @@
         </button>
       </div>
 
-      <!-- Logout Button -->
       <div id="authLoggedInBox" style="display:none;" class="menu-group-card">
         <button type="button" class="menu-row-item" style="color:#fb7185; justify-content:center;" onclick="logoutUser()">
           <span data-i18n="logout">ထွက်မည် (Logout)</span>
@@ -1544,6 +1534,7 @@
         profileTitle: "ပရိုဖိုင်",
         loginRequiredHint: "Account Login ဝင်ထားမှ Package ဝယ်ယူနိုင်ပါမည်။",
         mustLoginToBuy: "အရင်ဆုံး Account Login ဝင်ပေးပါ။",
+        accountBannedMsg: "ဤအကောင့်ကို Admin မှ ယာယီပိတ်သိမ်းထားပါသည်။",
         login: "Login ဝင်မည်",
         signup: "အကောင့်ဖွင့်မည်",
         passwordLabel: "စကားဝှက် (Password)",
@@ -1620,6 +1611,7 @@
         profileTitle: "My Profile",
         loginRequiredHint: "Please sign in to your account before purchasing packages.",
         mustLoginToBuy: "Please log in to your account first.",
+        accountBannedMsg: "This account has been suspended by Admin.",
         login: "Login",
         signup: "Sign Up",
         passwordLabel: "Password",
@@ -1688,16 +1680,19 @@
       selectedServer: { MLBB: "", PUBG: "" },
       selectedSubcat: "",
       packages: [],
+      outOfStockSet: new Set(),
       selectedPkg: null,
       cart: [],
       discountPercent: 0,
       discountAmount: 0,
       slides: [],
+      inboxNotices: [],
       slideIndex: 0,
       giveaways: [],
       orders: [],
       inboxItems: [],
       user: null,
+      isBanned: false,
       authMode: "login",
       slipBase64: "",
       slipMime: "image/jpeg",
@@ -1880,6 +1875,7 @@
       window.SZ.displayName = val;
       localStorage.setItem("sz_display_name", val);
       updateProfileUI();
+      if (typeof window.syncUserProfileToDb === "function") window.syncUserProfileToDb();
       closeModalById("editProfileModal");
       showToast("✓");
     };
@@ -2045,7 +2041,8 @@
       ref,
       onValue,
       push,
-      set
+      set,
+      update
     } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
 
     const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxHyePuNprzJEsGC5zFG8XlEvnQoC8nNWA3lYMdLsjskvgDyp-SDI-Voa-fXmMuFA9N5w/exec";
@@ -2069,6 +2066,10 @@
         window.navigateTo("menu");
         return false;
       }
+      if (state.isBanned) {
+        showToast(tStr("accountBannedMsg"));
+        return false;
+      }
       return true;
     }
 
@@ -2076,6 +2077,18 @@
       const app = initializeApp(firebaseConfig);
       const auth = getAuth(app);
       const db = getDatabase(app);
+
+      window.syncUserProfileToDb = async function() {
+        if (!state.user) return;
+        try {
+          await update(ref(db, `users/${state.user.uid}`), {
+            uid: state.user.uid,
+            email: state.user.email || "",
+            displayName: state.displayName || state.user.email?.split("@")[0] || "User",
+            lastSeenAt: Date.now()
+          });
+        } catch (_) {}
+      };
 
       function updateConn() {
         const dot = document.getElementById("connDot");
@@ -2147,15 +2160,16 @@
       }
 
       function rebuildInboxItems() {
+        const mergedSlides = [...state.slides, ...state.inboxNotices];
         const list = [];
-        state.slides.forEach((s, idx) => {
-          const rawText = `${s.tag || ""} ${s.title || ""} ${s.description || ""}`.toLowerCase();
+        mergedSlides.forEach((s, idx) => {
+          const rawText = `${s.tag || ""} ${s.title || ""} ${s.description || ""} ${s.detail || ""}`.toLowerCase();
           const isTopup = rawText.includes("top-up") || rawText.includes("topup") || rawText.includes("pay") || rawText.includes("ငွေဖြည့်") || rawText.includes("slip");
           list.push({
             id: s.id || `ann_${idx}`,
             kind: isTopup ? "topup" : "maint",
             title: s.title || (isTopup ? tStr("topupBadge") : tStr("maintBadge")),
-            detail: s.description || "",
+            detail: s.description || s.detail || "",
             createdAt: s.createdAt || 0
           });
         });
@@ -2250,6 +2264,25 @@
         }
       }
 
+      function isPackageOutOfStock(game, server, name, csvSoldOut) {
+        if (csvSoldOut) return true;
+        const keys = [
+          `${game}|${server}|${name}`.toLowerCase(),
+          `${game}|${name}`.toLowerCase(),
+          String(name || "").toLowerCase().trim()
+        ];
+        return keys.some(k => state.outOfStockSet.has(k));
+      }
+
+      function applyOutOfStockToPackages() {
+        if (!state.packages.length) return;
+        state.packages = state.packages.map(p => ({
+          ...p,
+          soldOut: isPackageOutOfStock(p.game, p.server, p.name, p.csvSoldOut)
+        }));
+        window.renderPackageView();
+      }
+
       window.loadSheetPrices = async function(notify = false) {
         try {
           const r = await fetch(`${SHEET_CSV_URL}&_t=${Date.now()}`, { cache: "no-store" });
@@ -2280,6 +2313,7 @@
             const game = gRaw.includes("PUBG") ? "PUBG" : "MLBB";
             const server = normalizeServerName(game, srvRaw);
             const subcat = classifySubcat(game, name, rawCat);
+            const csvSoldOut = st.includes("out") || st.includes("off") || st.includes("sold");
 
             items.push({
               id: `${game}_${server}_${i}_${name}`,
@@ -2288,7 +2322,8 @@
               subcat,
               name,
               price,
-              soldOut: st.includes("out") || st.includes("off") || st.includes("sold")
+              csvSoldOut,
+              soldOut: isPackageOutOfStock(game, server, name, csvSoldOut)
             });
           }
 
@@ -2622,6 +2657,26 @@
         }
       };
 
+      onValue(ref(db, "outOfStockPackages"), snap => {
+        const v = snap.val() || {};
+        const nextSet = new Set();
+        Object.entries(v).forEach(([k, item]) => {
+          if (!item) return;
+          if (typeof item === "string") {
+            nextSet.add(item.toLowerCase().trim());
+          } else {
+            const g = String(item.game || "").trim();
+            const srv = String(item.server || "").trim();
+            const nm = String(item.name || item.packageName || item.pkg || k || "").trim();
+            if (g && srv && nm) nextSet.add(`${g}|${srv}|${nm}`.toLowerCase());
+            if (g && nm) nextSet.add(`${g}|${nm}`.toLowerCase());
+            if (nm) nextSet.add(nm.toLowerCase());
+          }
+        });
+        state.outOfStockSet = nextSet;
+        applyOutOfStockToPackages();
+      });
+
       onValue(ref(db, "announcements"), snap => {
         const v = snap.val() || {};
         state.slides = Object.entries(v)
@@ -2630,6 +2685,15 @@
           .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
         state.slideIndex = 0;
         window.renderSlider();
+        rebuildInboxItems();
+      });
+
+      onValue(ref(db, "inboxNotices"), snap => {
+        const v = snap.val() || {};
+        state.inboxNotices = Object.entries(v)
+          .map(([id, item]) => (item ? { id, ...item } : null))
+          .filter(Boolean)
+          .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
         rebuildInboxItems();
       });
 
@@ -2743,6 +2807,10 @@
       }
 
       window.sendChat = async function() {
+        if (state.isBanned) {
+          showToast(tStr("accountBannedMsg"));
+          return;
+        }
         const inp = document.getElementById("chatInput");
         const text = inp?.value.trim() || "";
         if (!text) return;
@@ -2802,13 +2870,27 @@
         showToast("✓");
       };
 
+      let banUnsub = null;
       onAuthStateChanged(auth, u => {
         state.user = u || null;
+        state.isBanned = false;
+        if (typeof banUnsub === "function") {
+          banUnsub();
+          banUnsub = null;
+        }
         document.getElementById("authLoggedOut").style.display = u ? "none" : "block";
         document.getElementById("authLoggedInBox").style.display = u ? "block" : "none";
         updateProfileUI();
         bindChat();
         window.renderOrders();
+
+        if (u) {
+          window.syncUserProfileToDb();
+          banUnsub = onValue(ref(db, `users/${u.uid}/banned`), snap => {
+            state.isBanned = Boolean(snap.val());
+            if (state.isBanned) showToast(tStr("accountBannedMsg"));
+          });
+        }
       });
 
       updateConn();
