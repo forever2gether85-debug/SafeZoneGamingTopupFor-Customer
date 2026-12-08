@@ -96,7 +96,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 6px;
+      gap: 8px;
     }
 
     .profile-left {
@@ -147,7 +147,7 @@
       font-size: 12.5px;
       line-height: 1.35;
       font-weight: 700;
-      max-width: 72px;
+      max-width: 82px;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -156,7 +156,7 @@
     .quick-icon-row {
       display: flex;
       align-items: center;
-      gap: 3px;
+      gap: 6px;
       position: relative;
       min-width: 0;
     }
@@ -175,14 +175,14 @@
       line-height: 1.25;
       font-weight: 600;
       cursor: pointer;
-      padding: 2px 3px;
+      padding: 2px 4px;
       font-family: inherit;
       white-space: nowrap;
     }
 
     .quick-icon-box {
-      width: 31px;
-      height: 31px;
+      width: 32px;
+      height: 32px;
       border-radius: 9px;
       background: var(--bg-card-2);
       border: 1px solid var(--border-subtle);
@@ -213,8 +213,8 @@
     /* Language Popover */
     .lang-popover {
       position: absolute;
-      top: 44px;
-      right: 28px;
+      top: 45px;
+      right: 36px;
       background: var(--bg-card-2);
       border: 1px solid var(--border-accent);
       border-radius: 12px;
@@ -249,7 +249,7 @@
       color: #c7d2fe;
     }
 
-    /* Views */
+    /* Full Page Views */
     .page-view {
       display: none;
       padding: 12px 14px;
@@ -524,7 +524,7 @@
       text-align: center;
     }
 
-    /* Server Boxes Grid */
+    /* Server / Subcat / Package Grids */
     .server-box-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -570,7 +570,6 @@
       text-overflow: ellipsis;
     }
 
-    /* Sub-Category Boxes Grid */
     .subcat-box-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -606,7 +605,6 @@
       font-weight: 600;
     }
 
-    /* Package Cards Grid */
     .pkg-grid-3 {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -815,28 +813,28 @@
     .st-approved { background: rgba(34, 197, 94, 0.18); color: #4ade80; }
     .st-rejected { background: rgba(244, 63, 94, 0.18); color: #fb7185; }
 
-    .noti-card {
-      display: flex;
-      gap: 9px;
-      align-items: flex-start;
-      padding: 10px;
+    .inbox-item-card {
+      padding: 11px 12px;
       border-radius: 12px;
       background: var(--bg-card-2);
       border: 1px solid var(--border-subtle);
-      margin-bottom: 8px;
+      margin-bottom: 9px;
     }
-    .noti-ico-circle {
-      width: 26px;
-      height: 26px;
-      border-radius: 50%;
-      background: rgba(99, 102, 241, 0.24);
-      color: #c7d2fe;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+    .inbox-type-badge {
+      display: inline-block;
+      font-size: 10px;
       font-weight: 700;
-      font-size: 12px;
-      flex-shrink: 0;
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-bottom: 5px;
+    }
+    .badge-topup {
+      background: rgba(34, 197, 94, 0.16);
+      color: #4ade80;
+    }
+    .badge-maint {
+      background: rgba(56, 189, 248, 0.16);
+      color: var(--accent-sky);
     }
 
     /* Full Admin Chat Box */
@@ -947,9 +945,6 @@
     <symbol id="i-order" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
       <rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/>
     </symbol>
-    <symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M4 6h16M4 12h16M4 18h16"/>
-    </symbol>
     <symbol id="i-cart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
       <circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/>
       <path d="M3 4h2l2.4 11.2a1 1 0 0 0 1 .8h9.7a1 1 0 0 0 1-.8L21 7H6"/>
@@ -992,7 +987,7 @@
   </svg>
 
   <div class="app-frame">
-    <!-- Top Header Bar -->
+    <!-- Top Header Bar (Left: Profile trigger, Right: History / Giveaway / Language / Inbox) -->
     <header class="home-profile-bar">
       <div class="profile-left" onclick="navigateTo('menu')">
         <div id="avatarLetter" class="avatar-circle">G</div>
@@ -1014,7 +1009,7 @@
           <span data-i18n="navOrder">မှတ်တမ်း</span>
         </button>
 
-        <button type="button" class="quick-tile-btn" onclick="openGiveawayModal()">
+        <button type="button" class="quick-tile-btn" onclick="navigateTo('giveaway')">
           <span class="quick-icon-box">
             <svg class="ico"><use href="#i-gift"/></svg>
             <span id="gaQuickBadge" class="mini-badge">0</span>
@@ -1027,17 +1022,12 @@
           <span data-i18n="langShort">ဘာသာ</span>
         </button>
 
-        <button type="button" class="quick-tile-btn" onclick="openNotiModal()">
+        <button type="button" class="quick-tile-btn" onclick="navigateTo('inbox')">
           <span class="quick-icon-box">
             <svg class="ico"><use href="#i-bell"/></svg>
             <span id="bellBadge" class="mini-badge">0</span>
           </span>
           <span data-i18n="inboxShort">စာများ</span>
-        </button>
-
-        <button type="button" class="quick-tile-btn" onclick="navigateTo('menu')">
-          <span class="quick-icon-box"><svg class="ico"><use href="#i-menu"/></svg></span>
-          <span data-i18n="navMenu">ပရိုဖိုင်</span>
         </button>
 
         <!-- Language Popover -->
@@ -1054,10 +1044,10 @@
 
     <div id="toast" class="toast"></div>
 
-    <!-- HOME TAB -->
+    <!-- HOME FULL VIEW -->
     <section id="view-home" class="page-view active">
       <!-- Scrolling Notice Strip -->
-      <div class="notice-strip" onclick="openNotiModal()">
+      <div class="notice-strip" onclick="navigateTo('inbox')">
         <svg class="ico" style="color:var(--accent-sky);"><use href="#i-megaphone"/></svg>
         <div class="notice-marquee-viewport">
           <span id="noticeStripText" class="notice-marquee-track"></span>
@@ -1115,7 +1105,7 @@
       </div>
     </section>
 
-    <!-- PACKAGE / SERVER / SUB-CATEGORY TAB -->
+    <!-- PACKAGE / SERVER / SUB-CATEGORY FULL VIEW -->
     <section id="view-package" class="page-view">
       <div class="sub-page-header">
         <button type="button" class="back-arrow-btn" onclick="handleBackAction()" aria-label="Back">
@@ -1131,7 +1121,7 @@
       <div id="packageDynamicArea"></div>
     </section>
 
-    <!-- ORDER HISTORY TAB -->
+    <!-- ORDER HISTORY FULL VIEW -->
     <section id="view-order" class="page-view">
       <div class="sub-page-header">
         <button type="button" class="back-arrow-btn" onclick="handleBackAction()" aria-label="Back">
@@ -1148,7 +1138,41 @@
       </div>
     </section>
 
-    <!-- PROFILE / MENU TAB -->
+    <!-- GIVEAWAY FULL VIEW -->
+    <section id="view-giveaway" class="page-view">
+      <div class="sub-page-header">
+        <button type="button" class="back-arrow-btn" onclick="handleBackAction()" aria-label="Back">
+          <svg class="ico"><use href="#i-back"/></svg>
+        </button>
+        <div class="sub-page-title" data-i18n="giveawayArea">Giveaway အစီအစဉ်</div>
+        <button type="button" class="back-arrow-btn" onclick="navigateTo('home')" aria-label="Home">
+          <svg class="ico"><use href="#i-diamond"/></svg>
+        </button>
+      </div>
+
+      <div class="card">
+        <div id="gaFullList"></div>
+      </div>
+    </section>
+
+    <!-- INBOX FULL VIEW (Top-up & Server Maintenance / Admin Notices Only) -->
+    <section id="view-inbox" class="page-view">
+      <div class="sub-page-header">
+        <button type="button" class="back-arrow-btn" onclick="handleBackAction()" aria-label="Back">
+          <svg class="ico"><use href="#i-back"/></svg>
+        </button>
+        <div class="sub-page-title" data-i18n="inboxFullTitle">စာများ (Top-Up & Maintenance)</div>
+        <button type="button" class="back-arrow-btn" onclick="navigateTo('home')" aria-label="Home">
+          <svg class="ico"><use href="#i-diamond"/></svg>
+        </button>
+      </div>
+
+      <div class="card">
+        <div id="inboxFullList"></div>
+      </div>
+    </section>
+
+    <!-- PROFILE / MENU FULL VIEW -->
     <section id="view-menu" class="page-view">
       <div class="sub-page-header">
         <button type="button" class="back-arrow-btn" onclick="handleBackAction()" aria-label="Back">
@@ -1187,7 +1211,7 @@
           <input id="authPass" type="password" class="ctrl" placeholder="••••••••" />
           <label class="show-pw-row">
             <input id="toggleAuthPass" type="checkbox" onchange="togglePasswordVisibility('authPass', this.checked)" />
-            <span data-i18n="showPassword">Show Password</span>
+            <span data-i18n="showPassword">စကားဝှက် ကြည့်ရန် (Show Password)</span>
           </label>
         </div>
         <button id="authSubmitBtn" class="btn btn-primary btn-block" onclick="submitAuth()" data-i18n="login">Login ဝင်မည်</button>
@@ -1222,10 +1246,18 @@
           <svg class="ico"><use href="#i-chevron-r"/></svg>
         </button>
 
-        <button type="button" class="menu-row-item" onclick="openGiveawayModal()">
+        <button type="button" class="menu-row-item" onclick="navigateTo('giveaway')">
           <span class="menu-row-left">
             <span class="menu-ico-sq"><svg class="ico"><use href="#i-gift"/></svg></span>
             <span data-i18n="giveawayArea">Giveaway အစီအစဉ်</span>
+          </span>
+          <svg class="ico"><use href="#i-chevron-r"/></svg>
+        </button>
+
+        <button type="button" class="menu-row-item" onclick="navigateTo('inbox')">
+          <span class="menu-row-left">
+            <span class="menu-ico-sq"><svg class="ico"><use href="#i-bell"/></svg></span>
+            <span data-i18n="inboxFullTitle">စာများ (Top-Up & Maintenance)</span>
           </span>
           <svg class="ico"><use href="#i-chevron-r"/></svg>
         </button>
@@ -1281,7 +1313,7 @@
     </section>
   </div>
 
-  <!-- Admin Chat Modal (Inside Profile Menu) -->
+  <!-- Admin Chat Modal -->
   <div id="adminChatModal" class="modal-bg">
     <div class="modal-box">
       <button class="close-x" onclick="closeModalById('adminChatModal')">×</button>
@@ -1313,31 +1345,6 @@
       <button type="button" class="btn btn-primary btn-block" onclick="saveProfileName()" data-i18n="saveChanges">
         သိမ်းဆည်းမည်
       </button>
-    </div>
-  </div>
-
-  <!-- Giveaway Modal -->
-  <div id="giveawayModal" class="modal-bg">
-    <div class="modal-box">
-      <button class="close-x" onclick="closeModalById('giveawayModal')">×</button>
-      <h3 style="margin:0 0 10px 0; font-size:15px; font-weight:700;" data-i18n="giveawayArea">Giveaway အစီအစဉ်</h3>
-      <div id="gaModalList"></div>
-    </div>
-  </div>
-
-  <!-- Inbox Modal -->
-  <div id="notiCenterModal" class="modal-bg">
-    <div class="modal-box">
-      <button class="close-x" onclick="closeModalById('notiCenterModal')">×</button>
-      <h3 style="margin:0 0 10px 0; font-size:15px; font-weight:700;" data-i18n="inboxShort">စာများ</h3>
-
-      <div class="row-2" style="margin-bottom:10px;">
-        <button id="ntTabMsg" class="btn btn-primary" onclick="switchNotiSubtab('messages')" data-i18n="tabMessages">Order စာများ</button>
-        <button id="ntTabUpd" class="btn btn-secondary" onclick="switchNotiSubtab('update')" data-i18n="tabUpdate">သတင်းအချက်အလက်</button>
-      </div>
-
-      <div id="notiSubtabMessages"></div>
-      <div id="notiSubtabUpdate" style="display:none;"></div>
     </div>
   </div>
 
@@ -1504,7 +1511,7 @@
         helloLabel: "မင်္ဂလာ",
         guestName: "ဧည့်သည်",
         guestAccount: "Guest အကောင့် (Login မဝင်ရသေးပါ)",
-        defaultNotice: "SafeZone Gaming Store မှ ကြိုဆိုပါသည်။ Server အလိုက် Package များ ရွေးချယ်ဝယ်ယူနိုင်ပါသည်။",
+        defaultNotice: "SafeZone Gaming Store မှ ကြိုဆိုပါသည်။ ငွေဖြည့်မှု နှင့် Server Maintenance အသိပေးချက်များကို စာများ (Inbox) တွင် ကြည့်နိုင်ပါသည်။",
         defaultSlideTag: "အသစ်ထွက်",
         defaultSlideTitle: "MLBB & PUBG Top-Up",
         defaultSlideDesc: "Server အလိုက် ဈေးနှုန်းမှန်၊ မှာယူမှု အခြေအနေ တန်းသိနိုင်ပါသည်။",
@@ -1523,7 +1530,13 @@
         cartSummaryFmt: "{qty} ခု • {total}",
         openCart: "Cart",
         ordTitle: "မှာယူမှု မှတ်တမ်း",
-        noOrd: "Order မရှိသေးပါ။",
+        noOrd: "မှာယူမှု မှတ်တမ်း မရှိသေးပါ။",
+        inboxFullTitle: "စာများ (ငွေဖြည့်မှု & Maintenance)",
+        topupBadge: "ငွေဖြည့်မှု / Top-Up",
+        maintBadge: "Server Maintenance / Admin",
+        defaultTopupInfo: "KBZPay နှင့် WavePay (09779877940) မှ ငွေဖြည့်ပြီး Slip ပုံမှန်ကန်စွာ တင်ပေးရန် လိုအပ်ပါသည်။",
+        defaultMaintInfo: "လက်ရှိ ဂိမ်း Server နှင့် Top-Up System ပုံမှန် အလုပ်လုပ်နေပါသည်။ ပြုပြင်ထိန်းသိမ်းမှု ရှိပါက ဤနေရာတွင် ကြေညာပေးပါမည်။",
+        noInboxYet: "ငွေဖြည့်မှု သို့မဟုတ် Maintenance အသိပေးစာ မရှိသေးပါ။",
         chatTitle: "Admin Chat",
         chatDesc: "Error တက်တာ၊ အကြံပြုချက်ပေးတာ၊ သိလိုတာရှိရင် ဒီမှာ အသေးစိတ် ရေးပို့နိုင်ပါတယ်။",
         chatPlaceholder: "အကြံပြုချက် သို့မဟုတ် Error အကြောင်းအရာ ရေးပါ...",
@@ -1556,11 +1569,6 @@
         navOrder: "မှတ်တမ်း",
         gaShort: "Giveaway",
         inboxShort: "စာများ",
-        navMenu: "ပရိုဖိုင်",
-        tabMessages: "Order စာများ",
-        tabUpdate: "သတင်းအချက်အလက်",
-        noMsgYet: "Order မက်ဆေ့ချ် မရှိသေးပါ။",
-        noUpdateYet: "Update မရှိသေးပါ။",
         mlbbId: "MLBB User ID",
         serverId: "Server / Zone ID",
         pubgId: "PUBG Character / Player ID",
@@ -1579,7 +1587,7 @@
         helloLabel: "Hello,",
         guestName: "Guest",
         guestAccount: "Guest Account (Not logged in)",
-        defaultNotice: "Welcome to SafeZone Gaming Store. Choose your server and package for instant top-up.",
+        defaultNotice: "Welcome to SafeZone Gaming Store. Check Inbox for top-up instructions and server maintenance alerts.",
         defaultSlideTag: "FEATURED",
         defaultSlideTitle: "MLBB & PUBG Top-Up",
         defaultSlideDesc: "Select your server, sub-category, and package with live price sync.",
@@ -1599,6 +1607,12 @@
         openCart: "Cart",
         ordTitle: "Order History",
         noOrd: "You have no orders yet.",
+        inboxFullTitle: "Inbox (Top-Up & Maintenance)",
+        topupBadge: "Top-Up / Payment",
+        maintBadge: "Server Maintenance",
+        defaultTopupInfo: "Top up via KBZPay or WavePay (09779877940) and attach a clear payment slip.",
+        defaultMaintInfo: "All top-up servers are operating normally. Scheduled maintenance notices will appear here.",
+        noInboxYet: "No top-up or maintenance notices yet.",
         chatTitle: "Admin Chat",
         chatDesc: "Send feedback, ask questions, or report any error to admin here.",
         chatPlaceholder: "Write feedback, questions, or error details...",
@@ -1631,11 +1645,6 @@
         navOrder: "History",
         gaShort: "Giveaway",
         inboxShort: "Inbox",
-        navMenu: "Profile",
-        tabMessages: "Messages",
-        tabUpdate: "Update",
-        noMsgYet: "No order messages yet.",
-        noUpdateYet: "No updates yet.",
         mlbbId: "MLBB User ID",
         serverId: "Server / Zone ID",
         pubgId: "PUBG Character / Player ID",
@@ -1687,6 +1696,7 @@
       slideIndex: 0,
       giveaways: [],
       orders: [],
+      inboxItems: [],
       user: null,
       authMode: "login",
       slipBase64: "",
@@ -1752,10 +1762,12 @@
 
     function applyTabOnly(tab) {
       window.SZ.tab = tab;
-      ["home", "package", "order", "menu"].forEach(t => {
+      ["home", "package", "order", "giveaway", "inbox", "menu"].forEach(t => {
         document.getElementById("view-" + t)?.classList.toggle("active", t === tab);
       });
       if (tab === "order" && typeof window.markSeen === "function") window.markSeen();
+      if (tab === "giveaway" && typeof window.markGaSeen === "function") window.markGaSeen();
+      if (tab === "inbox" && typeof window.markBellSeen === "function") window.markBellSeen();
       if (tab === "package" && typeof window.renderPackageView === "function") window.renderPackageView();
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
@@ -1870,12 +1882,6 @@
       updateProfileUI();
       closeModalById("editProfileModal");
       showToast("✓");
-    };
-
-    window.openGiveawayModal = function() {
-      if (typeof window.markGaSeen === "function") window.markGaSeen();
-      if (typeof window.renderGiveaways === "function") window.renderGiveaways();
-      document.getElementById("giveawayModal")?.classList.add("open");
     };
 
     window.closeModalById = function(id) {
@@ -2003,23 +2009,7 @@
       if (typeof window.renderCartModal === "function") window.renderCartModal();
       if (typeof window.renderOrders === "function") window.renderOrders();
       if (typeof window.renderGiveaways === "function") window.renderGiveaways();
-      if (typeof window.renderNotiCenterLists === "function") window.renderNotiCenterLists();
-    };
-
-    window.openNotiModal = function() {
-      if (typeof window.renderNotiCenterLists === "function") window.renderNotiCenterLists();
-      if (typeof window.markBellSeen === "function") window.markBellSeen();
-      document.getElementById("notiCenterModal")?.classList.add("open");
-    };
-
-    window.switchNotiSubtab = function(sub) {
-      const isMsg = sub === "messages";
-      document.getElementById("ntTabMsg")?.classList.toggle("btn-primary", isMsg);
-      document.getElementById("ntTabMsg")?.classList.toggle("btn-secondary", !isMsg);
-      document.getElementById("ntTabUpd")?.classList.toggle("btn-primary", !isMsg);
-      document.getElementById("ntTabUpd")?.classList.toggle("btn-secondary", isMsg);
-      document.getElementById("notiSubtabMessages").style.display = isMsg ? "block" : "none";
-      document.getElementById("notiSubtabUpdate").style.display = isMsg ? "none" : "block";
+      if (typeof window.renderInboxView === "function") window.renderInboxView();
     };
 
     window.openCartModal = function() {
@@ -2102,8 +2092,8 @@
         updateConn();
       });
 
-      function getTotalNotiFeedCount() {
-        return state.orders.length + state.slides.length;
+      function getInboxCount() {
+        return state.inboxItems.length;
       }
 
       window.markSeen = function() {
@@ -2123,8 +2113,8 @@
       };
 
       window.markBellSeen = function() {
-        state.seenNotiTotal = getTotalNotiFeedCount();
-        localStorage.setItem("sz_seen_noti_total", String(state.seenNotiTotal));
+        state.seenNotiTotal = getInboxCount();
+        localStorage.setItem("sz_seen_noti_total", String(getInboxCount()));
         renderBadge();
       };
 
@@ -2148,7 +2138,7 @@
           gaB.classList.toggle("show", gaUnread > 0);
         }
 
-        const bellUnread = Math.max(0, getTotalNotiFeedCount() - state.seenNotiTotal);
+        const bellUnread = Math.max(0, getInboxCount() - state.seenNotiTotal);
         const bell = document.getElementById("bellBadge");
         if (bell) {
           bell.textContent = String(bellUnread);
@@ -2156,42 +2146,61 @@
         }
       }
 
-      window.renderNotiCenterLists = function() {
-        const msgBox = document.getElementById("notiSubtabMessages");
-        if (msgBox) {
-          if (!state.orders.length) {
-            msgBox.innerHTML = `<div class="muted">${esc(tStr("noMsgYet"))}</div>`;
-          } else {
-            msgBox.innerHTML = state.orders.map(o => `
-              <div class="noti-card">
-                <div class="noti-ico-circle">✓</div>
-                <div>
-                  <div style="font-size:12.5px; line-height:1.45;">
-                    Order <strong>#${esc(o.orderId)}</strong> (${esc(o.packageName)}) — <strong>${esc(o.status || "Pending")}</strong>
-                  </div>
-                  <div class="muted" style="margin-top:2px;">ID: ${esc(o.playerId)}${o.ign ? ` (${esc(o.ign)})` : ""} • ${formatPrice(o.price)}</div>
-                </div>
-              </div>
-            `).join("");
-          }
+      function rebuildInboxItems() {
+        const list = [];
+        state.slides.forEach((s, idx) => {
+          const rawText = `${s.tag || ""} ${s.title || ""} ${s.description || ""}`.toLowerCase();
+          const isTopup = rawText.includes("top-up") || rawText.includes("topup") || rawText.includes("pay") || rawText.includes("ငွေဖြည့်") || rawText.includes("slip");
+          list.push({
+            id: s.id || `ann_${idx}`,
+            kind: isTopup ? "topup" : "maint",
+            title: s.title || (isTopup ? tStr("topupBadge") : tStr("maintBadge")),
+            detail: s.description || "",
+            createdAt: s.createdAt || 0
+          });
+        });
+
+        if (!list.length) {
+          list.push({
+            id: "def_topup",
+            kind: "topup",
+            title: tStr("topupBadge"),
+            detail: tStr("defaultTopupInfo"),
+            createdAt: 2
+          });
+          list.push({
+            id: "def_maint",
+            kind: "maint",
+            title: tStr("maintBadge"),
+            detail: tStr("defaultMaintInfo"),
+            createdAt: 1
+          });
         }
 
-        const updBox = document.getElementById("notiSubtabUpdate");
-        if (updBox) {
-          if (!state.slides.length) {
-            updBox.innerHTML = `<div class="muted">${esc(tStr("noUpdateYet"))}</div>`;
-          } else {
-            updBox.innerHTML = state.slides.map(s => `
-              <div class="noti-card">
-                <div class="noti-ico-circle">!</div>
-                <div>
-                  <div style="font-weight:700; font-size:12.5px;">${esc(s.title || "")}</div>
-                  <div class="muted">${esc(s.description || "")}</div>
-                </div>
-              </div>
-            `).join("");
-          }
+        state.inboxItems = list.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+        window.renderInboxView();
+        renderBadge();
+      }
+
+      window.renderInboxView = function() {
+        const box = document.getElementById("inboxFullList");
+        if (!box) return;
+        if (!state.inboxItems.length) {
+          box.innerHTML = `<div class="muted">${esc(tStr("noInboxYet"))}</div>`;
+          return;
         }
+        box.innerHTML = state.inboxItems.map(item => {
+          const isTopup = item.kind === "topup";
+          const badgeCls = isTopup ? "badge-topup" : "badge-maint";
+          const badgeLbl = isTopup ? tStr("topupBadge") : tStr("maintBadge");
+          return `
+            <div class="inbox-item-card">
+              <span class="inbox-type-badge ${badgeCls}">${esc(badgeLbl)}</span>
+              <div style="font-weight:700; font-size:13px;">${esc(item.title)}</div>
+              <div class="muted" style="margin-top:3px;">${esc(item.detail)}</div>
+            </div>
+          `;
+        }).join("");
       };
 
       function parseCsvLine(line) {
@@ -2615,10 +2624,13 @@
 
       onValue(ref(db, "announcements"), snap => {
         const v = snap.val() || {};
-        state.slides = Object.values(v).filter(Boolean).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+        state.slides = Object.entries(v)
+          .map(([id, item]) => (item ? { id, ...item } : null))
+          .filter(Boolean)
+          .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
         state.slideIndex = 0;
         window.renderSlider();
-        renderBadge();
+        rebuildInboxItems();
       });
 
       onValue(ref(db, "popup"), snap => {
@@ -2654,17 +2666,17 @@
       });
 
       window.renderGiveaways = function() {
-        const box = document.getElementById("gaModalList");
+        const box = document.getElementById("gaFullList");
         if (!box) return;
         if (!state.giveaways.length) {
           box.innerHTML = `<div class="muted">${esc(tStr("noGiveaway"))}</div>`;
           return;
         }
         box.innerHTML = state.giveaways.map(g => `
-          <div style="padding:10px; border-radius:11px; background:var(--bg-card-2); margin-bottom:8px;">
-            <div style="font-weight:700; font-size:13px;">${esc(g.title || "Giveaway")}</div>
-            <div class="muted">${esc(g.detail || "")}</div>
-            ${g.imageUrl ? `<img src="${escAttr(g.imageUrl)}" style="width:100%; max-height:155px; object-fit:cover; border-radius:9px; margin-top:6px;" />` : ""}
+          <div style="padding:11px; border-radius:12px; background:var(--bg-card-2); border:1px solid var(--border-subtle); margin-bottom:9px;">
+            <div style="font-weight:700; font-size:13.5px;">${esc(g.title || "Giveaway")}</div>
+            <div class="muted" style="margin-top:3px;">${esc(g.detail || "")}</div>
+            ${g.imageUrl ? `<img src="${escAttr(g.imageUrl)}" style="width:100%; max-height:190px; object-fit:cover; border-radius:10px; margin-top:8px;" />` : ""}
           </div>
         `).join("");
       };
@@ -2694,12 +2706,12 @@
           const s = (o.status || "Pending").toLowerCase();
           const cls = s.includes("approv") ? "st-approved" : s.includes("reject") ? "st-rejected" : "st-pending";
           return `
-            <div style="padding:10px; border-radius:11px; background:var(--bg-card-2); margin-bottom:8px;">
+            <div style="padding:11px; border-radius:12px; background:var(--bg-card-2); border:1px solid var(--border-subtle); margin-bottom:9px;">
               <div style="display:flex; justify-content:space-between; align-items:center;">
                 <strong>#${esc(o.orderId || "")}</strong>
                 <span class="status-pill ${cls}">${esc(o.status || "Pending")}</span>
               </div>
-              <div style="font-size:12px; margin-top:4px;">${esc(o.packageName || "")} • <strong>${esc(formatPrice(o.price))}</strong></div>
+              <div style="font-size:12.5px; margin-top:4px;">${esc(o.packageName || "")} • <strong>${esc(formatPrice(o.price))}</strong></div>
               <div class="muted">ID: ${esc(o.playerId || "")}${o.serverId && o.serverId !== "-" ? ` (${esc(o.serverId)})` : ""}${o.ign ? ` • IGN: ${esc(o.ign)}` : ""}</div>
             </div>
           `;
@@ -2800,6 +2812,7 @@
       });
 
       updateConn();
+      rebuildInboxItems();
       bindChat();
       window.renderPackageView();
       window.loadSheetPrices(false);
