@@ -853,6 +853,7 @@
     }
 
     .menu-row-item {
+      position: relative;
       width: 100%;
       padding: 12px 13px;
       background: transparent;
@@ -908,6 +909,21 @@
       color: var(--accent-sky);
       flex-shrink: 0;
     }
+
+    .menu-count-pill {
+      display: none;
+      min-width: 18px;
+      height: 18px;
+      padding: 0 5px;
+      border-radius: 999px;
+      background: var(--accent-danger);
+      color: #ffffff;
+      font-size: 10px;
+      font-weight: 800;
+      align-items: center;
+      justify-content: center;
+    }
+    .menu-count-pill.show { display: inline-flex; }
 
     /* Buttons & Forms */
     .btn {
@@ -1497,7 +1513,10 @@
             <span class="menu-ico-sq"><svg class="ico"><use href="#i-chat"/></svg></span>
             <span data-i18n="adminChatMenu">Admin Chat</span>
           </span>
-          <span class="muted" style="font-size:11px;" data-i18n="chatSubLabel">အကြံပြုချက် / Error</span>
+          <span style="display:inline-flex; align-items:center; gap:6px;">
+            <span id="chatUnreadBadge" class="menu-count-pill">0</span>
+            <span class="muted" style="font-size:11px;" data-i18n="chatSubLabel">အကြံပြုချက် / Error</span>
+          </span>
         </button>
 
         <button type="button" class="menu-row-item" onclick="openEditProfileModal()">
@@ -1746,7 +1765,7 @@
       <span id="popTag" class="tag-pill">UPDATE</span>
       <h3 id="popTitle" style="margin:5px 0; font-size:16px; font-weight:700;"></h3>
       <p id="popDesc" class="muted" style="margin:0 0 11px 0;"></p>
-      <img id="popImg" style="display:none; width:100%; max-height:240px; object-fit:cover; border-radius:11px; margin-bottom:11px;" />
+      <img id="popImg" style="display:none; width:100%; max-height:240px; object-fit:cover; border-radius:11px; margin-bottom:11px;" alt="" />
       <button class="btn btn-primary btn-block" onclick="closeModalById('popupModal')">OK</button>
     </div>
   </div>
@@ -1823,6 +1842,7 @@
         defaultTopupInfo: "KBZPay နှင့် WavePay (09779877940) မှ ငွေဖြည့်ပြီး Slip ပုံမှန်ကန်စွာ တင်ပေးရန် လိုအပ်ပါသည်။",
         defaultMaintInfo: "လက်ရှိ ဂိမ်း Server နှင့် Top-Up System ပုံမှန် အလုပ်လုပ်နေပါသည်။ ပြုပြင်ထိန်းသိမ်းမှု ရှိပါက ဤနေရာတွင် ကြေညာပေးပါမည်။",
         noInboxYet: "ငွေဖြည့်မှု သို့မဟုတ် Maintenance အသိပေးစာ မရှိသေးပါ။",
+        newAdminChatToast: "Admin မှ စာအသစ် ပို့လိုက်ပါသည်",
         chatTitle: "Admin Chat",
         chatDesc: "Error တက်တာ၊ အကြံပြုချက်ပေးတာ၊ သိလိုတာရှိရင် ဒီမှာ အသေးစိတ် ရေးပို့နိုင်ပါတယ်။",
         chatPlaceholder: "အကြံပြုချက် သို့မဟုတ် Error အကြောင်းအရာ ရေးပါ...",
@@ -1912,6 +1932,7 @@
         defaultTopupInfo: "Top up via KBZPay or WavePay (09779877940) and attach a clear payment slip.",
         defaultMaintInfo: "All top-up servers are operating normally. Scheduled maintenance notices will appear here.",
         noInboxYet: "No top-up or maintenance notices yet.",
+        newAdminChatToast: "New message from Admin",
         chatTitle: "Admin Chat",
         chatDesc: "Send feedback, ask questions, or report any error to admin here.",
         chatPlaceholder: "Write feedback, questions, or error details...",
@@ -2019,8 +2040,11 @@
       seenOrderSig: localStorage.getItem("sz_seen_order_sig") || "",
       seenGaCount: Number(localStorage.getItem("sz_seen_ga_count") || "0"),
       seenNotiTotal: Number(localStorage.getItem("sz_seen_noti_total") || "0"),
+      lastSeenNotiKey: localStorage.getItem("sz_last_noti_key") || "",
+      unreadAdminChatCount: 0,
+      lastSeenAdminMsgKey: localStorage.getItem("sz_last_admin_msg_key") || "",
       dbConnected: false,
-      popupShownId: ""
+      popupShownKey: ""
     };
 
     function isEditableTarget(el) {
@@ -2141,7 +2165,7 @@
       el.textContent = msg;
       el.classList.add("show");
       clearTimeout(window.__toastT);
-      window.__toastT = setTimeout(() => el.classList.remove("show"), 2200);
+      window.__toastT = setTimeout(() => el.classList.remove("show"), 2400);
     };
 
     window.copyText = function(t) {
@@ -2198,9 +2222,20 @@
       document.getElementById("menuThemeValue").textContent = window.SZ.theme === "dark" ? "ON" : "OFF";
       document.getElementById("langOptEn")?.classList.toggle("active", window.SZ.lang === "en");
       document.getElementById("langOptMy")?.classList.toggle("active", window.SZ.lang === "my");
+
+      const chatBadge = document.getElementById("chatUnreadBadge");
+      if (chatBadge) {
+        const cnt = Number(window.SZ.unreadAdminChatCount || 0);
+        chatBadge.textContent = String(cnt);
+        chatBadge.classList.toggle("show", cnt > 0);
+      }
     }
 
     window.openAdminChatModal = function() {
+      window.SZ.unreadAdminChatCount = 0;
+      if (typeof window.markAdminChatSeen === "function") window.markAdminChatSeen();
+      updateProfileUI();
+      if (typeof window.renderBadge === "function") window.renderBadge();
       document.getElementById("adminChatModal")?.classList.add("open");
       const box = document.getElementById("chatBox");
       if (box) setTimeout(() => { box.scrollTop = box.scrollHeight; }, 60);
@@ -2231,11 +2266,27 @@
       document.getElementById(id)?.classList.remove("open");
     };
 
+    window.extractMediaUrl = function(obj) {
+      if (!obj) return "";
+      if (typeof obj === "string") {
+        const s = obj.trim();
+        return /^https?:\/\//i.test(s) || s.startsWith("./") || s.startsWith("/") || s.startsWith("data:image/") ? s : "";
+      }
+      if (typeof obj === "object") {
+        const candidates = [
+          obj.imageUrl, obj.image, obj.imgUrl, obj.img, obj.bannerUrl,
+          obj.photoUrl, obj.photo, obj.picUrl, obj.pic, obj.url, obj.src
+        ];
+        for (const c of candidates) {
+          const found = window.extractMediaUrl(c);
+          if (found) return found;
+        }
+      }
+      return "";
+    };
+
     window.isCleanMediaUrl = function(u) {
-      if (typeof u !== "string") return false;
-      const clean = u.trim();
-      if (!clean || clean === "null" || clean === "undefined" || clean === "none") return false;
-      return /^https?:\/\//i.test(clean) || clean.startsWith("./") || clean.startsWith("/");
+      return Boolean(window.extractMediaUrl(u));
     };
 
     window.getPackageAssetImage = function(game, name, price) {
@@ -2306,17 +2357,17 @@
       } else {
         const idx = window.SZ.slideIndex % slides.length;
         box.innerHTML = slides.map((s, i) => {
-          const imgUrl = s?.imageUrl || s?.image || s?.imgUrl || s?.bannerUrl || "";
-          const imgHtml = window.isCleanMediaUrl(imgUrl)
-            ? `<img class="slide-img" src="${escAttr(imgUrl.trim())}" alt="" draggable="false" onerror="this.remove()" />`
+          const imgUrl = window.extractMediaUrl(s);
+          const imgHtml = imgUrl
+            ? `<img class="slide-img" src="${escAttr(imgUrl)}" alt="" draggable="false" onerror="this.remove()" />`
             : "";
           return `
             <div class="slide-item ${i === idx ? "active" : ""}">
               ${imgHtml}
               <div class="slide-body">
                 <span class="tag-pill">${esc(s.tag || tStr("defaultSlideTag"))}</span>
-                <div style="font-weight:700; font-size:14px;">${esc(s.title || "")}</div>
-                <div class="muted">${esc(s.description || "")}</div>
+                <div style="font-weight:700; font-size:14px;">${esc(s.title || s.name || "")}</div>
+                <div class="muted">${esc(s.description || s.desc || s.subtitle || "")}</div>
               </div>
             </div>
           `;
@@ -2329,7 +2380,7 @@
           stripTxt.textContent = customTicker;
         } else {
           const joined = slides
-            .map(s => [s.title, s.description].filter(Boolean).join(" — "))
+            .map(s => [s.title || s.name, s.description || s.desc || s.subtitle].filter(Boolean).join(" — "))
             .filter(Boolean)
             .join("   •   ");
           stripTxt.textContent = joined || tStr("defaultNotice");
@@ -2546,8 +2597,10 @@
         updateConn();
       });
 
-      function getInboxCount() {
-        return state.inboxItems.length;
+      function getInboxSignature() {
+        if (!state.inboxItems.length) return "";
+        const top = state.inboxItems[0];
+        return `${state.inboxItems.length}|${top.id}|${top.title}|${top.detail}|${top.createdAt || 0}`;
       }
 
       window.markSeen = function() {
@@ -2557,22 +2610,31 @@
           state.seenOrderSig = sig;
           localStorage.setItem("sz_seen_order_sig", sig);
         }
-        renderBadge();
+        window.renderBadge();
       };
 
       window.markGaSeen = function() {
         state.seenGaCount = state.giveaways.length;
         localStorage.setItem("sz_seen_ga_count", String(state.giveaways.length));
-        renderBadge();
+        window.renderBadge();
       };
 
       window.markBellSeen = function() {
-        state.seenNotiTotal = getInboxCount();
-        localStorage.setItem("sz_seen_noti_total", String(getInboxCount()));
-        renderBadge();
+        const sig = getInboxSignature();
+        state.lastSeenNotiKey = sig;
+        state.seenNotiTotal = state.inboxItems.length;
+        localStorage.setItem("sz_last_noti_key", sig);
+        localStorage.setItem("sz_seen_noti_total", String(state.inboxItems.length));
+        window.renderBadge();
       };
 
-      function renderBadge() {
+      window.markAdminChatSeen = function() {
+        if (state.lastSeenAdminMsgKey) {
+          localStorage.setItem("sz_last_admin_msg_key", state.lastSeenAdminMsgKey);
+        }
+      };
+
+      window.renderBadge = function() {
         let ordUnread = 0;
         if (state.orders.length > 0) {
           const top = state.orders[0];
@@ -2592,47 +2654,53 @@
           gaB.classList.toggle("show", gaUnread > 0);
         }
 
-        const bellUnread = Math.max(0, getInboxCount() - state.seenNotiTotal);
+        const hasRealInbox = state.inboxItems.some(x => x.id !== "def_topup" && x.id !== "def_maint");
+        const curInboxSig = getInboxSignature();
+        const inboxUnread = hasRealInbox && curInboxSig && curInboxSig !== state.lastSeenNotiKey ? 1 : 0;
+        const chatUnread = Number(state.unreadAdminChatCount || 0);
+        const totalBell = inboxUnread + chatUnread;
+
         const bell = document.getElementById("bellBadge");
         if (bell) {
-          bell.textContent = String(bellUnread);
-          bell.classList.toggle("show", bellUnread > 0);
+          bell.textContent = String(totalBell);
+          bell.classList.toggle("show", totalBell > 0);
         }
-      }
+        updateProfileUI();
+      };
 
       function rebuildInboxItems() {
         const list = [];
 
         state.adminPushNotices.forEach((n, idx) => {
-          const textVal = String(n.text || n.message || n.reason || n.note || n.body || n.title || "").trim();
-          if (!textVal) return;
-          const rawImg = n.imageUrl || n.image || n.imgUrl || "";
-          const cleanImg = window.isCleanMediaUrl(rawImg) ? rawImg.trim() : "";
+          const textVal = String(n.text || n.message || n.reason || n.note || n.body || n.title || n.subject || "").trim();
+          const imgVal = window.extractMediaUrl(n);
+          if (!textVal && !imgVal) return;
           list.push({
             id: n.id || `admin_push_${idx}`,
             kind: "topup",
-            title: String(n.title || "").trim() || (n.orderId ? `#${n.orderId} • ${tStr("adminNoteBadge")}` : tStr("adminNoteBadge")),
+            title: String(n.title || n.subject || "").trim() || (n.orderId ? `#${n.orderId} • ${tStr("adminNoteBadge")}` : tStr("adminNoteBadge")),
             detail: textVal,
-            imageUrl: cleanImg,
-            createdAt: n.createdAt || n.timestamp || 0
+            imageUrl: imgVal,
+            createdAt: Number(n.createdAt || n.timestamp || n.updatedAt || 0)
           });
         });
 
         state.inboxNotices.forEach((s, idx) => {
-          const rawText = `${s.tag || ""} ${s.title || ""} ${s.description || ""} ${s.detail || ""} ${s.message || ""}`.toLowerCase();
+          const rawText = `${s.tag || ""} ${s.title || s.subject || ""} ${s.description || s.desc || s.detail || s.message || s.body || ""}`.toLowerCase();
           const isTopup = rawText.includes("top-up") || rawText.includes("topup") || rawText.includes("pay") || rawText.includes("ငွေဖြည့်") || rawText.includes("slip");
-          const rawImg = s.imageUrl || s.image || s.imgUrl || "";
-          const cleanImg = window.isCleanMediaUrl(rawImg) ? rawImg.trim() : "";
-          const titleText = String(s.title || s.subject || "").trim() || (isTopup ? tStr("topupBadge") : tStr("maintBadge"));
-          const detailText = String(s.description || s.detail || s.message || s.body || "").trim();
+          const imgVal = window.extractMediaUrl(s);
+          const titleText = String(s.title || s.subject || s.name || "").trim() || (isTopup ? tStr("topupBadge") : tStr("maintBadge"));
+          const detailText = String(s.description || s.desc || s.detail || s.message || s.body || "").trim();
+
+          if (!titleText && !detailText && !imgVal) return;
 
           list.push({
             id: s.id || `inbox_${idx}`,
             kind: isTopup ? "topup" : "maint",
             title: titleText,
             detail: detailText,
-            imageUrl: cleanImg,
-            createdAt: s.createdAt || s.updatedAt || 0
+            imageUrl: imgVal,
+            createdAt: Number(s.createdAt || s.timestamp || s.updatedAt || 0)
           });
         });
 
@@ -2657,7 +2725,7 @@
 
         state.inboxItems = list.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
         window.renderInboxView();
-        renderBadge();
+        window.renderBadge();
       }
 
       function ingestAdminPushSnapshot(snapVal) {
@@ -2670,8 +2738,9 @@
             return;
           }
           if (typeof item === "object") {
-            const targetUid = item.userUid || item.uid || "";
-            const targetEmail = (item.userEmail || item.email || "").toLowerCase();
+            if (item.active === false) return;
+            const targetUid = item.userUid || item.uid || item.targetUid || "";
+            const targetEmail = (item.userEmail || item.email || item.targetEmail || "").toLowerCase();
             if (state.user) {
               const matchUid = targetUid && targetUid === state.user.uid;
               const matchEmail = targetEmail && targetEmail === (state.user.email || "").toLowerCase();
@@ -2690,7 +2759,8 @@
         "adminNotifications",
         "orderNotifications",
         "adminAlerts",
-        "quickNotices"
+        "quickNotices",
+        "inbox"
       ];
       const adminNoticeBucket = {};
 
@@ -2701,7 +2771,7 @@
         });
         const seen = new Set();
         state.adminPushNotices = merged.filter(x => {
-          const key = `${x.id}_${x.orderId || ""}_${x.text || x.message || x.reason || ""}_${x.createdAt || 0}`;
+          const key = `${x.id}_${x.orderId || ""}_${x.text || x.message || x.reason || x.title || ""}_${x.createdAt || 0}`;
           if (seen.has(key)) return false;
           seen.add(key);
           return true;
@@ -2746,9 +2816,10 @@
         if (titleEl) titleEl.textContent = item.title || "";
 
         const imgEl = document.getElementById("idImg");
+        const cleanImg = window.extractMediaUrl(item.imageUrl);
         if (imgEl) {
-          if (item.imageUrl && window.isCleanMediaUrl(item.imageUrl)) {
-            imgEl.src = item.imageUrl;
+          if (cleanImg) {
+            imgEl.src = cleanImg;
             imgEl.style.display = "block";
           } else {
             imgEl.style.display = "none";
@@ -2772,8 +2843,9 @@
           const isTopup = item.kind === "topup";
           const badgeCls = isTopup ? "badge-topup" : "badge-maint";
           const badgeLbl = isTopup ? tStr("topupBadge") : tStr("maintBadge");
-          const imgHtml = item.imageUrl
-            ? `<img class="inbox-thumb-img" src="${escAttr(item.imageUrl)}" alt="${escAttr(item.title)}" onerror="this.style.display='none'" />`
+          const cleanImg = window.extractMediaUrl(item.imageUrl);
+          const imgHtml = cleanImg
+            ? `<img class="inbox-thumb-img" src="${escAttr(cleanImg)}" alt="${escAttr(item.title)}" onerror="this.style.display='none'" />`
             : "";
           return `
             <div class="inbox-item-card" onclick="openInboxDetail(${idx})">
@@ -3188,7 +3260,7 @@
 
         const paymentMethod = document.getElementById("cPayMethod").value;
         const slipRef = document.getElementById("cSlipRef").value.trim();
-        const { total, discount } = getCartTotals();
+        const { subtotal, discount, total } = getCartTotals();
         const orderId = "SZ-" + Date.now().toString().slice(-8);
         const first = state.cart[0];
         const pkgSummary = state.cart.map(c => `${c.name} [${c.server || ""}] x${c.qty}`).join(", ");
@@ -3206,7 +3278,12 @@
           serverId: first.serverId,
           ign: first.ign || "",
           isRiskId: hasRiskId,
+          subtotal,
+          sellingPrice: subtotal,
           discount,
+          discountAmount: discount,
+          discountPercent: state.discountPercent || 0,
+          finalPrice: total,
           price: total,
           priceText: `${total.toLocaleString()} MMK`,
           paymentMethod,
@@ -3221,7 +3298,7 @@
         state.orders = [payload, ...state.orders.filter(x => x.orderId !== orderId)];
         saveOrdersToLocalCache();
         window.renderOrders();
-        renderBadge();
+        window.renderBadge();
 
         state.cart = [];
         state.slipBase64 = "";
@@ -3279,7 +3356,8 @@
         if (item.active === false) return false;
         const t = String(item.title || item.name || "").trim();
         const d = String(item.description || item.desc || item.subtitle || item.detail || "").trim();
-        return Boolean(t || d);
+        const img = window.extractMediaUrl(item);
+        return Boolean(t || d || img);
       }
 
       function rebuildBannerSlides() {
@@ -3340,26 +3418,38 @@
         state.inboxNotices = Object.entries(v)
           .map(([id, item]) => (item && typeof item === "object" ? { id, ...item } : null))
           .filter(Boolean)
-          .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+          .sort((a, b) => (b.createdAt || b.timestamp || 0) - (a.createdAt || a.timestamp || 0));
         rebuildInboxItems();
       });
 
       onValue(ref(db, "popup"), snap => {
         const p = snap.val();
-        if (p && p.active && p.id && p.id !== state.popupShownId) {
-          state.popupShownId = p.id;
-          document.getElementById("popTag").textContent = p.tag || "UPDATE";
-          document.getElementById("popTitle").textContent = p.title || "";
-          document.getElementById("popDesc").textContent = p.description || "";
-          const img = document.getElementById("popImg");
-          if (p.imageUrl && window.isCleanMediaUrl(String(p.imageUrl))) {
-            img.src = String(p.imageUrl).trim();
-            img.style.display = "block";
-          } else {
-            img.style.display = "none";
-          }
-          document.getElementById("popupModal").classList.add("open");
+        if (!p || typeof p !== "object") return;
+        if (p.active === false) return;
+
+        const imgUrl = window.extractMediaUrl(p);
+        const title = String(p.title || p.name || "").trim();
+        const desc = String(p.description || p.desc || p.subtitle || p.message || "").trim();
+        const tag = String(p.tag || "UPDATE").trim();
+
+        if (!title && !desc && !imgUrl) return;
+
+        const popKey = `${p.id || ""}|${title}|${desc}|${imgUrl}|${p.updatedAt || p.createdAt || ""}`;
+        if (popKey === state.popupShownKey) return;
+        state.popupShownKey = popKey;
+
+        document.getElementById("popTag").textContent = tag;
+        document.getElementById("popTitle").textContent = title;
+        document.getElementById("popDesc").textContent = desc;
+        const img = document.getElementById("popImg");
+        if (imgUrl) {
+          img.src = imgUrl;
+          img.style.display = "block";
+        } else {
+          img.style.display = "none";
+          img.removeAttribute("src");
         }
+        document.getElementById("popupModal").classList.add("open");
       });
 
       onValue(ref(db, "discount"), snap => {
@@ -3373,7 +3463,7 @@
         const v = snap.val() || {};
         state.giveaways = Object.entries(v).map(([id, g]) => ({ id, ...g })).reverse();
         window.renderGiveaways();
-        renderBadge();
+        window.renderBadge();
       });
 
       window.renderGiveaways = function() {
@@ -3383,15 +3473,18 @@
           box.innerHTML = `<div class="muted">${esc(tStr("noGiveaway"))}</div>`;
           return;
         }
-        box.innerHTML = state.giveaways.map(g => `
-          <div style="padding:11px; border-radius:12px; background:var(--bg-card-2); border:1px solid var(--border-subtle); margin-bottom:9px;">
-            <div style="font-weight:700; font-size:13.5px;">${esc(g.title || "Giveaway")}</div>
-            <div class="muted" style="margin-top:3px;">${esc(g.detail || "")}</div>
-            ${g.imageUrl && window.isCleanMediaUrl(String(g.imageUrl))
-              ? `<img src="${escAttr(String(g.imageUrl).trim())}" style="width:100%; max-height:190px; object-fit:cover; border-radius:10px; margin-top:8px;" onerror="this.remove()" />`
-              : ""}
-          </div>
-        `).join("");
+        box.innerHTML = state.giveaways.map(g => {
+          const gImg = window.extractMediaUrl(g);
+          return `
+            <div style="padding:11px; border-radius:12px; background:var(--bg-card-2); border:1px solid var(--border-subtle); margin-bottom:9px;">
+              <div style="font-weight:700; font-size:13.5px;">${esc(g.title || "Giveaway")}</div>
+              <div class="muted" style="margin-top:3px;">${esc(g.detail || g.description || "")}</div>
+              ${gImg
+                ? `<img src="${escAttr(gImg)}" style="width:100%; max-height:190px; object-fit:cover; border-radius:10px; margin-top:8px;" onerror="this.remove()" />`
+                : ""}
+            </div>
+          `;
+        }).join("");
       };
 
       onValue(ref(db, "orders"), snap => {
@@ -3407,7 +3500,7 @@
         if (!state.user) {
           state.orders = [];
           window.renderOrders();
-          renderBadge();
+          window.renderBadge();
           return;
         }
 
@@ -3425,7 +3518,7 @@
         state.orders = [...mineRemote, ...cachedOnlyNew].sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
         saveOrdersToLocalCache();
         window.renderOrders();
-        renderBadge();
+        window.renderBadge();
       });
 
       window.openOrderDetail = function(idx) {
@@ -3434,6 +3527,9 @@
         const stMeta = getOrderStatusMeta(o.status);
         const reason = getOrderReason(o);
         const idLabel = o.isRiskId ? "Risk ID" : "Player ID";
+        const subVal = Number(o.subtotal ?? o.sellingPrice ?? o.price ?? 0);
+        const disVal = Number(o.discountAmount ?? o.discount ?? 0);
+        const totVal = Number(o.finalPrice ?? o.price ?? Math.max(0, subVal - disVal));
 
         const stRow = document.getElementById("odStatusRow");
         if (stRow) {
@@ -3458,7 +3554,9 @@
             <div class="detail-kv-row"><span class="detail-kv-label">${esc(idLabel)}</span><span class="detail-kv-val">${esc(o.playerId || "-")}</span></div>
             <div class="detail-kv-row"><span class="detail-kv-label">Server ID</span><span class="detail-kv-val">${esc(o.serverId && o.serverId !== "-" ? o.serverId : "-")}</span></div>
             ${o.ign ? `<div class="detail-kv-row"><span class="detail-kv-label">IGN</span><span class="detail-kv-val">${esc(o.ign)}</span></div>` : ""}
-            <div class="detail-kv-row"><span class="detail-kv-label">Price</span><span class="detail-kv-val" style="color:var(--accent-sky);">${esc(formatPrice(o.price))}</span></div>
+            <div class="detail-kv-row"><span class="detail-kv-label">${esc(tStr("subtotal"))}</span><span class="detail-kv-val">${esc(formatPrice(subVal))}</span></div>
+            <div class="detail-kv-row"><span class="detail-kv-label">${esc(tStr("discount"))}</span><span class="detail-kv-val" style="color:#4ade80;">- ${esc(formatPrice(disVal))}</span></div>
+            <div class="detail-kv-row"><span class="detail-kv-label">${esc(tStr("total"))}</span><span class="detail-kv-val" style="color:var(--accent-sky);">${esc(formatPrice(totVal))}</span></div>
             <div class="detail-kv-row"><span class="detail-kv-label">Payment</span><span class="detail-kv-val">${esc(o.paymentMethod || "-")}${o.slipRef ? ` (${esc(o.slipRef)})` : ""}</span></div>
             <div class="detail-kv-row"><span class="detail-kv-label">Date</span><span class="detail-kv-val">${esc(timeStr)}</span></div>
             ${reasonHtml}
@@ -3483,6 +3581,8 @@
           const stMeta = getOrderStatusMeta(o.status);
           const reason = getOrderReason(o);
           const idPrefix = o.isRiskId ? "Risk ID" : "ID";
+          const disVal = Number(o.discountAmount ?? o.discount ?? 0);
+          const totVal = Number(o.finalPrice ?? o.price ?? 0);
           const reasonHtml = reason
             ? `<div class="order-reason-box ${stMeta.kind === "reject" ? "reject-box" : "done-box"}">
                  <strong>${esc(tStr("reasonLabel"))}:</strong> ${esc(reason)}
@@ -3494,7 +3594,7 @@
                 <strong>#${esc(o.orderId || "")}</strong>
                 <span class="status-pill ${stMeta.cls}">${esc(stMeta.label)}</span>
               </div>
-              <div style="font-size:12.5px; margin-top:5px;">${esc(o.packageName || "")} • <strong>${esc(formatPrice(o.price))}</strong></div>
+              <div style="font-size:12.5px; margin-top:5px;">${esc(o.packageName || "")} • <strong>${esc(formatPrice(totVal))}</strong>${disVal > 0 ? ` <span class="muted">(-${esc(formatPrice(disVal))})</span>` : ""}</div>
               <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-top:3px;">
                 <span class="muted">${esc(idPrefix)}: ${esc(o.playerId || "")}${o.serverId && o.serverId !== "-" ? ` (${esc(o.serverId)})` : ""}${o.ign ? ` • IGN: ${esc(o.ign)}` : ""}</span>
                 <span class="muted" style="font-size:10px; flex-shrink:0;">${esc(tStr("tapForDetail"))}</span>
@@ -3506,28 +3606,77 @@
       };
 
       let chatUnsub = null;
+      let chatInitialized = false;
+
       function bindChat() {
-        if (typeof chatUnsub === "function") chatUnsub();
+        if (typeof chatUnsub === "function") {
+          chatUnsub();
+          chatUnsub = null;
+        }
+        chatInitialized = false;
+        state.unreadAdminChatCount = 0;
         const tid = state.user ? state.user.uid : "guest_thread";
+        const seenKey = localStorage.getItem(`sz_seen_admin_msg_${tid}`) || "";
+
         chatUnsub = onValue(ref(db, `chats/${tid}`), snap => {
           const v = snap.val() || {};
-          const msgs = Object.values(v).sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
+          const entries = Object.entries(v)
+            .map(([msgKey, val]) => (val && typeof val === "object" ? { msgKey, ...val } : null))
+            .filter(Boolean)
+            .sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
+
+          const adminMsgs = entries.filter(m => String(m.sender || "").toLowerCase() === "admin");
+          const latestAdmin = adminMsgs.length ? adminMsgs[adminMsgs.length - 1] : null;
+          const latestKey = latestAdmin ? `${latestAdmin.msgKey}_${latestAdmin.createdAt || 0}_${latestAdmin.text || ""}` : "";
+
+          const chatModalOpen = Boolean(document.getElementById("adminChatModal")?.classList.contains("open"));
+
+          if (chatModalOpen && latestKey) {
+            localStorage.setItem(`sz_seen_admin_msg_${tid}`, latestKey);
+            state.unreadAdminChatCount = 0;
+          } else if (!chatInitialized) {
+            if (latestKey && latestKey !== seenKey) {
+              state.unreadAdminChatCount = 1;
+            } else {
+              state.unreadAdminChatCount = 0;
+            }
+          } else if (latestKey && latestKey !== seenKey) {
+            state.unreadAdminChatCount = Number(state.unreadAdminChatCount || 0) + 1;
+            showToast(`${tStr("newAdminChatToast")}: ${String(latestAdmin.text || "").slice(0, 35)}`);
+          }
+
+          chatInitialized = true;
+
           const box = document.getElementById("chatBox");
-          if (!box) return;
-          box.innerHTML = msgs.map(m => {
-            const tm = m.createdAt
-              ? new Date(m.createdAt).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })
-              : "";
-            return `
-              <div class="msg ${m.sender === "admin" ? "admin" : "me"}">
-                <div>${esc(m.text || "")}</div>
-                ${tm ? `<div class="msg-meta">${esc(tm)}</div>` : ""}
-              </div>
-            `;
-          }).join("");
-          box.scrollTop = box.scrollHeight;
+          if (box) {
+            box.innerHTML = entries.map(m => {
+              const tm = m.createdAt
+                ? new Date(m.createdAt).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })
+                : "";
+              const isAdmin = String(m.sender || "").toLowerCase() === "admin";
+              return `
+                <div class="msg ${isAdmin ? "admin" : "me"}">
+                  <div>${esc(m.text || m.message || "")}</div>
+                  ${tm ? `<div class="msg-meta">${esc(tm)}</div>` : ""}
+                </div>
+              `;
+            }).join("");
+            box.scrollTop = box.scrollHeight;
+          }
+
+          window.renderBadge();
         });
       }
+
+      window.markAdminChatSeen = function() {
+        const tid = state.user ? state.user.uid : "guest_thread";
+        const box = document.getElementById("chatBox");
+        const msgs = box ? box.querySelectorAll(".msg.admin") : [];
+        if (msgs.length > 0) {
+          const lastTxt = msgs[msgs.length - 1].textContent || "";
+          localStorage.setItem(`sz_seen_admin_msg_${tid}`, lastTxt);
+        }
+      };
 
       window.sendChat = async function() {
         if (state.isBanned) {
@@ -3670,7 +3819,7 @@
         bindChat();
         bindUserNotifications();
         syncAllAdminPushNotices();
-        renderBadge();
+        window.renderBadge();
       });
 
       updateConn();
