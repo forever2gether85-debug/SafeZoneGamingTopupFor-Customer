@@ -3548,16 +3548,28 @@
         if (typeof window.navigateTo === "function") window.navigateTo("order");
         if (typeof showToast === "function") showToast("✓");
 
-                    if (state.storePaused) {
-        alert(state.storePauseMsg);
-        return;
-      }
+                            if (state.storePaused) {
+          renderStoreMaintenanceBanner();
+          if (typeof showToast === "function") showToast(state.storePauseMsg);
+          else alert(state.storePauseMsg);
+          return;
+        }
 
-      const pkgKey = String(state.selectedPackage || "").trim().toLowerCase();
-      if (pkgKey && state.oosPackages?.has(pkgKey)) {
-        alert("ဤ Package မှာ လက်ရှိ Out of Stock ဖြစ်နေပါသည်။");
-        return;
-      }
+        const currentPkg = String(payload?.packageName || state.selectedPackage || "").trim().toLowerCase();
+        const currentSrv = String(payload?.serverId || payload?.server || state.selectedServer || "").trim().toLowerCase();
+        const isPkgOos = Boolean(currentPkg) && (state.oosList || []).some(item => {
+          if (item.pkg !== currentPkg) return false;
+          if (!item.srv || item.srv === "all servers" || item.srv === "all") return true;
+          return !currentSrv || item.srv === currentSrv;
+        });
+
+        if (isPkgOos) {
+          const oosMsg = "ဤ Package (Server) မှာ လက်ရှိ Out of Stock ဖြစ်နေပါသည်။";
+          if (typeof showToast === "function") showToast(oosMsg);
+          else alert(oosMsg);
+          return;
+        }
+
               
         set(ref(db, `orders/${orderId}`), payload).catch(() => {});
 
