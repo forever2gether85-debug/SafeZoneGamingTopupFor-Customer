@@ -103,7 +103,7 @@
 
     * {
       box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
+      -webkit-tap-highlight-color: rgba(0, 0, 0, 0);
       user-select: none;
       -webkit-user-select: none;
       -moz-user-select: none;
@@ -131,6 +131,7 @@
       min-height: 100vh;
       line-height: 1.55;
       padding-bottom: 24px;
+      overflow-x: hidden;
       transition: background-color 0.25s ease, color 0.25s ease;
     }
 
@@ -139,6 +140,7 @@
       margin: 0 auto;
       min-height: 100vh;
       position: relative;
+      perspective: 1100px;
     }
 
     .ico {
@@ -334,17 +336,68 @@
       color: #c7d2fe;
     }
 
-    /* Full Page Views */
+    /* Distinctive 3D Portal / Skew-Depth Page Transitions */
     .page-view {
       display: none;
       padding: 12px 14px;
-      animation: fadeIn 0.14s ease;
+      transform-origin: 50% 18%;
+      will-change: transform, opacity, filter;
     }
-    .page-view.active { display: block; }
+    .page-view.active {
+      display: block;
+      animation: portalPageIn 0.34s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .page-view.active.reverse-in {
+      animation: portalPageBackIn 0.32s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .page-view.page-leaving {
+      display: block;
+      position: fixed;
+      top: 56px;
+      left: 50%;
+      width: 100%;
+      max-width: 430px;
+      transform: translateX(-50%);
+      z-index: 15;
+      pointer-events: none;
+      animation: portalPageOut 0.26s cubic-bezier(0.4, 0, 0.8, 0.4) forwards;
+    }
 
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(3px); }
-      to { opacity: 1; transform: translateY(0); }
+    @keyframes portalPageIn {
+      0% {
+        opacity: 0;
+        transform: translate3d(34px, 14px, -60px) rotateY(-6deg) skewX(-2deg) scale(0.96);
+        filter: blur(2px);
+      }
+      100% {
+        opacity: 1;
+        transform: translate3d(0, 0, 0) rotateY(0deg) skewX(0deg) scale(1);
+        filter: blur(0);
+      }
+    }
+
+    @keyframes portalPageBackIn {
+      0% {
+        opacity: 0;
+        transform: translate3d(-32px, 10px, -50px) rotateY(5deg) skewX(1.5deg) scale(0.965);
+        filter: blur(2px);
+      }
+      100% {
+        opacity: 1;
+        transform: translate3d(0, 0, 0) rotateY(0deg) skewX(0deg) scale(1);
+        filter: blur(0);
+      }
+    }
+
+    @keyframes portalPageOut {
+      0% {
+        opacity: 0.9;
+        transform: translate3d(-50%, 0, 0) rotateY(0deg) scale(1);
+      }
+      100% {
+        opacity: 0;
+        transform: translate3d(calc(-50% - 28px), -10px, -70px) rotateY(6deg) scale(0.95);
+      }
     }
 
     .card {
@@ -435,13 +488,17 @@
 
     .risk-badge {
       display: inline-block;
-      font-size: 9.5px;
+      font-size: 9px;
       font-weight: 800;
-      padding: 2px 7px;
+      padding: 2px 6px;
       border-radius: 999px;
       background: rgba(245, 158, 11, 0.2);
-      border: 1px solid rgba(245, 158, 11, 0.45);
+      border: 1px solid rgba(245, 158, 11, 0.5);
       color: #fbbf24;
+      letter-spacing: 0.2px;
+    }
+
+    .risk-badge-inline {
       margin-left: 6px;
       vertical-align: middle;
     }
@@ -516,7 +573,6 @@
       box-shadow: var(--shadow-card);
       transition: transform 0.14s ease, border-color 0.18s ease;
     }
-    .game-tile-card:hover { border-color: var(--border-accent); }
     .game-tile-card:active { transform: scale(0.97); }
 
     .game-tile-img-slot {
@@ -682,7 +738,6 @@
       box-shadow: var(--shadow-card);
       transition: transform 0.14s ease, border-color 0.18s ease;
     }
-    .server-box-card:hover { border-color: var(--border-accent); }
     .server-box-card:active { transform: scale(0.97); }
 
     .corner-flag-tag {
@@ -753,7 +808,6 @@
       box-shadow: var(--shadow-card);
       transition: transform 0.14s ease, border-color 0.18s ease;
     }
-    .pkg-tile:hover { border-color: var(--border-accent); }
     .pkg-tile:active { transform: scale(0.96); }
     .pkg-tile.soldout { opacity: 0.45; pointer-events: none; }
 
@@ -773,6 +827,14 @@
       height: 100%;
       object-fit: cover;
       display: block;
+    }
+
+    .pkg-risk-corner {
+      position: absolute;
+      top: 4px;
+      left: 4px;
+      z-index: 2;
+      pointer-events: none;
     }
 
     .pkg-label {
@@ -799,7 +861,7 @@
       text-overflow: ellipsis;
     }
 
-    /* Profile Menu Rows */
+    /* Profile Menu Rows — prevent sticky scroll highlight/selection */
     .menu-group-card {
       background: var(--bg-card);
       border: 1px solid var(--border-subtle);
@@ -807,6 +869,8 @@
       overflow: hidden;
       margin-bottom: 12px;
       box-shadow: var(--shadow-card);
+      user-select: none;
+      -webkit-user-select: none;
     }
 
     .menu-row-item {
@@ -826,14 +890,31 @@
       font-weight: 600;
       text-decoration: none;
       font-family: inherit;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
+      outline: none;
     }
     .menu-row-item:last-child { border-bottom: none; }
-    .menu-row-item:hover { background: var(--bg-card-2); }
+    .menu-row-item:focus,
+    .menu-row-item:focus-visible {
+      background: transparent;
+      outline: none;
+    }
+    @media (hover: hover) and (pointer: fine) {
+      .menu-row-item:hover { background: var(--bg-card-2); }
+      .game-tile-card:hover { border-color: var(--border-accent); }
+      .server-box-card:hover { border-color: var(--border-accent); }
+      .pkg-tile:hover { border-color: var(--border-accent); }
+      .order-item-card:hover { border-color: var(--border-accent); }
+      .inbox-item-card:hover { border-color: var(--border-accent); }
+    }
 
     .menu-row-left {
       display: flex;
       align-items: center;
       gap: 10px;
+      pointer-events: none;
     }
 
     .menu-ico-sq {
@@ -998,7 +1079,6 @@
       cursor: pointer;
       transition: transform 0.14s ease, border-color 0.18s ease;
     }
-    .order-item-card:hover { border-color: var(--border-accent); }
     .order-item-card:active { transform: scale(0.985); }
 
     .order-reason-box {
@@ -1045,7 +1125,6 @@
       cursor: pointer;
       transition: transform 0.14s ease, border-color 0.18s ease;
     }
-    .inbox-item-card:hover { border-color: var(--border-accent); }
     .inbox-item-card:active { transform: scale(0.985); }
 
     .inbox-thumb-img {
@@ -1587,7 +1666,7 @@
       <button class="close-x" onclick="closeModalById('pkgDetailModal')">×</button>
       <div>
         <span class="tag-pill" id="pmGameTag">MLBB</span>
-        <span id="pmRiskBadge" class="risk-badge" style="display:none;">RISK ID</span>
+        <span id="pmRiskBadge" class="risk-badge risk-badge-inline" style="display:none;">RISK ID</span>
       </div>
       <h3 id="pmTitle" style="margin:4px 0; font-size:16px; font-weight:700;"></h3>
       <div id="pmPrice" style="font-size:14.5px; font-weight:700; color:#4ade80; margin-bottom:11px;"></div>
@@ -1921,8 +2000,10 @@
       return String(s || "").replace(/"/g, "&quot;");
     };
 
-    window.isRiskIdUcPackage = function(game, name) {
+    window.isRiskIdUcPackage = function(game, name, rawStatus = "") {
       if (String(game || "").toUpperCase() !== "PUBG") return false;
+      const combined = `${name || ""} ${rawStatus || ""}`.toLowerCase();
+      if (combined.includes("risk")) return true;
       const n = String(name || "").toLowerCase().trim();
       if (n.includes("prime") || n.includes("wow")) return false;
       return /\b\d[\d,]*\s*uc\b/i.test(n);
@@ -2022,21 +2103,34 @@
             s.selectedServer[s.game] = "";
             window.renderPackageView();
           } else {
-            applyTabOnly("home");
+            applyTabOnly("home", "back");
           }
         } else if (s.tab !== "home") {
-          applyTabOnly("home");
+          applyTabOnly("home", "back");
         }
       } finally {
         suppressPopstate = false;
       }
     });
 
-    function applyTabOnly(tab) {
+    function applyTabOnly(tab, direction = "forward") {
+      const prevTab = window.SZ.tab;
       window.SZ.tab = tab;
+
       ["home", "package", "order", "giveaway", "inbox", "menu"].forEach(t => {
-        document.getElementById("view-" + t)?.classList.toggle("active", t === tab);
+        const el = document.getElementById("view-" + t);
+        if (!el) return;
+        el.classList.remove("active", "reverse-in", "page-leaving");
+        if (t === prevTab && t !== tab) {
+          el.classList.add("page-leaving");
+          setTimeout(() => el.classList.remove("page-leaving"), 280);
+        }
+        if (t === tab) {
+          el.classList.add("active");
+          if (direction === "back") el.classList.add("reverse-in");
+        }
       });
+
       if (tab === "order") {
         if (typeof window.renderOrders === "function") window.renderOrders();
         if (typeof window.markSeen === "function") window.markSeen();
@@ -2048,7 +2142,7 @@
     }
 
     window.navigateTo = function(tab) {
-      applyTabOnly(tab);
+      applyTabOnly(tab, "forward");
       syncHistoryState(true);
     };
 
@@ -2061,7 +2155,7 @@
         syncHistoryState(false);
         return;
       }
-      applyTabOnly("home");
+      applyTabOnly("home", "back");
       syncHistoryState(false);
     };
 
@@ -2295,7 +2389,7 @@
       window.SZ.game = gameCode;
       window.SZ.pkgStage = "servers";
       window.SZ.selectedServer[gameCode] = "";
-      applyTabOnly("package");
+      applyTabOnly("package", "forward");
       syncHistoryState(true);
     };
 
@@ -2791,12 +2885,14 @@
             const srvRaw = srvIdx >= 0 ? cols[srvIdx] : cols[1];
             const name = cols[pIdx >= 0 ? pIdx : (srvIdx >= 0 ? 2 : 1)] || "";
             const price = Number(String(cols[prIdx >= 0 ? prIdx : 3] || "0").replace(/[^0-9.]/g, "")) || 0;
-            const st = String(cols[stIdx >= 0 ? stIdx : 4] || "available").toLowerCase();
+            const rawStatus = String(cols[stIdx >= 0 ? stIdx : 4] || "available");
+            const st = rawStatus.toLowerCase();
             if (!name || price <= 0) continue;
 
             const game = gRaw.includes("PUBG") ? "PUBG" : "MLBB";
             const server = normalizeServerName(game, srvRaw);
             const csvSoldOut = st.includes("out") || st.includes("off") || st.includes("sold");
+            const isRiskId = window.isRiskIdUcPackage(game, name, rawStatus);
 
             items.push({
               id: `${game}_${server}_${i}_${name}`,
@@ -2804,6 +2900,7 @@
               server,
               name,
               price,
+              isRiskId,
               csvSoldOut,
               soldOut: isPackageOutOfStock(game, server, name, csvSoldOut)
             });
@@ -2894,9 +2991,11 @@
             ? `<div class="card muted">${esc(tStr("emptyServerPkgs"))}</div>`
             : `<div class="pkg-grid-3">` + list.map(p => {
                 const assetImg = window.getPackageAssetImage(p.game, p.name, p.price);
+                const isRisk = Boolean(p.isRiskId) || window.isRiskIdUcPackage(p.game, p.name);
                 return `
                   <div class="pkg-tile beam-border ${p.soldOut ? "soldout" : ""}" onclick="openPkgSelect('${escAttr(p.id)}')">
                     <div class="pkg-thumb-box">
+                      ${isRisk ? `<span class="risk-badge pkg-risk-corner">RISK ID</span>` : ""}
                       <img src="${escAttr(assetImg)}" alt="${escAttr(p.name)}" onerror="this.style.display='none'" />
                     </div>
                     <div class="pkg-label">${esc(p.name)}</div>
@@ -2928,7 +3027,7 @@
         const p = state.packages.find(x => x.id === pkgId);
         if (!p || p.soldOut) return;
         state.selectedPkg = p;
-        const isRisk = window.isRiskIdUcPackage(p.game, p.name);
+        const isRisk = Boolean(p.isRiskId) || window.isRiskIdUcPackage(p.game, p.name);
 
         document.getElementById("pmGameTag").textContent = `${p.game} • ${p.server}`;
         const riskBadge = document.getElementById("pmRiskBadge");
@@ -2952,7 +3051,7 @@
         if (!requireLoggedIn()) return null;
         const p = state.selectedPkg;
         if (!p) return null;
-        const isRisk = window.isRiskIdUcPackage(p.game, p.name);
+        const isRisk = Boolean(p.isRiskId) || window.isRiskIdUcPackage(p.game, p.name);
         const playerId = p.game === "MLBB"
           ? document.getElementById("pmUserId").value.trim()
           : document.getElementById("pmPubgId").value.trim();
@@ -3308,7 +3407,6 @@
           (o.userEmail && uEmail && String(o.userEmail).toLowerCase() === uEmail)
         );
 
-        /* Firebase server data is authoritative; local cache only keeps brand-new orders not yet echoed by RTDB */
         const remoteIds = new Set(mineRemote.map(o => String(o.orderId)));
         const cachedOnlyNew = loadOrdersFromLocalCache().filter(o =>
           o && o.orderId && !remoteIds.has(String(o.orderId)) && (Date.now() - Number(o.createdAt || 0) < 120000)
