@@ -46,6 +46,61 @@
       --shadow-card: 0 6px 16px rgba(15, 23, 42, 0.07);
     }
 
+    @property --beam-angle {
+      syntax: "<angle>";
+      initial-value: 0deg;
+      inherits: false;
+    }
+
+    @keyframes borderBeamSpin {
+      to {
+        --beam-angle: 360deg;
+      }
+    }
+
+    .beam-border {
+      position: relative;
+      isolation: isolate;
+    }
+
+    .beam-border::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      padding: 1.5px;
+      background: conic-gradient(
+        from var(--beam-angle),
+        transparent 0deg,
+        transparent 295deg,
+        rgba(56, 189, 248, 0.25) 318deg,
+        rgba(129, 140, 248, 0.95) 342deg,
+        rgba(224, 242, 254, 1) 354deg,
+        transparent 360deg
+      );
+      -webkit-mask:
+        linear-gradient(#fff 0 0) content-box,
+        linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask:
+        linear-gradient(#fff 0 0) content-box,
+        linear-gradient(#fff 0 0);
+      mask-composite: exclude;
+      animation: borderBeamSpin 4.2s linear infinite;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .game-tile-card.beam-border::after,
+    .server-box-card.beam-border::after {
+      animation-duration: 3.6s;
+    }
+
+    .pkg-tile.beam-border::after {
+      padding: 1.3px;
+      animation-duration: 4.8s;
+    }
+
     * {
       box-sizing: border-box;
       -webkit-tap-highlight-color: transparent;
@@ -105,22 +160,32 @@
       gap: 7px;
       cursor: pointer;
       min-width: 0;
-      max-width: 122px;
+      max-width: 126px;
       flex-shrink: 1;
     }
 
-    .avatar-circle {
-      width: 34px;
-      height: 34px;
+    .brand-logo-avatar {
+      width: 36px;
+      height: 36px;
       border-radius: 50%;
-      background: linear-gradient(135deg, var(--accent-primary), var(--accent-sky));
-      color: #ffffff;
-      font-weight: 800;
-      font-size: 13.5px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      object-fit: cover;
+      border: 2px solid var(--accent-sky);
+      box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.35), 0 4px 10px rgba(0, 0, 0, 0.45);
+      background: var(--bg-card-2);
       flex-shrink: 0;
+      display: block;
+    }
+
+    .brand-logo-lg {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--accent-sky);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+      background: var(--bg-card-2);
+      flex-shrink: 0;
+      display: block;
     }
 
     .hello-sub {
@@ -326,7 +391,7 @@
       100% { transform: translateX(-200%); }
     }
 
-    /* Banner Slider (No arrows, no bottom bar, no copy) */
+    /* Banner Slider */
     .slider-card {
       border-radius: 15px;
       overflow: hidden;
@@ -484,20 +549,16 @@
       text-overflow: ellipsis;
     }
 
-    /* Package Stage Banner */
-    .pkg-stage-banner {
-      width: 100%;
-      height: 112px;
-      border-radius: 13px;
-      overflow: hidden;
-      margin-bottom: 10px;
-      border: 1px solid var(--border-subtle);
+    /* Full-Width Cover Banner for Package Stage */
+    .full-cover-wrap {
+      margin: -12px -14px 12px -14px;
+      border-bottom: 1px solid var(--border-subtle);
       background: var(--bg-card-2);
-      position: relative;
+      overflow: hidden;
     }
-    .pkg-stage-banner img {
+    .full-cover-img {
       width: 100%;
-      height: 100%;
+      height: 178px;
       object-fit: cover;
       display: block;
     }
@@ -528,14 +589,58 @@
     .back-arrow-btn:active { transform: scale(0.95); }
 
     .sub-page-title {
-      font-size: 14.5px;
-      line-height: 1.45;
-      font-weight: 700;
+      font-size: 15px;
+      line-height: 1.4;
+      font-weight: 800;
       flex: 1;
       text-align: center;
     }
 
-    /* Server / Subcat / Package Grids */
+    /* Server Intro Info Card (SafeZone custom text) */
+    .server-info-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-left: 3.5px solid var(--accent-sky);
+      border-radius: 14px;
+      padding: 12px 13px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow-card);
+    }
+    .server-info-heading {
+      font-size: 14.5px;
+      font-weight: 800;
+      margin: 0 0 5px 0;
+      color: var(--text-main);
+    }
+    .server-info-copy {
+      font-size: 12px;
+      line-height: 1.6;
+      color: var(--text-muted);
+      margin: 0;
+    }
+
+    /* Buyer Tip Card */
+    .buyer-tip-card {
+      background: linear-gradient(135deg, rgba(99, 102, 241, 0.14), rgba(56, 189, 248, 0.08));
+      border: 1px solid rgba(99, 102, 241, 0.36);
+      border-radius: 13px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+      font-size: 11.5px;
+      line-height: 1.55;
+    }
+    .buyer-tip-badge {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 800;
+      color: #93c5fd;
+      background: rgba(56, 189, 248, 0.16);
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-bottom: 4px;
+    }
+
+    /* Server Grid with Small Corner Flag + Country Code */
     .server-box-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -544,6 +649,7 @@
     }
 
     .server-box-card {
+      position: relative;
       background: var(--bg-card);
       border: 1px solid var(--border-subtle);
       border-bottom: 3px solid var(--accent-primary);
@@ -556,9 +662,29 @@
     .server-box-card:hover { border-color: var(--border-accent); }
     .server-box-card:active { transform: scale(0.97); }
 
+    .corner-flag-tag {
+      position: absolute;
+      top: 5px;
+      right: 5px;
+      z-index: 3;
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      padding: 2px 5px;
+      border-radius: 6px;
+      background: rgba(11, 13, 23, 0.84);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #f8fafc;
+      font-size: 9px;
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: 0.2px;
+      pointer-events: none;
+    }
+
     .srv-img-slot {
       width: 100%;
-      height: 80px;
+      height: 78px;
       background: var(--bg-card-2);
       display: flex;
       flex-direction: column;
@@ -581,53 +707,19 @@
       text-overflow: ellipsis;
     }
 
-    .subcat-box-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 9px;
-      margin-bottom: 12px;
-    }
-
-    .subcat-box-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      border-bottom: 3px solid var(--accent-primary);
-      border-radius: 12px;
-      padding: 11px 10px;
-      cursor: pointer;
-      box-shadow: var(--shadow-card);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 6px;
-      min-height: 76px;
-      transition: transform 0.14s ease, border-color 0.18s ease;
-    }
-    .subcat-box-card:hover { border-color: var(--border-accent); }
-    .subcat-box-card:active { transform: scale(0.97); }
-
-    .subcat-box-title { font-size: 12.5px; font-weight: 700; }
-    .subcat-box-meta {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 11px;
-      color: var(--text-muted);
-      font-weight: 600;
-    }
-
+    /* 3-Column Package Grid (Image + Name + MMK Price) */
     .pkg-grid-3 {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 9px;
-      margin-bottom: 12px;
+      margin-bottom: 14px;
     }
 
     .pkg-tile {
       background: var(--bg-card);
       border: 1px solid var(--border-subtle);
       border-radius: 13px;
-      padding: 9px 7px;
+      padding: 7px;
       text-align: center;
       cursor: pointer;
       display: flex;
@@ -635,7 +727,6 @@
       align-items: center;
       justify-content: space-between;
       gap: 6px;
-      min-height: 112px;
       box-shadow: var(--shadow-card);
       transition: transform 0.14s ease, border-color 0.18s ease;
     }
@@ -643,30 +734,46 @@
     .pkg-tile:active { transform: scale(0.96); }
     .pkg-tile.soldout { opacity: 0.45; pointer-events: none; }
 
-    .pkg-gem {
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
-      background: rgba(56, 189, 248, 0.16);
-      color: var(--accent-sky);
+    .pkg-thumb-box {
+      width: 100%;
+      height: 68px;
+      border-radius: 9px;
+      overflow: hidden;
+      background: var(--bg-card-2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+    .pkg-thumb-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .pkg-label {
+      font-size: 11px;
+      font-weight: 700;
+      line-height: 1.3;
+      word-break: break-word;
+      min-height: 28px;
       display: flex;
       align-items: center;
       justify-content: center;
     }
-    .pkg-gem.pubg {
-      background: rgba(245, 158, 11, 0.18);
-      color: #fcd34d;
-    }
-    .pkg-label { font-size: 11.5px; font-weight: 700; line-height: 1.3; word-break: break-word; }
+
     .pkg-cost {
       width: 100%;
       padding: 5px 4px;
       border-radius: 8px;
       background: rgba(34, 197, 94, 0.16);
       color: #4ade80;
-      font-size: 11px;
-      font-weight: 700;
+      font-size: 10.5px;
+      font-weight: 800;
       white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     /* Profile Menu Rows */
@@ -1072,9 +1179,6 @@
     <symbol id="i-theme" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
       <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
     </symbol>
-    <symbol id="i-target" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-      <circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/>
-    </symbol>
     <symbol id="i-refresh" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
       <path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/>
     </symbol>
@@ -1099,7 +1203,7 @@
     <!-- Top Header Bar -->
     <header class="home-profile-bar">
       <div class="profile-left" onclick="navigateTo('menu')">
-        <div id="avatarLetter" class="avatar-circle">G</div>
+        <img id="headerBrandLogo" class="brand-logo-avatar" src="./SZGSLogo.jpg" alt="SafeZone Gaming Store" onerror="this.style.display='none'" />
         <div style="min-width:0;">
           <div class="hello-sub">
             <span id="connDot" class="conn-dot"></span>
@@ -1154,7 +1258,6 @@
 
     <!-- HOME FULL VIEW -->
     <section id="view-home" class="page-view active">
-      <!-- Non-clickable, non-copyable Ticker Strip -->
       <div class="notice-strip no-copy-lock" aria-hidden="true">
         <svg class="ico" style="color:var(--accent-sky);"><use href="#i-megaphone"/></svg>
         <div class="notice-marquee-viewport">
@@ -1162,8 +1265,7 @@
         </div>
       </div>
 
-      <!-- Non-copyable Banner Slider (No arrows, no bottom bar) -->
-      <div class="slider-card no-copy-lock">
+      <div class="slider-card no-copy-lock beam-border">
         <div id="slidesBox"></div>
       </div>
 
@@ -1178,20 +1280,20 @@
       </div>
 
       <div id="popularGamesGrid" class="popular-grid">
-        <div class="game-tile-card" onclick="openGameServers('MLBB')">
+        <div class="game-tile-card beam-border" onclick="openGameServers('MLBB')">
           <span id="mlbbPkgCount" class="pkg-count-badge">0</span>
           <div id="homeMlbbImgSlot" class="game-tile-img-slot"></div>
           <div class="game-tile-label">Mobile Legends</div>
         </div>
 
-        <div class="game-tile-card" onclick="openGameServers('PUBG')">
+        <div class="game-tile-card beam-border" onclick="openGameServers('PUBG')">
           <span id="pubgPkgCount" class="pkg-count-badge">0</span>
           <div id="homePubgImgSlot" class="game-tile-img-slot"></div>
           <div class="game-tile-label">PUBG MOBILE</div>
         </div>
       </div>
 
-      <div class="card" style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+      <div class="card beam-border" style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
         <div>
           <div style="font-weight:700; font-size:13px;" data-i18n="cartQuickTitle">ဈေးဝယ်ခြင်း (Cart)</div>
           <div id="homeCartSummary" class="muted">0 ခု • 0 ကျပ်</div>
@@ -1203,20 +1305,9 @@
       </div>
     </section>
 
-    <!-- PACKAGE / SERVER / SUB-CATEGORY FULL VIEW -->
+    <!-- SERVER & 3-COLUMN PACKAGE FULL VIEW -->
     <section id="view-package" class="page-view">
-      <div class="sub-page-header">
-        <button type="button" class="back-arrow-btn" onclick="handleBackAction()" aria-label="Back">
-          <svg class="ico"><use href="#i-back"/></svg>
-        </button>
-        <div id="pkgHeaderTitle" class="sub-page-title">Mobile Legends</div>
-        <button type="button" class="back-arrow-btn" onclick="openCartModal()" aria-label="Cart">
-          <svg class="ico"><use href="#i-cart"/></svg>
-        </button>
-      </div>
-
-      <div id="discountInfoText" class="muted" style="font-weight:700; color:#4ade80; margin-bottom:8px;"></div>
-      <div id="packageDynamicArea"></div>
+      <div id="pkgDynamicArea"></div>
     </section>
 
     <!-- ORDER HISTORY FULL VIEW -->
@@ -1283,7 +1374,7 @@
       </div>
 
       <div class="card" style="display:flex; align-items:center; gap:12px;">
-        <div id="profileBigAvatar" class="avatar-circle" style="width:48px; height:48px; font-size:18px;">G</div>
+        <img id="profileBigLogo" class="brand-logo-lg" src="./SZGSLogo.jpg" alt="SafeZone Gaming Store" onerror="this.style.display='none'" />
         <div style="min-width:0; flex:1;">
           <div id="profileDisplayName" style="font-weight:700; font-size:14.5px; word-break:break-word;">ဧည့်သည်</div>
           <div id="profileEmailSub" class="muted" style="word-break:break-all;"></div>
@@ -1504,7 +1595,7 @@
     </div>
   </div>
 
-  <!-- Cart & Checkout Modal -->
+  <!-- Cart & Checkout Modal (MMK Only) -->
   <div id="cartModal" class="modal-bg">
     <div class="modal-box">
       <button class="close-x" onclick="closeModalById('cartModal')">×</button>
@@ -1581,69 +1672,50 @@
       PUBG: `${IMAGE_BASE_PATH}PUBG.jpg`
     };
 
-    const PACKAGE_BG_IMAGES = {
-      MLBB: `${IMAGE_BASE_PATH}MLBB.bg.jpg.jpg`,
-      PUBG: `${IMAGE_BASE_PATH}PUBG.bg.jpg`
+    const PACKAGE_COVER_IMAGES = {
+      MLBB: `${IMAGE_BASE_PATH}mlbbcv.jpg`,
+      PUBG: `${IMAGE_BASE_PATH}pubgcv.jpg`
     };
 
-    const SERVER_BOX_IMAGES = {
-      "Global Server": `${IMAGE_BASE_PATH}MLBB.bg.jpg.jpg`,
-      "Malaysia Server": `${IMAGE_BASE_PATH}MLBB.bg.jpg.jpg`,
-      "Singapore Server": `${IMAGE_BASE_PATH}MLBB.bg.jpg.jpg`,
-      "Philippines Server": `${IMAGE_BASE_PATH}MLBB.bg.jpg.jpg`,
-      "Indonesia Server": `${IMAGE_BASE_PATH}MLBB.bg.jpg.jpg`,
-      "Russia Server": `${IMAGE_BASE_PATH}MLBB.bg.jpg.jpg`,
-      "Myanmar Server": `${IMAGE_BASE_PATH}MLBB.bg.jpg.jpg`,
-      "Turkey Server": `${IMAGE_BASE_PATH}MLBB.bg.jpg.jpg`,
-      "Taiwan Server": `${IMAGE_BASE_PATH}PUBG.bg.jpg`
+    const SERVER_META = {
+      MLBB: [
+        { name: "Global Server",      flag: "🌐", code: "GL", img: `${IMAGE_BASE_PATH}MLBB.bg.jpg.jpg` },
+        { name: "Myanmar Server",     flag: "🇲🇲", code: "MM", img: `${IMAGE_BASE_PATH}MLBB.bg.jpg.jpg` },
+        { name: "Malaysia Server",    flag: "🇲🇾", code: "MY", img: `${IMAGE_BASE_PATH}MLBB.bg.jpg.jpg` },
+        { name: "Singapore Server",   flag: "🇸🇬", code: "SG", img: `${IMAGE_BASE_PATH}MLBB.bg.jpg.jpg` },
+        { name: "Philippines Server", flag: "🇵🇭", code: "PH", img: `${IMAGE_BASE_PATH}MLBB.bg.jpg.jpg` },
+        { name: "Indonesia Server",   flag: "🇮🇩", code: "ID", img: `${IMAGE_BASE_PATH}MLBB.bg.jpg.jpg` },
+        { name: "Russia Server",      flag: "🇷🇺", code: "RU", img: `${IMAGE_BASE_PATH}MLBB.bg.jpg.jpg` },
+        { name: "Turkey Server",      flag: "🇹🇷", code: "TR", img: `${IMAGE_BASE_PATH}MLBB.bg.jpg.jpg` }
+      ],
+      PUBG: [
+        { name: "Global Server",      flag: "🌐", code: "GL", img: `${IMAGE_BASE_PATH}PUBG.bg.jpg` },
+        { name: "Taiwan Server",      flag: "🇹🇼", code: "TW", img: `${IMAGE_BASE_PATH}PUBG.bg.jpg` }
+      ]
     };
-
-    const MLBB_SERVERS = [
-      "Global Server",
-      "Malaysia Server",
-      "Singapore Server",
-      "Philippines Server",
-      "Indonesia Server",
-      "Russia Server",
-      "Myanmar Server",
-      "Turkey Server"
-    ];
-
-    const PUBG_SERVERS = [
-      "Global Server",
-      "Taiwan Server"
-    ];
-
-    const MLBB_SUBCATS = [
-      { key: "weekly_pass", labelMy: "Weekly Pass", labelEn: "Weekly Pass" },
-      { key: "weekly_elite", labelMy: "Weekly Elite", labelEn: "Weekly Elite" },
-      { key: "twilight_pass", labelMy: "Twilight Pass", labelEn: "Twilight Pass" },
-      { key: "monthly_epic", labelMy: "Monthly Epic", labelEn: "Monthly Epic" },
-      { key: "2x_diamond", labelMy: "2x Diamond", labelEn: "2x Diamond" },
-      { key: "simple_diamond", labelMy: "Simple Diamond", labelEn: "Simple Diamond" }
-    ];
-
-    const PUBG_SUBCATS = [
-      { key: "uc_package", labelMy: "UC Package", labelEn: "UC Package" },
-      { key: "wow_coin", labelMy: "WOW Coin", labelEn: "WOW Coin" },
-      { key: "pack", labelMy: "Pack", labelEn: "Pack" }
-    ];
 
     const I18N = {
       my: {
         helloLabel: "မင်္ဂလာ",
         guestName: "ဧည့်သည်",
         guestAccount: "Guest အကောင့် (Login မဝင်ရသေးပါ)",
-        defaultNotice: "SafeZone Gaming Store မှ ကြိုဆိုပါသည်။ ငွေဖြည့်မှု နှင့် Server Maintenance အသိပေးချက်များကို စာများ (Inbox) တွင် ကြည့်နိုင်ပါသည်။",
+        defaultNotice: "SafeZone Gaming Store မှ ကြိုဆိုပါသည်။ Server မှန်ကန်စွာ ရွေးချယ်ပြီး MMK ဖြင့် လျင်မြန်စွာ ဝယ်ယူနိုင်ပါသည်။",
         defaultSlideTag: "အသစ်ထွက်",
-        defaultSlideTitle: "MLBB & PUBG Top-Up",
-        defaultSlideDesc: "Server အလိုက် ဈေးနှုန်းမှန်၊ မှာယူမှု အခြေအနေ တန်းသိနိုင်ပါသည်။",
+        defaultSlideTitle: "SafeZone MLBB & PUBG Top-Up",
+        defaultSlideDesc: "Server အလိုက် ဈေးနှုန်းမှန်၊ MMK သီးသန့် ဝန်ဆောင်မှု။",
         popularGames: "ရေပန်းစား ဂိမ်းများ",
         mlbbImgPlaceholder: "MLBB ပုံ",
         pubgImgPlaceholder: "PUBG ပုံ",
         serverImgPlaceholder: "Server ပုံ",
-        itemsCountSuffix: "ခု",
-        emptySubcatMsg: "ဤ Category အတွက် Package မရှိသေးပါ။",
+        mlbbServerHeading: "Mobile Legends",
+        mlbbServerCopy: "မိမိ Account ရဲ့ Server Region နဲ့ ကိုက်ညီတဲ့ Server Box ကို ရွေးပါ။ User ID နှင့် Server ID မှန်ကန်စွာ ထည့်သွင်းပြီး SafeZone မှတစ်ဆင့် လျင်မြန်စွာ ဖြည့်သွင်းနိုင်ပါသည်။",
+        pubgServerHeading: "PUBG MOBILE",
+        pubgServerCopy: "Global နှင့် Taiwan Server အတွက် UC နှင့် Pack များကို ဝယ်ယူနိုင်ပါသည်။ Character ID မှန်ကန်စွာ ရိုက်ထည့်ပေးပါ။",
+        mlbbBuyerTipTitle: "ဝယ်သူများအတွက် Tip",
+        mlbbBuyerTipBody: "နေ့စဉ် Diamond စုလိုသူများအတွက် Weekly Pass / Weekly Elite က ပိုတွက်ခြေကိုက်ပြီး၊ Event ကြီးများအတွက် Monthly Epic သို့မဟုတ် 2x Diamond Package များကို ရွေးချယ်သင့်ပါသည်။",
+        pubgBuyerTipTitle: "ဝယ်သူများအတွက် Tip",
+        pubgBuyerTipBody: "Royale Pass နှင့် Lucky Spin များအတွက် လိုအပ်တဲ့ UC ပမာဏအလိုက် တွက်ချက်ဝယ်ယူနိုင်ပြီး၊ ပမာဏကြီး Package များကို ပိုမိုသက်သာစွာ စီစဉ်ထားပါသည်။",
+        emptyServerPkgs: "ဤ Server အတွက် Google Sheet ထဲတွင် Package မရှိသေးပါ။",
         loadingPkgs: "Package များ ခေါ်ယူနေပါသည်...",
         refreshingNoti: "ဈေးနှုန်းများ ပြန်လည်ရယူနေပါသည်...",
         refreshedNoti: "ဈေးနှုန်းများ Update ဖြစ်သွားပါပြီ ✓",
@@ -1713,16 +1785,23 @@
         helloLabel: "Hello,",
         guestName: "Guest",
         guestAccount: "Guest Account (Not logged in)",
-        defaultNotice: "Welcome to SafeZone Gaming Store. Check Inbox for top-up instructions and server maintenance alerts.",
+        defaultNotice: "Welcome to SafeZone Gaming Store. Choose your exact server and pay easily in MMK.",
         defaultSlideTag: "FEATURED",
-        defaultSlideTitle: "MLBB & PUBG Top-Up",
-        defaultSlideDesc: "Select your server, sub-category, and package with live price sync.",
+        defaultSlideTitle: "SafeZone MLBB & PUBG Top-Up",
+        defaultSlideDesc: "Server-specific packages with transparent MMK pricing.",
         popularGames: "Popular Games",
         mlbbImgPlaceholder: "MLBB Image",
         pubgImgPlaceholder: "PUBG Image",
         serverImgPlaceholder: "Server Image",
-        itemsCountSuffix: "items",
-        emptySubcatMsg: "No packages available in this category yet.",
+        mlbbServerHeading: "Mobile Legends",
+        mlbbServerCopy: "Select the server region matching your account. Enter your User ID and Server ID accurately for smooth top-up via SafeZone.",
+        pubgServerHeading: "PUBG MOBILE",
+        pubgServerCopy: "Available for Global and Taiwan servers in MMK. Double-check your Character ID before confirming.",
+        mlbbBuyerTipTitle: "Buyer Tip",
+        mlbbBuyerTipBody: "Weekly Pass / Weekly Elite gives steady daily value, while Monthly Epic or 2x Diamond fits major event pushes.",
+        pubgBuyerTipTitle: "Buyer Tip",
+        pubgBuyerTipBody: "Pick UC tiers matching your Royale Pass or spin goal—higher UC bundles are priced for better value.",
+        emptyServerPkgs: "No packages found for this server in Google Sheet yet.",
         loadingPkgs: "Loading packages...",
         refreshingNoti: "Refreshing prices...",
         refreshedNoti: "Prices updated ✓",
@@ -1815,7 +1894,6 @@
       game: "MLBB",
       pkgStage: "servers",
       selectedServer: { MLBB: "", PUBG: "" },
-      selectedSubcat: "",
       packages: [],
       outOfStockSet: new Set(),
       selectedPkg: null,
@@ -1857,8 +1935,7 @@
         tab: window.SZ.tab,
         game: window.SZ.game,
         pkgStage: window.SZ.pkgStage,
-        server: window.SZ.selectedServer[window.SZ.game] || "",
-        subcat: window.SZ.selectedSubcat || ""
+        server: window.SZ.selectedServer[window.SZ.game] || ""
       };
       if (push) {
         try { history.pushState(snapState, ""); } catch (_) {}
@@ -1882,10 +1959,6 @@
         const s = window.SZ;
         if (s.tab === "package") {
           if (s.pkgStage === "packages") {
-            s.pkgStage = "subcats";
-            s.selectedSubcat = "";
-            window.renderPackageView();
-          } else if (s.pkgStage === "subcats") {
             s.pkgStage = "servers";
             s.selectedServer[s.game] = "";
             window.renderPackageView();
@@ -1919,21 +1992,12 @@
 
     window.handleBackAction = function() {
       const s = window.SZ;
-      if (s.tab === "package") {
-        if (s.pkgStage === "packages") {
-          s.pkgStage = "subcats";
-          s.selectedSubcat = "";
-          window.renderPackageView();
-          syncHistoryState(false);
-          return;
-        }
-        if (s.pkgStage === "subcats") {
-          s.pkgStage = "servers";
-          s.selectedServer[s.game] = "";
-          window.renderPackageView();
-          syncHistoryState(false);
-          return;
-        }
+      if (s.tab === "package" && s.pkgStage === "packages") {
+        s.pkgStage = "servers";
+        s.selectedServer[s.game] = "";
+        window.renderPackageView();
+        syncHistoryState(false);
+        return;
       }
       applyTabOnly("home");
       syncHistoryState(false);
@@ -1988,10 +2052,7 @@
       const fullName = isLoggedIn
         ? (window.SZ.displayName || window.SZ.user.email?.split("@")[0] || "User")
         : tStr("guestName");
-      const firstChar = (fullName.trim()[0] || "G").toUpperCase();
 
-      document.getElementById("avatarLetter").textContent = firstChar;
-      document.getElementById("profileBigAvatar").textContent = firstChar;
       document.getElementById("helloDisplayName").textContent = fullName;
       document.getElementById("profileDisplayName").textContent = fullName;
       document.getElementById("profileEmailSub").textContent = isLoggedIn ? (window.SZ.user.email || "") : tStr("guestAccount");
@@ -2034,6 +2095,34 @@
       const clean = u.trim();
       if (!clean || clean === "null" || clean === "undefined" || clean === "none") return false;
       return /^https?:\/\//i.test(clean) || clean.startsWith("./") || clean.startsWith("/");
+    };
+
+    window.getPackageAssetImage = function(game, name, price) {
+      const n = String(name || "").toLowerCase();
+      if (game === "MLBB") {
+        if (n.includes("weekly elite") || n.includes("elite")) {
+          return `${IMAGE_BASE_PATH}weekly elite.jpg`;
+        }
+        if (n.includes("weekly")) {
+          return `${IMAGE_BASE_PATH}Weekly Pass.jpg`;
+        }
+        if (n.includes("twilight")) {
+          return `${IMAGE_BASE_PATH}twilight pass.jpg`;
+        }
+        if (n.includes("monthly") || n.includes("epic")) {
+          return `${IMAGE_BASE_PATH}monthly epic.jpg`;
+        }
+        return `${IMAGE_BASE_PATH}diamond.jpg`;
+      } else {
+        if (n.includes("wow")) {
+          return `${IMAGE_BASE_PATH}wow coin.png`;
+        }
+        const ucMatch = n.match(/(\d[\d,]*)/);
+        const amt = ucMatch ? Number(ucMatch[1].replace(/,/g, "")) : Number(price || 0);
+        if (amt >= 1500 || price >= 55000) return `${IMAGE_BASE_PATH}uc.1.jpg`;
+        if (amt >= 300 || price >= 18000) return `${IMAGE_BASE_PATH}uc.2.jpg`;
+        return `${IMAGE_BASE_PATH}uc.jpg`;
+      }
     };
 
     window.renderHomeSlots = function() {
@@ -2135,7 +2224,6 @@
       window.SZ.game = gameCode;
       window.SZ.pkgStage = "servers";
       window.SZ.selectedServer[gameCode] = "";
-      window.SZ.selectedSubcat = "";
       applyTabOnly("package");
       syncHistoryState(true);
     };
@@ -2232,16 +2320,8 @@
     function getOrderReason(o) {
       if (!o || typeof o !== "object") return "";
       const candidates = [
-        o.reason,
-        o.rejectReason,
-        o.rejectedReason,
-        o.doneReason,
-        o.completeReason,
-        o.completedReason,
-        o.adminReason,
-        o.note,
-        o.adminNote,
-        o.remark
+        o.reason, o.rejectReason, o.rejectedReason, o.doneReason,
+        o.completeReason, o.completedReason, o.adminReason, o.note, o.adminNote, o.remark
       ];
       for (const c of candidates) {
         if (typeof c === "string" && c.trim()) return c.trim();
@@ -2253,24 +2333,12 @@
       const s = String(rawStatus || "Pending").trim();
       const low = s.toLowerCase();
       if (low.includes("approv") || low.includes("done") || low.includes("complet") || low.includes("success")) {
-        return {
-          cls: "st-approved",
-          kind: "done",
-          label: low.includes("done") ? "Done" : s
-        };
+        return { cls: "st-approved", kind: "done", label: low.includes("done") ? "Done" : s };
       }
       if (low.includes("reject") || low.includes("cancel") || low.includes("fail") || low.includes("deny")) {
-        return {
-          cls: "st-rejected",
-          kind: "reject",
-          label: s
-        };
+        return { cls: "st-rejected", kind: "reject", label: s };
       }
-      return {
-        cls: "st-pending",
-        kind: "pending",
-        label: s || "Pending"
-      };
+      return { cls: "st-pending", kind: "pending", label: s || "Pending" };
     }
 
     try {
@@ -2359,7 +2427,6 @@
         }
       }
 
-      /* Inbox: Shows image ONLY when item itself has a clean imageUrl */
       function rebuildInboxItems() {
         const list = [];
 
@@ -2478,33 +2545,17 @@
       function normalizeServerName(game, rawServer) {
         const s = String(rawServer || "").trim().toLowerCase();
         if (game === "MLBB") {
+          if (s.includes("myanmar") || s === "mm") return "Myanmar Server";
           if (s.includes("malaysia") || s === "my") return "Malaysia Server";
           if (s.includes("singapore") || s === "sg") return "Singapore Server";
           if (s.includes("philippines") || s === "ph") return "Philippines Server";
-          if (s.includes("indonesia") || s === "indo" || s === "id") return "Indonesia Server";
+          if (s.includes("indonesia") || s.includes("indo") || s === "id") return "Indonesia Server";
           if (s.includes("russia") || s === "ru") return "Russia Server";
-          if (s.includes("myanmar") || s === "mm") return "Myanmar Server";
           if (s.includes("turkey") || s === "tr") return "Turkey Server";
           return "Global Server";
         } else {
           if (s.includes("taiwan") || s === "tw") return "Taiwan Server";
           return "Global Server";
-        }
-      }
-
-      function classifySubcat(game, pkgName, rawCatCol) {
-        const text = `${rawCatCol || ""} ${pkgName || ""}`.toLowerCase();
-        if (game === "MLBB") {
-          if (text.includes("weekly elite") || text.includes("elite")) return "weekly_elite";
-          if (text.includes("weekly")) return "weekly_pass";
-          if (text.includes("twilight")) return "twilight_pass";
-          if (text.includes("monthly") || text.includes("epic")) return "monthly_epic";
-          if (text.includes("2x") || text.includes("double")) return "2x_diamond";
-          return "simple_diamond";
-        } else {
-          if (text.includes("wow")) return "wow_coin";
-          if (text.includes("pack") || text.includes("royale") || text.includes("royal") || text.includes("prime")) return "pack";
-          return "uc_package";
         }
       }
 
@@ -2541,7 +2592,6 @@
           const pIdx = h.findIndex(x => x.includes("pkg") || x.includes("package") || x.includes("name") || x.includes("item"));
           const prIdx = h.findIndex(x => x.includes("price") || x.includes("mmk") || x.includes("cost"));
           const stIdx = h.findIndex(x => x.includes("status") || x.includes("stock"));
-          const cIdx = h.findIndex(x => x.includes("cat") || x.includes("type") || x.includes("group"));
 
           const items = [];
           for (let i = 1; i < lines.length; i++) {
@@ -2551,19 +2601,16 @@
             const name = cols[pIdx >= 0 ? pIdx : (srvIdx >= 0 ? 2 : 1)] || "";
             const price = Number(String(cols[prIdx >= 0 ? prIdx : 3] || "0").replace(/[^0-9.]/g, "")) || 0;
             const st = String(cols[stIdx >= 0 ? stIdx : 4] || "available").toLowerCase();
-            const rawCat = cIdx >= 0 ? cols[cIdx] : "";
             if (!name || price <= 0) continue;
 
             const game = gRaw.includes("PUBG") ? "PUBG" : "MLBB";
             const server = normalizeServerName(game, srvRaw);
-            const subcat = classifySubcat(game, name, rawCat);
             const csvSoldOut = st.includes("out") || st.includes("off") || st.includes("sold");
 
             items.push({
               id: `${game}_${server}_${i}_${name}`,
               game,
               server,
-              subcat,
               name,
               price,
               csvSoldOut,
@@ -2588,23 +2635,6 @@
       window.pickServerBox = function(srvName) {
         if (!requireLoggedIn()) return;
         state.selectedServer[state.game] = srvName;
-        state.selectedSubcat = "";
-        state.pkgStage = "subcats";
-        window.renderPackageView();
-        history.pushState({
-          szApp: true,
-          tab: "package",
-          game: state.game,
-          pkgStage: "subcats",
-          server: srvName,
-          subcat: ""
-        }, "");
-        window.scrollTo({ top: 0, behavior: "smooth" });
-      };
-
-      window.pickSubcatBox = function(subKey) {
-        if (!requireLoggedIn()) return;
-        state.selectedSubcat = subKey;
         state.pkgStage = "packages";
         window.renderPackageView();
         history.pushState({
@@ -2612,95 +2642,107 @@
           tab: "package",
           game: state.game,
           pkgStage: "packages",
-          server: state.selectedServer[state.game] || "",
-          subcat: subKey
+          server: srvName
         }, "");
         window.scrollTo({ top: 0, behavior: "smooth" });
       };
 
       window.renderPackageView = function() {
         const game = state.game;
-        const gameTitle = game === "MLBB" ? "Mobile Legends" : "PUBG MOBILE";
-        const servers = game === "MLBB" ? MLBB_SERVERS : PUBG_SERVERS;
-        const subcats = game === "MLBB" ? MLBB_SUBCATS : PUBG_SUBCATS;
+        const servers = SERVER_META[game] || SERVER_META.MLBB;
         const activeSrv = state.selectedServer[game] || "";
-        const gamePkgs = state.packages.filter(p => p.game === game);
-        const area = document.getElementById("packageDynamicArea");
-        const titleEl = document.getElementById("pkgHeaderTitle");
+        const area = document.getElementById("pkgDynamicArea");
         if (!area) return;
 
-        const bgSrc = PACKAGE_BG_IMAGES[game] || "";
-        const bgBannerHtml = bgSrc
-          ? `<div class="pkg-stage-banner"><img src="${escAttr(bgSrc)}" alt="${escAttr(gameTitle)} background" onerror="this.parentElement.style.display='none'" /></div>`
-          : "";
-
-        if (state.packages.length === 0) {
-          if (titleEl) titleEl.textContent = gameTitle;
-          area.innerHTML = `${bgBannerHtml}<div class="card muted">${esc(tStr("loadingPkgs"))}</div>`;
-          return;
-        }
+        const headingText = game === "MLBB" ? tStr("mlbbServerHeading") : tStr("pubgServerHeading");
+        const copyText = game === "MLBB" ? tStr("mlbbServerCopy") : tStr("pubgServerCopy");
+        const tipTitle = game === "MLBB" ? tStr("mlbbBuyerTipTitle") : tStr("pubgBuyerTipTitle");
+        const tipBody = game === "MLBB" ? tStr("mlbbBuyerTipBody") : tStr("pubgBuyerTipBody");
 
         if (state.pkgStage === "servers" || !activeSrv) {
-          if (titleEl) titleEl.textContent = gameTitle;
-          area.innerHTML = `${bgBannerHtml}
-            <div class="server-box-grid">` + servers.map(srv => {
-              const imgUrl = game === "PUBG" ? PACKAGE_BG_IMAGES.PUBG : (SERVER_BOX_IMAGES[srv] || PACKAGE_BG_IMAGES.MLBB || "");
-              return `
-                <div class="server-box-card" onclick="pickServerBox('${escAttr(srv)}')">
+          area.innerHTML = `
+            <div class="sub-page-header">
+              <button type="button" class="back-arrow-btn" onclick="handleBackAction()" aria-label="Back">
+                <svg class="ico"><use href="#i-back"/></svg>
+              </button>
+              <div class="sub-page-title">${esc(headingText)}</div>
+              <button type="button" class="back-arrow-btn" onclick="openCartModal()" aria-label="Cart">
+                <svg class="ico"><use href="#i-cart"/></svg>
+              </button>
+            </div>
+
+            <div class="server-info-card">
+              <div class="server-info-heading">${esc(headingText)}</div>
+              <p class="server-info-copy">${esc(copyText)}</p>
+            </div>
+
+            <div class="buyer-tip-card">
+              <div class="buyer-tip-badge">${esc(tipTitle)}</div>
+              <div class="muted" style="color:var(--text-main);">${esc(tipBody)}</div>
+            </div>
+
+            <div class="server-box-grid">
+              ${servers.map(srv => `
+                <div class="server-box-card beam-border" onclick="pickServerBox('${escAttr(srv.name)}')">
+                  <span class="corner-flag-tag">${esc(srv.flag)} ${esc(srv.code)}</span>
                   <div class="srv-img-slot">
-                    ${imgUrl
-                      ? `<img src="${escAttr(imgUrl)}" alt="${escAttr(srv)}" onerror="this.style.display='none'" />`
+                    ${srv.img
+                      ? `<img src="${escAttr(srv.img)}" alt="${escAttr(srv.name)}" onerror="this.style.display='none'" />`
                       : `<svg class="ico"><use href="#i-image"/></svg><span>${esc(tStr("serverImgPlaceholder"))}</span>`}
                   </div>
-                  <div class="srv-box-label">${esc(srv)}</div>
+                  <div class="srv-box-label">${esc(srv.name)}</div>
                 </div>
-              `;
-            }).join("") + `</div>`;
-          return;
-        }
-
-        const srvPkgs = gamePkgs.filter(p => p.server === activeSrv);
-
-        if (state.pkgStage === "subcats" || !state.selectedSubcat) {
-          if (titleEl) titleEl.textContent = activeSrv;
-          area.innerHTML = `${bgBannerHtml}
-            <div class="subcat-box-grid">` + subcats.map(sc => {
-              const cnt = srvPkgs.filter(p => p.subcat === sc.key).length;
-              const lbl = state.lang === "en" ? sc.labelEn : sc.labelMy;
-              return `
-                <div class="subcat-box-card" onclick="pickSubcatBox('${escAttr(sc.key)}')">
-                  <div class="subcat-box-title">${esc(lbl)}</div>
-                  <div class="subcat-box-meta">
-                    <span>${cnt} ${esc(tStr("itemsCountSuffix"))}</span>
-                    <svg class="ico"><use href="#i-chevron-r"/></svg>
-                  </div>
-                </div>
-              `;
-            }).join("") + `</div>`;
-          return;
-        }
-
-        const subObj = subcats.find(s => s.key === state.selectedSubcat);
-        const subLabel = subObj ? (state.lang === "en" ? subObj.labelEn : subObj.labelMy) : state.selectedSubcat;
-        const list = srvPkgs.filter(p => p.subcat === state.selectedSubcat);
-        if (titleEl) titleEl.textContent = `${activeSrv} • ${subLabel}`;
-
-        if (!list.length) {
-          area.innerHTML = `${bgBannerHtml}<div class="card muted">${esc(tStr("emptySubcatMsg"))}</div>`;
-          return;
-        }
-
-        const symId = game === "PUBG" ? "#i-target" : "#i-diamond";
-        const gemCls = game === "PUBG" ? "pkg-gem pubg" : "pkg-gem";
-
-        area.innerHTML = `${bgBannerHtml}
-          <div class="pkg-grid-3">` + list.map(p => `
-            <div class="pkg-tile ${p.soldOut ? "soldout" : ""}" onclick="openPkgSelect('${escAttr(p.id)}')">
-              <div class="${gemCls}"><svg class="ico"><use href="${symId}"/></svg></div>
-              <div class="pkg-label">${esc(p.name)}</div>
-              <div class="pkg-cost">${esc(formatPrice(p.price))}</div>
+              `).join("")}
             </div>
-          `).join("") + `</div>`;
+          `;
+          return;
+        }
+
+        const coverSrc = PACKAGE_COVER_IMAGES[game] || "";
+        const srvMeta = servers.find(s => s.name === activeSrv);
+        const srvBadge = srvMeta ? `${srvMeta.flag} ${srvMeta.code}` : "";
+        const list = state.packages.filter(p => p.game === game && p.server === activeSrv);
+
+        const coverHtml = coverSrc
+          ? `<div class="full-cover-wrap"><img class="full-cover-img" src="${escAttr(coverSrc)}" alt="${escAttr(headingText)}" onerror="this.parentElement.style.display='none'" /></div>`
+          : "";
+
+        const bodyHtml = !state.packages.length
+          ? `<div class="card muted">${esc(tStr("loadingPkgs"))}</div>`
+          : !list.length
+            ? `<div class="card muted">${esc(tStr("emptyServerPkgs"))}</div>`
+            : `<div class="pkg-grid-3">` + list.map(p => {
+                const assetImg = window.getPackageAssetImage(p.game, p.name, p.price);
+                return `
+                  <div class="pkg-tile beam-border ${p.soldOut ? "soldout" : ""}" onclick="openPkgSelect('${escAttr(p.id)}')">
+                    <div class="pkg-thumb-box">
+                      <img src="${escAttr(assetImg)}" alt="${escAttr(p.name)}" onerror="this.style.display='none'" />
+                    </div>
+                    <div class="pkg-label">${esc(p.name)}</div>
+                    <div class="pkg-cost">${esc(formatPrice(p.price))}</div>
+                  </div>
+                `;
+              }).join("") + `</div>`;
+
+        area.innerHTML = `
+          ${coverHtml}
+          <div class="sub-page-header">
+            <button type="button" class="back-arrow-btn" onclick="handleBackAction()" aria-label="Back">
+              <svg class="ico"><use href="#i-back"/></svg>
+            </button>
+            <div class="sub-page-title">${esc(activeSrv)} ${srvBadge ? `<span style="font-size:11px; color:var(--accent-sky);">${esc(srvBadge)}</span>` : ""}</div>
+            <button type="button" class="back-arrow-btn" onclick="openCartModal()" aria-label="Cart">
+              <svg class="ico"><use href="#i-cart"/></svg>
+            </button>
+          </div>
+
+          <div class="buyer-tip-card">
+            <div class="buyer-tip-badge">${esc(tipTitle)}</div>
+            <div class="muted" style="color:var(--text-main);">${esc(tipBody)}</div>
+          </div>
+
+          ${bodyHtml}
+        `;
       };
 
       window.openPkgSelect = function(pkgId) {
@@ -2816,9 +2858,6 @@
         if (subEl) subEl.textContent = formatPrice(subtotal);
         if (disEl) disEl.textContent = `- ${formatPrice(discount)}`;
         if (totEl) totEl.textContent = formatPrice(total);
-
-        const discTxt = document.getElementById("discountInfoText");
-        if (discTxt) discTxt.textContent = state.discountPercent > 0 ? `Discount: -${state.discountPercent}% OFF` : "";
       };
 
       document.getElementById("cSlipFile")?.addEventListener("change", e => {
@@ -2926,7 +2965,6 @@
         applyOutOfStockToPackages();
       });
 
-      /* Banner Sync: Only valid active slides with text (title or description) are shown */
       let homeBannerList = [];
 
       function hasSlideText(item) {
@@ -2953,7 +2991,6 @@
         rebuildBannerSlides();
       });
 
-      /* Ticker & TopTickers Sync */
       const tickerPaths = [
         "ticker", "topTickers", "marquee", "runningText", "runningNotice", "notice",
         "bannerText", "topNotice", "announcementBar", "settings", "config"
