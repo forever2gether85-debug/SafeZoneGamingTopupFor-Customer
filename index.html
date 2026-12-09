@@ -3471,7 +3471,23 @@
           createdAt: Date.now()
         };
 
-        state.orders = [payload, ...state.orders.filter(x => x.orderId !== orderId)];
+                const slipB64 = typeof slipB64 !== "undefined" ? slipB64 : (state.slipBase64 || "");
+        const slipType = typeof slipType !== "undefined" ? slipType : (state.slipMime || "image/jpeg");
+
+        const immediateSlipDataUrl =
+          slipB64
+            ? (String(slipB64).startsWith("data:")
+                ? String(slipB64)
+                : `data:${slipType || "image/jpeg"};base64,${slipB64}`)
+            : "";
+
+        const orderRecord = {
+          ...payload,
+          slipUrl: payload.slipUrl || immediateSlipDataUrl,
+          slipImage: payload.slipImage || immediateSlipDataUrl
+        };
+
+        state.orders = [orderRecord, ...state.orders.filter(x => x.orderId !== orderId)];
         saveOrdersToLocalCache();
         window.renderOrders();
         window.renderBadge();
@@ -3479,32 +3495,45 @@
         state.cart = [];
         window.saveCartToStorage();
         state.slipBase64 = "";
-        document.getElementById("cSlipFile").value = "";
-        document.getElementById("cSlipPreview").style.display = "none";
-        document.getElementById("cSlipRef").value = "";
+        state.slipMime = "";
+        const slipFileEl = document.getElementById("cSlipFile");
+        if (slipFileEl) slipFileEl.value = "";
+        const slipPreviewEl = document.getElementById("cSlipPreview");
+        if (slipPreviewEl) {
+          slipPreviewEl.src = "";
+          slipPreviewEl.style.display = "none";
+        }
+        const slipRefEl = document.getElementById("cSlipRef");
+        if (slipRefEl) slipRefEl.value = "";
         window.renderCartModal();
         closeModalById("cartModal");
         window.navigateTo("order");
         showToast("✓");
 
-        set(ref(db, `orders/${orderId}`), payload).catch(() => {});
-        fetch(APPS_SCRIPT_URL, {
-          method: "POST",
-          body: JSON.stringify({
-            orderId,
-            slipBase64: slipB64,
-            slipMimeType: slipType,
-            order: payload
+        set(ref(db, `orders/${orderId}`), orderRecord).catch(() => {});
+
+        if (typeof APPS_SCRIPT_URL !== "undefined" && APPS_SCRIPT_URL) {
+          fetch(APPS_SCRIPT_URL, {
+            method: "POST",
+            body: JSON.stringify({
+              orderId,
+              slipBase64: slipB64,
+              slipMimeType: slipType,
+              order: orderRecord
+            })
           })
-        })
-          .then(r => r.json().catch(() => ({})))
-          .then(j => {
-            if (j?.driveUrl) {
-              update(ref(db, `orders/${orderId}`), { slipUrl: j.driveUrl }).catch(() => {});
-            }
-          })
-          .catch(() => {});
-      };
+            .then(r => r.json().catch(() => ({})))
+            .then(j => {
+              if (j?.driveUrl) {
+                update(ref(db, `orders/${orderId}`), {
+                  slipUrl: j.driveUrl,
+                  slipImage: j.driveUrl
+                }).catch(() => {});
+              }
+            })
+            .catch(() => {});
+        }
+
 
       onValue(ref(db, "outOfStockPackages"), snap => {
         const v = snap.val() || {};
