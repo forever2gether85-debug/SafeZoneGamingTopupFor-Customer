@@ -3524,6 +3524,17 @@
         if (typeof window.navigateTo === "function") window.navigateTo("order");
         if (typeof showToast === "function") showToast("✓");
 
+                    if (state.storePaused) {
+        alert(state.storePauseMsg);
+        return;
+      }
+
+      const pkgKey = String(state.selectedPackage || "").trim().toLowerCase();
+      if (pkgKey && state.oosPackages?.has(pkgKey)) {
+        alert("ဤ Package မှာ လက်ရှိ Out of Stock ဖြစ်နေပါသည်။");
+        return;
+      }
+              
         set(ref(db, `orders/${orderId}`), payload).catch(() => {});
 
         if (typeof APPS_SCRIPT_URL !== "undefined" && APPS_SCRIPT_URL) {
