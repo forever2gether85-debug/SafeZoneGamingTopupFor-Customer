@@ -68,14 +68,14 @@
       position: absolute;
       inset: 0;
       border-radius: inherit;
-      padding: 1.5px;
+      padding: 1.4px;
       background: conic-gradient(
         from var(--beam-angle),
         transparent 0deg,
-        transparent 295deg,
-        rgba(56, 189, 248, 0.25) 318deg,
-        rgba(129, 140, 248, 0.95) 342deg,
-        rgba(224, 242, 254, 1) 354deg,
+        transparent 302deg,
+        rgba(56, 189, 248, 0.22) 324deg,
+        rgba(129, 140, 248, 0.9) 345deg,
+        rgba(224, 242, 254, 0.98) 355deg,
         transparent 360deg
       );
       -webkit-mask:
@@ -86,19 +86,19 @@
         linear-gradient(#fff 0 0) content-box,
         linear-gradient(#fff 0 0);
       mask-composite: exclude;
-      animation: borderBeamSpin 4.2s linear infinite;
+      animation: borderBeamSpin 9.5s linear infinite;
       pointer-events: none;
       z-index: 2;
     }
 
     .game-tile-card.beam-border::after,
     .server-box-card.beam-border::after {
-      animation-duration: 3.6s;
+      animation-duration: 8.2s;
     }
 
     .pkg-tile.beam-border::after {
-      padding: 1.3px;
-      animation-duration: 4.8s;
+      padding: 1.25px;
+      animation-duration: 11s;
     }
 
     * {
@@ -549,21 +549,45 @@
       text-overflow: ellipsis;
     }
 
-    /* Full-Width Cover Banner for Package Stage */
+    /* Full-Width Cover Banner for Package Stage (Takes full top area) */
     .full-cover-wrap {
       margin: -12px -14px 12px -14px;
       border-bottom: 1px solid var(--border-subtle);
       background: var(--bg-card-2);
       overflow: hidden;
+      position: relative;
     }
     .full-cover-img {
       width: 100%;
-      height: 178px;
+      height: 215px;
       object-fit: cover;
       display: block;
     }
 
-    /* Sub-Header with Back Arrow */
+    /* Compact Navigation Chip Bar inside Server/Package View */
+    .inline-nav-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .pill-nav-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-card);
+      color: var(--text-main);
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .pill-nav-btn:active { transform: scale(0.96); }
+
     .sub-page-header {
       display: flex;
       align-items: center;
@@ -602,19 +626,23 @@
       border: 1px solid var(--border-subtle);
       border-left: 3.5px solid var(--accent-sky);
       border-radius: 14px;
-      padding: 12px 13px;
+      padding: 13px 14px;
       margin-bottom: 12px;
       box-shadow: var(--shadow-card);
     }
     .server-info-heading {
-      font-size: 14.5px;
+      font-size: 15px;
       font-weight: 800;
-      margin: 0 0 5px 0;
+      margin: 0 0 6px 0;
       color: var(--text-main);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
     }
     .server-info-copy {
-      font-size: 12px;
-      line-height: 1.6;
+      font-size: 12.5px;
+      line-height: 1.65;
       color: var(--text-muted);
       margin: 0;
     }
@@ -1305,7 +1333,7 @@
       </div>
     </section>
 
-    <!-- SERVER & 3-COLUMN PACKAGE FULL VIEW -->
+    <!-- SERVER & 3-COLUMN PACKAGE FULL VIEW (No sub-page header bar; full image & text) -->
     <section id="view-package" class="page-view">
       <div id="pkgDynamicArea"></div>
     </section>
@@ -1715,6 +1743,8 @@
         mlbbBuyerTipBody: "နေ့စဉ် Diamond စုလိုသူများအတွက် Weekly Pass / Weekly Elite က ပိုတွက်ခြေကိုက်ပြီး၊ Event ကြီးများအတွက် Monthly Epic သို့မဟုတ် 2x Diamond Package များကို ရွေးချယ်သင့်ပါသည်။",
         pubgBuyerTipTitle: "ဝယ်သူများအတွက် Tip",
         pubgBuyerTipBody: "Royale Pass နှင့် Lucky Spin များအတွက် လိုအပ်တဲ့ UC ပမာဏအလိုက် တွက်ချက်ဝယ်ယူနိုင်ပြီး၊ ပမာဏကြီး Package များကို ပိုမိုသက်သာစွာ စီစဉ်ထားပါသည်။",
+        backToServers: "Server များသို့",
+        backToHome: "Home",
         emptyServerPkgs: "ဤ Server အတွက် Google Sheet ထဲတွင် Package မရှိသေးပါ။",
         loadingPkgs: "Package များ ခေါ်ယူနေပါသည်...",
         refreshingNoti: "ဈေးနှုန်းများ ပြန်လည်ရယူနေပါသည်...",
@@ -1728,6 +1758,7 @@
         noOrd: "မှာယူမှု မှတ်တမ်း မရှိသေးပါ။",
         tapForDetail: "အသေးစိတ် ကြည့်ရန် နှိပ်ပါ",
         reasonLabel: "အကြောင်းပြချက် (Reason)",
+        adminNoteBadge: "Admin မှ ပို့သောစာ",
         inboxFullTitle: "စာများ (ငွေဖြည့်မှု & Maintenance)",
         topupBadge: "ငွေဖြည့်မှု / Top-Up",
         maintBadge: "Server Maintenance / Admin",
@@ -1801,6 +1832,8 @@
         mlbbBuyerTipBody: "Weekly Pass / Weekly Elite gives steady daily value, while Monthly Epic or 2x Diamond fits major event pushes.",
         pubgBuyerTipTitle: "Buyer Tip",
         pubgBuyerTipBody: "Pick UC tiers matching your Royale Pass or spin goal—higher UC bundles are priced for better value.",
+        backToServers: "Servers",
+        backToHome: "Home",
         emptyServerPkgs: "No packages found for this server in Google Sheet yet.",
         loadingPkgs: "Loading packages...",
         refreshingNoti: "Refreshing prices...",
@@ -1814,6 +1847,7 @@
         noOrd: "You have no orders yet.",
         tapForDetail: "Tap for full details",
         reasonLabel: "Reason",
+        adminNoteBadge: "Admin Notice",
         inboxFullTitle: "Inbox (Top-Up & Maintenance)",
         topupBadge: "Top-Up / Payment",
         maintBadge: "Server Maintenance",
@@ -1902,6 +1936,7 @@
       discountAmount: 0,
       slides: [],
       inboxNotices: [],
+      adminPushNotices: [],
       customTickerText: "",
       slideIndex: 0,
       giveaways: [],
@@ -2321,7 +2356,8 @@
       if (!o || typeof o !== "object") return "";
       const candidates = [
         o.reason, o.rejectReason, o.rejectedReason, o.doneReason,
-        o.completeReason, o.completedReason, o.adminReason, o.note, o.adminNote, o.remark
+        o.completeReason, o.completedReason, o.adminReason, o.quickReason,
+        o.note, o.adminNote, o.remark, o.message, o.msg, o.comment
       ];
       for (const c of candidates) {
         if (typeof c === "string" && c.trim()) return c.trim();
@@ -2430,6 +2466,21 @@
       function rebuildInboxItems() {
         const list = [];
 
+        state.adminPushNotices.forEach((n, idx) => {
+          const textVal = String(n.text || n.message || n.reason || n.note || n.body || n.title || "").trim();
+          if (!textVal) return;
+          const rawImg = n.imageUrl || n.image || n.imgUrl || "";
+          const cleanImg = window.isCleanMediaUrl(rawImg) ? rawImg.trim() : "";
+          list.push({
+            id: n.id || `admin_push_${idx}`,
+            kind: "topup",
+            title: String(n.title || "").trim() || (n.orderId ? `#${n.orderId} • ${tStr("adminNoteBadge")}` : tStr("adminNoteBadge")),
+            detail: textVal,
+            imageUrl: cleanImg,
+            createdAt: n.createdAt || n.timestamp || 0
+          });
+        });
+
         state.inboxNotices.forEach((s, idx) => {
           const rawText = `${s.tag || ""} ${s.title || ""} ${s.description || ""} ${s.detail || ""} ${s.message || ""}`.toLowerCase();
           const isTopup = rawText.includes("top-up") || rawText.includes("topup") || rawText.includes("pay") || rawText.includes("ငွေဖြည့်") || rawText.includes("slip");
@@ -2470,6 +2521,79 @@
         state.inboxItems = list.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
         window.renderInboxView();
         renderBadge();
+      }
+
+      function ingestAdminPushSnapshot(snapVal) {
+        const v = snapVal || {};
+        const items = [];
+        Object.entries(v).forEach(([k, item]) => {
+          if (!item) return;
+          if (typeof item === "string") {
+            items.push({ id: k, text: item, createdAt: 0 });
+            return;
+          }
+          if (typeof item === "object") {
+            const targetUid = item.userUid || item.uid || "";
+            const targetEmail = (item.userEmail || item.email || "").toLowerCase();
+            if (state.user) {
+              const matchUid = targetUid && targetUid === state.user.uid;
+              const matchEmail = targetEmail && targetEmail === (state.user.email || "").toLowerCase();
+              const isBroadcast = !targetUid && !targetEmail;
+              if (!matchUid && !matchEmail && !isBroadcast) return;
+            }
+            items.push({ id: k, ...item });
+          }
+        });
+        return items;
+      }
+
+      const adminNoticePaths = [
+        "notifications",
+        "customerNotifications",
+        "adminNotifications",
+        "orderNotifications",
+        "adminAlerts",
+        "quickNotices"
+      ];
+      const adminNoticeBucket = {};
+
+      function syncAllAdminPushNotices() {
+        const merged = [];
+        Object.values(adminNoticeBucket).forEach(arr => {
+          if (Array.isArray(arr)) merged.push(...arr);
+        });
+        const seen = new Set();
+        state.adminPushNotices = merged.filter(x => {
+          const key = `${x.id}_${x.orderId || ""}_${x.text || x.message || x.reason || ""}_${x.createdAt || 0}`;
+          if (seen.has(key)) return false;
+          seen.add(key);
+          return true;
+        });
+        rebuildInboxItems();
+      }
+
+      adminNoticePaths.forEach(p => {
+        onValue(ref(db, p), snap => {
+          adminNoticeBucket[p] = ingestAdminPushSnapshot(snap.val());
+          syncAllAdminPushNotices();
+        });
+      });
+
+      let userNotiUnsub = null;
+      function bindUserNotifications() {
+        if (typeof userNotiUnsub === "function") {
+          userNotiUnsub();
+          userNotiUnsub = null;
+        }
+        if (!state.user) {
+          adminNoticeBucket["__userNotis"] = [];
+          syncAllAdminPushNotices();
+          return;
+        }
+        userNotiUnsub = onValue(ref(db, `users/${state.user.uid}/notifications`), snap => {
+          adminNoticeBucket["__userNotis"] = ingestAdminPushSnapshot(snap.val());
+          syncAllAdminPushNotices();
+        });
       }
 
       window.openInboxDetail = function(idx) {
@@ -2658,21 +2782,29 @@
         const copyText = game === "MLBB" ? tStr("mlbbServerCopy") : tStr("pubgServerCopy");
         const tipTitle = game === "MLBB" ? tStr("mlbbBuyerTipTitle") : tStr("pubgBuyerTipTitle");
         const tipBody = game === "MLBB" ? tStr("mlbbBuyerTipBody") : tStr("pubgBuyerTipBody");
+        const coverSrc = PACKAGE_COVER_IMAGES[game] || "";
 
+        const coverHtml = coverSrc
+          ? `<div class="full-cover-wrap"><img class="full-cover-img" src="${escAttr(coverSrc)}" alt="${escAttr(headingText)}" onerror="this.parentElement.style.display='none'" /></div>`
+          : "";
+
+        /* Stage 1: Server Selection (Top bar hidden; full cover + full description + corner flag/code servers) */
         if (state.pkgStage === "servers" || !activeSrv) {
           area.innerHTML = `
-            <div class="sub-page-header">
-              <button type="button" class="back-arrow-btn" onclick="handleBackAction()" aria-label="Back">
-                <svg class="ico"><use href="#i-back"/></svg>
+            ${coverHtml}
+            <div class="inline-nav-strip">
+              <button type="button" class="pill-nav-btn" onclick="handleBackAction()">
+                <svg class="ico" style="width:14px;height:14px;"><use href="#i-back"/></svg>
+                <span>${esc(tStr("backToHome"))}</span>
               </button>
-              <div class="sub-page-title">${esc(headingText)}</div>
-              <button type="button" class="back-arrow-btn" onclick="openCartModal()" aria-label="Cart">
-                <svg class="ico"><use href="#i-cart"/></svg>
+              <button type="button" class="pill-nav-btn" onclick="openCartModal()">
+                <svg class="ico" style="width:14px;height:14px;"><use href="#i-cart"/></svg>
+                <span>${esc(tStr("openCart"))}</span>
               </button>
             </div>
 
             <div class="server-info-card">
-              <div class="server-info-heading">${esc(headingText)}</div>
+              <div class="server-info-heading"><span>${esc(headingText)}</span></div>
               <p class="server-info-copy">${esc(copyText)}</p>
             </div>
 
@@ -2698,14 +2830,10 @@
           return;
         }
 
-        const coverSrc = PACKAGE_COVER_IMAGES[game] || "";
+        /* Stage 2: Package Selection (Top bar hidden; full cover + server title + buyer tip + 3-col packages) */
         const srvMeta = servers.find(s => s.name === activeSrv);
         const srvBadge = srvMeta ? `${srvMeta.flag} ${srvMeta.code}` : "";
         const list = state.packages.filter(p => p.game === game && p.server === activeSrv);
-
-        const coverHtml = coverSrc
-          ? `<div class="full-cover-wrap"><img class="full-cover-img" src="${escAttr(coverSrc)}" alt="${escAttr(headingText)}" onerror="this.parentElement.style.display='none'" /></div>`
-          : "";
 
         const bodyHtml = !state.packages.length
           ? `<div class="card muted">${esc(tStr("loadingPkgs"))}</div>`
@@ -2726,14 +2854,23 @@
 
         area.innerHTML = `
           ${coverHtml}
-          <div class="sub-page-header">
-            <button type="button" class="back-arrow-btn" onclick="handleBackAction()" aria-label="Back">
-              <svg class="ico"><use href="#i-back"/></svg>
+          <div class="inline-nav-strip">
+            <button type="button" class="pill-nav-btn" onclick="handleBackAction()">
+              <svg class="ico" style="width:14px;height:14px;"><use href="#i-back"/></svg>
+              <span>${esc(tStr("backToServers"))}</span>
             </button>
-            <div class="sub-page-title">${esc(activeSrv)} ${srvBadge ? `<span style="font-size:11px; color:var(--accent-sky);">${esc(srvBadge)}</span>` : ""}</div>
-            <button type="button" class="back-arrow-btn" onclick="openCartModal()" aria-label="Cart">
-              <svg class="ico"><use href="#i-cart"/></svg>
+            <button type="button" class="pill-nav-btn" onclick="openCartModal()">
+              <svg class="ico" style="width:14px;height:14px;"><use href="#i-cart"/></svg>
+              <span>${esc(tStr("openCart"))}</span>
             </button>
+          </div>
+
+          <div class="server-info-card">
+            <div class="server-info-heading">
+              <span>${esc(activeSrv)}</span>
+              ${srvBadge ? `<span style="font-size:12px; color:var(--accent-sky);">${esc(srvBadge)}</span>` : ""}
+            </div>
+            <p class="server-info-copy">${esc(copyText)}</p>
           </div>
 
           <div class="buyer-tip-card">
@@ -3091,7 +3228,7 @@
         const v = snap.val() || {};
         const all = Object.values(v).filter(Boolean).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
         state.orders = state.user
-          ? all.filter(o => o.userUid === state.user.uid || o.userEmail === state.user.email)
+          ? all.filter(o => o.userUid === state.user.uid || (o.userEmail && state.user.email && o.userEmail.toLowerCase() === state.user.email.toLowerCase()))
           : [];
         window.renderOrders();
         renderBadge();
@@ -3272,6 +3409,8 @@
         document.getElementById("authLoggedInBox").style.display = u ? "block" : "none";
         updateProfileUI();
         bindChat();
+        bindUserNotifications();
+        syncAllAdminPushNotices();
         window.renderOrders();
 
         if (u) {
