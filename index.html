@@ -549,13 +549,12 @@
       text-overflow: ellipsis;
     }
 
-    /* Full-Width Cover Banner for Package Stage (Takes full top area) */
+    /* Full-Width Cover Banner for Package Stage Only */
     .full-cover-wrap {
       margin: -12px -14px 12px -14px;
       border-bottom: 1px solid var(--border-subtle);
       background: var(--bg-card-2);
       overflow: hidden;
-      position: relative;
     }
     .full-cover-img {
       width: 100%;
@@ -563,30 +562,6 @@
       object-fit: cover;
       display: block;
     }
-
-    /* Compact Navigation Chip Bar inside Server/Package View */
-    .inline-nav-strip {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 10px;
-    }
-    .pill-nav-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      padding: 6px 11px;
-      border-radius: 999px;
-      border: 1px solid var(--border-subtle);
-      background: var(--bg-card);
-      color: var(--text-main);
-      font-size: 11.5px;
-      font-weight: 700;
-      cursor: pointer;
-      font-family: inherit;
-    }
-    .pill-nav-btn:active { transform: scale(0.96); }
 
     .sub-page-header {
       display: flex;
@@ -620,7 +595,7 @@
       text-align: center;
     }
 
-    /* Server Intro Info Card (SafeZone custom text) */
+    /* Server Intro Info Card (SafeZone custom text on Server screen) */
     .server-info-card {
       background: var(--bg-card);
       border: 1px solid var(--border-subtle);
@@ -1333,7 +1308,7 @@
       </div>
     </section>
 
-    <!-- SERVER & 3-COLUMN PACKAGE FULL VIEW (No sub-page header bar; full image & text) -->
+    <!-- SERVER & 3-COLUMN PACKAGE FULL VIEW -->
     <section id="view-package" class="page-view">
       <div id="pkgDynamicArea"></div>
     </section>
@@ -1743,8 +1718,6 @@
         mlbbBuyerTipBody: "နေ့စဉ် Diamond စုလိုသူများအတွက် Weekly Pass / Weekly Elite က ပိုတွက်ခြေကိုက်ပြီး၊ Event ကြီးများအတွက် Monthly Epic သို့မဟုတ် 2x Diamond Package များကို ရွေးချယ်သင့်ပါသည်။",
         pubgBuyerTipTitle: "ဝယ်သူများအတွက် Tip",
         pubgBuyerTipBody: "Royale Pass နှင့် Lucky Spin များအတွက် လိုအပ်တဲ့ UC ပမာဏအလိုက် တွက်ချက်ဝယ်ယူနိုင်ပြီး၊ ပမာဏကြီး Package များကို ပိုမိုသက်သာစွာ စီစဉ်ထားပါသည်။",
-        backToServers: "Server များသို့",
-        backToHome: "Home",
         emptyServerPkgs: "ဤ Server အတွက် Google Sheet ထဲတွင် Package မရှိသေးပါ။",
         loadingPkgs: "Package များ ခေါ်ယူနေပါသည်...",
         refreshingNoti: "ဈေးနှုန်းများ ပြန်လည်ရယူနေပါသည်...",
@@ -1832,8 +1805,6 @@
         mlbbBuyerTipBody: "Weekly Pass / Weekly Elite gives steady daily value, while Monthly Epic or 2x Diamond fits major event pushes.",
         pubgBuyerTipTitle: "Buyer Tip",
         pubgBuyerTipBody: "Pick UC tiers matching your Royale Pass or spin goal—higher UC bundles are priced for better value.",
-        backToServers: "Servers",
-        backToHome: "Home",
         emptyServerPkgs: "No packages found for this server in Google Sheet yet.",
         loadingPkgs: "Loading packages...",
         refreshingNoti: "Refreshing prices...",
@@ -2782,27 +2753,10 @@
         const copyText = game === "MLBB" ? tStr("mlbbServerCopy") : tStr("pubgServerCopy");
         const tipTitle = game === "MLBB" ? tStr("mlbbBuyerTipTitle") : tStr("pubgBuyerTipTitle");
         const tipBody = game === "MLBB" ? tStr("mlbbBuyerTipBody") : tStr("pubgBuyerTipBody");
-        const coverSrc = PACKAGE_COVER_IMAGES[game] || "";
 
-        const coverHtml = coverSrc
-          ? `<div class="full-cover-wrap"><img class="full-cover-img" src="${escAttr(coverSrc)}" alt="${escAttr(headingText)}" onerror="this.parentElement.style.display='none'" /></div>`
-          : "";
-
-        /* Stage 1: Server Selection (Top bar hidden; full cover + full description + corner flag/code servers) */
+        /* Stage 1: Server Selection (NO cover image; full heading + description + corner flag/code servers) */
         if (state.pkgStage === "servers" || !activeSrv) {
           area.innerHTML = `
-            ${coverHtml}
-            <div class="inline-nav-strip">
-              <button type="button" class="pill-nav-btn" onclick="handleBackAction()">
-                <svg class="ico" style="width:14px;height:14px;"><use href="#i-back"/></svg>
-                <span>${esc(tStr("backToHome"))}</span>
-              </button>
-              <button type="button" class="pill-nav-btn" onclick="openCartModal()">
-                <svg class="ico" style="width:14px;height:14px;"><use href="#i-cart"/></svg>
-                <span>${esc(tStr("openCart"))}</span>
-              </button>
-            </div>
-
             <div class="server-info-card">
               <div class="server-info-heading"><span>${esc(headingText)}</span></div>
               <p class="server-info-copy">${esc(copyText)}</p>
@@ -2830,10 +2784,15 @@
           return;
         }
 
-        /* Stage 2: Package Selection (Top bar hidden; full cover + server title + buyer tip + 3-col packages) */
+        /* Stage 2: Package Selection (Full-width cover image + server name + 3-col packages; NO long copy text) */
+        const coverSrc = PACKAGE_COVER_IMAGES[game] || "";
         const srvMeta = servers.find(s => s.name === activeSrv);
         const srvBadge = srvMeta ? `${srvMeta.flag} ${srvMeta.code}` : "";
         const list = state.packages.filter(p => p.game === game && p.server === activeSrv);
+
+        const coverHtml = coverSrc
+          ? `<div class="full-cover-wrap"><img class="full-cover-img" src="${escAttr(coverSrc)}" alt="${escAttr(headingText)}" onerror="this.parentElement.style.display='none'" /></div>`
+          : "";
 
         const bodyHtml = !state.packages.length
           ? `<div class="card muted">${esc(tStr("loadingPkgs"))}</div>`
@@ -2854,23 +2813,11 @@
 
         area.innerHTML = `
           ${coverHtml}
-          <div class="inline-nav-strip">
-            <button type="button" class="pill-nav-btn" onclick="handleBackAction()">
-              <svg class="ico" style="width:14px;height:14px;"><use href="#i-back"/></svg>
-              <span>${esc(tStr("backToServers"))}</span>
-            </button>
-            <button type="button" class="pill-nav-btn" onclick="openCartModal()">
-              <svg class="ico" style="width:14px;height:14px;"><use href="#i-cart"/></svg>
-              <span>${esc(tStr("openCart"))}</span>
-            </button>
-          </div>
-
-          <div class="server-info-card">
-            <div class="server-info-heading">
+          <div class="server-info-card" style="padding:10px 13px; margin-bottom:10px;">
+            <div class="server-info-heading" style="margin:0;">
               <span>${esc(activeSrv)}</span>
               ${srvBadge ? `<span style="font-size:12px; color:var(--accent-sky);">${esc(srvBadge)}</span>` : ""}
             </div>
-            <p class="server-info-copy">${esc(copyText)}</p>
           </div>
 
           <div class="buyer-tip-card">
