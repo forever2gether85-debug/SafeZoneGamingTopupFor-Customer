@@ -118,6 +118,24 @@
       transition: background-color 0.25s ease, color 0.25s ease;
     }
 
+    /* Prevent unwanted touch/drag text selection on interactive cards, menus, and buttons */
+    .no-copy-lock,
+    .menu-group-card,
+    .menu-row-item,
+    .pkg-tile,
+    .server-box-card,
+    .game-tile-card,
+    .order-item-card,
+    .inbox-item-card,
+    .quick-tile-btn,
+    .profile-left {
+      user-select: none;
+      -webkit-user-select: none;
+      -moz-user-select: none;
+      -ms-user-select: none;
+      -webkit-touch-callout: none;
+    }
+
     .app-frame {
       max-width: 430px;
       margin: 0 auto;
@@ -322,12 +340,12 @@
     .page-view {
       display: none;
       padding: 12px 14px;
-      animation: fadeIn 0.16s ease;
+      animation: fadeIn 0.14s ease;
     }
     .page-view.active { display: block; }
 
     @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(4px); }
+      from { opacity: 0; transform: translateY(3px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
@@ -344,15 +362,6 @@
       color: var(--text-muted);
       font-size: 12px;
       line-height: 1.55;
-    }
-
-    /* Protected / Non-clickable / Non-copyable Ticker Strip */
-    .no-copy-lock {
-      user-select: none;
-      -webkit-user-select: none;
-      -moz-user-select: none;
-      -ms-user-select: none;
-      -webkit-touch-callout: none;
     }
 
     .notice-strip {
@@ -595,7 +604,7 @@
       text-align: center;
     }
 
-    /* Server Intro Info Card (SafeZone custom text on Server screen) */
+    /* Server Intro Info Card */
     .server-info-card {
       background: var(--bg-card);
       border: 1px solid var(--border-subtle);
@@ -643,7 +652,7 @@
       margin-bottom: 4px;
     }
 
-    /* Server Grid with Small Corner Flag + Country Code */
+    /* Server Grid */
     .server-box-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -710,7 +719,7 @@
       text-overflow: ellipsis;
     }
 
-    /* 3-Column Package Grid (Image + Name + MMK Price) */
+    /* 3-Column Package Grid */
     .pkg-grid-3 {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -844,6 +853,8 @@
       gap: 6px;
       font-family: inherit;
       white-space: nowrap;
+      user-select: none;
+      -webkit-user-select: none;
     }
     .btn-primary { background: linear-gradient(135deg, var(--accent-primary-2), var(--accent-primary)); color: #ffffff; }
     .btn-success { background: linear-gradient(135deg, #15803d, var(--accent-secondary)); color: #ffffff; }
@@ -1392,6 +1403,10 @@
           <button id="modeLogin" class="btn btn-primary" onclick="setAuthMode('login')" data-i18n="login">Login ဝင်မည်</button>
           <button id="modeSignup" class="btn btn-secondary" onclick="setAuthMode('signup')" data-i18n="signup">အကောင့်ဖွင့်မည်</button>
         </div>
+        <div id="signupNameField" class="field" style="display:none;">
+          <label class="label" data-i18n="displayName">အမည်</label>
+          <input id="signupNameInput" type="text" class="ctrl" data-i18n-placeholder="namePlaceholder" placeholder="အမည် (မထည့်လည်း Email မှ အလိုလို ယူပါမည်)" />
+        </div>
         <div class="field">
           <label class="label">Email</label>
           <input id="authEmail" type="email" class="ctrl" placeholder="name@example.com" />
@@ -1757,6 +1772,7 @@
         chatSubLabel: "အကြံပြုချက် / Error",
         editProfile: "ပရိုဖိုင် ပြင်ရန်",
         displayName: "အမည်",
+        namePlaceholder: "မိမိအမည် (မထည့်လည်း Email မှ အလိုလို ယူပါမည်)",
         saveChanges: "သိမ်းဆည်းမည်",
         giveawayArea: "Giveaway အစီအစဉ်",
         noGiveaway: "လက်ရှိ Giveaway မရှိသေးပါ။",
@@ -1844,6 +1860,7 @@
         chatSubLabel: "Support / Feedback",
         editProfile: "Edit Profile",
         displayName: "Display Name",
+        namePlaceholder: "Your name (optional, defaults from email)",
         saveChanges: "Save Changes",
         giveawayArea: "Giveaway Area",
         noGiveaway: "No giveaways right now.",
@@ -1894,7 +1911,7 @@
     window.SZ = {
       lang: localStorage.getItem("sz_lang") || "my",
       theme: localStorage.getItem("sz_theme") || "dark",
-      displayName: localStorage.getItem("sz_display_name") || "Thet Tun Zaw",
+      displayName: "",
       tab: "home",
       game: "MLBB",
       pkgStage: "servers",
@@ -1925,11 +1942,22 @@
       popupShownId: ""
     };
 
-    document.addEventListener("contextmenu", e => {
-      if (e.target.closest(".no-copy-lock")) e.preventDefault();
+    /* Block accidental text selection while dragging on non-input elements */
+    document.addEventListener("selectstart", e => {
+      const tag = e.target?.tagName?.toLowerCase() || "";
+      if (tag === "input" || tag === "textarea" || tag === "select" || e.target?.isContentEditable) return;
+      if (e.target?.closest("input, textarea, select")) return;
+      e.preventDefault();
     });
+
+    document.addEventListener("contextmenu", e => {
+      const tag = e.target?.tagName?.toLowerCase() || "";
+      if (tag === "input" || tag === "textarea" || e.target?.closest("input, textarea")) return;
+      e.preventDefault();
+    });
+
     document.addEventListener("dragstart", e => {
-      if (e.target.closest(".no-copy-lock")) e.preventDefault();
+      e.preventDefault();
     });
 
     let suppressPopstate = false;
@@ -1984,11 +2012,14 @@
       ["home", "package", "order", "giveaway", "inbox", "menu"].forEach(t => {
         document.getElementById("view-" + t)?.classList.toggle("active", t === tab);
       });
-      if (tab === "order" && typeof window.markSeen === "function") window.markSeen();
+      if (tab === "order") {
+        if (typeof window.renderOrders === "function") window.renderOrders();
+        if (typeof window.markSeen === "function") window.markSeen();
+      }
       if (tab === "giveaway" && typeof window.markGaSeen === "function") window.markGaSeen();
       if (tab === "inbox" && typeof window.markBellSeen === "function") window.markBellSeen();
       if (tab === "package" && typeof window.renderPackageView === "function") window.renderPackageView();
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      window.scrollTo({ top: 0, behavior: "instant" });
     }
 
     window.navigateTo = function(tab) {
@@ -2015,7 +2046,7 @@
       el.textContent = msg;
       el.classList.add("show");
       clearTimeout(window.__toastT);
-      window.__toastT = setTimeout(() => el.classList.remove("show"), 2500);
+      window.__toastT = setTimeout(() => el.classList.remove("show"), 2200);
     };
 
     window.copyText = function(t) {
@@ -2053,10 +2084,16 @@
       showToast(window.SZ.lang === "my" ? "မြန်မာဘာသာ ပြောင်းပြီးပါပြီ" : "Switched to English");
     };
 
+    function getFallbackNameFromUser(u) {
+      if (!u) return tStr("guestName");
+      const emailPrefix = String(u.email || "").split("@")[0].trim();
+      return emailPrefix || "User";
+    }
+
     function updateProfileUI() {
       const isLoggedIn = Boolean(window.SZ.user);
       const fullName = isLoggedIn
-        ? (window.SZ.displayName || window.SZ.user.email?.split("@")[0] || "User")
+        ? (window.SZ.displayName || getFallbackNameFromUser(window.SZ.user))
         : tStr("guestName");
 
       document.getElementById("helloDisplayName").textContent = fullName;
@@ -2076,7 +2113,8 @@
 
     window.openEditProfileModal = function() {
       const isLoggedIn = Boolean(window.SZ.user);
-      document.getElementById("editNameInput").value = isLoggedIn ? (window.SZ.displayName || "") : "";
+      const curName = isLoggedIn ? (window.SZ.displayName || getFallbackNameFromUser(window.SZ.user)) : "";
+      document.getElementById("editNameInput").value = curName;
       document.getElementById("editEmailDisplay").value = isLoggedIn ? (window.SZ.user.email || "") : tStr("guestAccount");
       document.getElementById("editProfileModal")?.classList.add("open");
     };
@@ -2085,7 +2123,9 @@
       const val = document.getElementById("editNameInput")?.value.trim();
       if (!val) return;
       window.SZ.displayName = val;
-      localStorage.setItem("sz_display_name", val);
+      if (window.SZ.user?.uid) {
+        localStorage.setItem(`sz_display_name_${window.SZ.user.uid}`, val);
+      }
       updateProfileUI();
       if (typeof window.syncUserProfileToDb === "function") window.syncUserProfileToDb();
       closeModalById("editProfileModal");
@@ -2241,6 +2281,10 @@
         const k = el.getAttribute("data-i18n");
         if (d[k]) el.textContent = d[k];
       });
+      document.querySelectorAll("[data-i18n-placeholder]").forEach(el => {
+        const k = el.getAttribute("data-i18n-placeholder");
+        if (d[k]) el.placeholder = d[k];
+      });
       const chatInp = document.getElementById("chatInput");
       if (chatInp) chatInp.placeholder = d.chatPlaceholder;
       const ignInp = document.getElementById("pmIgn");
@@ -2310,6 +2354,30 @@
 
     const state = window.SZ;
 
+    function getOrdersCacheKey() {
+      return state.user ? `sz_orders_cache_${state.user.uid}` : "";
+    }
+
+    function saveOrdersToLocalCache() {
+      const key = getOrdersCacheKey();
+      if (!key) return;
+      try {
+        localStorage.setItem(key, JSON.stringify(state.orders.slice(0, 80)));
+      } catch (_) {}
+    }
+
+    function loadOrdersFromLocalCache() {
+      const key = getOrdersCacheKey();
+      if (!key) return [];
+      try {
+        const raw = localStorage.getItem(key);
+        const arr = raw ? JSON.parse(raw) : [];
+        return Array.isArray(arr) ? arr : [];
+      } catch (_) {
+        return [];
+      }
+    }
+
     function requireLoggedIn() {
       if (!state.user) {
         showToast(tStr("mustLoginToBuy"));
@@ -2355,11 +2423,14 @@
 
       window.syncUserProfileToDb = async function() {
         if (!state.user) return;
+        const resolvedName = state.displayName || String(state.user.email || "").split("@")[0] || "User";
+        state.displayName = resolvedName;
+        localStorage.setItem(`sz_display_name_${state.user.uid}`, resolvedName);
         try {
           await update(ref(db, `users/${state.user.uid}`), {
             uid: state.user.uid,
             email: state.user.email || "",
-            displayName: state.displayName || state.user.email?.split("@")[0] || "User",
+            displayName: resolvedName,
             lastSeenAt: Date.now()
           });
         } catch (_) {}
@@ -2739,7 +2810,7 @@
           pkgStage: "packages",
           server: srvName
         }, "");
-        window.scrollTo({ top: 0, behavior: "smooth" });
+        window.scrollTo({ top: 0, behavior: "instant" });
       };
 
       window.renderPackageView = function() {
@@ -2754,7 +2825,6 @@
         const tipTitle = game === "MLBB" ? tStr("mlbbBuyerTipTitle") : tStr("pubgBuyerTipTitle");
         const tipBody = game === "MLBB" ? tStr("mlbbBuyerTipBody") : tStr("pubgBuyerTipBody");
 
-        /* Stage 1: Server Selection (NO cover image; full heading + description + corner flag/code servers) */
         if (state.pkgStage === "servers" || !activeSrv) {
           area.innerHTML = `
             <div class="server-info-card">
@@ -2784,7 +2854,6 @@
           return;
         }
 
-        /* Stage 2: Package Selection (Full-width cover image + server name + 3-col packages; NO long copy text) */
         const coverSrc = PACKAGE_COVER_IMAGES[game] || "";
         const srvMeta = servers.find(s => s.name === activeSrv);
         const srvBadge = srvMeta ? `${srvMeta.flag} ${srvMeta.code}` : "";
@@ -2961,72 +3030,75 @@
         reader.readAsDataURL(f);
       });
 
-      window.submitCartOrder = async function() {
+      window.submitCartOrder = function() {
         if (!requireLoggedIn()) return;
         if (state.cart.length === 0) return showToast(tStr("cartEmpty"));
         if (!state.slipBase64) return showToast(tStr("slipUpload"));
 
         const paymentMethod = document.getElementById("cPayMethod").value;
         const slipRef = document.getElementById("cSlipRef").value.trim();
-        const btn = document.getElementById("cSubmitBtn");
-        btn.disabled = true;
+        const { total, discount } = getCartTotals();
+        const orderId = "SZ-" + Date.now().toString().slice(-8);
+        const first = state.cart[0];
+        const pkgSummary = state.cart.map(c => `${c.name} [${c.server || ""}] x${c.qty}`).join(", ");
+        const slipB64 = state.slipBase64;
+        const slipType = state.slipMime;
 
-        try {
-          const { total, discount } = getCartTotals();
-          const orderId = "SZ-" + Date.now().toString().slice(-8);
-          const first = state.cart[0];
-          const pkgSummary = state.cart.map(c => `${c.name} [${c.server || ""}] x${c.qty}`).join(", ");
+        const payload = {
+          orderId,
+          game: first.game,
+          server: first.server || "",
+          packageName: pkgSummary,
+          items: state.cart.map(x => ({ ...x })),
+          playerId: first.playerId,
+          serverId: first.serverId,
+          ign: first.ign || "",
+          discount,
+          price: total,
+          priceText: `${total.toLocaleString()} MMK`,
+          paymentMethod,
+          slipRef,
+          status: "Pending",
+          customerName: state.displayName || getFallbackNameFromUser(state.user),
+          userUid: state.user.uid,
+          userEmail: state.user.email || "",
+          createdAt: Date.now()
+        };
 
-          const payload = {
+        /* Instant UI update & immediate navigation to Order History */
+        state.orders = [payload, ...state.orders.filter(x => x.orderId !== orderId)];
+        saveOrdersToLocalCache();
+        window.renderOrders();
+        renderBadge();
+
+        state.cart = [];
+        state.slipBase64 = "";
+        document.getElementById("cSlipFile").value = "";
+        document.getElementById("cSlipPreview").style.display = "none";
+        document.getElementById("cSlipRef").value = "";
+        window.renderCartModal();
+        closeModalById("cartModal");
+        window.navigateTo("order");
+        showToast("✓");
+
+        /* Background sync to Firebase RTDB & Apps Script (preserves Admin connection) */
+        set(ref(db, `orders/${orderId}`), payload).catch(() => {});
+        fetch(APPS_SCRIPT_URL, {
+          method: "POST",
+          body: JSON.stringify({
             orderId,
-            game: first.game,
-            server: first.server || "",
-            packageName: pkgSummary,
-            items: state.cart,
-            playerId: first.playerId,
-            serverId: first.serverId,
-            ign: first.ign || "",
-            discount,
-            price: total,
-            priceText: `${total.toLocaleString()} MMK`,
-            paymentMethod,
-            slipRef,
-            status: "Pending",
-            customerName: state.displayName || "",
-            userUid: state.user.uid,
-            userEmail: state.user.email || "",
-            createdAt: Date.now()
-          };
-
-          let driveUrl = "";
-          const resp = await fetch(APPS_SCRIPT_URL, {
-            method: "POST",
-            body: JSON.stringify({
-              orderId,
-              slipBase64: state.slipBase64,
-              slipMimeType: state.slipMime,
-              order: payload
-            })
-          });
-          const j = await resp.json().catch(() => ({}));
-          if (j?.driveUrl) driveUrl = j.driveUrl;
-
-          payload.slipUrl = driveUrl;
-          await set(ref(db, `orders/${orderId}`), payload);
-
-          state.cart = [];
-          state.slipBase64 = "";
-          document.getElementById("cSlipFile").value = "";
-          document.getElementById("cSlipPreview").style.display = "none";
-          window.renderCartModal();
-          closeModalById("cartModal");
-          showToast("✓");
-          window.navigateTo("order");
-        } catch (err) {
-          showToast("Error: " + err.message);
-        } finally {
-          btn.disabled = false;
-        }
+            slipBase64: slipB64,
+            slipMimeType: slipType,
+            order: payload
+          })
+        })
+          .then(r => r.json().catch(() => ({})))
+          .then(j => {
+            if (j?.driveUrl) {
+              update(ref(db, `orders/${orderId}`), { slipUrl: j.driveUrl }).catch(() => {});
+            }
+          })
+          .catch(() => {});
       };
 
       onValue(ref(db, "outOfStockPackages"), snap => {
@@ -3173,10 +3245,28 @@
 
       onValue(ref(db, "orders"), snap => {
         const v = snap.val() || {};
-        const all = Object.values(v).filter(Boolean).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
-        state.orders = state.user
-          ? all.filter(o => o.userUid === state.user.uid || (o.userEmail && state.user.email && o.userEmail.toLowerCase() === state.user.email.toLowerCase()))
-          : [];
+        const remoteList = Object.values(v).filter(Boolean);
+        if (!state.user) {
+          state.orders = [];
+          window.renderOrders();
+          renderBadge();
+          return;
+        }
+        const mineRemote = remoteList.filter(o =>
+          o.userUid === state.user.uid ||
+          (o.userEmail && state.user.email && o.userEmail.toLowerCase() === state.user.email.toLowerCase())
+        );
+        const cached = loadOrdersFromLocalCache();
+        const mergedMap = new Map();
+        [...mineRemote, ...cached].forEach(o => {
+          if (!o?.orderId) return;
+          const prev = mergedMap.get(o.orderId);
+          if (!prev || (o.createdAt || 0) >= (prev.createdAt || 0)) {
+            mergedMap.set(o.orderId, o);
+          }
+        });
+        state.orders = Array.from(mergedMap.values()).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+        saveOrdersToLocalCache();
         window.renderOrders();
         renderBadge();
       });
@@ -3291,7 +3381,7 @@
         inp.value = "";
         await push(ref(db, `chats/${state.user ? state.user.uid : "guest_thread"}`), {
           sender: "customer",
-          senderName: state.user ? (state.displayName || "") : "Guest",
+          senderName: state.user ? (state.displayName || getFallbackNameFromUser(state.user)) : "Guest",
           userEmail: state.user?.email || "guest",
           text,
           createdAt: Date.now()
@@ -3304,19 +3394,42 @@
         document.getElementById("modeLogin")?.classList.toggle("btn-secondary", m !== "login");
         document.getElementById("modeSignup")?.classList.toggle("btn-primary", m === "signup");
         document.getElementById("modeSignup")?.classList.toggle("btn-secondary", m !== "signup");
+        const nameField = document.getElementById("signupNameField");
+        if (nameField) nameField.style.display = m === "signup" ? "block" : "none";
         window.applyLang();
       };
 
       window.submitAuth = async function() {
         const email = document.getElementById("authEmail").value.trim();
         const pass = document.getElementById("authPass").value;
+        const customSignupName = document.getElementById("signupNameInput")?.value.trim() || "";
         if (!email || !pass) return;
         try {
           if (state.authMode === "login") {
-            await signInWithEmailAndPassword(auth, email, pass);
+            const cred = await signInWithEmailAndPassword(auth, email, pass);
+            const uid = cred.user.uid;
+            const savedLocal = localStorage.getItem(`sz_display_name_${uid}`);
+            state.displayName = savedLocal || email.split("@")[0] || "User";
+            localStorage.setItem(`sz_display_name_${uid}`, state.displayName);
+            updateProfileUI();
             showToast("✓");
           } else {
-            await createUserWithEmailAndPassword(auth, email, pass);
+            const cred = await createUserWithEmailAndPassword(auth, email, pass);
+            const uid = cred.user.uid;
+            const chosenName = customSignupName || email.split("@")[0] || "User";
+            state.displayName = chosenName;
+            localStorage.setItem(`sz_display_name_${uid}`, chosenName);
+            updateProfileUI();
+            await update(ref(db, `users/${uid}`), {
+              uid,
+              email,
+              displayName: chosenName,
+              createdAt: Date.now(),
+              lastSeenAt: Date.now()
+            });
+            if (document.getElementById("signupNameInput")) {
+              document.getElementById("signupNameInput").value = "";
+            }
             showToast("✓");
           }
         } catch (e) {
@@ -3340,11 +3453,17 @@
       };
 
       window.logoutUser = async function() {
+        state.displayName = "";
+        state.orders = [];
         await signOut(auth);
+        updateProfileUI();
+        window.renderOrders();
         showToast("✓");
       };
 
       let banUnsub = null;
+      let userProfileUnsub = null;
+
       onAuthStateChanged(auth, u => {
         state.user = u || null;
         state.isBanned = false;
@@ -3352,21 +3471,47 @@
           banUnsub();
           banUnsub = null;
         }
+        if (typeof userProfileUnsub === "function") {
+          userProfileUnsub();
+          userProfileUnsub = null;
+        }
+
         document.getElementById("authLoggedOut").style.display = u ? "none" : "block";
         document.getElementById("authLoggedInBox").style.display = u ? "block" : "none";
-        updateProfileUI();
-        bindChat();
-        bindUserNotifications();
-        syncAllAdminPushNotices();
-        window.renderOrders();
 
         if (u) {
-          window.syncUserProfileToDb();
+          const cachedName = localStorage.getItem(`sz_display_name_${u.uid}`);
+          state.displayName = cachedName || getFallbackNameFromUser(u);
+          state.orders = loadOrdersFromLocalCache();
+          updateProfileUI();
+          window.renderOrders();
+
+          userProfileUnsub = onValue(ref(db, `users/${u.uid}`), snap => {
+            const prof = snap.val();
+            if (prof && typeof prof.displayName === "string" && prof.displayName.trim()) {
+              state.displayName = prof.displayName.trim();
+              localStorage.setItem(`sz_display_name_${u.uid}`, state.displayName);
+            } else {
+              state.displayName = localStorage.getItem(`sz_display_name_${u.uid}`) || getFallbackNameFromUser(u);
+            }
+            updateProfileUI();
+          });
+
           banUnsub = onValue(ref(db, `users/${u.uid}/banned`), snap => {
             state.isBanned = Boolean(snap.val());
             if (state.isBanned) showToast(tStr("accountBannedMsg"));
           });
+        } else {
+          state.displayName = "";
+          state.orders = [];
+          updateProfileUI();
+          window.renderOrders();
         }
+
+        bindChat();
+        bindUserNotifications();
+        syncAllAdminPushNotices();
+        renderBadge();
       });
 
       updateConn();
