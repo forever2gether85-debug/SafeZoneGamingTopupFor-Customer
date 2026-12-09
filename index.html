@@ -1845,6 +1845,8 @@
       ],
       PUBG: [
         { name: "Global Server",      flag: "🌐", code: "GL",   img: `${IMAGE_BASE_PATH}PUBG.bg.jpg` },
+        { name: "WOW Coin",           flag: "🪙", code: "WOW",  img: `${IMAGE_BASE_PATH}PUBG.bg.jpg` },
+        { name: "Pass",               flag: "🎫", code: "PASS", img: `${IMAGE_BASE_PATH}PUBG.bg.jpg` },
         { name: "Risk ID",            flag: "⚠",  code: "RISK", img: `${IMAGE_BASE_PATH}PUBG.bg.jpg`, isRiskBox: true },
         { name: "Taiwan Server",      flag: "🇹🇼", code: "TW",   img: `${IMAGE_BASE_PATH}PUBG.bg.jpg` }
       ]
@@ -1866,11 +1868,11 @@
         mlbbServerHeading: "Mobile Legends",
         mlbbServerCopy: "မိမိ Account ရဲ့ Server Region နဲ့ ကိုက်ညီတဲ့ Server Box ကို ရွေးပါ။ User ID နှင့် Server ID မှန်ကန်စွာ ထည့်သွင်းပြီး SafeZone မှတစ်ဆင့် လျင်မြန်စွာ ဖြည့်သွင်းနိုင်ပါသည်။",
         pubgServerHeading: "PUBG MOBILE",
-        pubgServerCopy: "Global Server (ရိုးရိုး UC Pack)၊ Risk ID (60 UC မှ 8100 UC) နှင့် Taiwan Server အတွက် သီးခြားစီ ရွေးချယ်ဝယ်ယူနိုင်ပါသည်။",
+        pubgServerCopy: "Global Server၊ WOW Coin၊ Pass (Royale Pass / Prime)၊ Risk ID နှင့် Taiwan Server အတွက် သီးခြားစီ ရွေးချယ်ဝယ်ယူနိုင်ပါသည်။",
         mlbbBuyerTipTitle: "ဝယ်သူများအတွက် Tip",
         mlbbBuyerTipBody: "နေ့စဉ် Diamond စုလိုသူများအတွက် Weekly Pass / Weekly Elite က ပိုတွက်ခြေကိုက်ပြီး၊ Event ကြီးများအတွက် Monthly Epic သို့မဟုတ် 2x Diamond Package များကို ရွေးချယ်သင့်ပါသည်။",
         pubgBuyerTipTitle: "ဝယ်သူများအတွက် Tip",
-        pubgBuyerTipBody: "Global Server မှာ simple UC pack များကို ဝယ်ယူနိုင်ပြီး၊ Risk ID package ထဲမှာ 60 UC မှ 8100 UC အထိ သီးသန့် ခွဲထားပါသည်။",
+        pubgBuyerTipBody: "Global Server မှာ ရိုးရိုး UC pack များ၊ WOW Coin နဲ့ Pass အတွက် သီးသန့် box များ ခွဲထားပြီး Risk ID ထဲမှာ 60 UC မှ 8100 UC အထိ ဝယ်ယူနိုင်ပါသည်။",
         emptyServerPkgs: "ဤ Server / Package အတွက် Google Sheet ထဲတွင် Package မရှိသေးပါ။",
         loadingPkgs: "Package များ ခေါ်ယူနေပါသည်...",
         refreshingNoti: "ဈေးနှုန်းများ ပြန်လည်ရယူနေပါသည်...",
@@ -1956,11 +1958,11 @@
         mlbbServerHeading: "Mobile Legends",
         mlbbServerCopy: "Select the server region matching your account. Enter your User ID and Server ID accurately for smooth top-up via SafeZone.",
         pubgServerHeading: "PUBG MOBILE",
-        pubgServerCopy: "Separate boxes for Global Server (simple UC packs), Risk ID (60 UC to 8100 UC), and Taiwan Server.",
+        pubgServerCopy: "Separate boxes for Global Server, WOW Coin, Pass (Royale Pass / Prime), Risk ID, and Taiwan Server.",
         mlbbBuyerTipTitle: "Buyer Tip",
         mlbbBuyerTipBody: "Weekly Pass / Weekly Elite gives steady daily value, while Monthly Epic or 2x Diamond fits major event pushes.",
         pubgBuyerTipTitle: "Buyer Tip",
-        pubgBuyerTipBody: "Global Server holds standard UC packs, while Risk ID holds 60 UC up to 8100 UC separately.",
+        pubgBuyerTipBody: "Global Server holds standard UC packs, with dedicated boxes for WOW Coin, Pass, and Risk ID (60 UC to 8100 UC).",
         emptyServerPkgs: "No packages found for this server/package in Google Sheet yet.",
         loadingPkgs: "Loading packages...",
         refreshingNoti: "Refreshing prices...",
@@ -2569,7 +2571,8 @@
     } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
 
     const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxHyePuNprzJEsGC5zFG8XlEvnQoC8nNWA3lYMdLsjskvgDyp-SDI-Voa-fXmMuFA9N5w/exec";
-    const SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vT7KisnEu-HMQwldWqd7iPPwBUTUX1B1Kl7VzsA4OpfLTmoJLWA7Uf1vw2gj-uNEW3B4En4wyiQ1nBW/pub?gid=0&single=true&output=csv ";
+    const SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vT7KisnEu-HMQwldWqd7iPPwBUTUX1B1Kl7VzsA4OpfLTmoJLWA7Uf1vw2gj-uNEW3B4En4wyiQ1nBW/pub?gid=0&single=true&output=csv";
+    const SHEET_CSV_FALLBACK_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vT7KisnEu-HMQwldWqd7iPPwBUTUX1B1Kl7VzsA4OpfLTmoJLWA7Uf1vw2gj-uNEW3B4En4wyiQ1nBW/pub?output=csv";
 
     const firebaseConfig = {
       apiKey: "AIzaSyBUEwgRmtusopMstEQQPwW3mD9GoLfA75g",
@@ -2989,22 +2992,44 @@
         }).join("");
       };
 
-      function parseCsvLine(line) {
-        const res = [];
+      function parseCsvRows(csvText) {
+        const clean = String(csvText || "").replace(/^\uFEFF/, "");
+        const rows = [];
+        let row = [];
         let cur = "";
-        let q = false;
-        for (let i = 0; i < line.length; i++) {
-          const ch = line[i];
-          if (ch === '"') q = !q;
-          else if (ch === "," && !q) { res.push(cur.trim()); cur = ""; }
-          else cur += ch;
+        let inQuotes = false;
+
+        for (let i = 0; i < clean.length; i++) {
+          const ch = clean[i];
+          const next = clean[i + 1];
+          if (ch === '"') {
+            if (inQuotes && next === '"') {
+              cur += '"';
+              i++;
+            } else {
+              inQuotes = !inQuotes;
+            }
+          } else if (ch === "," && !inQuotes) {
+            row.push(cur.trim());
+            cur = "";
+          } else if ((ch === "\r" || ch === "\n") && !inQuotes) {
+            if (ch === "\r" && next === "\n") i++;
+            row.push(cur.trim());
+            if (row.some(cell => cell !== "")) rows.push(row);
+            row = [];
+            cur = "";
+          } else {
+            cur += ch;
+          }
         }
-        res.push(cur.trim());
-        return res;
+        row.push(cur.trim());
+        if (row.some(cell => cell !== "")) rows.push(row);
+        return rows;
       }
 
       function parseMoneyNum(val) {
-        const n = Number(String(val || "0").replace(/[^0-9.-]/g, ""));
+        const cleaned = String(val || "0").replace(/,/g, "").replace(/[^0-9.-]/g, "");
+        const n = Number(cleaned);
         return Number.isFinite(n) ? n : 0;
       }
 
@@ -3024,18 +3049,15 @@
           if (s.includes("malaysia") || s === "my") return "Malaysia Server";
           if (s.includes("singapore") || s === "sg") return "Singapore Server";
           if (s.includes("philippines") || s === "ph") return "Philippines Server";
-          if (s.includes("indonesia") || s === "indo") return "Indonesia Server";
+          if (s.includes("indonesia") || s.includes("indo") || s === "id") return "Indonesia Server";
           if (s.includes("russia") || s === "ru") return "Russia Server";
           if (s.includes("turkey") || s === "tr") return "Turkey Server";
           return "Global Server";
         } else {
           if (s.includes("taiwan") || s === "tw") return "Taiwan Server";
+          if (s.includes("wow") || pn.includes("wow")) return "WOW Coin";
+          if (s === "pass" || s.includes("pass")) return "Pass";
           if (s.includes("risk") || pn.includes("risk")) return "Risk ID";
-          const ucMatch = pn.match(/^(\d[\d,]*)\s*uc\b/i);
-          const ucNum = ucMatch ? Number(ucMatch[1].replace(/,/g, "")) : 0;
-          if (!pn.includes("prime") && !pn.includes("+") && RISK_ID_UC_AMOUNTS.has(ucNum) && s.includes("risk")) {
-            return "Risk ID";
-          }
           return "Global Server";
         }
       }
@@ -3059,15 +3081,39 @@
         window.renderPackageView();
       }
 
+      async function fetchSheetCsvText() {
+        const urls = [
+          `${SHEET_CSV_URL}&_t=${Date.now()}`,
+          `${SHEET_CSV_FALLBACK_URL}&_t=${Date.now()}`
+        ];
+        let lastErr = null;
+        for (const u of urls) {
+          try {
+            const r = await fetch(u, { cache: "no-store", redirect: "follow" });
+            if (!r.ok) {
+              lastErr = new Error("HTTP " + r.status);
+              continue;
+            }
+            const txt = await r.text();
+            if (!txt || txt.trim().startsWith("<!DOCTYPE") || txt.trim().startsWith("<html")) {
+              lastErr = new Error("Invalid HTML response");
+              continue;
+            }
+            return txt;
+          } catch (e) {
+            lastErr = e;
+          }
+        }
+        throw lastErr || new Error("Fetch failed");
+      }
+
       window.loadSheetPrices = async function(notify = false) {
         try {
-          const r = await fetch(`${SHEET_CSV_URL}&_t=${Date.now()}`, { cache: "no-store" });
-          if (!r.ok) throw new Error("HTTP " + r.status);
-          const txt = await r.text();
-          const lines = txt.split(/\r?\n/).filter(x => x.trim());
-          if (lines.length < 2) throw new Error("Empty sheet");
+          const txt = await fetchSheetCsvText();
+          const rows = parseCsvRows(txt);
+          if (rows.length < 2) throw new Error("Empty sheet");
 
-          const h = parseCsvLine(lines[0]).map(x => x.toLowerCase());
+          const h = rows[0].map(x => String(x || "").toLowerCase().trim());
           const gIdx = h.findIndex(x => x.includes("game"));
           const srvIdx = h.findIndex(x => x.includes("server") || x.includes("region"));
           const pIdx = h.findIndex(x => x.includes("pkg") || x.includes("package") || x.includes("name") || x.includes("item"));
@@ -3077,11 +3123,11 @@
           const stIdx = h.findIndex(x => x.includes("status") || x.includes("stock"));
 
           const items = [];
-          for (let i = 1; i < lines.length; i++) {
-            const cols = parseCsvLine(lines[i]);
-            const gRaw = (cols[gIdx >= 0 ? gIdx : 0] || "").toUpperCase();
+          for (let i = 1; i < rows.length; i++) {
+            const cols = rows[i];
+            const gRaw = String(cols[gIdx >= 0 ? gIdx : 0] || "").toUpperCase().trim();
             const srvRaw = srvIdx >= 0 ? cols[srvIdx] : cols[1];
-            const name = cols[pIdx >= 0 ? pIdx : (srvIdx >= 0 ? 2 : 1)] || "";
+            const name = String(cols[pIdx >= 0 ? pIdx : (srvIdx >= 0 ? 2 : 1)] || "").trim();
 
             const costVal = costIdx >= 0 ? parseMoneyNum(cols[costIdx]) : 0;
             const profitVal = profitIdx >= 0 ? parseMoneyNum(cols[profitIdx]) : 0;
@@ -3123,8 +3169,11 @@
             const nowStr = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
             window.setSyncSign(`✓ ${nowStr}`);
             if (notify) showToast(tStr("refreshedNoti"));
+          } else {
+            throw new Error("No valid package rows");
           }
         } catch (e) {
+          console.error("Sheet load error:", e);
           window.setSyncSign("!");
           if (notify) showToast(tStr("refreshFailNoti"));
         }
