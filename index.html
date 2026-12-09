@@ -132,7 +132,7 @@
       line-height: 1.55;
       padding-bottom: 24px;
       overflow-x: hidden;
-      transition: background-color 0.25s ease, color 0.25s ease;
+      transition: background-color 0.2s ease, color 0.2s ease;
     }
 
     .app-frame {
@@ -140,7 +140,6 @@
       margin: 0 auto;
       min-height: 100vh;
       position: relative;
-      perspective: 1100px;
     }
 
     .ico {
@@ -336,67 +335,39 @@
       color: #c7d2fe;
     }
 
-    /* Distinctive 3D Portal / Skew-Depth Page Transitions */
+    /* Fast, lightweight 2D page transition (no heavy 3D/skew/blur lag) */
     .page-view {
       display: none;
       padding: 12px 14px;
-      transform-origin: 50% 18%;
-      will-change: transform, opacity, filter;
+      will-change: transform, opacity;
     }
     .page-view.active {
       display: block;
-      animation: portalPageIn 0.34s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      animation: snappySlideIn 0.18s cubic-bezier(0.2, 0.8, 0.2, 1) both;
     }
     .page-view.active.reverse-in {
-      animation: portalPageBackIn 0.32s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-    }
-    .page-view.page-leaving {
-      display: block;
-      position: fixed;
-      top: 56px;
-      left: 50%;
-      width: 100%;
-      max-width: 430px;
-      transform: translateX(-50%);
-      z-index: 15;
-      pointer-events: none;
-      animation: portalPageOut 0.26s cubic-bezier(0.4, 0, 0.8, 0.4) forwards;
+      animation: snappySlideBack 0.18s cubic-bezier(0.2, 0.8, 0.2, 1) both;
     }
 
-    @keyframes portalPageIn {
-      0% {
+    @keyframes snappySlideIn {
+      from {
         opacity: 0;
-        transform: translate3d(34px, 14px, -60px) rotateY(-6deg) skewX(-2deg) scale(0.96);
-        filter: blur(2px);
+        transform: translate3d(14px, 0, 0);
       }
-      100% {
+      to {
         opacity: 1;
-        transform: translate3d(0, 0, 0) rotateY(0deg) skewX(0deg) scale(1);
-        filter: blur(0);
+        transform: translate3d(0, 0, 0);
       }
     }
 
-    @keyframes portalPageBackIn {
-      0% {
+    @keyframes snappySlideBack {
+      from {
         opacity: 0;
-        transform: translate3d(-32px, 10px, -50px) rotateY(5deg) skewX(1.5deg) scale(0.965);
-        filter: blur(2px);
+        transform: translate3d(-14px, 0, 0);
       }
-      100% {
+      to {
         opacity: 1;
-        transform: translate3d(0, 0, 0) rotateY(0deg) skewX(0deg) scale(1);
-        filter: blur(0);
-      }
-    }
-
-    @keyframes portalPageOut {
-      0% {
-        opacity: 0.9;
-        transform: translate3d(-50%, 0, 0) rotateY(0deg) scale(1);
-      }
-      100% {
-        opacity: 0;
-        transform: translate3d(calc(-50% - 28px), -10px, -70px) rotateY(6deg) scale(0.95);
+        transform: translate3d(0, 0, 0);
       }
     }
 
@@ -461,7 +432,7 @@
       margin-bottom: 14px;
     }
     .slide-item { display: none; }
-    .slide-item.active { display: block; animation: slowFade 0.45s ease; }
+    .slide-item.active { display: block; animation: slowFade 0.35s ease; }
     @keyframes slowFade { from { opacity: 0.4; } to { opacity: 1; } }
 
     .slide-img {
@@ -571,7 +542,7 @@
       overflow: hidden;
       cursor: pointer;
       box-shadow: var(--shadow-card);
-      transition: transform 0.14s ease, border-color 0.18s ease;
+      transition: transform 0.12s ease, border-color 0.15s ease;
     }
     .game-tile-card:active { transform: scale(0.97); }
 
@@ -736,7 +707,7 @@
       overflow: hidden;
       cursor: pointer;
       box-shadow: var(--shadow-card);
-      transition: transform 0.14s ease, border-color 0.18s ease;
+      transition: transform 0.12s ease, border-color 0.15s ease;
     }
     .server-box-card:active { transform: scale(0.97); }
 
@@ -806,7 +777,7 @@
       justify-content: space-between;
       gap: 6px;
       box-shadow: var(--shadow-card);
-      transition: transform 0.14s ease, border-color 0.18s ease;
+      transition: transform 0.12s ease, border-color 0.15s ease;
     }
     .pkg-tile:active { transform: scale(0.96); }
     .pkg-tile.soldout { opacity: 0.45; pointer-events: none; }
@@ -1077,7 +1048,7 @@
       border: 1px solid var(--border-subtle);
       margin-bottom: 10px;
       cursor: pointer;
-      transition: transform 0.14s ease, border-color 0.18s ease;
+      transition: transform 0.12s ease, border-color 0.15s ease;
     }
     .order-item-card:active { transform: scale(0.985); }
 
@@ -1123,7 +1094,7 @@
       border: 1px solid var(--border-subtle);
       margin-bottom: 10px;
       cursor: pointer;
-      transition: transform 0.14s ease, border-color 0.18s ease;
+      transition: transform 0.12s ease, border-color 0.15s ease;
     }
     .inbox-item-card:active { transform: scale(0.985); }
 
@@ -2000,13 +1971,18 @@
       return String(s || "").replace(/"/g, "&quot;");
     };
 
+    // Only mark the circled PUBG UC packages (60, 325, 660, 1800, 3850, 8100 UC) — NOT Prime / Prime Plus
+    const RISK_ID_UC_AMOUNTS = new Set([60, 325, 660, 1800, 3850, 8100]);
+
     window.isRiskIdUcPackage = function(game, name, rawStatus = "") {
       if (String(game || "").toUpperCase() !== "PUBG") return false;
-      const combined = `${name || ""} ${rawStatus || ""}`.toLowerCase();
-      if (combined.includes("risk")) return true;
       const n = String(name || "").toLowerCase().trim();
-      if (n.includes("prime") || n.includes("wow")) return false;
-      return /\b\d[\d,]*\s*uc\b/i.test(n);
+      if (n.includes("prime")) return false;
+      if (String(rawStatus || "").toLowerCase().includes("risk")) return true;
+      const m = n.match(/^(\d[\d,]*)\s*uc\b/i);
+      if (!m) return false;
+      const ucNum = Number(m[1].replace(/,/g, ""));
+      return RISK_ID_UC_AMOUNTS.has(ucNum);
     };
 
     window.SZ = {
@@ -2114,18 +2090,14 @@
     });
 
     function applyTabOnly(tab, direction = "forward") {
-      const prevTab = window.SZ.tab;
       window.SZ.tab = tab;
 
       ["home", "package", "order", "giveaway", "inbox", "menu"].forEach(t => {
         const el = document.getElementById("view-" + t);
         if (!el) return;
-        el.classList.remove("active", "reverse-in", "page-leaving");
-        if (t === prevTab && t !== tab) {
-          el.classList.add("page-leaving");
-          setTimeout(() => el.classList.remove("page-leaving"), 280);
-        }
+        el.classList.remove("active", "reverse-in");
         if (t === tab) {
+          void el.offsetWidth;
           el.classList.add("active");
           if (direction === "back") el.classList.add("reverse-in");
         }
@@ -2991,7 +2963,7 @@
             ? `<div class="card muted">${esc(tStr("emptyServerPkgs"))}</div>`
             : `<div class="pkg-grid-3">` + list.map(p => {
                 const assetImg = window.getPackageAssetImage(p.game, p.name, p.price);
-                const isRisk = Boolean(p.isRiskId) || window.isRiskIdUcPackage(p.game, p.name);
+                const isRisk = window.isRiskIdUcPackage(p.game, p.name);
                 return `
                   <div class="pkg-tile beam-border ${p.soldOut ? "soldout" : ""}" onclick="openPkgSelect('${escAttr(p.id)}')">
                     <div class="pkg-thumb-box">
@@ -3027,7 +2999,7 @@
         const p = state.packages.find(x => x.id === pkgId);
         if (!p || p.soldOut) return;
         state.selectedPkg = p;
-        const isRisk = Boolean(p.isRiskId) || window.isRiskIdUcPackage(p.game, p.name);
+        const isRisk = window.isRiskIdUcPackage(p.game, p.name);
 
         document.getElementById("pmGameTag").textContent = `${p.game} • ${p.server}`;
         const riskBadge = document.getElementById("pmRiskBadge");
@@ -3051,7 +3023,7 @@
         if (!requireLoggedIn()) return null;
         const p = state.selectedPkg;
         if (!p) return null;
-        const isRisk = Boolean(p.isRiskId) || window.isRiskIdUcPackage(p.game, p.name);
+        const isRisk = window.isRiskIdUcPackage(p.game, p.name);
         const playerId = p.game === "MLBB"
           ? document.getElementById("pmUserId").value.trim()
           : document.getElementById("pmPubgId").value.trim();
