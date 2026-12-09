@@ -335,7 +335,7 @@
       color: #c7d2fe;
     }
 
-    /* Fast, lightweight 2D page transition (no heavy 3D/skew/blur lag) */
+    /* Fast, lightweight 2D page transition */
     .page-view {
       display: none;
       padding: 12px 14px;
@@ -709,6 +709,9 @@
       box-shadow: var(--shadow-card);
       transition: transform 0.12s ease, border-color 0.15s ease;
     }
+    .server-box-card.risk-box-card {
+      border-bottom-color: var(--accent-warm);
+    }
     .server-box-card:active { transform: scale(0.97); }
 
     .corner-flag-tag {
@@ -729,6 +732,11 @@
       line-height: 1.1;
       letter-spacing: 0.2px;
       pointer-events: none;
+    }
+    .corner-flag-tag.risk-flag {
+      background: rgba(120, 53, 15, 0.92);
+      border-color: rgba(245, 158, 11, 0.55);
+      color: #fde68a;
     }
 
     .srv-img-slot {
@@ -832,7 +840,7 @@
       text-overflow: ellipsis;
     }
 
-    /* Profile Menu Rows — prevent sticky scroll highlight/selection */
+    /* Profile Menu Rows */
     .menu-group-card {
       background: var(--bg-card);
       border: 1px solid var(--border-subtle);
@@ -1758,18 +1766,19 @@
 
     const SERVER_META = {
       MLBB: [
-        { name: "Global Server",      flag: "🌐", code: "GL", img: `${IMAGE_BASE_PATH}MLBB.bg.jpg.jpg` },
-        { name: "Myanmar Server",     flag: "🇲🇲", code: "MM", img: `${IMAGE_BASE_PATH}MLBB.bg.jpg.jpg` },
-        { name: "Malaysia Server",    flag: "🇲🇾", code: "MY", img: `${IMAGE_BASE_PATH}MLBB.bg.jpg.jpg` },
-        { name: "Singapore Server",   flag: "🇸🇬", code: "SG", img: `${IMAGE_BASE_PATH}MLBB.bg.jpg.jpg` },
-        { name: "Philippines Server", flag: "🇵🇭", code: "PH", img: `${IMAGE_BASE_PATH}MLBB.bg.jpg.jpg` },
-        { name: "Indonesia Server",   flag: "🇮🇩", code: "ID", img: `${IMAGE_BASE_PATH}MLBB.bg.jpg.jpg` },
-        { name: "Russia Server",      flag: "🇷🇺", code: "RU", img: `${IMAGE_BASE_PATH}MLBB.bg.jpg.jpg` },
-        { name: "Turkey Server",      flag: "🇹🇷", code: "TR", img: `${IMAGE_BASE_PATH}MLBB.bg.jpg.jpg` }
+        { name: "Global Server",      flag: "🌐", code: "GL",   img: `${IMAGE_BASE_PATH}MLBB.bg.jpg.jpg` },
+        { name: "Myanmar Server",     flag: "🇲🇲", code: "MM",   img: `${IMAGE_BASE_PATH}MLBB.bg.jpg.jpg` },
+        { name: "Malaysia Server",    flag: "🇲🇾", code: "MY",   img: `${IMAGE_BASE_PATH}MLBB.bg.jpg.jpg` },
+        { name: "Singapore Server",   flag: "🇸🇬", code: "SG",   img: `${IMAGE_BASE_PATH}MLBB.bg.jpg.jpg` },
+        { name: "Philippines Server", flag: "🇵🇭", code: "PH",   img: `${IMAGE_BASE_PATH}MLBB.bg.jpg.jpg` },
+        { name: "Indonesia Server",   flag: "🇮🇩", code: "ID",   img: `${IMAGE_BASE_PATH}MLBB.bg.jpg.jpg` },
+        { name: "Russia Server",      flag: "🇷🇺", code: "RU",   img: `${IMAGE_BASE_PATH}MLBB.bg.jpg.jpg` },
+        { name: "Turkey Server",      flag: "🇹🇷", code: "TR",   img: `${IMAGE_BASE_PATH}MLBB.bg.jpg.jpg` }
       ],
       PUBG: [
-        { name: "Global Server",      flag: "🌐", code: "GL", img: `${IMAGE_BASE_PATH}PUBG.bg.jpg` },
-        { name: "Taiwan Server",      flag: "🇹🇼", code: "TW", img: `${IMAGE_BASE_PATH}PUBG.bg.jpg` }
+        { name: "Global Server",      flag: "🌐", code: "GL",   img: `${IMAGE_BASE_PATH}PUBG.bg.jpg` },
+        { name: "Risk ID",            flag: "⚠",  code: "RISK", img: `${IMAGE_BASE_PATH}PUBG.bg.jpg`, isRiskBox: true },
+        { name: "Taiwan Server",      flag: "🇹🇼", code: "TW",   img: `${IMAGE_BASE_PATH}PUBG.bg.jpg` }
       ]
     };
 
@@ -1789,12 +1798,12 @@
         mlbbServerHeading: "Mobile Legends",
         mlbbServerCopy: "မိမိ Account ရဲ့ Server Region နဲ့ ကိုက်ညီတဲ့ Server Box ကို ရွေးပါ။ User ID နှင့် Server ID မှန်ကန်စွာ ထည့်သွင်းပြီး SafeZone မှတစ်ဆင့် လျင်မြန်စွာ ဖြည့်သွင်းနိုင်ပါသည်။",
         pubgServerHeading: "PUBG MOBILE",
-        pubgServerCopy: "Global နှင့် Taiwan Server အတွက် UC နှင့် Pack များကို ဝယ်ယူနိုင်ပါသည်။ Character ID / Risk ID မှန်ကန်စွာ ရိုက်ထည့်ပေးပါ။",
+        pubgServerCopy: "Global Server (ရိုးရိုး UC Pack)၊ Risk ID (60 UC မှ 8100 UC) နှင့် Taiwan Server အတွက် သီးခြားစီ ရွေးချယ်ဝယ်ယူနိုင်ပါသည်။",
         mlbbBuyerTipTitle: "ဝယ်သူများအတွက် Tip",
         mlbbBuyerTipBody: "နေ့စဉ် Diamond စုလိုသူများအတွက် Weekly Pass / Weekly Elite က ပိုတွက်ခြေကိုက်ပြီး၊ Event ကြီးများအတွက် Monthly Epic သို့မဟုတ် 2x Diamond Package များကို ရွေးချယ်သင့်ပါသည်။",
         pubgBuyerTipTitle: "ဝယ်သူများအတွက် Tip",
-        pubgBuyerTipBody: "Royale Pass နှင့် Lucky Spin များအတွက် လိုအပ်တဲ့ UC ပမာဏအလိုက် တွက်ချက်ဝယ်ယူနိုင်ပြီး၊ Risk ID UC Package များကိုလည်း သီးသန့် ခွဲခြားစီစဉ်ထားပါသည်။",
-        emptyServerPkgs: "ဤ Server အတွက် Google Sheet ထဲတွင် Package မရှိသေးပါ။",
+        pubgBuyerTipBody: "Global Server မှာ simple UC pack များကို ဝယ်ယူနိုင်ပြီး၊ Risk ID package ထဲမှာ 60 UC မှ 8100 UC အထိ သီးသန့် ခွဲထားပါသည်။",
+        emptyServerPkgs: "ဤ Server / Package အတွက် Google Sheet ထဲတွင် Package မရှိသေးပါ။",
         loadingPkgs: "Package များ ခေါ်ယူနေပါသည်...",
         refreshingNoti: "ဈေးနှုန်းများ ပြန်လည်ရယူနေပါသည်...",
         refreshedNoti: "ဈေးနှုန်းများ Update ဖြစ်သွားပါပြီ ✓",
@@ -1878,12 +1887,12 @@
         mlbbServerHeading: "Mobile Legends",
         mlbbServerCopy: "Select the server region matching your account. Enter your User ID and Server ID accurately for smooth top-up via SafeZone.",
         pubgServerHeading: "PUBG MOBILE",
-        pubgServerCopy: "Available for Global and Taiwan servers in MMK. Double-check your Character ID / Risk ID before confirming.",
+        pubgServerCopy: "Separate boxes for Global Server (simple UC packs), Risk ID (60 UC to 8100 UC), and Taiwan Server.",
         mlbbBuyerTipTitle: "Buyer Tip",
         mlbbBuyerTipBody: "Weekly Pass / Weekly Elite gives steady daily value, while Monthly Epic or 2x Diamond fits major event pushes.",
         pubgBuyerTipTitle: "Buyer Tip",
-        pubgBuyerTipBody: "Pick UC tiers matching your Royale Pass or spin goal—Risk ID UC packages are separated clearly.",
-        emptyServerPkgs: "No packages found for this server in Google Sheet yet.",
+        pubgBuyerTipBody: "Global Server holds standard UC packs, while Risk ID holds 60 UC up to 8100 UC separately.",
+        emptyServerPkgs: "No packages found for this server/package in Google Sheet yet.",
         loadingPkgs: "Loading packages...",
         refreshingNoti: "Refreshing prices...",
         refreshedNoti: "Prices updated ✓",
@@ -1971,19 +1980,13 @@
       return String(s || "").replace(/"/g, "&quot;");
     };
 
-    // Only mark circled non-Global-Server PUBG UC packages (60, 325, 660, 1800, 3850, 8100 UC)
     const RISK_ID_UC_AMOUNTS = new Set([60, 325, 660, 1800, 3850, 8100]);
 
-    window.isRiskIdUcPackage = function(game, name, server = "", rawStatus = "") {
+    window.isRiskIdPackage = function(game, server, name = "") {
       if (String(game || "").toUpperCase() !== "PUBG") return false;
-      if (String(server || "").trim().toLowerCase() === "global server") return false;
-      const n = String(name || "").toLowerCase().trim();
-      if (n.includes("prime")) return false;
-      if (String(rawStatus || "").toLowerCase().includes("risk")) return true;
-      const m = n.match(/^(\d[\d,]*)\s*uc\b/i);
-      if (!m) return false;
-      const ucNum = Number(m[1].replace(/,/g, ""));
-      return RISK_ID_UC_AMOUNTS.has(ucNum);
+      const srv = String(server || "").trim().toLowerCase();
+      if (srv === "risk id" || srv.includes("risk")) return true;
+      return false;
     };
 
     window.SZ = {
@@ -2800,8 +2803,14 @@
         return res;
       }
 
-      function normalizeServerName(game, rawServer) {
+      function parseMoneyNum(val) {
+        const n = Number(String(val || "0").replace(/[^0-9.-]/g, ""));
+        return Number.isFinite(n) ? n : 0;
+      }
+
+      function normalizeServerName(game, rawServer, pkgName = "") {
         const s = String(rawServer || "").trim().toLowerCase();
+        const pn = String(pkgName || "").trim().toLowerCase();
         if (game === "MLBB") {
           if (s.includes("myanmar") || s === "mm") return "Myanmar Server";
           if (s.includes("malaysia") || s === "my") return "Malaysia Server";
@@ -2813,6 +2822,12 @@
           return "Global Server";
         } else {
           if (s.includes("taiwan") || s === "tw") return "Taiwan Server";
+          if (s.includes("risk") || pn.includes("risk")) return "Risk ID";
+          const ucMatch = pn.match(/^(\d[\d,]*)\s*uc\b/i);
+          const ucNum = ucMatch ? Number(ucMatch[1].replace(/,/g, "")) : 0;
+          if (!pn.includes("prime") && !pn.includes("+") && RISK_ID_UC_AMOUNTS.has(ucNum) && s.includes("risk")) {
+            return "Risk ID";
+          }
           return "Global Server";
         }
       }
@@ -2848,7 +2863,9 @@
           const gIdx = h.findIndex(x => x.includes("game"));
           const srvIdx = h.findIndex(x => x.includes("server") || x.includes("region"));
           const pIdx = h.findIndex(x => x.includes("pkg") || x.includes("package") || x.includes("name") || x.includes("item"));
-          const prIdx = h.findIndex(x => x.includes("price") || x.includes("mmk") || x.includes("cost"));
+          const costIdx = h.findIndex(x => x.includes("cost"));
+          const profitIdx = h.findIndex(x => x.includes("profit"));
+          const prIdx = h.findIndex(x => x.includes("price") || x.includes("mmk") || x.includes("sell"));
           const stIdx = h.findIndex(x => x.includes("status") || x.includes("stock"));
 
           const items = [];
@@ -2857,21 +2874,31 @@
             const gRaw = (cols[gIdx >= 0 ? gIdx : 0] || "").toUpperCase();
             const srvRaw = srvIdx >= 0 ? cols[srvIdx] : cols[1];
             const name = cols[pIdx >= 0 ? pIdx : (srvIdx >= 0 ? 2 : 1)] || "";
-            const price = Number(String(cols[prIdx >= 0 ? prIdx : 3] || "0").replace(/[^0-9.]/g, "")) || 0;
-            const rawStatus = String(cols[stIdx >= 0 ? stIdx : 4] || "available");
+
+            const costVal = costIdx >= 0 ? parseMoneyNum(cols[costIdx]) : 0;
+            const profitVal = profitIdx >= 0 ? parseMoneyNum(cols[profitIdx]) : 0;
+            const directPriceVal = prIdx >= 0 ? parseMoneyNum(cols[prIdx]) : 0;
+
+            const price = (costIdx >= 0 || profitIdx >= 0)
+              ? Math.max(0, costVal + profitVal)
+              : directPriceVal;
+
+            const rawStatus = String(cols[stIdx >= 0 ? stIdx : 5] || "available");
             const st = rawStatus.toLowerCase();
             if (!name || price <= 0) continue;
 
             const game = gRaw.includes("PUBG") ? "PUBG" : "MLBB";
-            const server = normalizeServerName(game, srvRaw);
+            const server = normalizeServerName(game, srvRaw, name);
             const csvSoldOut = st.includes("out") || st.includes("off") || st.includes("sold");
-            const isRiskId = window.isRiskIdUcPackage(game, name, server, rawStatus);
+            const isRiskId = window.isRiskIdPackage(game, server, name);
 
             items.push({
               id: `${game}_${server}_${i}_${name}`,
               game,
               server,
               name,
+              cost: costVal,
+              profit: profitVal,
               price,
               isRiskId,
               csvSoldOut,
@@ -2934,8 +2961,8 @@
 
             <div class="server-box-grid">
               ${servers.map(srv => `
-                <div class="server-box-card beam-border" onclick="pickServerBox('${escAttr(srv.name)}')">
-                  <span class="corner-flag-tag">${esc(srv.flag)} ${esc(srv.code)}</span>
+                <div class="server-box-card beam-border ${srv.isRiskBox ? "risk-box-card" : ""}" onclick="pickServerBox('${escAttr(srv.name)}')">
+                  <span class="corner-flag-tag ${srv.isRiskBox ? "risk-flag" : ""}">${esc(srv.flag)} ${esc(srv.code)}</span>
                   <div class="srv-img-slot">
                     ${srv.img
                       ? `<img src="${escAttr(srv.img)}" alt="${escAttr(srv.name)}" onerror="this.style.display='none'" />`
@@ -2964,7 +2991,7 @@
             ? `<div class="card muted">${esc(tStr("emptyServerPkgs"))}</div>`
             : `<div class="pkg-grid-3">` + list.map(p => {
                 const assetImg = window.getPackageAssetImage(p.game, p.name, p.price);
-                const isRisk = window.isRiskIdUcPackage(p.game, p.name, p.server);
+                const isRisk = window.isRiskIdPackage(p.game, p.server, p.name);
                 return `
                   <div class="pkg-tile beam-border ${p.soldOut ? "soldout" : ""}" onclick="openPkgSelect('${escAttr(p.id)}')">
                     <div class="pkg-thumb-box">
@@ -2982,7 +3009,7 @@
           <div class="server-info-card" style="padding:10px 13px; margin-bottom:10px;">
             <div class="server-info-heading" style="margin:0;">
               <span>${esc(activeSrv)}</span>
-              ${srvBadge ? `<span style="font-size:12px; color:var(--accent-sky);">${esc(srvBadge)}</span>` : ""}
+              ${srvBadge ? `<span style="font-size:12px; color:${srvMeta?.isRiskBox ? "#fbbf24" : "var(--accent-sky)"};">${esc(srvBadge)}</span>` : ""}
             </div>
           </div>
 
@@ -3000,7 +3027,7 @@
         const p = state.packages.find(x => x.id === pkgId);
         if (!p || p.soldOut) return;
         state.selectedPkg = p;
-        const isRisk = window.isRiskIdUcPackage(p.game, p.name, p.server);
+        const isRisk = window.isRiskIdPackage(p.game, p.server, p.name);
 
         document.getElementById("pmGameTag").textContent = `${p.game} • ${p.server}`;
         const riskBadge = document.getElementById("pmRiskBadge");
@@ -3024,7 +3051,7 @@
         if (!requireLoggedIn()) return null;
         const p = state.selectedPkg;
         if (!p) return null;
-        const isRisk = window.isRiskIdUcPackage(p.game, p.name, p.server);
+        const isRisk = window.isRiskIdPackage(p.game, p.server, p.name);
         const playerId = p.game === "MLBB"
           ? document.getElementById("pmUserId").value.trim()
           : document.getElementById("pmPubgId").value.trim();
