@@ -2808,6 +2808,14 @@
         return Number.isFinite(n) ? n : 0;
       }
 
+      function roundCustomerPrice(rawPrice, step = 100, mode = "ceil") {
+        const amt = Number(rawPrice || 0);
+        if (amt <= 0 || step <= 1) return Math.max(0, Math.round(amt));
+        if (mode === "floor") return Math.floor(amt / step) * step;
+        if (mode === "round") return Math.round(amt / step) * step;
+        return Math.ceil(amt / step) * step;
+      }
+
       function normalizeServerName(game, rawServer, pkgName = "") {
         const s = String(rawServer || "").trim().toLowerCase();
         const pn = String(pkgName || "").trim().toLowerCase();
@@ -2879,9 +2887,11 @@
             const profitVal = profitIdx >= 0 ? parseMoneyNum(cols[profitIdx]) : 0;
             const directPriceVal = prIdx >= 0 ? parseMoneyNum(cols[prIdx]) : 0;
 
-            const price = (costIdx >= 0 || profitIdx >= 0)
+            const rawTotal = (costIdx >= 0 || profitIdx >= 0)
               ? Math.max(0, costVal + profitVal)
               : directPriceVal;
+
+            const price = roundCustomerPrice(rawTotal, 100, "ceil");
 
             const rawStatus = String(cols[stIdx >= 0 ? stIdx : 5] || "available");
             const st = rawStatus.toLowerCase();
