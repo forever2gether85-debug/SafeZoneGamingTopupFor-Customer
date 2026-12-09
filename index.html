@@ -2733,7 +2733,25 @@
         state.dbConnected = Boolean(snap.val());
         updateConn();
       });
+      state.storePaused = false;
+      state.storePauseMsg = "ဆိုင်ခဏ ပြင်ဆင်နေပါသည်။ ခေတ္တစောင့်ဆိုင်းပေးပါ။";
+      state.oosPackages = new Set();
 
+      onValue(ref(db, "maintenance"), snap => {
+        const m = snap.val() || {};
+        state.storePaused = Boolean(m.active);
+        if (m.message) state.storePauseMsg = String(m.message);
+      }, () => {});
+
+      onValue(ref(db, "outOfStockPackages"), snap => {
+        const v = snap.val() || {};
+        state.oosPackages = new Set(
+          Object.values(v)
+            .filter(item => item && item.active !== false && item.name)
+            .map(item => String(item.name).trim().toLowerCase())
+        );
+      }, () => {});
+      
       function getInboxSignature() {
         if (!state.inboxItems.length) return "";
         const top = state.inboxItems[0];
