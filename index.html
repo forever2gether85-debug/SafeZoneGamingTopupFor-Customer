@@ -3429,7 +3429,7 @@
         }
       });
 
-      window.submitCartOrder = function() {
+            window.submitCartOrder = function() {
         if (!requireLoggedIn()) return;
         if (state.cart.length === 0) return showToast(tStr("cartEmpty"));
         if (!state.slipBase64) return showToast(tStr("slipUpload"));
@@ -3440,9 +3440,16 @@
         const orderId = "SZ-" + Date.now().toString().slice(-8);
         const first = state.cart[0];
         const pkgSummary = state.cart.map(c => `${c.name} [${c.server || ""}] x${c.qty}`).join(", ");
-        const slipB64 = state.slipBase64;
-        const slipType = state.slipMime;
+        const slipB64 = state.slipBase64 || "";
+        const slipType = state.slipMime || "image/jpeg";
         const hasRiskId = state.cart.some(c => Boolean(c.isRiskId));
+
+        const immediateSlipDataUrl =
+          slipB64
+            ? (String(slipB64).startsWith("data:")
+                ? String(slipB64)
+                : `data:${slipType || "image/jpeg"};base64,${slipB64}`)
+            : "";
 
         const payload = {
           orderId,
@@ -3464,6 +3471,9 @@
           priceText: `${total.toLocaleString()} MMK`,
           paymentMethod,
           slipRef,
+          slipUrl: immediateSlipDataUrl,
+          slipImage: immediateSlipDataUrl,
+          slipMimeType: slipType,
           status: "Pending",
           customerName: state.displayName || getFallbackNameFromUser(state.user),
           userUid: state.user.uid,
@@ -3471,29 +3481,15 @@
           createdAt: Date.now()
         };
 
-                        const rawSlipB64 = state.slipBase64 || "";
-        const rawSlipMime = state.slipMime || "image/jpeg";
-
-        const immediateSlipDataUrl =
-          rawSlipB64
-            ? (String(rawSlipB64).startsWith("data:")
-                ? String(rawSlipB64)
-                : `data:${rawSlipMime || "image/jpeg"};base64,${rawSlipB64}`)
-            : "";
-
-        const orderRecord = {
-          ...payload,
-          slipUrl: payload.slipUrl || immediateSlipDataUrl,
-          slipImage: payload.slipImage || immediateSlipDataUrl
-        };
-
-        state.orders = [orderRecord, ...state.orders.filter(x => x.orderId !== orderId)];
-        saveOrdersToLocalCache();
-        window.renderOrders();
-        window.renderBadge();
+        state.orders = [payload, ...state.orders.filter(x => x.orderId !== orderId)];
+        if (typeof saveOrdersToLocalCache === "function") {
+          saveOrdersToLocalCache();
+        }
+        if (typeof window.renderOrders === "function") window.renderOrders();
+        if (typeof window.renderBadge === "function") window.renderBadge();
 
         state.cart = [];
-        window.saveCartToStorage();
+        if (typeof window.saveCartToStorage === "function") window.saveCartToStorage();
         state.slipBase64 = "";
         state.slipMime = "";
         const slipFileEl = document.getElementById("cSlipFile");
@@ -3505,21 +3501,21 @@
         }
         const slipRefEl = document.getElementById("cSlipRef");
         if (slipRefEl) slipRefEl.value = "";
-        window.renderCartModal();
-        closeModalById("cartModal");
-        window.navigateTo("order");
-        showToast("✓");
+        if (typeof window.renderCartModal === "function") window.renderCartModal();
+        if (typeof closeModalById === "function") closeModalById("cartModal");
+        if (typeof window.navigateTo === "function") window.navigateTo("order");
+        if (typeof showToast === "function") showToast("✓");
 
-        set(ref(db, `orders/${orderId}`), orderRecord).catch(() => {});
+        set(ref(db, `orders/${orderId}`), payload).catch(() => {});
 
         if (typeof APPS_SCRIPT_URL !== "undefined" && APPS_SCRIPT_URL) {
           fetch(APPS_SCRIPT_URL, {
             method: "POST",
             body: JSON.stringify({
               orderId,
-              slipBase64: rawSlipB64,
-              slipMimeType: rawSlipMime,
-              order: orderRecord
+              slipBase64: slipB64,
+              slipMimeType: slipType,
+              order: payload
             })
           })
             .then(r => r.json().catch(() => ({})))
@@ -3532,10 +3528,11 @@
               }
             })
             .catch(() => {});
-          }
-        
+        }
+      };
+    
 
-
+                        
       onValue(ref(db, "outOfStockPackages"), snap => {
         const v = snap.val() || {};
         const nextSet = new Set();
