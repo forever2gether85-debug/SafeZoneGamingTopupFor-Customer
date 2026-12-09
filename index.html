@@ -104,6 +104,22 @@
     * {
       box-sizing: border-box;
       -webkit-tap-highlight-color: transparent;
+      user-select: none;
+      -webkit-user-select: none;
+      -moz-user-select: none;
+      -ms-user-select: none;
+      -webkit-touch-callout: none;
+    }
+
+    input,
+    textarea,
+    select,
+    [contenteditable="true"] {
+      user-select: text !important;
+      -webkit-user-select: text !important;
+      -moz-user-select: text !important;
+      -ms-user-select: text !important;
+      -webkit-touch-callout: default !important;
     }
 
     body {
@@ -116,24 +132,6 @@
       line-height: 1.55;
       padding-bottom: 24px;
       transition: background-color 0.25s ease, color 0.25s ease;
-    }
-
-    /* Prevent unwanted touch/drag text selection on interactive cards, menus, and buttons */
-    .no-copy-lock,
-    .menu-group-card,
-    .menu-row-item,
-    .pkg-tile,
-    .server-box-card,
-    .game-tile-card,
-    .order-item-card,
-    .inbox-item-card,
-    .quick-tile-btn,
-    .profile-left {
-      user-select: none;
-      -webkit-user-select: none;
-      -moz-user-select: none;
-      -ms-user-select: none;
-      -webkit-touch-callout: none;
     }
 
     .app-frame {
@@ -433,6 +431,19 @@
       background: rgba(99, 102, 241, 0.22);
       color: #a5b4fc;
       margin-bottom: 5px;
+    }
+
+    .risk-badge {
+      display: inline-block;
+      font-size: 9.5px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(245, 158, 11, 0.2);
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      color: #fbbf24;
+      margin-left: 6px;
+      vertical-align: middle;
     }
 
     /* Section Title + Tiny Refresh Button */
@@ -853,8 +864,6 @@
       gap: 6px;
       font-family: inherit;
       white-space: nowrap;
-      user-select: none;
-      -webkit-user-select: none;
     }
     .btn-primary { background: linear-gradient(135deg, var(--accent-primary-2), var(--accent-primary)); color: #ffffff; }
     .btn-success { background: linear-gradient(135deg, #15803d, var(--accent-secondary)); color: #ffffff; }
@@ -903,7 +912,6 @@
       line-height: 1.4;
       color: var(--text-muted);
       cursor: pointer;
-      user-select: none;
     }
     .show-pw-row input {
       accent-color: var(--accent-primary);
@@ -1577,7 +1585,10 @@
   <div id="pkgDetailModal" class="modal-bg">
     <div class="modal-box">
       <button class="close-x" onclick="closeModalById('pkgDetailModal')">×</button>
-      <span class="tag-pill" id="pmGameTag">MLBB</span>
+      <div>
+        <span class="tag-pill" id="pmGameTag">MLBB</span>
+        <span id="pmRiskBadge" class="risk-badge" style="display:none;">RISK ID</span>
+      </div>
       <h3 id="pmTitle" style="margin:4px 0; font-size:16px; font-weight:700;"></h3>
       <div id="pmPrice" style="font-size:14.5px; font-weight:700; color:#4ade80; margin-bottom:11px;"></div>
 
@@ -1593,7 +1604,7 @@
       </div>
 
       <div id="pmPubgBox" class="field" style="display:none;">
-        <label class="label" data-i18n="pubgId">PUBG Character / Player ID</label>
+        <label id="pmPubgIdLabel" class="label" data-i18n="pubgId">PUBG Character / Player ID</label>
         <input id="pmPubgId" type="text" class="ctrl" placeholder="5123456789" />
       </div>
 
@@ -1728,11 +1739,11 @@
         mlbbServerHeading: "Mobile Legends",
         mlbbServerCopy: "မိမိ Account ရဲ့ Server Region နဲ့ ကိုက်ညီတဲ့ Server Box ကို ရွေးပါ။ User ID နှင့် Server ID မှန်ကန်စွာ ထည့်သွင်းပြီး SafeZone မှတစ်ဆင့် လျင်မြန်စွာ ဖြည့်သွင်းနိုင်ပါသည်။",
         pubgServerHeading: "PUBG MOBILE",
-        pubgServerCopy: "Global နှင့် Taiwan Server အတွက် UC နှင့် Pack များကို ဝယ်ယူနိုင်ပါသည်။ Character ID မှန်ကန်စွာ ရိုက်ထည့်ပေးပါ။",
+        pubgServerCopy: "Global နှင့် Taiwan Server အတွက် UC နှင့် Pack များကို ဝယ်ယူနိုင်ပါသည်။ Character ID / Risk ID မှန်ကန်စွာ ရိုက်ထည့်ပေးပါ။",
         mlbbBuyerTipTitle: "ဝယ်သူများအတွက် Tip",
         mlbbBuyerTipBody: "နေ့စဉ် Diamond စုလိုသူများအတွက် Weekly Pass / Weekly Elite က ပိုတွက်ခြေကိုက်ပြီး၊ Event ကြီးများအတွက် Monthly Epic သို့မဟုတ် 2x Diamond Package များကို ရွေးချယ်သင့်ပါသည်။",
         pubgBuyerTipTitle: "ဝယ်သူများအတွက် Tip",
-        pubgBuyerTipBody: "Royale Pass နှင့် Lucky Spin များအတွက် လိုအပ်တဲ့ UC ပမာဏအလိုက် တွက်ချက်ဝယ်ယူနိုင်ပြီး၊ ပမာဏကြီး Package များကို ပိုမိုသက်သာစွာ စီစဉ်ထားပါသည်။",
+        pubgBuyerTipBody: "Royale Pass နှင့် Lucky Spin များအတွက် လိုအပ်တဲ့ UC ပမာဏအလိုက် တွက်ချက်ဝယ်ယူနိုင်ပြီး၊ Risk ID UC Package များကိုလည်း သီးသန့် ခွဲခြားစီစဉ်ထားပါသည်။",
         emptyServerPkgs: "ဤ Server အတွက် Google Sheet ထဲတွင် Package မရှိသေးပါ။",
         loadingPkgs: "Package များ ခေါ်ယူနေပါသည်...",
         refreshingNoti: "ဈေးနှုန်းများ ပြန်လည်ရယူနေပါသည်...",
@@ -1790,6 +1801,7 @@
         mlbbId: "MLBB User ID",
         serverId: "Server / Zone ID",
         pubgId: "PUBG Character / Player ID",
+        pubgRiskId: "PUBG Risk ID",
         ignLabel: "ဂိမ်းထဲက နာမည် (မထည့်လည်းရသည်)",
         ignPlaceholder: "မထည့်လည်း ရပါသည်",
         buyBtn: "ဝယ်ယူမည်",
@@ -1816,11 +1828,11 @@
         mlbbServerHeading: "Mobile Legends",
         mlbbServerCopy: "Select the server region matching your account. Enter your User ID and Server ID accurately for smooth top-up via SafeZone.",
         pubgServerHeading: "PUBG MOBILE",
-        pubgServerCopy: "Available for Global and Taiwan servers in MMK. Double-check your Character ID before confirming.",
+        pubgServerCopy: "Available for Global and Taiwan servers in MMK. Double-check your Character ID / Risk ID before confirming.",
         mlbbBuyerTipTitle: "Buyer Tip",
         mlbbBuyerTipBody: "Weekly Pass / Weekly Elite gives steady daily value, while Monthly Epic or 2x Diamond fits major event pushes.",
         pubgBuyerTipTitle: "Buyer Tip",
-        pubgBuyerTipBody: "Pick UC tiers matching your Royale Pass or spin goal—higher UC bundles are priced for better value.",
+        pubgBuyerTipBody: "Pick UC tiers matching your Royale Pass or spin goal—Risk ID UC packages are separated clearly.",
         emptyServerPkgs: "No packages found for this server in Google Sheet yet.",
         loadingPkgs: "Loading packages...",
         refreshingNoti: "Refreshing prices...",
@@ -1878,6 +1890,7 @@
         mlbbId: "MLBB User ID",
         serverId: "Server / Zone ID",
         pubgId: "PUBG Character / Player ID",
+        pubgRiskId: "PUBG Risk ID",
         ignLabel: "In-Game Name (Optional)",
         ignPlaceholder: "Optional",
         buyBtn: "Buy Now",
@@ -1906,6 +1919,13 @@
     };
     window.escAttr = function(s) {
       return String(s || "").replace(/"/g, "&quot;");
+    };
+
+    window.isRiskIdUcPackage = function(game, name) {
+      if (String(game || "").toUpperCase() !== "PUBG") return false;
+      const n = String(name || "").toLowerCase().trim();
+      if (n.includes("prime") || n.includes("wow")) return false;
+      return /\b\d[\d,]*\s*uc\b/i.test(n);
     };
 
     window.SZ = {
@@ -1942,20 +1962,25 @@
       popupShownId: ""
     };
 
-    /* Block accidental text selection while dragging on non-input elements */
+    function isEditableTarget(el) {
+      if (!el || typeof el.closest !== "function") return false;
+      return Boolean(el.closest('input, textarea, select, [contenteditable="true"]'));
+    }
+
+    function clearSelectionIfNotEditable(e) {
+      if (isEditableTarget(e?.target)) return;
+      const sel = window.getSelection?.();
+      if (sel && sel.rangeCount > 0) sel.removeAllRanges();
+    }
+
     document.addEventListener("selectstart", e => {
-      const tag = e.target?.tagName?.toLowerCase() || "";
-      if (tag === "input" || tag === "textarea" || tag === "select" || e.target?.isContentEditable) return;
-      if (e.target?.closest("input, textarea, select")) return;
-      e.preventDefault();
+      if (!isEditableTarget(e.target)) e.preventDefault();
     });
-
+    document.addEventListener("pointerdown", clearSelectionIfNotEditable);
+    document.addEventListener("touchstart", clearSelectionIfNotEditable, { passive: true });
     document.addEventListener("contextmenu", e => {
-      const tag = e.target?.tagName?.toLowerCase() || "";
-      if (tag === "input" || tag === "textarea" || e.target?.closest("input, textarea")) return;
-      e.preventDefault();
+      if (!isEditableTarget(e.target)) e.preventDefault();
     });
-
     document.addEventListener("dragstart", e => {
       e.preventDefault();
     });
@@ -2715,7 +2740,7 @@
           if (s.includes("malaysia") || s === "my") return "Malaysia Server";
           if (s.includes("singapore") || s === "sg") return "Singapore Server";
           if (s.includes("philippines") || s === "ph") return "Philippines Server";
-          if (s.includes("indonesia") || s.includes("indo") || s === "id") return "Indonesia Server";
+          if (s.includes("indonesia") || s === "indo") return "Indonesia Server";
           if (s.includes("russia") || s === "ru") return "Russia Server";
           if (s.includes("turkey") || s === "tr") return "Turkey Server";
           return "Global Server";
@@ -2903,11 +2928,22 @@
         const p = state.packages.find(x => x.id === pkgId);
         if (!p || p.soldOut) return;
         state.selectedPkg = p;
+        const isRisk = window.isRiskIdUcPackage(p.game, p.name);
+
         document.getElementById("pmGameTag").textContent = `${p.game} • ${p.server}`;
+        const riskBadge = document.getElementById("pmRiskBadge");
+        if (riskBadge) riskBadge.style.display = isRisk ? "inline-block" : "none";
+
         document.getElementById("pmTitle").textContent = p.name;
         document.getElementById("pmPrice").textContent = formatPrice(p.price);
         document.getElementById("pmMlbbBox").style.display = p.game === "MLBB" ? "grid" : "none";
         document.getElementById("pmPubgBox").style.display = p.game === "PUBG" ? "block" : "none";
+
+        const pubgLbl = document.getElementById("pmPubgIdLabel");
+        if (pubgLbl) {
+          pubgLbl.textContent = isRisk ? tStr("pubgRiskId") : tStr("pubgId");
+        }
+
         document.getElementById("pmIgn").value = "";
         document.getElementById("pkgDetailModal").classList.add("open");
       };
@@ -2916,6 +2952,7 @@
         if (!requireLoggedIn()) return null;
         const p = state.selectedPkg;
         if (!p) return null;
+        const isRisk = window.isRiskIdUcPackage(p.game, p.name);
         const playerId = p.game === "MLBB"
           ? document.getElementById("pmUserId").value.trim()
           : document.getElementById("pmPubgId").value.trim();
@@ -2923,24 +2960,26 @@
         const ign = document.getElementById("pmIgn").value.trim();
 
         if (!playerId) {
-          showToast(state.lang === "en" ? "Enter Player ID" : "Player / User ID ထည့်ပါ");
+          showToast(isRisk
+            ? (state.lang === "en" ? "Enter PUBG Risk ID" : "PUBG Risk ID ထည့်ပါ")
+            : (state.lang === "en" ? "Enter Player ID" : "Player / User ID ထည့်ပါ"));
           return null;
         }
         if (p.game === "MLBB" && !serverId) {
           showToast(state.lang === "en" ? "Enter Server ID" : "Server ID ထည့်ပါ");
           return null;
         }
-        return { p, playerId, serverId, ign };
+        return { p, playerId, serverId, ign, isRisk };
       }
 
       window.confirmAddPackageToCart = function() {
         const sel = collectPackageSelection();
         if (!sel) return;
-        const { p, playerId, serverId, ign } = sel;
+        const { p, playerId, serverId, ign, isRisk } = sel;
 
         const existing = state.cart.find(c => c.id === p.id && c.playerId === playerId && c.serverId === serverId && c.ign === ign);
         if (existing) existing.qty += 1;
-        else state.cart.push({ id: p.id, game: p.game, server: p.server, name: p.name, price: p.price, qty: 1, playerId, serverId, ign });
+        else state.cart.push({ id: p.id, game: p.game, server: p.server, name: p.name, price: p.price, qty: 1, playerId, serverId, ign, isRiskId: isRisk });
 
         closeModalById("pkgDetailModal");
         window.renderCartModal();
@@ -2950,9 +2989,9 @@
       window.buyNowSinglePackage = function() {
         const sel = collectPackageSelection();
         if (!sel) return;
-        const { p, playerId, serverId, ign } = sel;
+        const { p, playerId, serverId, ign, isRisk } = sel;
 
-        state.cart = [{ id: p.id, game: p.game, server: p.server, name: p.name, price: p.price, qty: 1, playerId, serverId, ign }];
+        state.cart = [{ id: p.id, game: p.game, server: p.server, name: p.name, price: p.price, qty: 1, playerId, serverId, ign, isRiskId: isRisk }];
         closeModalById("pkgDetailModal");
         window.renderCartModal();
         window.openCartModal();
@@ -2989,19 +3028,22 @@
           if (state.cart.length === 0) {
             listBox.innerHTML = `<div class="muted">${esc(tStr("cartEmpty"))}</div>`;
           } else {
-            listBox.innerHTML = state.cart.map((item, i) => `
-              <div class="cart-row">
-                <div>
-                  <div style="font-weight:700; font-size:12px;">${esc(item.name)} <span class="muted">(${esc(item.server || "")})</span></div>
-                  <div class="muted">ID: ${esc(item.playerId)}${item.serverId !== "-" ? ` (${esc(item.serverId)})` : ""}${item.ign ? ` • IGN: ${esc(item.ign)}` : ""} • ${esc(formatPrice(item.price * item.qty))}</div>
+            listBox.innerHTML = state.cart.map((item, i) => {
+              const idPrefix = item.isRiskId ? "Risk ID" : "ID";
+              return `
+                <div class="cart-row">
+                  <div>
+                    <div style="font-weight:700; font-size:12px;">${esc(item.name)} <span class="muted">(${esc(item.server || "")})</span></div>
+                    <div class="muted">${esc(idPrefix)}: ${esc(item.playerId)}${item.serverId !== "-" ? ` (${esc(item.serverId)})` : ""}${item.ign ? ` • IGN: ${esc(item.ign)}` : ""} • ${esc(formatPrice(item.price * item.qty))}</div>
+                  </div>
+                  <div class="qty-box">
+                    <button class="qty-btn" onclick="adjCartQty(${i}, -1)">-</button>
+                    <span style="font-weight:700; min-width:16px; text-align:center;">${item.qty}</span>
+                    <button class="qty-btn" onclick="adjCartQty(${i}, 1)">+</button>
+                  </div>
                 </div>
-                <div class="qty-box">
-                  <button class="qty-btn" onclick="adjCartQty(${i}, -1)">-</button>
-                  <span style="font-weight:700; min-width:16px; text-align:center;">${item.qty}</span>
-                  <button class="qty-btn" onclick="adjCartQty(${i}, 1)">+</button>
-                </div>
-              </div>
-            `).join("");
+              `;
+            }).join("");
           }
         }
 
@@ -3043,6 +3085,7 @@
         const pkgSummary = state.cart.map(c => `${c.name} [${c.server || ""}] x${c.qty}`).join(", ");
         const slipB64 = state.slipBase64;
         const slipType = state.slipMime;
+        const hasRiskId = state.cart.some(c => Boolean(c.isRiskId));
 
         const payload = {
           orderId,
@@ -3053,6 +3096,7 @@
           playerId: first.playerId,
           serverId: first.serverId,
           ign: first.ign || "",
+          isRiskId: hasRiskId,
           discount,
           price: total,
           priceText: `${total.toLocaleString()} MMK`,
@@ -3065,7 +3109,6 @@
           createdAt: Date.now()
         };
 
-        /* Instant UI update & immediate navigation to Order History */
         state.orders = [payload, ...state.orders.filter(x => x.orderId !== orderId)];
         saveOrdersToLocalCache();
         window.renderOrders();
@@ -3081,7 +3124,6 @@
         window.navigateTo("order");
         showToast("✓");
 
-        /* Background sync to Firebase RTDB & Apps Script (preserves Admin connection) */
         set(ref(db, `orders/${orderId}`), payload).catch(() => {});
         fetch(APPS_SCRIPT_URL, {
           method: "POST",
@@ -3245,27 +3287,34 @@
 
       onValue(ref(db, "orders"), snap => {
         const v = snap.val() || {};
-        const remoteList = Object.values(v).filter(Boolean);
+        const remoteList = Object.entries(v)
+          .map(([dbKey, val]) => {
+            if (!val || typeof val !== "object") return null;
+            const resolvedId = String(val.orderId || dbKey || "").trim();
+            return resolvedId ? { ...val, orderId: resolvedId, _dbKey: dbKey } : null;
+          })
+          .filter(Boolean);
+
         if (!state.user) {
           state.orders = [];
           window.renderOrders();
           renderBadge();
           return;
         }
+
+        const uEmail = (state.user.email || "").toLowerCase();
         const mineRemote = remoteList.filter(o =>
           o.userUid === state.user.uid ||
-          (o.userEmail && state.user.email && o.userEmail.toLowerCase() === state.user.email.toLowerCase())
+          (o.userEmail && uEmail && String(o.userEmail).toLowerCase() === uEmail)
         );
-        const cached = loadOrdersFromLocalCache();
-        const mergedMap = new Map();
-        [...mineRemote, ...cached].forEach(o => {
-          if (!o?.orderId) return;
-          const prev = mergedMap.get(o.orderId);
-          if (!prev || (o.createdAt || 0) >= (prev.createdAt || 0)) {
-            mergedMap.set(o.orderId, o);
-          }
-        });
-        state.orders = Array.from(mergedMap.values()).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+
+        /* Firebase server data is authoritative; local cache only keeps brand-new orders not yet echoed by RTDB */
+        const remoteIds = new Set(mineRemote.map(o => String(o.orderId)));
+        const cachedOnlyNew = loadOrdersFromLocalCache().filter(o =>
+          o && o.orderId && !remoteIds.has(String(o.orderId)) && (Date.now() - Number(o.createdAt || 0) < 120000)
+        );
+
+        state.orders = [...mineRemote, ...cachedOnlyNew].sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
         saveOrdersToLocalCache();
         window.renderOrders();
         renderBadge();
@@ -3276,6 +3325,7 @@
         if (!o) return;
         const stMeta = getOrderStatusMeta(o.status);
         const reason = getOrderReason(o);
+        const idLabel = o.isRiskId ? "Risk ID" : "Player ID";
 
         const stRow = document.getElementById("odStatusRow");
         if (stRow) {
@@ -3297,7 +3347,7 @@
             <div class="detail-kv-row"><span class="detail-kv-label">Game</span><span class="detail-kv-val">${esc(o.game || "-")}</span></div>
             <div class="detail-kv-row"><span class="detail-kv-label">Server</span><span class="detail-kv-val">${esc(o.server || "-")}</span></div>
             <div class="detail-kv-row"><span class="detail-kv-label">Package</span><span class="detail-kv-val">${esc(o.packageName || "-")}</span></div>
-            <div class="detail-kv-row"><span class="detail-kv-label">Player ID</span><span class="detail-kv-val">${esc(o.playerId || "-")}</span></div>
+            <div class="detail-kv-row"><span class="detail-kv-label">${esc(idLabel)}</span><span class="detail-kv-val">${esc(o.playerId || "-")}</span></div>
             <div class="detail-kv-row"><span class="detail-kv-label">Server ID</span><span class="detail-kv-val">${esc(o.serverId && o.serverId !== "-" ? o.serverId : "-")}</span></div>
             ${o.ign ? `<div class="detail-kv-row"><span class="detail-kv-label">IGN</span><span class="detail-kv-val">${esc(o.ign)}</span></div>` : ""}
             <div class="detail-kv-row"><span class="detail-kv-label">Price</span><span class="detail-kv-val" style="color:var(--accent-sky);">${esc(formatPrice(o.price))}</span></div>
@@ -3324,6 +3374,7 @@
         box.innerHTML = state.orders.map((o, idx) => {
           const stMeta = getOrderStatusMeta(o.status);
           const reason = getOrderReason(o);
+          const idPrefix = o.isRiskId ? "Risk ID" : "ID";
           const reasonHtml = reason
             ? `<div class="order-reason-box ${stMeta.kind === "reject" ? "reject-box" : "done-box"}">
                  <strong>${esc(tStr("reasonLabel"))}:</strong> ${esc(reason)}
@@ -3337,7 +3388,7 @@
               </div>
               <div style="font-size:12.5px; margin-top:5px;">${esc(o.packageName || "")} • <strong>${esc(formatPrice(o.price))}</strong></div>
               <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-top:3px;">
-                <span class="muted">ID: ${esc(o.playerId || "")}${o.serverId && o.serverId !== "-" ? ` (${esc(o.serverId)})` : ""}${o.ign ? ` • IGN: ${esc(o.ign)}` : ""}</span>
+                <span class="muted">${esc(idPrefix)}: ${esc(o.playerId || "")}${o.serverId && o.serverId !== "-" ? ` (${esc(o.serverId)})` : ""}${o.ign ? ` • IGN: ${esc(o.ign)}` : ""}</span>
                 <span class="muted" style="font-size:10px; flex-shrink:0;">${esc(tStr("tapForDetail"))}</span>
               </div>
               ${reasonHtml}
