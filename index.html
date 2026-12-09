@@ -1971,11 +1971,12 @@
       return String(s || "").replace(/"/g, "&quot;");
     };
 
-    // Only mark the circled PUBG UC packages (60, 325, 660, 1800, 3850, 8100 UC) — NOT Prime / Prime Plus
+    // Only mark circled non-Global-Server PUBG UC packages (60, 325, 660, 1800, 3850, 8100 UC)
     const RISK_ID_UC_AMOUNTS = new Set([60, 325, 660, 1800, 3850, 8100]);
 
-    window.isRiskIdUcPackage = function(game, name, rawStatus = "") {
+    window.isRiskIdUcPackage = function(game, name, server = "", rawStatus = "") {
       if (String(game || "").toUpperCase() !== "PUBG") return false;
+      if (String(server || "").trim().toLowerCase() === "global server") return false;
       const n = String(name || "").toLowerCase().trim();
       if (n.includes("prime")) return false;
       if (String(rawStatus || "").toLowerCase().includes("risk")) return true;
@@ -2864,7 +2865,7 @@
             const game = gRaw.includes("PUBG") ? "PUBG" : "MLBB";
             const server = normalizeServerName(game, srvRaw);
             const csvSoldOut = st.includes("out") || st.includes("off") || st.includes("sold");
-            const isRiskId = window.isRiskIdUcPackage(game, name, rawStatus);
+            const isRiskId = window.isRiskIdUcPackage(game, name, server, rawStatus);
 
             items.push({
               id: `${game}_${server}_${i}_${name}`,
@@ -2963,7 +2964,7 @@
             ? `<div class="card muted">${esc(tStr("emptyServerPkgs"))}</div>`
             : `<div class="pkg-grid-3">` + list.map(p => {
                 const assetImg = window.getPackageAssetImage(p.game, p.name, p.price);
-                const isRisk = window.isRiskIdUcPackage(p.game, p.name);
+                const isRisk = window.isRiskIdUcPackage(p.game, p.name, p.server);
                 return `
                   <div class="pkg-tile beam-border ${p.soldOut ? "soldout" : ""}" onclick="openPkgSelect('${escAttr(p.id)}')">
                     <div class="pkg-thumb-box">
@@ -2999,7 +3000,7 @@
         const p = state.packages.find(x => x.id === pkgId);
         if (!p || p.soldOut) return;
         state.selectedPkg = p;
-        const isRisk = window.isRiskIdUcPackage(p.game, p.name);
+        const isRisk = window.isRiskIdUcPackage(p.game, p.name, p.server);
 
         document.getElementById("pmGameTag").textContent = `${p.game} • ${p.server}`;
         const riskBadge = document.getElementById("pmRiskBadge");
@@ -3023,7 +3024,7 @@
         if (!requireLoggedIn()) return null;
         const p = state.selectedPkg;
         if (!p) return null;
-        const isRisk = window.isRiskIdUcPackage(p.game, p.name);
+        const isRisk = window.isRiskIdUcPackage(p.game, p.name, p.server);
         const playerId = p.game === "MLBB"
           ? document.getElementById("pmUserId").value.trim()
           : document.getElementById("pmPubgId").value.trim();
