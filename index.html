@@ -278,7 +278,6 @@
       line-height: 1.5;
     }
 
-    /* SafeZone Card + Wallet Top-Up Block (သီးသန့် နေရာ) */
     .sz-wallet-card-box {
       background: linear-gradient(135deg, rgba(79, 70, 229, 0.28), rgba(14, 165, 233, 0.16));
       border: 1px solid var(--border-accent);
@@ -360,7 +359,6 @@
       background: rgba(34, 197, 94, 0.1);
     }
 
-    /* Top-Up Screen & History Screen Styling (ဆန်းပြားပြီး ရှင်းလင်းသော ဒီဇိုင်း) */
     .topup-hero-banner {
       background: linear-gradient(135deg, #2563eb 0%, #4f46e5 65%, #0284c7 100%);
       border-radius: 16px;
@@ -527,6 +525,32 @@
       margin-bottom: 12px;
       box-shadow: 0 10px 24px rgba(29, 78, 216, 0.25);
     }
+    .wth-date-row {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+    .wth-cal-ico-badge {
+      position: absolute;
+      left: 11px;
+      pointer-events: none;
+      color: #1d4ed8;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .wth-date-select {
+      width: 100%;
+      padding: 9px 12px 9px 36px;
+      border-radius: 11px;
+      border: none;
+      background-color: #ffffff !important;
+      color: #0f172a !important;
+      font-size: 12.5px;
+      font-weight: 700;
+      font-family: inherit;
+      outline: none;
+    }
     .wth-filter-pills {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -550,6 +574,13 @@
       border-color: transparent;
       color: #ffffff;
       box-shadow: 0 4px 12px rgba(37, 99, 235, 0.35);
+    }
+    .sz-copyright-footer {
+      text-align: center;
+      font-size: 11px;
+      color: var(--text-muted);
+      padding: 10px 8px 6px 8px;
+      margin-top: 6px;
     }
 
     .notice-strip {
@@ -1308,6 +1339,9 @@
     <symbol id="i-order" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
       <rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/>
     </symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>
+    </symbol>
     <symbol id="i-cart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
       <circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/>
       <path d="M3 4h2l2.4 11.2a1 1 0 0 0 1 .8h9.7a1 1 0 0 0 1-.8L21 7H6"/>
@@ -1480,7 +1514,7 @@
       </div>
     </section>
 
-    <!-- DEDICATED TOP-UP VIEW (ပုံ ၁ ပုံစံအတိုင်း ဆန်းပြားပြီး ရှင်းလင်းသော ငွေဖြည့် စာမျက်နှာ) -->
+    <!-- DEDICATED TOP-UP VIEW -->
     <section id="view-topup" class="page-view">
       <div class="topup-hero-banner">
         <div style="display:flex; align-items:center; gap:9px;">
@@ -1489,7 +1523,7 @@
           </button>
           <div>
             <h2 class="topup-hero-title" data-i18n="topupPageTitle">ငွေဖြည့်မည်</h2>
-            <div class="topup-hero-sub" id="topupHeroBal">Balance: 0 ကျပ်</div>
+            <div class="topup-hero-sub" data-i18n="topupSubHint">SafeZone Wallet Top-Up</div>
           </div>
         </div>
         <button type="button" class="topup-log-pill-btn" onclick="openWalletHistoryPage()">
@@ -1559,11 +1593,11 @@
         <div class="row-2">
           <div class="field">
             <label class="label" data-i18n="walletAmtLbl">ပမာဏ (Min 5,000)</label>
-            <input id="wTopupAmt" type="number" class="ctrl" placeholder="5000" min="5000" step="100" />
+            <input id="wTopupAmt" type="number" class="ctrl" min="5000" step="100" />
           </div>
           <div class="field">
             <label class="label" data-i18n="slipRef">နောက်ဆုံး ဂဏန်း / Ref</label>
-            <input id="wSlipRef" type="text" class="ctrl" placeholder="1234" />
+            <input id="wSlipRef" type="text" class="ctrl" />
           </div>
         </div>
 
@@ -1588,7 +1622,7 @@
       </div>
     </section>
 
-    <!-- DEDICATED TOP-UP HISTORY VIEW (ပုံ ၂ ပုံစံအတိုင်း သီးသန့် ငွေဖြည့် မှတ်တမ်း စာမျက်နှာ) -->
+    <!-- DEDICATED TOP-UP HISTORY VIEW (ငွေလက်ကျန် မပါ၊ ပြက္ခဒိန်ပုံစံ၊ ၇ ရက်ထက်ကျော်လည်း ကြည့်ရ၊ Order ID ရှင်းလင်း၊ @copyright ပါ) -->
     <section id="view-wallethistory" class="page-view">
       <div class="wth-header-card">
         <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:10px;">
@@ -1601,16 +1635,20 @@
               <div id="wthRecentCount" style="font-size:11px; opacity:0.9;">နောက်ဆုံး 0 ခု</div>
             </div>
           </div>
-          <div id="wthBalanceChip" style="background:rgba(255,255,255,0.16); padding:5px 9px; border-radius:10px; font-size:11.5px; font-weight:800;">
-            0 ကျပ်
-          </div>
         </div>
 
-        <select id="wthDateFilter" class="ctrl" style="background-color:#ffffff !important; color:#0f172a !important; font-weight:700;" onchange="renderWalletHistory()">
-          <option value="all">📅 ရက်စွဲ အားလုံး</option>
-          <option value="today">📅 ယနေ့</option>
-          <option value="7d">📅 နောက်ဆုံး ၇ ရက်</option>
-        </select>
+        <div class="wth-date-row">
+          <span class="wth-cal-ico-badge">
+            <svg class="ico" style="width:16px;height:16px;"><use href="#i-calendar"/></svg>
+          </span>
+          <select id="wthDateFilter" class="wth-date-select" onchange="renderWalletHistory()">
+            <option value="all">ရက်စွဲ အားလုံး (မှတ်တမ်းအားလုံး)</option>
+            <option value="today">ယနေ့</option>
+            <option value="7d">၇ ရက်အတွင်း</option>
+            <option value="30d">၃၀ ရက်အတွင်း (၇ ရက်ကျော် အပါအဝင်)</option>
+            <option value="older">၇ ရက်ထက် ကျော်သော မှတ်တမ်းများ</option>
+          </select>
+        </div>
       </div>
 
       <div class="wth-filter-pills">
@@ -1625,6 +1663,10 @@
           + <span data-i18n="topupMoreBtn">ငွေထပ်ဖြည့်မည်</span>
         </button>
       </div>
+
+      <footer class="sz-copyright-footer">
+        @copyright SafeZone Gaming Store • All rights reserved.
+      </footer>
     </section>
 
     <!-- SERVER & PACKAGE VIEW -->
@@ -1852,7 +1894,7 @@
     </section>
   </div>
 
-  <!-- QR Code Viewer Modal (wavepay.qr.jpg / kpay.qr.jpg) -->
+  <!-- QR Code Viewer Modal -->
   <div id="qrCodeModal" class="modal-bg">
     <div class="modal-box" style="text-align:center;">
       <button class="close-x" onclick="closeModalById('qrCodeModal')">×</button>
@@ -2046,7 +2088,7 @@
           </div>
           <div class="field">
             <label class="label" data-i18n="slipRef">နောက်ဆုံး ဂဏန်း / Ref</label>
-            <input id="cSlipRef" type="text" class="ctrl" placeholder="1234" />
+            <input id="cSlipRef" type="text" class="ctrl" />
           </div>
         </div>
 
@@ -2121,16 +2163,17 @@
         walletHistoryBtn: "မှတ်တမ်း",
         walletHistoryMenu: "Wallet ငွေစာရင်း မှတ်တမ်း",
         topupPageTitle: "ငွေဖြည့်မည်",
+        topupSubHint: "Wallet Top-Up",
         currencySelectLbl: "ငွေလွှဲအမျိုးအစားရွေးပါ",
         payAccountLbl: "ငွေလွှဲနံပါတ်",
         viewQrBtn: "QR ကြည့်ရန်",
         paymentScreenshotLbl: "Payment Screenshot ( ငွေလွှဲ Id ပါတဲ့ပုံ )",
         tapUploadSlip: "ငွေလွှဲပုံထည့်ရန်နှိပ်ပါ",
         topupMoreBtn: "ငွေထပ်ဖြည့်မည်",
-        walletAmtLbl: "ပမာဏ (Min 5,000)",
+        walletAmtLbl: "ပမာဏ",
         submitWalletTopup: "ငွေဖြည့်ရန် တင်မည်",
         walletTopupSubmitted: "ငွေဖြည့်တောင်းဆိုမှု ပို့ပြီးပါပြီ",
-        walletNeedAmt: "အနည်းဆုံး 5,000 ကျပ် နှင့်အထက် ထည့်ပါ",
+        walletNeedAmt: "ငွေဖြည့်ပမာဏ ထည့်ပေးပါ",
         walletNeedSlip: "ငွေလွှဲ Slip ပုံ တင်ပေးပါ",
         walletInsufficient: "Wallet လက်ကျန်ငွေ မလုံလောက်ပါ",
         walletPaidSuccess: "Wallet ဖြင့် ငွေချေပြီး အော်ဒါတင်ပြီးပါပြီ ✓",
@@ -2223,16 +2266,17 @@
         walletHistoryBtn: "History",
         walletHistoryMenu: "Wallet Transaction Log",
         topupPageTitle: "ငွေဖြည့်မည်",
+        topupSubHint: "Wallet Top-Up",
         currencySelectLbl: "Currency",
         payAccountLbl: "Payment Accounts",
         viewQrBtn: "QR ကြည့်ရန်",
         paymentScreenshotLbl: "Payment Screenshot ( ငွေလွှဲ Id ပါတဲ့ပုံ )",
         tapUploadSlip: "ငွေလွှဲပုံထည့်ရန်နှိပ်ပါ",
         topupMoreBtn: "ငွေထပ်ဖြည့်မည်",
-        walletAmtLbl: "Amount (Min 5,000)",
+        walletAmtLbl: "Amount",
         submitWalletTopup: "ငွေဖြည့်ရန် တင်မည်",
         walletTopupSubmitted: "Top-up request sent",
-        walletNeedAmt: "Minimum amount is 5,000 MMK",
+        walletNeedAmt: "Enter top-up amount",
         walletNeedSlip: "Attach payment slip photo",
         walletInsufficient: "Insufficient Wallet balance",
         walletPaidSuccess: "Paid with Wallet ✓",
@@ -2318,6 +2362,18 @@
     };
     window.esc = s => String(s || "").replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
     window.escAttr = s => String(s || "").replace(/"/g, "&quot;");
+
+    // Order ID ရှင်းလင်းစေရန် (# နောက်က စာသား ဖတ်ရလွယ်အောင် သတ်မှတ်ခြင်း)
+    window.getCleanDisplayOrderId = function(rawId) {
+      const s = String(rawId || "").trim().replace(/^#+/, "");
+      if (!s) return "N/A";
+      // Firebase push key ရှည်ကြီး (ဥပမာ -P8YcjNwy_GqRI0J0zEN) ဖြစ်နေရင် အတိုချုံး ဖော်ပြခြင်း
+      if (s.length > 16 && /^[A-Za-z0-9_-]+$/.test(s)) {
+        const cleanCode = s.replace(/^[-_]+/, "").slice(-8).toUpperCase();
+        return `TOP-${cleanCode}`;
+      }
+      return s;
+    };
 
     window.isRiskIdPackage = (game, server) =>
       String(game || "").toUpperCase() === "PUBG" && String(server || "").trim().toLowerCase().includes("risk");
@@ -2476,10 +2532,6 @@
       const fmt = window.formatPrice(bal);
       const homeEl = document.getElementById("homeWalletBalance");
       if (homeEl) homeEl.textContent = fmt;
-      const topupHeroBal = document.getElementById("topupHeroBal");
-      if (topupHeroBal) topupHeroBal.textContent = `Balance: ${fmt}`;
-      const wthBalChip = document.getElementById("wthBalanceChip");
-      if (wthBalChip) wthBalChip.textContent = fmt;
       const profEl = document.getElementById("profileWalletSub");
       const menuEl = document.getElementById("menuWalletValue");
       if (profEl) profEl.textContent = `Wallet: ${fmt}`;
@@ -2533,7 +2585,6 @@
         window.navigateTo("menu");
         return;
       }
-      window.renderWalletUI();
       if (typeof window.renderWalletHistory === "function") window.renderWalletHistory();
       window.navigateTo("wallethistory");
     };
@@ -2617,7 +2668,7 @@
       ["home", "topup", "wallethistory", "package", "order", "giveaway", "inbox", "menu"].forEach(t => {
         document.getElementById("view-" + t)?.classList.toggle("active", t === tab);
       });
-      if (tab === "topup" || tab === "wallethistory") window.renderWalletUI();
+      if (tab === "topup") window.renderWalletUI();
       if (tab === "wallethistory" && typeof window.renderWalletHistory === "function") window.renderWalletHistory();
       if (tab === "order") {
         if (typeof window.renderOrders === "function") window.renderOrders();
@@ -3132,7 +3183,7 @@
     window.submitWalletTopup = async function() {
       if (!requireLoggedIn()) return;
       const amt = Math.round(Number(document.getElementById("wTopupAmt")?.value || 0));
-      if (!amt || amt < 5000) return showToast(tStr("walletNeedAmt"));
+      if (!amt || amt <= 0) return showToast(tStr("walletNeedAmt"));
       if (!state.walletSlipBase64) return showToast(tStr("walletNeedSlip"));
 
       const method = document.getElementById("wPayMethod")?.value || "WavePay";
@@ -3174,6 +3225,7 @@
       }
     };
 
+    // ၇ ရက်ထက် ကျော်သွားတဲ့ အော်ဒါ/မှတ်တမ်းတွေကိုပါ စစ်ကြည့်နိုင်အောင် ဖွင့်ပေးထားသည်
     window.renderWalletHistory = function() {
       const box = document.getElementById("walletTxList");
       if (!box) return;
@@ -3185,13 +3237,17 @@
       const dateSel = document.getElementById("wthDateFilter")?.value || "all";
       const statusSel = state.wthStatusFilter || "all";
       const now = Date.now();
+      const dayMs = 86400000;
       const startOfToday = new Date();
       startOfToday.setHours(0, 0, 0, 0);
 
       const filtered = allTopups.filter(tx => {
         const ts = Number(tx.createdAt || 0);
+        const ageMs = Math.max(0, now - ts);
         if (dateSel === "today" && ts < startOfToday.getTime()) return false;
-        if (dateSel === "7d" && (now - ts) > 7 * 86400000) return false;
+        if (dateSel === "7d" && ageMs > 7 * dayMs) return false;
+        if (dateSel === "30d" && ageMs > 30 * dayMs) return false;
+        if (dateSel === "older" && ageMs <= 7 * dayMs) return false;
         const st = window.resolveWalletTxStatus(tx);
         if (statusSel !== "all" && st.key !== statusSel) return false;
         return true;
@@ -3207,10 +3263,11 @@
 
       box.innerHTML = filtered.map(tx => {
         const stMeta = window.resolveWalletTxStatus(tx);
+        const cleanOrderId = window.getCleanDisplayOrderId(tx.txId || tx.orderId || "");
         return `
           <div style="padding:11px 12px; border-radius:12px; background:var(--bg-card-2); border:1px solid var(--border-subtle); margin-bottom:8px; text-align:left;">
             <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
-              <strong style="font-size:12.5px;">${esc(tx.paymentMethod || "Wallet")} • #${esc(tx.txId || "")}</strong>
+              <strong style="font-size:12.5px;">${esc(tx.paymentMethod || "Wallet")} • #${esc(cleanOrderId)}</strong>
               <span class="status-pill ${stMeta.cls}">${esc(stMeta.label)}</span>
             </div>
             <div style="font-size:14px; font-weight:800; color:#4ade80; margin-top:4px;">
@@ -3837,8 +3894,9 @@
       const stMeta = getOrderStatusMeta(o.status);
       const reason = getOrderReason(o);
       const totVal = Number(o.finalPrice ?? o.price ?? 0);
+      const cleanId = window.getCleanDisplayOrderId(o.orderId || "");
       document.getElementById("odStatusRow").innerHTML = `<span class="status-pill ${stMeta.cls}">${esc(stMeta.label)}</span>`;
-      document.getElementById("odOrderId").textContent = `#${o.orderId || ""}`;
+      document.getElementById("odOrderId").textContent = `#${cleanId}`;
       document.getElementById("odBody").innerHTML = `
         <div class="detail-kv-row"><span class="detail-kv-label">Game</span><span class="detail-kv-val">${esc(o.game || "-")}</span></div>
         <div class="detail-kv-row"><span class="detail-kv-label">Server</span><span class="detail-kv-val">${esc(o.server || "-")}</span></div>
@@ -3864,10 +3922,11 @@
         const stMeta = getOrderStatusMeta(o.status);
         const reason = getOrderReason(o);
         const totVal = Number(o.finalPrice ?? o.price ?? 0);
+        const cleanId = window.getCleanDisplayOrderId(o.orderId || "");
         return `
           <div class="order-item-card" onclick="openOrderDetail(${idx})">
             <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
-              <strong>#${esc(o.orderId || "")}</strong>
+              <strong>#${esc(cleanId)}</strong>
               <span class="status-pill ${stMeta.cls}">${esc(stMeta.label)}</span>
             </div>
             <div style="font-size:12.5px; margin-top:5px;">${esc(o.packageName || "")} • <strong>${esc(formatPrice(totVal))}</strong></div>
