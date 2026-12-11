@@ -392,6 +392,115 @@
       line-height: 1.55;
     }
 
+    /* Quick 3-Step Visual Strip (Zero reading burden) */
+    .quick-steps-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
+      margin-bottom: 12px;
+    }
+    .quick-step-pill {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 8px 7px;
+      text-align: center;
+      box-shadow: var(--shadow-card);
+    }
+    .quick-step-num {
+      display: inline-block;
+      font-size: 9.5px;
+      font-weight: 800;
+      padding: 1px 7px;
+      border-radius: 999px;
+      background: rgba(99, 102, 241, 0.2);
+      color: #a5b4fc;
+      margin-bottom: 3px;
+    }
+    .quick-step-lbl {
+      font-size: 11px;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+
+    /* Bronze / Silver / Gold / Diamond Member Card */
+    .sz-tier-card {
+      border-radius: 16px;
+      padding: 13px 14px;
+      margin-bottom: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: var(--shadow-card);
+      cursor: pointer;
+      color: #f8fafc;
+      background: linear-gradient(135deg, #2b1d16 0%, #5c3a24 55%, #241914 100%);
+      transition: transform 0.14s ease;
+    }
+    .sz-tier-card:active { transform: scale(0.985); }
+    .sz-tier-card.tier-silver {
+      background: linear-gradient(135deg, #1e293b 0%, #475569 55%, #0f172a 100%);
+    }
+    .sz-tier-card.tier-gold {
+      background: linear-gradient(135deg, #422006 0%, #a16207 55%, #291505 100%);
+    }
+    .sz-tier-card.tier-diamond {
+      background: linear-gradient(135deg, #082f49 0%, #0284c7 52%, #1e1b4b 100%);
+    }
+    .sz-tier-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .sz-tier-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      background: rgba(11, 13, 23, 0.45);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+    }
+    .sz-tier-pts {
+      font-size: 12px;
+      font-weight: 800;
+    }
+    .sz-tier-prog-bg {
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(11, 13, 23, 0.45);
+      overflow: hidden;
+      margin-top: 9px;
+    }
+    .sz-tier-prog-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #38bdf8, #4ade80);
+      width: 0%;
+      transition: width 0.35s ease;
+    }
+    .sz-tier-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-top: 6px;
+      font-size: 10.5px;
+      opacity: 0.92;
+      font-weight: 600;
+    }
+
+    .tier-guide-item {
+      padding: 10px 11px;
+      border-radius: 12px;
+      background: var(--bg-card-2);
+      border: 1px solid var(--border-subtle);
+      margin-bottom: 8px;
+    }
+    .tier-guide-item:last-child { margin-bottom: 0; }
+
     /* Smooth continuous marquee without long empty pause */
     .notice-strip {
       display: flex;
@@ -691,14 +800,14 @@
       border: 1px solid var(--border-subtle);
       border-left: 3.5px solid var(--accent-sky);
       border-radius: 14px;
-      padding: 13px 14px;
+      padding: 12px 14px;
       margin-bottom: 12px;
       box-shadow: var(--shadow-card);
     }
     .server-info-heading {
       font-size: 15px;
       font-weight: 800;
-      margin: 0 0 6px 0;
+      margin: 0 0 4px 0;
       color: var(--text-main);
       display: flex;
       align-items: center;
@@ -706,30 +815,10 @@
       gap: 8px;
     }
     .server-info-copy {
-      font-size: 12.5px;
-      line-height: 1.65;
+      font-size: 12px;
+      line-height: 1.55;
       color: var(--text-muted);
       margin: 0;
-    }
-
-    .buyer-tip-card {
-      background: linear-gradient(135deg, rgba(99, 102, 241, 0.14), rgba(56, 189, 248, 0.08));
-      border: 1px solid rgba(99, 102, 241, 0.36);
-      border-radius: 13px;
-      padding: 10px 12px;
-      margin-bottom: 12px;
-      font-size: 11.5px;
-      line-height: 1.55;
-    }
-    .buyer-tip-badge {
-      display: inline-block;
-      font-size: 10px;
-      font-weight: 800;
-      color: #93c5fd;
-      background: rgba(56, 189, 248, 0.16);
-      padding: 2px 8px;
-      border-radius: 999px;
-      margin-bottom: 4px;
     }
 
     .server-box-grid {
@@ -1409,6 +1498,40 @@
         </div>
       </div>
 
+      <!-- 3-Step Visual Guide (Easy without reading long text) -->
+      <div class="quick-steps-strip">
+        <div class="quick-step-pill">
+          <span class="quick-step-num" data-i18n="step1Badge">① STEP 1</span>
+          <div class="quick-step-lbl" data-i18n="step1Lbl">Server ရွေး</div>
+        </div>
+        <div class="quick-step-pill">
+          <span class="quick-step-num" data-i18n="step2Badge">② STEP 2</span>
+          <div class="quick-step-lbl" data-i18n="step2Lbl">ID / IGN စစ်</div>
+        </div>
+        <div class="quick-step-pill">
+          <span class="quick-step-num" data-i18n="step3Badge">③ STEP 3</span>
+          <div class="quick-step-lbl" data-i18n="step3Lbl">Slip တင် / ဝယ်</div>
+        </div>
+      </div>
+
+      <!-- SafeZone Bronze / Silver / Gold / Diamond Card -->
+      <div id="homeTierCard" class="sz-tier-card" onclick="openCardGuideModal()">
+        <div class="sz-tier-top">
+          <span class="sz-tier-badge">
+            <svg class="ico" style="width:14px;height:14px;"><use href="#i-diamond"/></svg>
+            <span id="homeCardTierName">BRONZE CARD</span>
+          </span>
+          <span id="homeCardPtsText" class="sz-tier-pts">0 PTS</span>
+        </div>
+        <div class="sz-tier-prog-bg">
+          <div id="homeCardProgressBar" class="sz-tier-prog-fill"></div>
+        </div>
+        <div class="sz-tier-foot">
+          <span id="homeCardNextHint">Next: SILVER (500 PTS)</span>
+          <span data-i18n="cardGuideBtn">Card အကြောင်း ⓘ</span>
+        </div>
+      </div>
+
       <div class="slider-card no-copy-lock beam-border">
         <div id="slidesBox"></div>
         <div id="bannerIndicatorBar" class="banner-indicator-bar-wrap"></div>
@@ -1521,8 +1644,12 @@
       <div class="card" style="display:flex; align-items:center; gap:12px;">
         <img id="profileBigLogo" class="brand-logo-lg" src="./SZGSLogo.jpg" alt="SafeZone Gaming Store" onerror="this.style.display='none'" />
         <div style="min-width:0; flex:1;">
-          <div id="profileDisplayName" style="font-weight:700; font-size:14.5px; word-break:break-word;">ဧည့်သည်</div>
+          <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+            <span id="profileDisplayName" style="font-weight:700; font-size:14.5px; word-break:break-word;">ဧည့်သည်</span>
+            <span id="profileTierPill" class="tag-pill" style="margin:0;">BRONZE</span>
+          </div>
           <div id="profileEmailSub" class="muted" style="word-break:break-all;"></div>
+          <div id="profilePtsSub" class="muted" style="color:var(--accent-sky); font-weight:700; margin-top:2px;">0 PTS</div>
         </div>
       </div>
 
@@ -1557,6 +1684,14 @@
       </div>
 
       <div class="menu-group-card">
+        <button type="button" class="menu-row-item" onclick="openCardGuideModal()">
+          <span class="menu-row-left">
+            <span class="menu-ico-sq"><svg class="ico"><use href="#i-diamond"/></svg></span>
+            <span data-i18n="cardSystemMenu">Member Card & Points</span>
+          </span>
+          <span id="menuTierValue" class="muted" style="font-weight:700;">BRONZE • 0 pts</span>
+        </button>
+
         <button type="button" class="menu-row-item" onclick="openAdminChatModal()">
           <span class="menu-row-left">
             <span class="menu-ico-sq"><svg class="ico"><use href="#i-chat"/></svg></span>
@@ -1649,6 +1784,39 @@
     </section>
   </div>
 
+  <!-- Card & Loyalty Guide Modal -->
+  <div id="cardGuideModal" class="modal-bg">
+    <div class="modal-box">
+      <button class="close-x" onclick="closeModalById('cardGuideModal')">×</button>
+      <span class="tag-pill">SAFEZONE CARD SYSTEM</span>
+      <h3 style="margin:4px 0 6px 0; font-size:15.5px; font-weight:800;" data-i18n="cardGuideTitle">
+        Card တွေ ဘယ်လို အလုပ်လုပ်လဲ
+      </h3>
+      <p class="muted" style="margin:0 0 11px 0;" data-i18n="cardGuideIntro">
+        Supplier ဈေးနှုန်းအတက်အကျကြောင့် Margin နည်းတဲ့ Package တွေမှာ Auto Discount အကြီးကြီး မဖြတ်ဘဲ Card Tier အလိုက် Points စုပြီး Reward / Promo Code များ ရယူနိုင်ပါသည်။
+      </p>
+
+      <div class="tier-guide-item">
+        <div style="font-weight:800; font-size:12.5px;">🥉 BRONZE (0+ PTS)</div>
+        <div class="muted" style="margin-top:2px;" data-i18n="bronzeDesc">အကောင့်ဖွင့်ပြီး စတင်ဝယ်ယူသူများ • 1,000 MMK = 10 PTS</div>
+      </div>
+      <div class="tier-guide-item">
+        <div style="font-weight:800; font-size:12.5px;">🥈 SILVER (500+ PTS)</div>
+        <div class="muted" style="margin-top:2px;" data-i18n="silverDesc">Silver Badge + Admin မှ သတ်မှတ်ပေးသော Special Reward / Code</div>
+      </div>
+      <div class="tier-guide-item">
+        <div style="font-weight:800; font-size:12.5px;">🥇 GOLD (1,500+ PTS)</div>
+        <div class="muted" style="margin-top:2px;" data-i18n="goldDesc">Gold Badge + Priority Support & Member Event Reward</div>
+      </div>
+      <div class="tier-guide-item">
+        <div style="font-weight:800; font-size:12.5px;">💎 DIAMOND (3,000+ PTS)</div>
+        <div class="muted" style="margin-top:2px;" data-i18n="diamondDesc">Diamond Badge + VIP Reward / Special Promo Access</div>
+      </div>
+
+      <button type="button" class="btn btn-primary btn-block" style="margin-top:12px;" onclick="closeModalById('cardGuideModal')">OK</button>
+    </div>
+  </div>
+
   <!-- Order Detail Modal -->
   <div id="orderDetailModal" class="modal-bg">
     <div class="modal-box">
@@ -1738,16 +1906,16 @@
         <label class="label" data-i18n="ignLabel">ဂိမ်းထဲက နာမည် (မထည့်လည်းရသည်)</label>
         <input id="pmIgn" type="text" class="ctrl" />
       </div>
-<div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-top:6px;">
-  <button type="button" id="szBtnCheckIgn" class="btn btn-secondary" style="padding:6px 12px; font-size:12px;">
-    Check IGN
-  </button>
-  <span id="szIgnResult" style="font-size:12px; font-weight:700; color:#94a3b8;">
-    ID ရိုက်ပြီး Check IGN နှိပ်ပါ
-  </span>
-</div>
-      
-      
+
+      <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-top:6px;">
+        <button type="button" id="szBtnCheckIgn" class="btn btn-secondary" style="padding:6px 12px; font-size:12px;">
+          Check IGN
+        </button>
+        <span id="szIgnResult" style="font-size:12px; font-weight:700; color:#94a3b8;">
+          ID ရိုက်ပြီး Check IGN နှိပ်ပါ
+        </span>
+      </div>
+
       <div style="display:flex; gap:8px; margin-top:10px; align-items:center;">
         <button class="btn btn-primary" style="flex:1; height:38px;" onclick="buyNowSinglePackage()" data-i18n="buyBtn">
           ဝယ်ယူမည်
@@ -1767,13 +1935,23 @@
 
       <div id="cartItemsList" style="margin-bottom:10px;"></div>
 
+      <!-- Optional Reward / Promo Code (Margin-safe: only when valid code is entered or admin discount set) -->
+      <div class="field" style="margin-bottom:9px;">
+        <label class="label" data-i18n="promoCodeLabel">Reward / Promo Code (ရှိလျှင် ထည့်ပါ)</label>
+        <div style="display:flex; gap:6px;">
+          <input id="cPromoInput" type="text" class="ctrl" placeholder="SZSILVER500" style="text-transform:uppercase;" />
+          <button type="button" class="btn btn-secondary btn-sm" onclick="applyPromoCodeInput()" data-i18n="applyBtn">သုံးမည်</button>
+        </div>
+        <div id="cPromoMsg" class="muted" style="font-size:10.5px; margin-top:3px; color:#4ade80;"></div>
+      </div>
+
       <div style="background:var(--bg-card-2); border-radius:11px; padding:10px; margin-bottom:11px;">
         <div style="display:flex; justify-content:space-between; font-size:12px;" class="muted">
           <span data-i18n="subtotal">စုစုပေါင်း</span>
           <span id="cSubtotal">0 ကျပ်</span>
         </div>
         <div style="display:flex; justify-content:space-between; font-size:12px; color:#4ade80; margin-top:4px;">
-          <span data-i18n="discount">လျှော့ဈေး</span>
+          <span data-i18n="discount">လျှော့ဈေး / Reward</span>
           <span id="cDiscount">- 0 ကျပ်</span>
         </div>
         <div style="display:flex; justify-content:space-between; font-size:14.5px; font-weight:700; margin-top:6px;">
@@ -1861,27 +2039,47 @@
       ]
     };
 
+    /* Bronze / Silver / Gold / Diamond Thresholds & Safe Margin-Safe Milestone Codes */
+    const CARD_TIERS = [
+      { id: "BRONZE",  label: "BRONZE",  icon: "🥉", minPts: 0,    nextMinPts: 500,  nextName: "SILVER",  cls: "",              rewardCode: "",             rewardAmt: 0 },
+      { id: "SILVER",  label: "SILVER",  icon: "🥈", minPts: 500,  nextMinPts: 1500, nextName: "GOLD",    cls: "tier-silver",   rewardCode: "SZSILVER500",  rewardAmt: 500 },
+      { id: "GOLD",    label: "GOLD",    icon: "🥇", minPts: 1500, nextMinPts: 3000, nextName: "DIAMOND", cls: "tier-gold",     rewardCode: "SZGOLD1500",   rewardAmt: 1500 },
+      { id: "DIAMOND", label: "DIAMOND", icon: "💎", minPts: 3000, nextMinPts: 3000, nextName: "MAX",     cls: "tier-diamond",  rewardCode: "SZDIAMOND3000",rewardAmt: 3000 }
+    ];
+
     const I18N = {
       my: {
         helloLabel: "မင်္ဂလာ",
         guestName: "ဧည့်သည်",
         guestAccount: "Guest အကောင့် (Login မဝင်ရသေးပါ)",
-        defaultNotice: "SafeZone Gaming Store မှ ကြိုဆိုပါသည်။ Server မှန်ကန်စွာ ရွေးချယ်ပြီး MMK ဖြင့် လျင်မြန်စွာ ဝယ်ယူနိုင်ပါသည်။",
+        defaultNotice: "SafeZone Gaming Store မှ ကြိုဆိုပါသည်။ Server ရွေး → ID/IGN စစ် → Slip တင် ဖြင့် လွယ်ကူစွာ ဝယ်ယူနိုင်ပါသည်။",
         defaultSlideTag: "အသစ်ထွက်",
         defaultSlideTitle: "SafeZone MLBB & PUBG Top-Up",
         defaultSlideDesc: "Server အလိုက် ဈေးနှုန်းမှန်၊ MMK သီးသန့် ဝန်ဆောင်မှု။",
+        step1Badge: "① STEP 1",
+        step1Lbl: "Server ရွေး",
+        step2Badge: "② STEP 2",
+        step2Lbl: "ID / IGN စစ်",
+        step3Badge: "③ STEP 3",
+        step3Lbl: "Slip တင် / ဝယ်",
+        cardGuideBtn: "Card အကြောင်း ⓘ",
+        cardSystemMenu: "Member Card & Points",
+        cardGuideTitle: "Card တွေ ဘယ်လို အလုပ်လုပ်လဲ",
+        cardGuideIntro: "Supplier ဈေးနှုန်းအတက်အကျကြောင့် Margin နည်းတဲ့ Package တွေမှာ Auto Discount အကြီးကြီး မဖြတ်ဘဲ Card Tier အလိုက် Points စုပြီး Milestone Reward Code များ ရယူနိုင်ပါသည်။",
+        bronzeDesc: "အကောင့်ဖွင့်ပြီး စတင်ဝယ်ယူသူများ • 1,000 MMK = 10 PTS",
+        silverDesc: "500+ PTS • Silver Badge + Code: SZSILVER500 (500 ကျပ် Reward)",
+        goldDesc: "1,500+ PTS • Gold Badge + Code: SZGOLD1500 (1,500 ကျပ် Reward)",
+        diamondDesc: "3,000+ PTS • Diamond Badge + Code: SZDIAMOND3000 (3,000 ကျပ် Reward)",
+        promoCodeLabel: "Reward / Promo Code (ရှိလျှင် ထည့်ပါ)",
+        applyBtn: "သုံးမည်",
         popularGames: "ရေပန်းစား ဂိမ်းများ",
         mlbbImgPlaceholder: "MLBB ပုံ",
         pubgImgPlaceholder: "PUBG ပုံ",
         serverImgPlaceholder: "Server ပုံ",
         mlbbServerHeading: "Mobile Legends",
-        mlbbServerCopy: "မိမိ Account ရဲ့ Server Region နဲ့ ကိုက်ညီတဲ့ Server Box ကို ရွေးပါ။ User ID နှင့် Server ID မှန်ကန်စွာ ထည့်သွင်းပြီး SafeZone မှတစ်ဆင့် လျင်မြန်စွာ ဖြည့်သွင်းနိုင်ပါသည်။",
+        mlbbServerCopy: "မိမိ Account ရဲ့ Server Box ကို နှိပ်ပြီး Package ရွေးပါ။",
         pubgServerHeading: "PUBG MOBILE",
-        pubgServerCopy: "Global Server၊ WOW Coin၊ Pass (Royale Pass / Prime)၊ Risk ID နှင့် Taiwan Server အတွက် သီးခြားစီ ရွေးချယ်ဝယ်ယူနိုင်ပါသည်။",
-        mlbbBuyerTipTitle: "ဝယ်သူများအတွက် Tip",
-        mlbbBuyerTipBody: "နေ့စဉ် Diamond စုလိုသူများအတွက် Weekly Pass / Weekly Elite က ပိုတွက်ခြေကိုက်ပြီး၊ Event ကြီးများအတွက် Monthly Epic သို့မဟုတ် 2x Diamond Package များကို ရွေးချယ်သင့်ပါသည်။",
-        pubgBuyerTipTitle: "ဝယ်သူများအတွက် Tip",
-        pubgBuyerTipBody: "Global Server မှာ ရိုးရိုး UC pack များ၊ WOW Coin နဲ့ Pass အတွက် သီးသန့် box များ ခွဲထားပြီး Risk ID ထဲမှာ 60 UC မှ 8100 UC အထိ ဝယ်ယူနိုင်ပါသည်။",
+        pubgServerCopy: "Global Server၊ WOW Coin၊ Pass၊ Risk ID နှင့် Taiwan Server အလိုက် ရွေးပါ။",
         emptyServerPkgs: "ဤ Server / Package အတွက် Google Sheet ထဲတွင် Package မရှိသေးပါ။",
         loadingPkgs: "Package များ ခေါ်ယူနေပါသည်...",
         refreshingNoti: "ဈေးနှုန်းများ ပြန်လည်ရယူနေပါသည်...",
@@ -1945,7 +2143,7 @@
         ignPlaceholder: "မထည့်လည်း ရပါသည်",
         buyBtn: "ဝယ်ယူမည်",
         subtotal: "စုစုပေါင်း",
-        discount: "လျှော့ဈေး",
+        discount: "လျှော့ဈေး / Reward",
         total: "ကျသင့်ငွေ",
         payMethod: "ငွေပေးချေမှု",
         slipRef: "နောက်ဆုံး ဂဏန်း / Ref",
@@ -1956,22 +2154,34 @@
         helloLabel: "Hello,",
         guestName: "Guest",
         guestAccount: "Guest Account (Not logged in)",
-        defaultNotice: "Welcome to SafeZone Gaming Store. Choose your exact server and pay easily in MMK.",
+        defaultNotice: "Welcome to SafeZone Gaming Store. Pick Server → Check IGN → Upload Slip to order fast.",
         defaultSlideTag: "FEATURED",
         defaultSlideTitle: "SafeZone MLBB & PUBG Top-Up",
         defaultSlideDesc: "Server-specific packages with transparent MMK pricing.",
+        step1Badge: "① STEP 1",
+        step1Lbl: "Pick Server",
+        step2Badge: "② STEP 2",
+        step2Lbl: "Check IGN",
+        step3Badge: "③ STEP 3",
+        step3Lbl: "Slip & Order",
+        cardGuideBtn: "Card Info ⓘ",
+        cardSystemMenu: "Member Card & Points",
+        cardGuideTitle: "How SafeZone Cards Work",
+        cardGuideIntro: "To protect package margins against supplier price shifts, we do not apply heavy blanket auto-discounts. Earn points and unlock Milestone Reward Codes.",
+        bronzeDesc: "Starter Tier • 1,000 MMK = 10 PTS",
+        silverDesc: "500+ PTS • Silver Badge + Code: SZSILVER500 (500 MMK Reward)",
+        goldDesc: "1,500+ PTS • Gold Badge + Code: SZGOLD1500 (1,500 MMK Reward)",
+        diamondDesc: "3,000+ PTS • Diamond Badge + Code: SZDIAMOND3000 (3,000 MMK Reward)",
+        promoCodeLabel: "Reward / Promo Code (Optional)",
+        applyBtn: "Apply",
         popularGames: "Popular Games",
         mlbbImgPlaceholder: "MLBB Image",
         pubgImgPlaceholder: "PUBG Image",
         serverImgPlaceholder: "Server Image",
         mlbbServerHeading: "Mobile Legends",
-        mlbbServerCopy: "Select the server region matching your account. Enter your User ID and Server ID accurately for smooth top-up via SafeZone.",
+        mlbbServerCopy: "Tap a server box to choose your package.",
         pubgServerHeading: "PUBG MOBILE",
-        pubgServerCopy: "Separate boxes for Global Server, WOW Coin, Pass (Royale Pass / Prime), Risk ID, and Taiwan Server.",
-        mlbbBuyerTipTitle: "Buyer Tip",
-        mlbbBuyerTipBody: "Weekly Pass / Weekly Elite gives steady daily value, while Monthly Epic or 2x Diamond fits major event pushes.",
-        pubgBuyerTipTitle: "Buyer Tip",
-        pubgBuyerTipBody: "Global Server holds standard UC packs, with dedicated boxes for WOW Coin, Pass, and Risk ID (60 UC to 8100 UC).",
+        pubgServerCopy: "Choose Global Server, WOW Coin, Pass, Risk ID, or Taiwan Server.",
         emptyServerPkgs: "No packages found for this server/package in Google Sheet yet.",
         loadingPkgs: "Loading packages...",
         refreshingNoti: "Refreshing prices...",
@@ -2035,7 +2245,7 @@
         ignPlaceholder: "Optional",
         buyBtn: "Buy Now",
         subtotal: "Subtotal",
-        discount: "Discount",
+        discount: "Discount / Reward",
         total: "Total",
         payMethod: "Payment",
         slipRef: "Last Digits / Ref",
@@ -2061,8 +2271,6 @@
       return String(s || "").replace(/"/g, "&quot;");
     };
 
-    const RISK_ID_UC_AMOUNTS = new Set([60, 325, 660, 1800, 3850, 8100]);
-
     window.isRiskIdPackage = function(game, server, name = "") {
       if (String(game || "").toUpperCase() !== "PUBG") return false;
       const srv = String(server || "").trim().toLowerCase();
@@ -2074,6 +2282,10 @@
       lang: localStorage.getItem("sz_lang") || "my",
       theme: localStorage.getItem("sz_theme") || "dark",
       displayName: "",
+      points: 0,
+      cardTierOverride: "",
+      activePromoCode: "",
+      promoDiscountAmt: 0,
       tab: "home",
       game: "MLBB",
       pkgStage: "servers",
@@ -2105,6 +2317,108 @@
       lastSeenAdminMsgKey: localStorage.getItem("sz_last_admin_msg_key") || "",
       dbConnected: false,
       popupShownKey: ""
+    };
+
+    window.resolveMemberTier = function(pts = 0, overrideTier = "") {
+      const up = String(overrideTier || "").trim().toUpperCase();
+      if (up && up !== "AUTO") {
+        const found = CARD_TIERS.find(t => t.id === up);
+        if (found) return found;
+      }
+      const n = Number(pts || 0);
+      if (n >= 3000) return CARD_TIERS[3];
+      if (n >= 1500) return CARD_TIERS[2];
+      if (n >= 500) return CARD_TIERS[1];
+      return CARD_TIERS[0];
+    };
+
+    window.renderMemberCardUI = function() {
+      const pts = Number(window.SZ?.points || 0);
+      const tier = window.resolveMemberTier(pts, window.SZ?.cardTierOverride);
+
+      const cardEl = document.getElementById("homeTierCard");
+      const nameEl = document.getElementById("homeCardTierName");
+      const ptsEl = document.getElementById("homeCardPtsText");
+      const barEl = document.getElementById("homeCardProgressBar");
+      const hintEl = document.getElementById("homeCardNextHint");
+      const profPill = document.getElementById("profileTierPill");
+      const profPtsSub = document.getElementById("profilePtsSub");
+      const menuTierVal = document.getElementById("menuTierValue");
+
+      if (cardEl) {
+        cardEl.classList.remove("tier-silver", "tier-gold", "tier-diamond");
+        if (tier.cls) cardEl.classList.add(tier.cls);
+      }
+      if (nameEl) nameEl.textContent = `${tier.icon} ${tier.label} CARD`;
+      if (ptsEl) ptsEl.textContent = `${pts.toLocaleString()} PTS`;
+
+      let pct = 100;
+      let nextTxt = "MAX TIER";
+      if (tier.nextName !== "MAX") {
+        const span = Math.max(1, tier.nextMinPts - tier.minPts);
+        pct = Math.max(4, Math.min(100, Math.round(((pts - tier.minPts) / span) * 100)));
+        const rem = Math.max(0, tier.nextMinPts - pts);
+        nextTxt = `Next: ${tier.nextName} (${rem.toLocaleString()} pts left)`;
+      }
+      if (barEl) barEl.style.width = `${pct}%`;
+      if (hintEl) hintEl.textContent = nextTxt;
+
+      if (profPill) profPill.textContent = `${tier.icon} ${tier.label}`;
+      if (profPtsSub) profPtsSub.textContent = `${pts.toLocaleString()} PTS • Code: ${tier.rewardCode || "BRONZE"}`;
+      if (menuTierVal) menuTierVal.textContent = `${tier.label} • ${pts.toLocaleString()} pts`;
+    };
+
+    window.openCardGuideModal = function() {
+      window.renderMemberCardUI();
+      document.getElementById("cardGuideModal")?.classList.add("open");
+    };
+
+    window.applyPromoCodeInput = function() {
+      const inp = document.getElementById("cPromoInput");
+      const msgEl = document.getElementById("cPromoMsg");
+      const rawCode = String(inp?.value || "").trim().toUpperCase();
+      if (!rawCode) {
+        window.SZ.activePromoCode = "";
+        window.SZ.promoDiscountAmt = 0;
+        if (msgEl) msgEl.textContent = "";
+        if (typeof window.renderCartModal === "function") window.renderCartModal();
+        return;
+      }
+
+      const pts = Number(window.SZ?.points || 0);
+      const matched = CARD_TIERS.find(t => t.rewardCode && t.rewardCode === rawCode);
+      if (!matched) {
+        window.SZ.activePromoCode = "";
+        window.SZ.promoDiscountAmt = 0;
+        if (msgEl) {
+          msgEl.style.color = "#fb7185";
+          msgEl.textContent = window.SZ.lang === "en" ? "Invalid promo code" : "Code မမှန်ပါ";
+        }
+        if (typeof window.renderCartModal === "function") window.renderCartModal();
+        return;
+      }
+
+      if (pts < matched.minPts) {
+        window.SZ.activePromoCode = "";
+        window.SZ.promoDiscountAmt = 0;
+        if (msgEl) {
+          msgEl.style.color = "#fbbf24";
+          msgEl.textContent = window.SZ.lang === "en"
+            ? `Requires ${matched.minPts} PTS (${matched.label})`
+            : `${matched.label} (${matched.minPts} PTS) ပြည့်မှ သုံးနိုင်ပါမည်`;
+        }
+        if (typeof window.renderCartModal === "function") window.renderCartModal();
+        return;
+      }
+
+      window.SZ.activePromoCode = matched.rewardCode;
+      window.SZ.promoDiscountAmt = matched.rewardAmt;
+      if (msgEl) {
+        msgEl.style.color = "#4ade80";
+        msgEl.textContent = `${matched.rewardCode} (-${window.formatPrice(matched.rewardAmt)})`;
+      }
+      if (typeof window.renderCartModal === "function") window.renderCartModal();
+      showToast("✓");
     };
 
     function getCartStorageKey() {
@@ -2303,6 +2617,8 @@
       document.getElementById("menuThemeValue").textContent = window.SZ.theme === "dark" ? "ON" : "OFF";
       document.getElementById("langOptEn")?.classList.toggle("active", window.SZ.lang === "en");
       document.getElementById("langOptMy")?.classList.toggle("active", window.SZ.lang === "my");
+
+      window.renderMemberCardUI();
 
       const chatBadge = document.getElementById("chatUnreadBadge");
       if (chatBadge) {
@@ -2742,7 +3058,8 @@
         state.dbConnected = Boolean(snap.val());
         updateConn();
       });
-            state.storePaused = false;
+
+      state.storePaused = false;
       state.storePauseMsg = "ဆိုင်ခဏ ပြင်ဆင်နေပါသည်။ ခေတ္တစောင့်ဆိုင်းပေးပါ။";
       state.oosList = [];
 
@@ -2784,7 +3101,6 @@
           }));
       }, () => {});
 
-      
       function getInboxSignature() {
         if (!state.inboxItems.length) return "";
         const top = state.inboxItems[0];
@@ -3254,19 +3570,12 @@
 
         const headingText = game === "MLBB" ? tStr("mlbbServerHeading") : tStr("pubgServerHeading");
         const copyText = game === "MLBB" ? tStr("mlbbServerCopy") : tStr("pubgServerCopy");
-        const tipTitle = game === "MLBB" ? tStr("mlbbBuyerTipTitle") : tStr("pubgBuyerTipTitle");
-        const tipBody = game === "MLBB" ? tStr("mlbbBuyerTipBody") : tStr("pubgBuyerTipBody");
 
         if (state.pkgStage === "servers" || !activeSrv) {
           area.innerHTML = `
             <div class="server-info-card">
               <div class="server-info-heading"><span>${esc(headingText)}</span></div>
               <p class="server-info-copy">${esc(copyText)}</p>
-            </div>
-
-            <div class="buyer-tip-card">
-              <div class="buyer-tip-badge">${esc(tipTitle)}</div>
-              <div class="muted" style="color:var(--text-main);">${esc(tipBody)}</div>
             </div>
 
             <div class="server-box-grid">
@@ -3323,11 +3632,6 @@
             </div>
           </div>
 
-          <div class="buyer-tip-card">
-            <div class="buyer-tip-badge">${esc(tipTitle)}</div>
-            <div class="muted" style="color:var(--text-main);">${esc(tipBody)}</div>
-          </div>
-
           ${bodyHtml}
         `;
       };
@@ -3354,6 +3658,11 @@
         }
 
         document.getElementById("pmIgn").value = "";
+        const ignRes = document.getElementById("szIgnResult");
+        if (ignRes) {
+          ignRes.style.color = "#94a3b8";
+          ignRes.textContent = "ID ရိုက်ပြီး Check IGN နှိပ်ပါ";
+        }
         document.getElementById("pkgDetailModal").classList.add("open");
       };
 
@@ -3419,7 +3728,8 @@
       function getCartTotals() {
         const subtotal = state.cart.reduce((s, i) => s + i.price * i.qty, 0);
         const pct = Math.round((subtotal * (state.discountPercent || 0)) / 100);
-        const discount = Math.min(subtotal, pct + (state.discountAmount || 0));
+        const promoAmt = Number(state.promoDiscountAmt || 0);
+        const discount = Math.min(subtotal, pct + (state.discountAmount || 0) + promoAmt);
         const total = Math.max(0, subtotal - discount);
         return { subtotal, discount, total };
       }
@@ -3480,10 +3790,16 @@
         }
       });
 
-            window.submitCartOrder = function() {
+      window.submitCartOrder = function() {
         if (!requireLoggedIn()) return;
         if (state.cart.length === 0) return showToast(tStr("cartEmpty"));
         if (!state.slipBase64) return showToast(tStr("slipUpload"));
+
+        if (state.storePaused) {
+          renderStoreMaintenanceBanner();
+          showToast(state.storePauseMsg);
+          return;
+        }
 
         const paymentMethod = document.getElementById("cPayMethod").value;
         const slipRef = document.getElementById("cSlipRef").value.trim();
@@ -3502,6 +3818,8 @@
                 : `data:${slipType || "image/jpeg"};base64,${slipB64}`)
             : "";
 
+        const earnedPts = Math.max(0, Math.floor(total / 100));
+
         const payload = {
           orderId,
           game: first.game,
@@ -3517,6 +3835,7 @@
           discount,
           discountAmount: discount,
           discountPercent: state.discountPercent || 0,
+          promoCode: state.activePromoCode || "",
           finalPrice: total,
           price: total,
           priceText: `${total.toLocaleString()} MMK`,
@@ -3533,14 +3852,16 @@
         };
 
         state.orders = [payload, ...state.orders.filter(x => x.orderId !== orderId)];
-        if (typeof saveOrdersToLocalCache === "function") {
-          saveOrdersToLocalCache();
-        }
+        saveOrdersToLocalCache();
         if (typeof window.renderOrders === "function") window.renderOrders();
         if (typeof window.renderBadge === "function") window.renderBadge();
 
         state.cart = [];
-        if (typeof window.saveCartToStorage === "function") window.saveCartToStorage();
+        state.activePromoCode = "";
+        state.promoDiscountAmt = 0;
+        if (document.getElementById("cPromoInput")) document.getElementById("cPromoInput").value = "";
+        if (document.getElementById("cPromoMsg")) document.getElementById("cPromoMsg").textContent = "";
+        window.saveCartToStorage();
         state.slipBase64 = "";
         state.slipMime = "";
         const slipFileEl = document.getElementById("cSlipFile");
@@ -3552,35 +3873,24 @@
         }
         const slipRefEl = document.getElementById("cSlipRef");
         if (slipRefEl) slipRefEl.value = "";
-        if (typeof window.renderCartModal === "function") window.renderCartModal();
-        if (typeof closeModalById === "function") closeModalById("cartModal");
-        if (typeof window.navigateTo === "function") window.navigateTo("order");
-        if (typeof showToast === "function") showToast("✓");
+        window.renderCartModal();
+        closeModalById("cartModal");
+        window.navigateTo("order");
+        showToast("✓");
 
-                            if (state.storePaused) {
-          renderStoreMaintenanceBanner();
-          if (typeof showToast === "function") showToast(state.storePauseMsg);
-          else alert(state.storePauseMsg);
-          return;
-        }
-
-        const currentPkg = String(payload?.packageName || state.selectedPackage || "").trim().toLowerCase();
-        const currentSrv = String(payload?.serverId || payload?.server || state.selectedServer || "").trim().toLowerCase();
-        const isPkgOos = Boolean(currentPkg) && (state.oosList || []).some(item => {
-          if (item.pkg !== currentPkg) return false;
-          if (!item.srv || item.srv === "all servers" || item.srv === "all") return true;
-          return !currentSrv || item.srv === currentSrv;
-        });
-
-        if (isPkgOos) {
-          const oosMsg = "ဤ Package (Server) မှာ လက်ရှိ Out of Stock ဖြစ်နေပါသည်။";
-          if (typeof showToast === "function") showToast(oosMsg);
-          else alert(oosMsg);
-          return;
-        }
-
-              
         set(ref(db, `orders/${orderId}`), payload).catch(() => {});
+
+        if (earnedPts > 0 && state.user?.uid) {
+          const nextPts = Number(state.points || 0) + earnedPts;
+          const nextTier = window.resolveMemberTier(nextPts, state.cardTierOverride);
+          state.points = nextPts;
+          window.renderMemberCardUI();
+          update(ref(db, `users/${state.user.uid}`), {
+            points: nextPts,
+            cardTier: state.cardTierOverride || nextTier.id,
+            lastOrderAt: Date.now()
+          }).catch(() => {});
+        }
 
         if (typeof APPS_SCRIPT_URL !== "undefined" && APPS_SCRIPT_URL) {
           fetch(APPS_SCRIPT_URL, {
@@ -3604,9 +3914,7 @@
             .catch(() => {});
         }
       };
-    
 
-                        
       onValue(ref(db, "outOfStockPackages"), snap => {
         const v = snap.val() || {};
         const nextSet = new Set();
@@ -4018,6 +4326,8 @@
               uid,
               email,
               displayName: chosenName,
+              points: 0,
+              cardTier: "BRONZE",
               createdAt: Date.now(),
               lastSeenAt: Date.now()
             });
@@ -4048,6 +4358,8 @@
 
       window.logoutUser = async function() {
         state.displayName = "";
+        state.points = 0;
+        state.cardTierOverride = "";
         state.orders = [];
         await signOut(auth);
         window.loadCartFromStorage();
@@ -4093,6 +4405,8 @@
             } else {
               state.displayName = localStorage.getItem(`sz_display_name_${u.uid}`) || getFallbackNameFromUser(u);
             }
+            state.points = Number(prof?.points ?? prof?.loyaltyPoints ?? prof?.totalPoints ?? 0);
+            state.cardTierOverride = String(prof?.cardTier || prof?.tier || prof?.cardType || "").trim();
             updateProfileUI();
           });
 
@@ -4102,6 +4416,8 @@
           });
         } else {
           state.displayName = "";
+          state.points = 0;
+          state.cardTierOverride = "";
           state.orders = [];
           updateProfileUI();
           window.renderOrders();
@@ -4123,65 +4439,65 @@
       console.error(err);
     }
   </script>
+
   <script>
-(function () {
-  const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxHyePuNprzJEsGC5zFG8XlEvnQoC8nNWA3lYMdLsjskvgDyp-SDI-Voa-fXmMuFA9N5w/exec";
-  const btn = document.getElementById("szBtnCheckIgn");
-  const out = document.getElementById("szIgnResult");
-  if (!btn || !out) return;
+    (function () {
+      const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxHyePuNprzJEsGC5zFG8XlEvnQoC8nNWA3lYMdLsjskvgDyp-SDI-Voa-fXmMuFA9N5w/exec";
+      const btn = document.getElementById("szBtnCheckIgn");
+      const out = document.getElementById("szIgnResult");
+      if (!btn || !out) return;
 
-  btn.addEventListener("click", async () => {
-    const tagText = ((document.getElementById("pmGameTag") || {}).textContent || "mlbb").toLowerCase();
-    const game = tagText.includes("pubg") ? "pubg" : "mlbb";
+      btn.addEventListener("click", async () => {
+        const tagText = ((document.getElementById("pmGameTag") || {}).textContent || "mlbb").toLowerCase();
+        const game = tagText.includes("pubg") ? "pubg" : "mlbb";
 
-    const uidEl = game === "pubg"
-      ? document.getElementById("pmPubgId")
-      : document.getElementById("pmUserId");
-    const zidEl = document.getElementById("pmServerId");
-    const ignInput = document.getElementById("pmIgn");
+        const uidEl = game === "pubg"
+          ? document.getElementById("pmPubgId")
+          : document.getElementById("pmUserId");
+        const zidEl = document.getElementById("pmServerId");
+        const ignInput = document.getElementById("pmIgn");
 
-    const userId = uidEl ? String(uidEl.value || "").trim() : "";
-    const zoneId = game === "mlbb" && zidEl ? String(zidEl.value || "").trim() : "";
+        const userId = uidEl ? String(uidEl.value || "").trim() : "";
+        const zoneId = game === "mlbb" && zidEl ? String(zidEl.value || "").trim() : "";
 
-    if (!userId) {
-      out.style.color = "#fb7185";
-      out.textContent = "Player ID အရင်ရိုက်ထည့်ပါ";
-      return;
-    }
-    if (game === "mlbb" && !zoneId) {
-      out.style.color = "#fb7185";
-      out.textContent = "MLBB အတွက် Server ID ထည့်ပါ";
-      return;
-    }
+        if (!userId) {
+          out.style.color = "#fb7185";
+          out.textContent = "Player ID အရင်ရိုက်ထည့်ပါ";
+          return;
+        }
+        if (game === "mlbb" && !zoneId) {
+          out.style.color = "#fb7185";
+          out.textContent = "MLBB အတွက် Server ID ထည့်ပါ";
+          return;
+        }
 
-    btn.disabled = true;
-    btn.textContent = "Checking...";
-    out.style.color = "#94a3b8";
-    out.textContent = "IGN စစ်ဆေးနေသည်...";
+        btn.disabled = true;
+        btn.textContent = "Checking...";
+        out.style.color = "#94a3b8";
+        out.textContent = "IGN စစ်ဆေးနေသည်...";
 
-    try {
-      const qs = new URLSearchParams({ action: "check_ign", game, userId, zoneId });
-      const res = await fetch(`${SCRIPT_URL}?${qs.toString()}`, { method: "GET" });
-      const data = await res.json();
+        try {
+          const qs = new URLSearchParams({ action: "check_ign", game, userId, zoneId });
+          const res = await fetch(`${SCRIPT_URL}?${qs.toString()}`, { method: "GET" });
+          const data = await res.json();
 
-      if (data && data.ok && data.ign) {
-        if (ignInput) ignInput.value = data.ign;
-        out.style.color = "#10b981";
-        out.textContent = `တွေ့ရှိပါပြီ: ${data.ign}`;
-      } else {
-        out.style.color = "#f59e0b";
-        out.textContent = (data && data.message) || "IGN မတွေ့ပါ — ID/Server ပြန်စစ်ပါ";
-      }
-    } catch (err) {
-      out.style.color = "#fb7185";
-      out.textContent = "ချိတ်ဆက်မှု မအောင်မြင်ပါ — Apps Script Deploy (Anyone) စစ်ပါ";
-    } finally {
-      btn.disabled = false;
-      btn.textContent = "Check IGN";
-    }
-  });
-})();
+          if (data && data.ok && data.ign) {
+            if (ignInput) ignInput.value = data.ign;
+            out.style.color = "#10b981";
+            out.textContent = `တွေ့ရှိပါပြီ: ${data.ign}`;
+          } else {
+            out.style.color = "#f59e0b";
+            out.textContent = (data && data.message) || "IGN မတွေ့ပါ — ID/Server ပြန်စစ်ပါ";
+          }
+        } catch (err) {
+          out.style.color = "#fb7185";
+          out.textContent = "ချိတ်ဆက်မှု မအောင်မြင်ပါ — Apps Script Deploy (Anyone) စစ်ပါ";
+        } finally {
+          btn.disabled = false;
+          btn.textContent = "Check IGN";
+        }
+      });
+    })();
   </script>
-  
 </body>
 </html>
