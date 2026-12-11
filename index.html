@@ -485,6 +485,22 @@
     }
     .qr-view-btn:active { transform: scale(0.98); }
 
+    .min-amt-notice {
+      margin-top: 7px;
+      padding: 7px 10px;
+      border-radius: 10px;
+      background: rgba(245, 158, 11, 0.12);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      color: #fbbf24;
+      font-size: 11px;
+      font-weight: 700;
+      line-height: 1.45;
+    }
+    [data-theme="light"] .min-amt-notice {
+      background: rgba(217, 119, 6, 0.1);
+      color: #b45309;
+    }
+
     .upload-drop-zone {
       border: 2px dashed rgba(99, 102, 241, 0.5);
       background: rgba(99, 102, 241, 0.06);
@@ -516,7 +532,6 @@
       color: var(--accent-sky);
     }
 
-    /* TopUp Order History Page */
     .wth-header-card {
       background: linear-gradient(135deg, #1d4ed8 0%, #4338ca 100%);
       border-radius: 16px;
@@ -1523,7 +1538,7 @@
           </button>
           <div>
             <h2 class="topup-hero-title" data-i18n="topupPageTitle">ငွေဖြည့်မည်</h2>
-            <div class="topup-hero-sub" data-i18n="topupSubHint">SafeZone Wallet Top-Up</div>
+            <div class="topup-hero-sub" data-i18n="topupSubHint">Wallet Top-Up</div>
           </div>
         </div>
         <button type="button" class="topup-log-pill-btn" onclick="openWalletHistoryPage()">
@@ -1590,14 +1605,11 @@
       </div>
 
       <div class="card" style="margin-top:12px;">
-        <div class="row-2">
-          <div class="field">
-            <label class="label" data-i18n="walletAmtLbl">ပမာဏ (Min 5,000)</label>
-            <input id="wTopupAmt" type="number" class="ctrl" min="5000" step="100" />
-          </div>
-          <div class="field">
-            <label class="label" data-i18n="slipRef">နောက်ဆုံး ဂဏန်း / Ref</label>
-            <input id="wSlipRef" type="text" class="ctrl" />
+        <div class="field">
+          <label class="label" data-i18n="walletAmtLbl">ပမာဏ</label>
+          <input id="wTopupAmt" type="number" class="ctrl" min="5000" step="100" data-i18n-placeholder="walletAmtPlaceholder" placeholder="5000 နှင့်အထက် ထည့်ပါ" />
+          <div class="min-amt-notice" data-i18n="minTopupNotice">
+            ⚠️ အသိပေးချက် — ငွေဖြည့်ပမာဏကို 5,000 ကျပ် အောက် မထည့်ရပါ။ (အနည်းဆုံး 5,000 ကျပ် ဖြည့်ရမည်)
           </div>
         </div>
 
@@ -1622,7 +1634,7 @@
       </div>
     </section>
 
-    <!-- DEDICATED TOP-UP HISTORY VIEW (ငွေလက်ကျန် မပါ၊ ပြက္ခဒိန်ပုံစံ၊ ၇ ရက်ထက်ကျော်လည်း ကြည့်ရ၊ Order ID ရှင်းလင်း၊ @copyright ပါ) -->
+    <!-- DEDICATED TOP-UP HISTORY VIEW -->
     <section id="view-wallethistory" class="page-view">
       <div class="wth-header-card">
         <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:10px;">
@@ -2171,9 +2183,12 @@
         tapUploadSlip: "ငွေလွှဲပုံထည့်ရန်နှိပ်ပါ",
         topupMoreBtn: "ငွေထပ်ဖြည့်မည်",
         walletAmtLbl: "ပမာဏ",
+        walletAmtPlaceholder: "5000 နှင့်အထက် ထည့်ပါ",
+        minTopupNotice: "⚠️ အသိပေးချက် — ငွေဖြည့်ပမာဏကို 5,000 ကျပ် အောက် မထည့်ရပါ။ (အနည်းဆုံး 5,000 ကျပ် ဖြည့်ရမည်)",
         submitWalletTopup: "ငွေဖြည့်ရန် တင်မည်",
         walletTopupSubmitted: "ငွေဖြည့်တောင်းဆိုမှု ပို့ပြီးပါပြီ",
         walletNeedAmt: "ငွေဖြည့်ပမာဏ ထည့်ပေးပါ",
+        walletMinAmtError: "ငွေဖြည့်ပမာဏ 5,000 ကျပ် အောက် မထည့်ရပါ။ အနည်းဆုံး 5,000 ကျပ် ထည့်ပေးပါ။",
         walletNeedSlip: "ငွေလွှဲ Slip ပုံ တင်ပေးပါ",
         walletInsufficient: "Wallet လက်ကျန်ငွေ မလုံလောက်ပါ",
         walletPaidSuccess: "Wallet ဖြင့် ငွေချေပြီး အော်ဒါတင်ပြီးပါပြီ ✓",
@@ -2274,9 +2289,12 @@
         tapUploadSlip: "ငွေလွှဲပုံထည့်ရန်နှိပ်ပါ",
         topupMoreBtn: "ငွေထပ်ဖြည့်မည်",
         walletAmtLbl: "Amount",
+        walletAmtPlaceholder: "Enter 5,000 or more",
+        minTopupNotice: "⚠️ Notice — Do not enter below 5,000 MMK. Minimum top-up amount is 5,000 MMK.",
         submitWalletTopup: "ငွေဖြည့်ရန် တင်မည်",
         walletTopupSubmitted: "Top-up request sent",
         walletNeedAmt: "Enter top-up amount",
+        walletMinAmtError: "Amount cannot be below 5,000 MMK. Minimum is 5,000 MMK.",
         walletNeedSlip: "Attach payment slip photo",
         walletInsufficient: "Insufficient Wallet balance",
         walletPaidSuccess: "Paid with Wallet ✓",
@@ -2363,11 +2381,9 @@
     window.esc = s => String(s || "").replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
     window.escAttr = s => String(s || "").replace(/"/g, "&quot;");
 
-    // Order ID ရှင်းလင်းစေရန် (# နောက်က စာသား ဖတ်ရလွယ်အောင် သတ်မှတ်ခြင်း)
     window.getCleanDisplayOrderId = function(rawId) {
       const s = String(rawId || "").trim().replace(/^#+/, "");
       if (!s) return "N/A";
-      // Firebase push key ရှည်ကြီး (ဥပမာ -P8YcjNwy_GqRI0J0zEN) ဖြစ်နေရင် အတိုချုံး ဖော်ပြခြင်း
       if (s.length > 16 && /^[A-Za-z0-9_-]+$/.test(s)) {
         const cleanCode = s.replace(/^[-_]+/, "").slice(-8).toUpperCase();
         return `TOP-${cleanCode}`;
@@ -3182,12 +3198,14 @@
 
     window.submitWalletTopup = async function() {
       if (!requireLoggedIn()) return;
-      const amt = Math.round(Number(document.getElementById("wTopupAmt")?.value || 0));
-      if (!amt || amt <= 0) return showToast(tStr("walletNeedAmt"));
+      const amtInput = document.getElementById("wTopupAmt");
+      const rawAmtStr = String(amtInput?.value || "").trim();
+      const amt = Math.round(Number(rawAmtStr || 0));
+      if (!rawAmtStr || !amt || amt <= 0) return showToast(tStr("walletNeedAmt"));
+      if (amt < 5000) return showToast(tStr("walletMinAmtError"));
       if (!state.walletSlipBase64) return showToast(tStr("walletNeedSlip"));
 
       const method = document.getElementById("wPayMethod")?.value || "WavePay";
-      const refCode = document.getElementById("wSlipRef")?.value.trim() || "";
       const txId = "WLT-" + Date.now().toString().slice(-8);
       const slipUrl = state.walletSlipBase64.startsWith("data:")
         ? state.walletSlipBase64
@@ -3198,7 +3216,7 @@
         type: "TOPUP",
         amount: amt,
         paymentMethod: method,
-        slipRef: refCode,
+        slipRef: "",
         slipUrl,
         status: "Pending",
         userUid: state.user.uid,
@@ -3211,8 +3229,7 @@
         await set(ref(db, `walletTopups/${state.user.uid}/${txId}`), txPayload);
         await set(ref(db, `walletTransactions/${state.user.uid}/${txId}`), txPayload);
         state.walletSlipBase64 = "";
-        document.getElementById("wTopupAmt").value = "";
-        document.getElementById("wSlipRef").value = "";
+        amtInput.value = "";
         document.getElementById("wSlipFile").value = "";
         const nameEl = document.getElementById("wSlipFileName");
         if (nameEl) nameEl.textContent = "JPG / PNG";
@@ -3225,7 +3242,6 @@
       }
     };
 
-    // ၇ ရက်ထက် ကျော်သွားတဲ့ အော်ဒါ/မှတ်တမ်းတွေကိုပါ စစ်ကြည့်နိုင်အောင် ဖွင့်ပေးထားသည်
     window.renderWalletHistory = function() {
       const box = document.getElementById("walletTxList");
       if (!box) return;
