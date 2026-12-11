@@ -1738,7 +1738,16 @@
         <label class="label" data-i18n="ignLabel">ဂိမ်းထဲက နာမည် (မထည့်လည်းရသည်)</label>
         <input id="pmIgn" type="text" class="ctrl" />
       </div>
-
+<div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-top:6px;">
+  <button type="button" id="szBtnCheckIgn" class="btn btn-secondary" style="padding:6px 12px; font-size:12px;">
+    Check IGN
+  </button>
+  <span id="szIgnResult" style="font-size:12px; font-weight:700; color:#94a3b8;">
+    ID ရိုက်ပြီး Check IGN နှိပ်ပါ
+  </span>
+</div>
+      
+      
       <div style="display:flex; gap:8px; margin-top:10px; align-items:center;">
         <button class="btn btn-primary" style="flex:1; height:38px;" onclick="buyNowSinglePackage()" data-i18n="buyBtn">
           ဝယ်ယူမည်
@@ -4114,5 +4123,65 @@
       console.error(err);
     }
   </script>
+  <script>
+(function () {
+  const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxHyePuNprzJEsGC5zFG8XlEvnQoC8nNWA3lYMdLsjskvgDyp-SDI-Voa-fXmMuFA9N5w/exec";
+  const btn = document.getElementById("szBtnCheckIgn");
+  const out = document.getElementById("szIgnResult");
+  if (!btn || !out) return;
+
+  btn.addEventListener("click", async () => {
+    const tagText = ((document.getElementById("pmGameTag") || {}).textContent || "mlbb").toLowerCase();
+    const game = tagText.includes("pubg") ? "pubg" : "mlbb";
+
+    const uidEl = game === "pubg"
+      ? document.getElementById("pmPubgId")
+      : document.getElementById("pmUserId");
+    const zidEl = document.getElementById("pmServerId");
+    const ignInput = document.getElementById("pmIgn");
+
+    const userId = uidEl ? String(uidEl.value || "").trim() : "";
+    const zoneId = game === "mlbb" && zidEl ? String(zidEl.value || "").trim() : "";
+
+    if (!userId) {
+      out.style.color = "#fb7185";
+      out.textContent = "Player ID အရင်ရိုက်ထည့်ပါ";
+      return;
+    }
+    if (game === "mlbb" && !zoneId) {
+      out.style.color = "#fb7185";
+      out.textContent = "MLBB အတွက် Server ID ထည့်ပါ";
+      return;
+    }
+
+    btn.disabled = true;
+    btn.textContent = "Checking...";
+    out.style.color = "#94a3b8";
+    out.textContent = "IGN စစ်ဆေးနေသည်...";
+
+    try {
+      const qs = new URLSearchParams({ action: "check_ign", game, userId, zoneId });
+      const res = await fetch(`${SCRIPT_URL}?${qs.toString()}`, { method: "GET" });
+      const data = await res.json();
+
+      if (data && data.ok && data.ign) {
+        if (ignInput) ignInput.value = data.ign;
+        out.style.color = "#10b981";
+        out.textContent = `တွေ့ရှိပါပြီ: ${data.ign}`;
+      } else {
+        out.style.color = "#f59e0b";
+        out.textContent = (data && data.message) || "IGN မတွေ့ပါ — ID/Server ပြန်စစ်ပါ";
+      }
+    } catch (err) {
+      out.style.color = "#fb7185";
+      out.textContent = "ချိတ်ဆက်မှု မအောင်မြင်ပါ — Apps Script Deploy (Anyone) စစ်ပါ";
+    } finally {
+      btn.disabled = false;
+      btn.textContent = "Check IGN";
+    }
+  });
+})();
+  </script>
+  
 </body>
 </html>
