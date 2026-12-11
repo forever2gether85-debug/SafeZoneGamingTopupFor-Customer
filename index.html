@@ -1545,7 +1545,7 @@
         </div>
         <div class="quick-step-pill">
           <span class="quick-step-num" data-i18n="step3Badge">③ STEP 3</span>
-          <div class="quick-step-lbl" data-i18n="step3Lbl">Slip တင် / ဝယ်</div>
+          <div class="quick-step-lbl" data-i18n="step3Lbl">Slip / Wallet</div>
         </div>
       </div>
 
@@ -1873,8 +1873,8 @@
         </div>
 
         <div class="field">
-          <label class="label" data-i18n="walletAmtLbl">ဖြည့်သွင်းမည့် ပမာဏ (MMK)</label>
-          <input id="wTopupAmt" type="number" class="ctrl" placeholder="10000" min="100" step="100" />
+          <label class="label" data-i18n="walletAmtLbl">ဖြည့်သွင်းမည့် ပမာဏ (အနည်းဆုံး 5,000 MMK)</label>
+          <input id="wTopupAmt" type="number" class="ctrl" placeholder="5000" min="5000" step="100" />
         </div>
 
         <div class="row-2">
@@ -2202,10 +2202,10 @@
         walletHistoryBtn: "မှတ်တမ်း",
         walletMenu: "SafeZone Wallet",
         walletTitle: "SafeZone Wallet",
-        walletAmtLbl: "ဖြည့်သွင်းမည့် ပမာဏ (MMK)",
+        walletAmtLbl: "ဖြည့်သွင်းမည့် ပမာဏ (အနည်းဆုံး 5,000 MMK)",
         submitWalletTopup: "Wallet ထဲ ငွေဖြည့်ရန် တင်မည်",
         walletTopupSubmitted: "Wallet ငွေဖြည့်တောင်းဆိုမှု ပို့ပြီးပါပြီ (Admin Approve စောင့်ပါ)",
-        walletNeedAmt: "ဖြည့်သွင်းမည့် ပမာဏ ထည့်ပါ",
+        walletNeedAmt: "အနည်းဆုံး 5,000 ကျပ် နှင့်အထက် ဖြည့်သွင်းပါ",
         walletNeedSlip: "ငွေလွှဲ Slip ပုံ တင်ပေးပါ",
         walletInsufficient: "Wallet လက်ကျန်ငွေ မလုံလောက်ပါ",
         walletPaidSuccess: "Wallet ဖြင့် ပေးချေပြီး Order တင်ပြီးပါပြီ ✓",
@@ -2319,10 +2319,10 @@
         walletHistoryBtn: "History",
         walletMenu: "SafeZone Wallet",
         walletTitle: "SafeZone Wallet",
-        walletAmtLbl: "Top-Up Amount (MMK)",
+        walletAmtLbl: "Top-Up Amount (Min 5,000 MMK)",
         submitWalletTopup: "Submit Wallet Top-Up",
         walletTopupSubmitted: "Wallet top-up request submitted (Pending Admin approval)",
-        walletNeedAmt: "Enter a valid amount",
+        walletNeedAmt: "Minimum top-up amount is 5,000 MMK",
         walletNeedSlip: "Attach payment slip photo",
         walletInsufficient: "Insufficient Wallet balance",
         walletPaidSuccess: "Paid with Wallet and order submitted ✓",
@@ -3387,7 +3387,7 @@
         updateProfileUI();
       };
 
-      /* Wallet Slip Upload & Top-Up Request */
+      /* Wallet Slip Upload & Top-Up Request (Min 5,000 MMK) */
       document.getElementById("wSlipFile")?.addEventListener("change", async e => {
         const f = e.target.files?.[0];
         if (!f) return;
@@ -3404,7 +3404,7 @@
       window.submitWalletTopup = async function() {
         if (!requireLoggedIn()) return;
         const amt = Math.round(Number(document.getElementById("wTopupAmt")?.value || 0));
-        if (!amt || amt <= 0) return showToast(tStr("walletNeedAmt"));
+        if (!amt || amt < 5000) return showToast(tStr("walletNeedAmt"));
         if (!state.walletSlipBase64) return showToast(tStr("walletNeedSlip"));
 
         const method = document.getElementById("wPayMethod")?.value || "KBZPay";
@@ -3431,8 +3431,7 @@
         };
 
         try {
-              await set(ref(db, `walletTopups/${state.user.uid}/${txId}`), txPayload);
-          
+          await set(ref(db, `walletTopups/${state.user.uid}/${txId}`), txPayload);
           await set(ref(db, `walletTransactions/${state.user.uid}/${txId}`), txPayload);
           state.walletSlipBase64 = "";
           if (document.getElementById("wTopupAmt")) document.getElementById("wTopupAmt").value = "";
@@ -4654,6 +4653,12 @@
             state.displayName = savedLocal || email.split("@")[0] || "User";
             localStorage.setItem(`sz_display_name_${uid}`, state.displayName);
             updateProfileUI();
+            await update(ref(db, `users/${uid}`), {
+              uid,
+              email,
+              displayName: state.displayName,
+              lastSeenAt: Date.now()
+            }).catch(() => {});
             showToast("✓");
           } else {
             const cred = await createUserWithEmailAndPassword(auth, email, pass);
