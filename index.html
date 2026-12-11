@@ -3431,7 +3431,8 @@
         };
 
         try {
-          await set(ref(db, `walletTopups/${txId}`), txPayload);
+              await set(ref(db, `walletTopups/${state.user.uid}/${txId}`), txPayload);
+          
           await set(ref(db, `walletTransactions/${state.user.uid}/${txId}`), txPayload);
           state.walletSlipBase64 = "";
           if (document.getElementById("wTopupAmt")) document.getElementById("wTopupAmt").value = "";
