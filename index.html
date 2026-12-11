@@ -301,7 +301,6 @@
       line-height: 1.5;
     }
 
-    /* Sleek Member / Profile Card (First Image Vibe + Adjustable Size) */
     .sz-member-card-wrap {
       width: 100%;
       max-width: var(--card-max-w, 410px);
@@ -506,18 +505,6 @@
       border-color: rgba(251, 191, 36, 0.7);
       color: #fde68a;
     }
-    .wallet-bal-lbl {
-      font-size: 10px;
-      color: var(--text-muted);
-      font-weight: 700;
-    }
-    .wallet-bal-val {
-      font-size: 18px;
-      font-weight: 800;
-      color: #4ade80;
-      margin-top: 2px;
-    }
-    [data-theme="light"] .wallet-bal-val { color: #15803d; }
 
     .sz-tier-item {
       padding: 10px 12px;
@@ -533,6 +520,30 @@
     .sz-tier-item.current {
       border-color: var(--accent-secondary);
       background: rgba(34, 197, 94, 0.1);
+    }
+
+    .sz-guide-box {
+      background: var(--bg-card-2);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+      font-size: 11.5px;
+      line-height: 1.55;
+    }
+    .sz-guide-title {
+      font-weight: 800;
+      font-size: 12px;
+      color: var(--accent-sky);
+      margin-bottom: 5px;
+    }
+    .sz-guide-list {
+      margin: 0;
+      padding-left: 16px;
+      color: var(--text-muted);
+    }
+    .sz-guide-list li {
+      margin-bottom: 4px;
     }
 
     .topup-hero-banner {
@@ -1541,10 +1552,6 @@
       <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/>
       <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
     </symbol>
-    <symbol id="i-gift" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-      <rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/>
-      <path d="M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5"/>
-    </symbol>
     <symbol id="i-lang" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
       <path d="M5 8l6 6M4 14l6-6 2-3M2 5h12M7 2h1M22 22l-5-10-5 10M14 18h6"/>
     </symbol>
@@ -1855,23 +1862,6 @@
       </div>
     </section>
 
-    <!-- GIVEAWAY VIEW -->
-    <section id="view-giveaway" class="page-view">
-      <div class="sub-page-header">
-        <button type="button" class="back-arrow-btn" onclick="handleBackAction()" aria-label="Back">
-          <svg class="ico"><use href="#i-back"/></svg>
-        </button>
-        <div class="sub-page-title" data-i18n="giveawayArea">Giveaway</div>
-        <button type="button" class="back-arrow-btn" onclick="navigateTo('home')" aria-label="Home">
-          <svg class="ico"><use href="#i-diamond"/></svg>
-        </button>
-      </div>
-
-      <div class="card">
-        <div id="gaFullList"></div>
-      </div>
-    </section>
-
     <!-- INBOX VIEW -->
     <section id="view-inbox" class="page-view">
       <div class="sub-page-header">
@@ -1976,6 +1966,7 @@
         </button>
       </div>
 
+      <!-- Profile Menu: SafeZone Card Type kept; Wallet Top-Up & Giveaway removed -->
       <div class="menu-group-card">
         <button type="button" class="menu-row-item" onclick="openCardTypeModal()">
           <span class="menu-row-left">
@@ -1983,14 +1974,6 @@
             <span data-i18n="cardTypeMenu">SafeZone Card Type</span>
           </span>
           <span id="menuCardTierValue" style="font-weight:800; color:var(--accent-sky); font-size:12px;">SZ Member</span>
-        </button>
-
-        <button type="button" class="menu-row-item" onclick="openTopupPage()">
-          <span class="menu-row-left">
-            <span class="menu-ico-sq"><svg class="ico"><use href="#i-wallet"/></svg></span>
-            <span data-i18n="walletTopupMenu">Wallet ငွေဖြည့် (Top-Up)</span>
-          </span>
-          <span id="menuWalletValue" style="font-weight:800; color:#4ade80; font-size:12px;">0 ကျပ်</span>
         </button>
 
         <button type="button" class="menu-row-item" onclick="openWalletHistoryPage()">
@@ -2024,14 +2007,6 @@
           <span class="menu-row-left">
             <span class="menu-ico-sq">✎</span>
             <span data-i18n="editProfile">ပရိုဖိုင် ပြင်ရန်</span>
-          </span>
-          <svg class="ico"><use href="#i-chevron-r"/></svg>
-        </button>
-
-        <button type="button" class="menu-row-item" onclick="navigateTo('giveaway')">
-          <span class="menu-row-left">
-            <span class="menu-ico-sq"><svg class="ico"><use href="#i-gift"/></svg></span>
-            <span data-i18n="giveawayArea">Giveaway</span>
           </span>
           <svg class="ico"><use href="#i-chevron-r"/></svg>
         </button>
@@ -2108,14 +2083,15 @@
     </div>
   </div>
 
-  <!-- SafeZone Card Type Modal -->
+  <!-- SafeZone Card Type Modal (Detailed Customer Explanation) -->
   <div id="cardTypeModal" class="modal-bg">
     <div class="modal-box">
       <button class="close-x" onclick="closeModalById('cardTypeModal')">×</button>
-      <span class="tag-pill">SAFÉZONE CARD</span>
-      <h3 style="margin:4px 0 6px 0; font-size:15.5px; font-weight:800;" data-i18n="cardTypeTitle">SafeZone Card Type</h3>
+      <span class="tag-pill">SAFEZONE CARD</span>
+      <h3 style="margin:4px 0 6px 0; font-size:15.5px; font-weight:800;" data-i18n="cardTypeTitle">SafeZone Card အဆင့်များနှင့် ရှင်းလင်းချက်</h3>
       <div id="cardSpendSummary" class="muted" style="margin-bottom:10px;"></div>
       <div id="cardTierListBox"></div>
+      <div id="cardExplainerBox" class="sz-guide-box"></div>
       <button type="button" class="btn btn-primary btn-block" onclick="closeModalById('cardTypeModal')">OK</button>
     </div>
   </div>
@@ -2320,9 +2296,9 @@
     const PACKAGE_COVER_IMAGES = { MLBB: `${IMAGE_BASE_PATH}mlbbcv.jpg`, PUBG: `${IMAGE_BASE_PATH}pubgcv.jpg` };
 
     const SAFEZONE_CARD_TIERS = [
-      { id: "member", name: "SZ Member", badgeClass: "", minSpend: 0, discountPct: 0, descMy: "စတင်အဆင့် • ပုံမှန်ဈေးနှုန်း", descEn: "Starter • Standard price" },
-      { id: "silver", name: "SZ Silver", badgeClass: "silver", minSpend: 100000, discountPct: 1, descMy: "စုစုပေါင်း ၁၀၀,၀၀၀ ကျပ် ပြည့်လျှင် • 1% Discount", descEn: "100,000 MMK total spend • 1% Discount" },
-      { id: "gold",   name: "SZ Gold",   badgeClass: "gold",   minSpend: 500000, discountPct: 2, descMy: "စုစုပေါင်း ၅၀၀,၀၀၀ ကျပ် ပြည့်လျှင် • 2% Discount", descEn: "500,000 MMK total spend • 2% Discount" }
+      { id: "member", name: "SZ Member", badgeClass: "", minSpend: 0, discountPct: 0, descMy: "စတင်အဆင့် • ပုံမှန်ဈေးနှုန်း (0% OFF)", descEn: "Starter tier • Standard price (0% OFF)" },
+      { id: "silver", name: "SZ Silver", badgeClass: "silver", minSpend: 100000, discountPct: 1, descMy: "စုစုပေါင်း ၁၀၀,၀၀၀ ကျပ် ပြည့်လျှင် • 1% Auto Discount", descEn: "100,000 MMK total spend • 1% Auto Discount" },
+      { id: "gold",   name: "SZ Gold",   badgeClass: "gold",   minSpend: 500000, discountPct: 2, descMy: "စုစုပေါင်း ၅၀၀,၀၀၀ ကျပ် ပြည့်လျှင် • 2% Auto Discount", descEn: "500,000 MMK total spend • 2% Auto Discount" }
     ];
 
     const SERVER_META = {
@@ -2350,13 +2326,18 @@
         helloLabel: "မင်္ဂလာ",
         guestName: "ဧည့်သည်",
         guestAccount: "Guest အကောင့်",
-        defaultNotice: "SafeZone Gaming Store မှ ကြိုဆိုပါသည်။ SafeZone Card နဲ့ Wallet ဖြင့် လွယ်ကူစွာ ဝယ်ယူနိုင်ပါသည်။",
+        defaultNotice: "SafeZone Gaming Store မှ ကြိုဆိုပါသည်။ SafeZone Card 1% / 2% Auto Discount နဲ့ Wallet ဖြင့် လွယ်ကူစွာ ဝယ်ယူနိုင်ပါသည်။",
         defaultSlideTag: "အသစ်ထွက်",
         defaultSlideTitle: "SafeZone MLBB & PUBG Top-Up",
         defaultSlideDesc: "ရိုးရှင်း လွယ်ကူ မြန်ဆန်သော ဝန်ဆောင်မှု။",
         cardTypeMenu: "SafeZone Card Type",
-        cardTypeTitle: "SafeZone Card အဆင့်များ",
-        walletTopupMenu: "Wallet ငွေဖြည့် (Top-Up)",
+        cardTypeTitle: "SafeZone Card အဆင့်များနှင့် ရှင်းလင်းချက်",
+        cardGuideTitle: "ဝယ်သူများအတွက် Card အသုံးပြုပုံ ရှင်းလင်းချက်",
+        cardGuidePts: [
+          "အောင်မြင်စွာ ဝယ်ယူပြီးသမျှ အော်ဒါတန်ဖိုးများကို အလိုအလျောက် ပေါင်းထည့်ပြီး Card အဆင့်ကို Auto တိုးပေးပါသည်။ (ပယ်ဖျက်/ငြင်းပယ်ခံရသော အော်ဒါများ မပါဝင်ပါ)",
+          "Card Discount ကို ၁၀၀ ကျပ်ပြည့်အောင် ဝိုင်းပြီး Auto တွက်ပေးပါတယ် (ဥပမာ — ၁၀,၀၀၀ ကျပ် ဖိုးဝယ်လျှင် ၁% အတွက် ၁၀၀ ကျပ် သက်သာပါမည်)။",
+          "လက်ရှိ လုပ်ငန်းစတင်ချိန် ဖြစ်သည့်အတွက် ဈေးနှုန်းတည်ငြိမ်စေရန် discount ရာခိုင်နှုန်းကို ထိန်းညှိထားပါသည်။ လုပ်ငန်းတိုးတက်လာသည်နှင့်အမျှ အကျိုးခံစားခွင့်များ ထပ်မံတိုးမြှင့်ပေးသွားပါမည်။"
+        ],
         walletBalanceLbl: "SAFEZONE WALLET BALANCE",
         topupWalletBtn: "ငွေဖြည့်",
         walletHistoryBtn: "မှတ်တမ်း",
@@ -2426,8 +2407,6 @@
         displayName: "အမည်",
         namePlaceholder: "အမည် (မထည့်လည်း Email မှ ယူပါမည်)",
         saveChanges: "သိမ်းဆည်းမည်",
-        giveawayArea: "Giveaway",
-        noGiveaway: "Giveaway မရှိသေးပါ။",
         langShort: "ဘာသာ",
         langFull: "ဘာသာစကား",
         langName: "မြန်မာစာ",
@@ -2456,13 +2435,18 @@
         helloLabel: "Hello,",
         guestName: "Guest",
         guestAccount: "Guest Account",
-        defaultNotice: "Welcome to SafeZone Gaming Store. Top up Wallet and enjoy SafeZone Card perks.",
+        defaultNotice: "Welcome to SafeZone Gaming Store. Enjoy 1% / 2% Auto Card Discount and Wallet top-ups.",
         defaultSlideTag: "FEATURED",
         defaultSlideTitle: "SafeZone MLBB & PUBG Top-Up",
         defaultSlideDesc: "Simple and fast top-up service.",
         cardTypeMenu: "SafeZone Card Type",
-        cardTypeTitle: "SafeZone Card Tiers",
-        walletTopupMenu: "Wallet Top-Up",
+        cardTypeTitle: "SafeZone Card Tiers & Guide",
+        cardGuideTitle: "How SafeZone Card Works",
+        cardGuidePts: [
+          "Completed order amounts automatically add toward your tier progress. Rejected or cancelled orders are not counted.",
+          "Card discounts are auto-calculated and rounded to the nearest 100 MMK (e.g., 1% on 10,000 MMK equals 100 MMK off).",
+          "Because the store is in its early stage, discount rates are kept modest to protect pricing stability and will expand as the store grows."
+        ],
         walletBalanceLbl: "SAFEZONE WALLET BALANCE",
         topupWalletBtn: "Top Up",
         walletHistoryBtn: "History",
@@ -2532,8 +2516,6 @@
         displayName: "Name",
         namePlaceholder: "Name (optional)",
         saveChanges: "Save",
-        giveawayArea: "Giveaway",
-        noGiveaway: "No giveaways.",
         langShort: "Lang",
         langFull: "Language",
         langName: "English",
@@ -2643,8 +2625,8 @@
       const sumEl = document.getElementById("cardSpendSummary");
       if (sumEl) {
         sumEl.textContent = window.SZ.lang === "en"
-          ? `Total Spend: ${window.formatPrice(spend)}${next ? ` • Next: ${next.name} at ${window.formatPrice(next.minSpend)}` : " • Max Card"}`
-          : `စုစုပေါင်း ဝယ်ယူငွေ: ${window.formatPrice(spend)}${next ? ` • နောက်တစ်ဆင့် (${next.name}): ${window.formatPrice(next.minSpend)}` : " • အမြင့်ဆုံး Card"}`;
+          ? `Total Spend: ${window.formatPrice(spend)}${next ? ` • Next: ${next.name} (${window.formatPrice(Math.max(0, next.minSpend - spend))} more)` : " • Highest Card Tier"}`
+          : `စုစုပေါင်း ဝယ်ယူငွေ: ${window.formatPrice(spend)}${next ? ` • ${next.name} တက်ရန် ${window.formatPrice(Math.max(0, next.minSpend - spend))} ထပ်လိုပါသည်` : " • အမြင့်ဆုံး Card အဆင့် ရောက်ရှိပြီး"}`;
       }
       const listBox = document.getElementById("cardTierListBox");
       if (listBox) {
@@ -2660,6 +2642,15 @@
             </div>
           `;
         }).join("");
+      }
+      const guideBox = document.getElementById("cardExplainerBox");
+      if (guideBox) {
+        const pts = tStr("cardGuidePts");
+        const listItems = Array.isArray(pts) ? pts.map(p => `<li>${esc(p)}</li>`).join("") : "";
+        guideBox.innerHTML = `
+          <div class="sz-guide-title">${esc(tStr("cardGuideTitle"))}</div>
+          <ul class="sz-guide-list">${listItems}</ul>
+        `;
       }
       document.getElementById("cardTypeModal")?.classList.add("open");
     };
@@ -2705,7 +2696,6 @@
       inboxNotices: [],
       adminPushNotices: [],
       slideIndex: 0,
-      giveaways: [],
       orders: [],
       inboxItems: [],
       user: null,
@@ -2714,20 +2704,27 @@
       slipBase64: "",
       slipMime: "image/jpeg",
       seenOrderSig: localStorage.getItem("sz_seen_order_sig") || "",
-      seenGaCount: Number(localStorage.getItem("sz_seen_ga_count") || "0"),
       lastSeenNotiKey: localStorage.getItem("sz_last_noti_key") || "",
       unreadAdminChatCount: 0,
       dbConnected: false,
       popupShownKey: ""
     };
 
+    // Auto 1% (Silver >= 100,000) / 2% (Gold >= 500,000) Tier Discount calculation
     window.getCartTotals = function() {
       const subtotal = (window.SZ?.cart || []).reduce((s, i) => s + i.price * i.qty, 0);
       const { current } = window.getCurrentCardTier();
       const pct = current.discountPct || 0;
       const rawDiscount = Math.round((subtotal * pct) / 100);
       const discount = Math.min(subtotal, Math.round(rawDiscount / 100) * 100);
-      return { subtotal, discount, total: Math.max(0, subtotal - discount), cardName: current.name, discountPct: pct };
+      return {
+        subtotal,
+        discount,
+        total: Math.max(0, subtotal - discount),
+        cardName: current.name,
+        discountPct: pct,
+        autoDiscountApplied: pct > 0
+      };
     };
 
     window.renderWalletUI = function() {
@@ -2738,9 +2735,7 @@
       if (topBarBalEl) topBarBalEl.textContent = fmt;
 
       const profEl = document.getElementById("profileWalletSub");
-      const menuEl = document.getElementById("menuWalletValue");
       if (profEl) profEl.textContent = fmt;
-      if (menuEl) menuEl.textContent = fmt;
 
       const { current, next, spend } = window.getCurrentCardTier();
       const profCardEl = document.getElementById("profileCardSub");
@@ -2881,7 +2876,7 @@
 
     function applyTabOnly(tab) {
       window.SZ.tab = tab;
-      ["home", "topup", "wallethistory", "package", "order", "giveaway", "inbox", "menu"].forEach(t => {
+      ["home", "topup", "wallethistory", "package", "order", "inbox", "menu"].forEach(t => {
         document.getElementById("view-" + t)?.classList.toggle("active", t === tab);
       });
       if (tab === "topup") window.renderWalletUI();
@@ -2890,7 +2885,6 @@
         if (typeof window.renderOrders === "function") window.renderOrders();
         if (typeof window.markSeen === "function") window.markSeen();
       }
-      if (tab === "giveaway" && typeof window.markGaSeen === "function") window.markGaSeen();
       if (tab === "inbox" && typeof window.markBellSeen === "function") window.markBellSeen();
       if (tab === "package" && typeof window.renderPackageView === "function") window.renderPackageView();
       window.scrollTo({ top: 0, behavior: "instant" });
@@ -3159,7 +3153,6 @@
       if (typeof window.renderPackageView === "function") window.renderPackageView();
       if (typeof window.renderCartModal === "function") window.renderCartModal();
       if (typeof window.renderOrders === "function") window.renderOrders();
-      if (typeof window.renderGiveaways === "function") window.renderGiveaways();
       if (typeof window.renderInboxView === "function") window.renderInboxView();
       if (typeof window.renderWalletHistory === "function") window.renderWalletHistory();
     };
@@ -3347,12 +3340,6 @@
         state.seenOrderSig = sig;
         localStorage.setItem("sz_seen_order_sig", sig);
       }
-      window.renderBadge();
-    };
-
-    window.markGaSeen = function() {
-      state.seenGaCount = state.giveaways.length;
-      localStorage.setItem("sz_seen_ga_count", String(state.giveaways.length));
       window.renderBadge();
     };
 
@@ -3904,7 +3891,7 @@
       }
 
       if (document.getElementById("cSubtotal")) document.getElementById("cSubtotal").textContent = formatPrice(subtotal);
-      if (document.getElementById("cDiscountLbl")) document.getElementById("cDiscountLbl").textContent = `${cardName} (${discountPct}%)`;
+      if (document.getElementById("cDiscountLbl")) document.getElementById("cDiscountLbl").textContent = `${cardName} (${discountPct}% Auto)`;
       if (document.getElementById("cDiscount")) document.getElementById("cDiscount").textContent = `- ${formatPrice(discount)}`;
       if (document.getElementById("cTotal")) document.getElementById("cTotal").textContent = formatPrice(total);
       window.renderWalletUI();
@@ -3924,7 +3911,7 @@
       if (!requireLoggedIn()) return;
       if (!state.cart.length) return showToast(tStr("cartEmpty"));
       const useWallet = (document.getElementById("cCheckoutSource")?.value || "WALLET") === "WALLET";
-      const { subtotal, discount, total, cardName } = window.getCartTotals();
+      const { subtotal, discount, total, cardName, discountPct, autoDiscountApplied } = window.getCartTotals();
 
       if (!useWallet && !state.slipBase64) return showToast(tStr("slipUpload"));
       if (useWallet && Number(state.walletBalance || 0) < total) return showToast(tStr("walletInsufficient"));
@@ -3945,6 +3932,8 @@
         orderId,
         kind: "PACKAGE_ORDER",
         cardTier: cardName,
+        discountPercent: discountPct,
+        autoDiscountApplied,
         game: first.game,
         server: first.server || "",
         packageName: pkgSummary,
@@ -4051,22 +4040,6 @@
       if (imgUrl) { img.src = imgUrl; img.style.display = "block"; }
       else { img.style.display = "none"; }
       document.getElementById("popupModal").classList.add("open");
-    });
-
-    onValue(ref(db, "giveaways"), snap => {
-      const v = snap.val() || {};
-      state.giveaways = Object.entries(v).map(([id, g]) => ({ id, ...g })).reverse();
-      const box = document.getElementById("gaFullList");
-      if (box) {
-        box.innerHTML = !state.giveaways.length
-          ? `<div class="muted">${esc(tStr("noGiveaway"))}</div>`
-          : state.giveaways.map(g => `
-              <div style="padding:11px; border-radius:12px; background:var(--bg-card-2); border:1px solid var(--border-subtle); margin-bottom:9px;">
-                <div style="font-weight:700; font-size:13.5px;">${esc(g.title || "Giveaway")}</div>
-                <div class="muted" style="margin-top:3px;">${esc(g.detail || g.description || "")}</div>
-              </div>
-            `).join("");
-      }
     });
 
     onValue(ref(db, "orders"), snap => {
