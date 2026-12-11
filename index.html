@@ -1129,14 +1129,60 @@
       padding: 9px 11px;
       border-radius: 11px;
       border: 1px solid var(--border-subtle);
-      background: var(--bg-card-2);
-      color: var(--text-main);
+      background-color: var(--bg-card-2) !important;
+      color: var(--text-main) !important;
       font-size: 12.5px;
       line-height: 1.45;
       font-family: inherit;
       outline: none;
     }
-    .ctrl:focus { border-color: var(--accent-sky); }
+    .ctrl:focus,
+    .ctrl:active {
+      border-color: var(--accent-sky);
+      background-color: var(--bg-card-2) !important;
+      color: var(--text-main) !important;
+    }
+
+    /* Paste / Browser Autofill ကြောင့် အဖြူကွက်ကြီး ဖြစ်မသွားအောင် ပိတ်ထားခြင်း */
+    .ctrl:-webkit-autofill,
+    .ctrl:-webkit-autofill:hover,
+    .ctrl:-webkit-autofill:focus,
+    .ctrl:-webkit-autofill:active {
+      -webkit-box-shadow: 0 0 0 1000px var(--bg-card-2) inset !important;
+      -webkit-text-fill-color: var(--text-main) !important;
+      caret-color: var(--text-main) !important;
+      transition: background-color 9999s ease-out 0s;
+    }
+
+    /* ID Check ပြီး IGN တွေ့မှ ပြပေးမယ့် ✓ sign wrapper */
+    .id-verify-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+    .id-verify-wrap .ctrl {
+      padding-right: 34px;
+    }
+    .ign-ok-sign {
+      display: none;
+      position: absolute;
+      right: 9px;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #16a34a;
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 800;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      box-shadow: 0 2px 6px rgba(22, 163, 74, 0.45);
+    }
+    .ign-ok-sign.show {
+      display: inline-flex;
+    }
+
     .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
 
     .show-pw-row {
@@ -1182,6 +1228,14 @@
       border-radius: 12px;
       padding: 10px;
       margin-bottom: 10px;
+    }
+
+    .wallet-pay-panel {
+      background: rgba(34, 197, 94, 0.1);
+      border: 1px solid rgba(34, 197, 94, 0.35);
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 11px;
     }
 
     .status-pill {
@@ -1545,7 +1599,7 @@
         </div>
         <div class="quick-step-pill">
           <span class="quick-step-num" data-i18n="step3Badge">③ STEP 3</span>
-          <div class="quick-step-lbl" data-i18n="step3Lbl">Slip / Wallet</div>
+          <div class="quick-step-lbl" data-i18n="step3Lbl">Wallet / Slip</div>
         </div>
       </div>
 
@@ -2013,30 +2067,42 @@
       <div id="pmMlbbBox" class="row-2">
         <div class="field">
           <label class="label" data-i18n="mlbbId">MLBB User ID</label>
-          <input id="pmUserId" type="text" class="ctrl" placeholder="123456789" />
+          <div class="id-verify-wrap">
+            <input id="pmUserId" type="text" class="ctrl" placeholder="123456789" autocomplete="off" />
+            <span id="ignOkUser" class="ign-ok-sign" title="IGN Verified">✓</span>
+          </div>
         </div>
         <div class="field">
           <label class="label" data-i18n="serverId">Server / Zone ID</label>
-          <input id="pmServerId" type="text" class="ctrl" placeholder="2045" />
+          <div class="id-verify-wrap">
+            <input id="pmServerId" type="text" class="ctrl" placeholder="2045" autocomplete="off" />
+            <span id="ignOkServer" class="ign-ok-sign" title="IGN Verified">✓</span>
+          </div>
         </div>
       </div>
 
       <div id="pmPubgBox" class="field" style="display:none;">
         <label id="pmPubgIdLabel" class="label" data-i18n="pubgId">PUBG Character / Player ID</label>
-        <input id="pmPubgId" type="text" class="ctrl" placeholder="5123456789" />
+        <div class="id-verify-wrap">
+          <input id="pmPubgId" type="text" class="ctrl" placeholder="5123456789" autocomplete="off" />
+          <span id="ignOkPubg" class="ign-ok-sign" title="IGN Verified">✓</span>
+        </div>
       </div>
 
       <div class="field">
-        <label class="label" data-i18n="ignLabel">ဂိမ်းထဲက နာမည် (မထည့်လည်းရသည်)</label>
-        <input id="pmIgn" type="text" class="ctrl" />
+        <label id="pmIgnLabel" class="label" data-i18n="ignLabel">ဂိမ်းထဲက နာမည် (in-game name check လုပ်ရန်)</label>
+        <div class="id-verify-wrap">
+          <input id="pmIgn" type="text" class="ctrl" data-i18n-placeholder="ignPlaceholder" placeholder="in-game name check လုပ်ရန်" autocomplete="off" />
+          <span id="ignOkName" class="ign-ok-sign" title="IGN Found">✓</span>
+        </div>
       </div>
 
-      <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-top:6px;">
+      <div id="szIgnActionRow" style="display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-top:6px;">
         <button type="button" id="szBtnCheckIgn" class="btn btn-secondary" style="padding:6px 12px; font-size:12px;">
           Check IGN
         </button>
         <span id="szIgnResult" style="font-size:12px; font-weight:700; color:#94a3b8;">
-          ID ရိုက်ပြီး Check IGN နှိပ်ပါ
+          in-game name check လုပ်ရန်
         </span>
       </div>
 
@@ -2051,7 +2117,7 @@
     </div>
   </div>
 
-  <!-- Cart & Checkout Modal (MMK Only + Wallet / Slip) -->
+  <!-- Cart & Checkout Modal (MMK Only + Wallet Direct Pay / Slip) -->
   <div id="cartModal" class="modal-bg">
     <div class="modal-box">
       <button class="close-x" onclick="closeModalById('cartModal')">×</button>
@@ -2087,13 +2153,17 @@
       <div class="field">
         <label class="label" data-i18n="checkoutSourceLbl">ငွေပေးချေမည့် နည်းလမ်း</label>
         <select id="cCheckoutSource" class="ctrl" onchange="toggleCheckoutSlipBox()">
+          <option value="WALLET">SafeZone Wallet Balance (တိုက်ရိုက်ငွေချေမည်)</option>
           <option value="SLIP">KBZPay / WavePay Slip</option>
-          <option value="WALLET">SafeZone Wallet Balance</option>
         </select>
-        <div id="cWalletHint" class="muted" style="font-size:11px; margin-top:4px; color:#4ade80;"></div>
       </div>
 
-      <div id="cSlipSection">
+      <div id="cWalletPayBox" class="wallet-pay-panel">
+        <div id="cWalletHint" style="font-size:12px; font-weight:800; color:#4ade80;"></div>
+        <div id="cWalletSubHint" class="muted" style="font-size:11px; margin-top:3px;"></div>
+      </div>
+
+      <div id="cSlipSection" style="display:none;">
         <div class="pay-box">
           <div style="font-size:11px; font-weight:700; color:var(--accent-sky);">KBZPay / WavePay • Thet Tun Zaw</div>
           <div style="display:flex; justify-content:space-between; align-items:center; margin-top:4px;">
@@ -2195,7 +2265,7 @@
         step2Badge: "② STEP 2",
         step2Lbl: "ID / IGN စစ်",
         step3Badge: "③ STEP 3",
-        step3Lbl: "Slip / Wallet",
+        step3Lbl: "Wallet / Slip",
         walletShort: "Wallet",
         walletBalanceLbl: "SAFEZONE WALLET BALANCE",
         topupWalletBtn: "ငွေဖြည့်",
@@ -2288,8 +2358,8 @@
         serverId: "Server / Zone ID",
         pubgId: "PUBG Character / Player ID",
         pubgRiskId: "PUBG Risk ID",
-        ignLabel: "ဂိမ်းထဲက နာမည် (မထည့်လည်းရသည်)",
-        ignPlaceholder: "မထည့်လည်း ရပါသည်",
+        ignLabel: "ဂိမ်းထဲက နာမည် (in-game name check လုပ်ရန်)",
+        ignPlaceholder: "in-game name check လုပ်ရန်",
         buyBtn: "ဝယ်ယူမည်",
         subtotal: "စုစုပေါင်း",
         discount: "လျှော့ဈေး / Reward",
@@ -2312,7 +2382,7 @@
         step2Badge: "② STEP 2",
         step2Lbl: "Check IGN",
         step3Badge: "③ STEP 3",
-        step3Lbl: "Slip / Wallet",
+        step3Lbl: "Wallet / Slip",
         walletShort: "Wallet",
         walletBalanceLbl: "SAFEZONE WALLET BALANCE",
         topupWalletBtn: "Top Up",
@@ -2405,8 +2475,8 @@
         serverId: "Server / Zone ID",
         pubgId: "PUBG Character / Player ID",
         pubgRiskId: "PUBG Risk ID",
-        ignLabel: "In-Game Name (Optional)",
-        ignPlaceholder: "Optional",
+        ignLabel: "In-Game Name (Check IGN)",
+        ignPlaceholder: "Check IGN",
         buyBtn: "Buy Now",
         subtotal: "Subtotal",
         discount: "Discount / Reward",
@@ -2442,6 +2512,29 @@
       return false;
     };
 
+    /* ID Check ရ/မရ စစ်ပေးသည့် helper (WOW Coin, Pass, Risk ID များအတွက် ခြွင်းချက်) */
+    window.supportsIgnCheckForPackage = function(game, server, name = "") {
+      const g = String(game || "").toUpperCase();
+      const srv = String(server || "").trim().toLowerCase();
+      const nm = String(name || "").trim().toLowerCase();
+      if (g === "PUBG") {
+        if (srv.includes("wow") || srv === "pass" || srv.includes("pass") || srv.includes("risk") || nm.includes("wow") || nm.includes("pass") || nm.includes("voucher")) {
+          return false;
+        }
+      }
+      return true;
+    };
+
+    /* IGN တွေ့မှသာ ✓ sign ပြပေးမည့် helper */
+    window.setIgnVerifiedMarks = function(isFound) {
+      const canVerify = Boolean(window.SZ?.canCheckIgn && isFound);
+      window.SZ.ignVerified = canVerify;
+      ["ignOkUser", "ignOkServer", "ignOkPubg", "ignOkName"].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.classList.toggle("show", canVerify);
+      });
+    };
+
     window.SZ = {
       lang: localStorage.getItem("sz_lang") || "my",
       theme: localStorage.getItem("sz_theme") || "dark",
@@ -2461,6 +2554,8 @@
       packages: [],
       outOfStockSet: new Set(),
       selectedPkg: null,
+      canCheckIgn: true,
+      ignVerified: false,
       cart: [],
       discountPercent: 0,
       discountAmount: 0,
@@ -2500,8 +2595,26 @@
       if (menuEl) menuEl.textContent = fmt;
 
       const hintEl = document.getElementById("cWalletHint");
+      const subHintEl = document.getElementById("cWalletSubHint");
       if (hintEl) {
         hintEl.textContent = `${window.tStr("walletBalanceLbl")}: ${fmt}`;
+      }
+      if (subHintEl) {
+        const subtotal = (window.SZ?.cart || []).reduce((s, i) => s + i.price * i.qty, 0);
+        const pct = Math.round((subtotal * (window.SZ?.discountPercent || 0)) / 100);
+        const discount = Math.min(subtotal, pct + (window.SZ?.discountAmount || 0) + Number(window.SZ?.promoDiscountAmt || 0));
+        const total = Math.max(0, subtotal - discount);
+        if (total <= 0) {
+          subHintEl.style.color = "var(--text-muted)";
+          subHintEl.textContent = "Wallet ထဲမှ တိုက်ရိုက် ငွေချေနိုင်ပါသည်။";
+        } else if (bal >= total) {
+          subHintEl.style.color = "#4ade80";
+          subHintEl.textContent = "✓ လက်ကျန်ငွေ လုံလောက်ပါသည်။ Slip မလိုဘဲ Wallet ထဲမှ တိုက်ရိုက် ဖြတ်တောက်မည်။";
+        } else {
+          const shortage = total - bal;
+          subHintEl.style.color = "#fbbf24";
+          subHintEl.textContent = `Wallet လက်ကျန်ငွေ ${window.formatPrice(shortage)} လိုနေပါသည် (Wallet ငွေဖြည့်ပါ သို့မဟုတ် KBZPay/WavePay Slip ရွေးပါ)။`;
+        }
       }
     };
 
@@ -2532,9 +2645,13 @@
     };
 
     window.toggleCheckoutSlipBox = function() {
-      const src = document.getElementById("cCheckoutSource")?.value || "SLIP";
+      const src = document.getElementById("cCheckoutSource")?.value || "WALLET";
       const slipSec = document.getElementById("cSlipSection");
-      if (slipSec) slipSec.style.display = src === "WALLET" ? "none" : "block";
+      const walletBox = document.getElementById("cWalletPayBox");
+      const isWallet = src === "WALLET";
+      if (slipSec) slipSec.style.display = isWallet ? "none" : "block";
+      if (walletBox) walletBox.style.display = isWallet ? "block" : "none";
+      window.renderWalletUI();
     };
 
     window.resolveMemberTier = function(pts = 0, overrideTier = "") {
@@ -3078,6 +3195,8 @@
     };
 
     window.openCartModal = function() {
+      const srcEl = document.getElementById("cCheckoutSource");
+      if (srcEl) srcEl.value = "WALLET";
       if (typeof window.renderCartModal === "function") window.renderCartModal();
       window.toggleCheckoutSlipBox();
       document.getElementById("cartModal")?.classList.add("open");
@@ -3951,6 +4070,9 @@
         if (!p || p.soldOut) return;
         state.selectedPkg = p;
         const isRisk = window.isRiskIdPackage(p.game, p.server, p.name);
+        const canCheck = window.supportsIgnCheckForPackage(p.game, p.server, p.name);
+        state.canCheckIgn = canCheck;
+        window.setIgnVerifiedMarks(false);
 
         document.getElementById("pmGameTag").textContent = `${p.game} • ${p.server}`;
         const riskBadge = document.getElementById("pmRiskBadge");
@@ -3966,14 +4088,49 @@
           pubgLbl.textContent = isRisk ? tStr("pubgRiskId") : tStr("pubgId");
         }
 
-        document.getElementById("pmIgn").value = "";
+        const ignLbl = document.getElementById("pmIgnLabel");
+        const ignInp = document.getElementById("pmIgn");
+        const ignActionRow = document.getElementById("szIgnActionRow");
         const ignRes = document.getElementById("szIgnResult");
-        if (ignRes) {
-          ignRes.style.color = "#94a3b8";
-          ignRes.textContent = "ID ရိုက်ပြီး Check IGN နှိပ်ပါ";
+
+        if (ignInp) ignInp.value = "";
+
+        if (canCheck) {
+          if (ignLbl) ignLbl.textContent = tStr("ignLabel");
+          if (ignInp) ignInp.placeholder = tStr("ignPlaceholder");
+          if (ignActionRow) ignActionRow.style.display = "flex";
+          if (ignRes) {
+            ignRes.style.color = "#94a3b8";
+            ignRes.textContent = state.lang === "en" ? "Check IGN" : "in-game name check လုပ်ရန်";
+          }
+        } else {
+          if (ignLbl) ignLbl.textContent = state.lang === "en" ? "In-Game Name (Optional)" : "ဂိမ်းထဲက နာမည် (မထည့်လည်းရသည်)";
+          if (ignInp) ignInp.placeholder = state.lang === "en" ? "Optional" : "မထည့်လည်း ရပါသည်";
+          if (ignActionRow) ignActionRow.style.display = "none";
         }
+
         document.getElementById("pkgDetailModal").classList.add("open");
       };
+
+      /* ID / Server input paste & edit မှာ အဖြူကွက်မဖြစ်စေခြင်း + ပြင်လိုက်ပါက ✓ ပြန်ဖြုတ်ခြင်း */
+      ["pmUserId", "pmServerId", "pmPubgId", "pmIgn"].forEach(id => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        const keepDarkAndReset = () => {
+          el.style.backgroundColor = "var(--bg-card-2)";
+          el.style.color = "var(--text-main)";
+          if (id !== "pmIgn" && window.SZ?.ignVerified) {
+            window.setIgnVerifiedMarks(false);
+            const resEl = document.getElementById("szIgnResult");
+            if (resEl) {
+              resEl.style.color = "#94a3b8";
+              resEl.textContent = window.SZ.lang === "en" ? "Check IGN" : "in-game name check လုပ်ရန်";
+            }
+          }
+        };
+        el.addEventListener("paste", () => requestAnimationFrame(keepDarkAndReset));
+        el.addEventListener("input", keepDarkAndReset);
+      });
 
       function collectPackageSelection() {
         if (!requireLoggedIn()) return null;
@@ -3996,17 +4153,21 @@
           showToast(state.lang === "en" ? "Enter Server ID" : "Server ID ထည့်ပါ");
           return null;
         }
-        return { p, playerId, serverId, ign, isRisk };
+        return { p, playerId, serverId, ign, isRisk, ignVerified: Boolean(state.ignVerified) };
       }
 
       window.confirmAddPackageToCart = function() {
         const sel = collectPackageSelection();
         if (!sel) return;
-        const { p, playerId, serverId, ign, isRisk } = sel;
+        const { p, playerId, serverId, ign, isRisk, ignVerified } = sel;
 
         const existing = state.cart.find(c => c.id === p.id && c.playerId === playerId && c.serverId === serverId && c.ign === ign);
-        if (existing) existing.qty += 1;
-        else state.cart.push({ id: p.id, game: p.game, server: p.server, name: p.name, price: p.price, qty: 1, playerId, serverId, ign, isRiskId: isRisk });
+        if (existing) {
+          existing.qty += 1;
+          existing.ignVerified = Boolean(existing.ignVerified || ignVerified);
+        } else {
+          state.cart.push({ id: p.id, game: p.game, server: p.server, name: p.name, price: p.price, qty: 1, playerId, serverId, ign, isRiskId: isRisk, ignVerified });
+        }
 
         window.saveCartToStorage();
         closeModalById("pkgDetailModal");
@@ -4017,9 +4178,9 @@
       window.buyNowSinglePackage = function() {
         const sel = collectPackageSelection();
         if (!sel) return;
-        const { p, playerId, serverId, ign, isRisk } = sel;
+        const { p, playerId, serverId, ign, isRisk, ignVerified } = sel;
 
-        state.cart = [{ id: p.id, game: p.game, server: p.server, name: p.name, price: p.price, qty: 1, playerId, serverId, ign, isRiskId: isRisk }];
+        state.cart = [{ id: p.id, game: p.game, server: p.server, name: p.name, price: p.price, qty: 1, playerId, serverId, ign, isRiskId: isRisk, ignVerified }];
         window.saveCartToStorage();
         closeModalById("pkgDetailModal");
         window.renderCartModal();
@@ -4061,11 +4222,12 @@
           } else {
             listBox.innerHTML = state.cart.map((item, i) => {
               const idPrefix = item.isRiskId ? "Risk ID" : "ID";
+              const okMark = item.ignVerified ? ` <span style="color:#4ade80; font-weight:800;">✓</span>` : "";
               return `
                 <div class="cart-row">
                   <div>
                     <div style="font-weight:700; font-size:12px;">${esc(item.name)} <span class="muted">(${esc(item.server || "")})</span></div>
-                    <div class="muted">${esc(idPrefix)}: ${esc(item.playerId)}${item.serverId !== "-" ? ` (${esc(item.serverId)})` : ""}${item.ign ? ` • IGN: ${esc(item.ign)}` : ""} • ${esc(formatPrice(item.price * item.qty))}</div>
+                    <div class="muted">${esc(idPrefix)}: ${esc(item.playerId)}${item.serverId !== "-" ? ` (${esc(item.serverId)})` : ""}${okMark}${item.ign ? ` • IGN: ${esc(item.ign)}` : ""} • ${esc(formatPrice(item.price * item.qty))}</div>
                   </div>
                   <div class="qty-box">
                     <button class="qty-btn" onclick="adjCartQty(${i}, -1)">-</button>
@@ -4104,7 +4266,7 @@
         if (!requireLoggedIn()) return;
         if (state.cart.length === 0) return showToast(tStr("cartEmpty"));
 
-        const checkoutSource = document.getElementById("cCheckoutSource")?.value || "SLIP";
+        const checkoutSource = document.getElementById("cCheckoutSource")?.value || "WALLET";
         const useWallet = checkoutSource === "WALLET";
         const { subtotal, discount, total } = getCartTotals();
 
@@ -4210,7 +4372,7 @@
         }
         const slipRefEl = document.getElementById("cSlipRef");
         if (slipRefEl) slipRefEl.value = "";
-        if (document.getElementById("cCheckoutSource")) document.getElementById("cCheckoutSource").value = "SLIP";
+        if (document.getElementById("cCheckoutSource")) document.getElementById("cCheckoutSource").value = "WALLET";
         window.toggleCheckoutSlipBox();
         window.renderCartModal();
         closeModalById("cartModal");
@@ -4813,6 +4975,13 @@
       if (!btn || !out) return;
 
       btn.addEventListener("click", async () => {
+        if (window.SZ && window.SZ.canCheckIgn === false) {
+          if (typeof window.setIgnVerifiedMarks === "function") window.setIgnVerifiedMarks(false);
+          out.style.color = "#f59e0b";
+          out.textContent = "ဤ item အတွက် ID check မရပါ (ခြွင်းချက်)";
+          return;
+        }
+
         const tagText = ((document.getElementById("pmGameTag") || {}).textContent || "mlbb").toLowerCase();
         const game = tagText.includes("pubg") ? "pubg" : "mlbb";
 
@@ -4824,6 +4993,10 @@
 
         const userId = uidEl ? String(uidEl.value || "").trim() : "";
         const zoneId = game === "mlbb" && zidEl ? String(zidEl.value || "").trim() : "";
+
+        if (typeof window.setIgnVerifiedMarks === "function") {
+          window.setIgnVerifiedMarks(false);
+        }
 
         if (!userId) {
           out.style.color = "#fb7185";
@@ -4848,13 +5021,22 @@
 
           if (data && data.ok && data.ign) {
             if (ignInput) ignInput.value = data.ign;
+            if (typeof window.setIgnVerifiedMarks === "function") {
+              window.setIgnVerifiedMarks(true);
+            }
             out.style.color = "#10b981";
-            out.textContent = `တွေ့ရှိပါပြီ: ${data.ign}`;
+            out.textContent = `✓ တွေ့ရှိပါပြီ: ${data.ign}`;
           } else {
+            if (typeof window.setIgnVerifiedMarks === "function") {
+              window.setIgnVerifiedMarks(false);
+            }
             out.style.color = "#f59e0b";
             out.textContent = (data && data.message) || "IGN မတွေ့ပါ — ID/Server ပြန်စစ်ပါ";
           }
         } catch (err) {
+          if (typeof window.setIgnVerifiedMarks === "function") {
+            window.setIgnVerifiedMarks(false);
+          }
           out.style.color = "#fb7185";
           out.textContent = "ချိတ်ဆက်မှု မအောင်မြင်ပါ — Apps Script Deploy (Anyone) စစ်ပါ";
         } finally {
