@@ -301,6 +301,81 @@
       line-height: 1.5;
     }
 
+    /* Saved / Recent ID Chips */
+    .saved-id-strip {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      padding: 2px 0 8px 0;
+      margin-bottom: 6px;
+      scrollbar-width: none;
+    }
+    .saved-id-strip::-webkit-scrollbar { display: none; }
+    .saved-id-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 9px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: var(--text-main);
+      font-size: 11px;
+      font-weight: 700;
+      white-space: nowrap;
+      cursor: pointer;
+      font-family: inherit;
+      flex-shrink: 0;
+    }
+    .saved-id-chip:active { transform: scale(0.97); }
+    .saved-id-chip .del-chip {
+      color: #fb7185;
+      font-weight: 800;
+      padding-left: 3px;
+    }
+
+    /* Order Filter & Search */
+    .ord-search-row {
+      margin-bottom: 9px;
+    }
+    .ord-filter-pills {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .ord-pill-btn {
+      padding: 6px 4px;
+      border-radius: 999px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-card-2);
+      color: var(--text-muted);
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      text-align: center;
+    }
+    .ord-pill-btn.active {
+      background: linear-gradient(135deg, var(--accent-primary-2), var(--accent-primary));
+      color: #ffffff;
+      border-color: transparent;
+    }
+
+    /* Wallet Insufficient Box */
+    .wallet-short-cta {
+      margin-top: 7px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: rgba(244, 63, 94, 0.12);
+      border: 1px solid rgba(244, 63, 94, 0.38);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
     .sz-member-card-wrap {
       width: 100%;
       max-width: var(--card-max-w, 410px);
@@ -481,30 +556,6 @@
       font-family: inherit;
     }
     .sz-mini-btn:active { transform: scale(0.98); }
-
-    .sz-card-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      padding: 3px 9px;
-      border-radius: 999px;
-      font-size: 10.5px;
-      font-weight: 800;
-      background: rgba(11, 13, 23, 0.55);
-      border: 1px solid rgba(165, 180, 252, 0.45);
-      color: #e0e7ff;
-      cursor: pointer;
-    }
-    .sz-card-badge.silver {
-      background: rgba(148, 163, 184, 0.25);
-      border-color: rgba(226, 232, 240, 0.65);
-      color: #f8fafc;
-    }
-    .sz-card-badge.gold {
-      background: rgba(245, 158, 11, 0.25);
-      border-color: rgba(251, 191, 36, 0.7);
-      color: #fde68a;
-    }
 
     .sz-tier-item {
       padding: 10px 12px;
@@ -1233,6 +1284,10 @@
       font-family: inherit;
       white-space: nowrap;
     }
+    .btn:disabled {
+      opacity: 0.55;
+      pointer-events: none;
+    }
     .btn-primary { background: linear-gradient(135deg, var(--accent-primary-2), var(--accent-primary)); color: #ffffff; }
     .btn-success { background: linear-gradient(135deg, #15803d, var(--accent-secondary)); color: #ffffff; }
     .btn-secondary { background: var(--bg-card-2); color: var(--text-main); border: 1px solid var(--border-subtle); }
@@ -1787,7 +1842,7 @@
           <img id="wSlipPreview" style="display:none; width:100%; max-height:180px; object-fit:contain; border-radius:11px; margin-top:8px; border:1px solid var(--border-subtle);" />
         </div>
 
-        <button type="button" class="btn btn-success btn-block" style="height:42px; font-size:13px;" onclick="submitWalletTopup()" data-i18n="submitWalletTopup">
+        <button id="wTopupSubmitBtn" type="button" class="btn btn-success btn-block" style="height:42px; font-size:13px;" onclick="submitWalletTopup()" data-i18n="submitWalletTopup">
           ငွေဖြည့်ရန် တင်မည်
         </button>
       </div>
@@ -1845,7 +1900,7 @@
       <div id="pkgDynamicArea"></div>
     </section>
 
-    <!-- PACKAGE ORDER HISTORY VIEW -->
+    <!-- PACKAGE ORDER HISTORY VIEW (WITH SEARCH & FILTER) -->
     <section id="view-order" class="page-view">
       <div class="sub-page-header">
         <button type="button" class="back-arrow-btn" onclick="handleBackAction()" aria-label="Back">
@@ -1858,6 +1913,15 @@
       </div>
 
       <div class="card">
+        <div class="ord-search-row">
+          <input id="orderSearchInput" type="search" class="ctrl" data-i18n-placeholder="ordSearchPlaceholder" placeholder="Order ID, Player ID, Package ရှာရန်..." oninput="renderOrders()" />
+        </div>
+        <div class="ord-filter-pills">
+          <button id="ordPillAll" type="button" class="ord-pill-btn active" onclick="setOrderStatusFilter('all')" data-i18n="filterAll">အားလုံး</button>
+          <button id="ordPillPending" type="button" class="ord-pill-btn" onclick="setOrderStatusFilter('pending')">Pending</button>
+          <button id="ordPillDone" type="button" class="ord-pill-btn" onclick="setOrderStatusFilter('done')">Done</button>
+          <button id="ordPillReject" type="button" class="ord-pill-btn" onclick="setOrderStatusFilter('reject')">Rejected</button>
+        </div>
         <div id="orderList"></div>
       </div>
     </section>
@@ -1966,7 +2030,7 @@
         </button>
       </div>
 
-      <!-- Profile Menu: SafeZone Card Type kept; Wallet Top-Up & Giveaway removed -->
+      <!-- Profile Menu -->
       <div class="menu-group-card">
         <button type="button" class="menu-row-item" onclick="openCardTypeModal()">
           <span class="menu-row-left">
@@ -2083,7 +2147,7 @@
     </div>
   </div>
 
-  <!-- SafeZone Card Type Modal (Detailed Customer Explanation) -->
+  <!-- SafeZone Card Type Modal -->
   <div id="cardTypeModal" class="modal-bg">
     <div class="modal-box">
       <button class="close-x" onclick="closeModalById('cardTypeModal')">×</button>
@@ -2150,7 +2214,7 @@
     </div>
   </div>
 
-  <!-- Package Modal -->
+  <!-- Package Modal (WITH SAVED / RECENT ID QUICK-FILL) -->
   <div id="pkgDetailModal" class="modal-bg">
     <div class="modal-box">
       <button class="close-x" onclick="closeModalById('pkgDetailModal')">×</button>
@@ -2159,7 +2223,15 @@
         <span id="pmRiskBadge" class="risk-badge risk-badge-inline" style="display:none;">RISK ID</span>
       </div>
       <h3 id="pmTitle" style="margin:4px 0; font-size:16px; font-weight:700;"></h3>
-      <div id="pmPrice" style="font-size:14.5px; font-weight:700; color:#4ade80; margin-bottom:11px;"></div>
+      <div id="pmPrice" style="font-size:14.5px; font-weight:700; color:#4ade80; margin-bottom:9px;"></div>
+
+      <!-- Recent / Saved IDs Quick-Fill Strip -->
+      <div id="savedIdsSection" style="display:none; margin-bottom:8px;">
+        <div class="muted" style="font-size:10.5px; font-weight:700; margin-bottom:4px;" data-i18n="savedIdsLbl">
+          သိမ်းထားသော ID များ (နှိပ်၍ အမြန်ဖြည့်ရန်)
+        </div>
+        <div id="savedIdChipsList" class="saved-id-strip"></div>
+      </div>
 
       <div id="pmMlbbBox" class="row-2">
         <div class="field">
@@ -2208,7 +2280,7 @@
     </div>
   </div>
 
-  <!-- Cart & Checkout Modal -->
+  <!-- Cart & Checkout Modal (WITH WALLET INSUFFICIENT DIRECT TOPUP CTA) -->
   <div id="cartModal" class="modal-bg">
     <div class="modal-box">
       <button class="close-x" onclick="closeModalById('cartModal')">×</button>
@@ -2242,6 +2314,12 @@
       <div id="cWalletPayBox" class="wallet-pay-panel">
         <div id="cWalletHint" style="font-size:12px; font-weight:800; color:#4ade80;"></div>
         <div id="cWalletSubHint" class="muted" style="font-size:11px; margin-top:3px;"></div>
+        <div id="cWalletShortAction" class="wallet-short-cta" style="display:none;">
+          <span id="cWalletShortTxt" style="font-size:11px; font-weight:700; color:#fda4af;"></span>
+          <button type="button" class="btn btn-primary btn-sm" onclick="goTopupForShortfall()" data-i18n="goTopupNowBtn">
+            ငွေသွားဖြည့်မည်
+          </button>
+        </div>
       </div>
 
       <div id="cSlipSection" style="display:none;">
@@ -2330,6 +2408,11 @@
         defaultSlideTag: "အသစ်ထွက်",
         defaultSlideTitle: "SafeZone MLBB & PUBG Top-Up",
         defaultSlideDesc: "ရိုးရှင်း လွယ်ကူ မြန်ဆန်သော ဝန်ဆောင်မှု။",
+        savedIdsLbl: "သိမ်းထားသော ID များ (နှိပ်၍ အမြန်ဖြည့်ရန်)",
+        goTopupNowBtn: "ငွေသွားဖြည့်မည်",
+        ordSearchPlaceholder: "Order ID, Player ID, Package ရှာရန်...",
+        filterAll: "အားလုံး",
+        noMatchOrd: "ရှာဖွေထားသော အော်ဒါ မတွေ့ပါ။",
         cardTypeMenu: "SafeZone Card Type",
         cardTypeTitle: "SafeZone Card အဆင့်များနှင့် ရှင်းလင်းချက်",
         cardGuideTitle: "ဝယ်သူများအတွက် Card အသုံးပြုပုံ ရှင်းလင်းချက်",
@@ -2439,6 +2522,11 @@
         defaultSlideTag: "FEATURED",
         defaultSlideTitle: "SafeZone MLBB & PUBG Top-Up",
         defaultSlideDesc: "Simple and fast top-up service.",
+        savedIdsLbl: "Saved IDs (Tap to Quick-Fill)",
+        goTopupNowBtn: "Top Up Now",
+        ordSearchPlaceholder: "Search Order ID, Player ID, Package...",
+        filterAll: "All",
+        noMatchOrd: "No matching orders found.",
         cardTypeMenu: "SafeZone Card Type",
         cardTypeTitle: "SafeZone Card Tiers & Guide",
         cardGuideTitle: "How SafeZone Card Works",
@@ -2549,6 +2637,83 @@
     };
     window.esc = s => String(s || "").replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
     window.escAttr = s => String(s || "").replace(/"/g, "&quot;");
+
+    /* === FEATURE 1: RECENT / SAVED ID QUICK-FILL === */
+    function getSavedIdsStorageKey() {
+      return `sz_saved_ids_${window.SZ?.user?.uid || "guest"}`;
+    }
+    window.getSavedGameIds = function(gameCode) {
+      try {
+        const raw = localStorage.getItem(getSavedIdsStorageKey());
+        const list = raw ? JSON.parse(raw) : [];
+        if (!Array.isArray(list)) return [];
+        return gameCode ? list.filter(x => x.game === gameCode) : list;
+      } catch (_) {
+        return [];
+      }
+    };
+    window.saveRecentGameId = function(game, playerId, serverId, ign) {
+      const pid = String(playerId || "").trim();
+      const sid = String(serverId || "-").trim();
+      const name = String(ign || "").trim();
+      if (!pid) return;
+      try {
+        const all = window.getSavedGameIds();
+        const filtered = all.filter(x => !(x.game === game && x.playerId === pid && (x.serverId || "-") === sid));
+        filtered.unshift({ game, playerId: pid, serverId: sid, ign: name, updatedAt: Date.now() });
+        localStorage.setItem(getSavedIdsStorageKey(), JSON.stringify(filtered.slice(0, 12)));
+      } catch (_) {}
+    };
+    window.removeSavedGameId = function(game, playerId, serverId) {
+      try {
+        const all = window.getSavedGameIds();
+        const next = all.filter(x => !(x.game === game && x.playerId === playerId && (x.serverId || "-") === (serverId || "-")));
+        localStorage.setItem(getSavedIdsStorageKey(), JSON.stringify(next));
+        window.renderSavedIdChips(game);
+      } catch (_) {}
+    };
+    window.applySavedGameId = function(game, playerId, serverId, ign) {
+      if (game === "MLBB") {
+        const uEl = document.getElementById("pmUserId");
+        const sEl = document.getElementById("pmServerId");
+        if (uEl) uEl.value = playerId || "";
+        if (sEl) sEl.value = serverId && serverId !== "-" ? serverId : "";
+      } else {
+        const pEl = document.getElementById("pmPubgId");
+        if (pEl) pEl.value = playerId || "";
+      }
+      const iEl = document.getElementById("pmIgn");
+      if (iEl) iEl.value = ign || "";
+      window.setIgnVerifiedMarks(Boolean(ign));
+      const resEl = document.getElementById("szIgnResult");
+      if (resEl && ign) {
+        resEl.style.color = "#10b981";
+        resEl.textContent = `✓ ${ign}`;
+      }
+    };
+    window.renderSavedIdChips = function(gameCode) {
+      const wrap = document.getElementById("savedIdsSection");
+      const listEl = document.getElementById("savedIdChipsList");
+      if (!wrap || !listEl) return;
+      const items = window.getSavedGameIds(gameCode);
+      if (!items.length) {
+        wrap.style.display = "none";
+        listEl.innerHTML = "";
+        return;
+      }
+      wrap.style.display = "block";
+      listEl.innerHTML = items.map(item => {
+        const label = item.game === "MLBB"
+          ? `${item.playerId} (${item.serverId})${item.ign ? " • " + item.ign : ""}`
+          : `${item.playerId}${item.ign ? " • " + item.ign : ""}`;
+        return `
+          <button type="button" class="saved-id-chip" onclick="applySavedGameId('${escAttr(item.game)}','${escAttr(item.playerId)}','${escAttr(item.serverId || "-")}','${escAttr(item.ign || "")}')">
+            <span>🎮 ${esc(label)}</span>
+            <span class="del-chip" onclick="event.stopPropagation(); removeSavedGameId('${escAttr(item.game)}','${escAttr(item.playerId)}','${escAttr(item.serverId || "-")}')">×</span>
+          </button>
+        `;
+      }).join("");
+    };
 
     window.getCleanDisplayOrderId = function(rawId) {
       const s = String(rawId || "").trim().replace(/^#+/, "");
@@ -2682,6 +2847,7 @@
       walletSlipBase64: "",
       walletSlipMime: "image/jpeg",
       wthStatusFilter: "all",
+      orderStatusFilter: "all",
       tab: "home",
       game: "MLBB",
       pkgStage: "servers",
@@ -2707,7 +2873,9 @@
       lastSeenNotiKey: localStorage.getItem("sz_last_noti_key") || "",
       unreadAdminChatCount: 0,
       dbConnected: false,
-      popupShownKey: ""
+      popupShownKey: "",
+      isSubmittingOrder: false,
+      isSubmittingTopup: false
     };
 
     window.getCartTotals = function() {
@@ -2724,6 +2892,18 @@
         discountPct: pct,
         autoDiscountApplied: pct > 0
       };
+    };
+
+    /* === FEATURE 2: WALLET BALANCE INSUFFICIENT DIRECT TOP-UP === */
+    window.goTopupForShortfall = function() {
+      const bal = Math.max(0, Number(window.SZ?.walletBalance || 0));
+      const { total } = window.getCartTotals();
+      const shortAmt = Math.max(0, total - bal);
+      const suggestedAmt = Math.max(5000, Math.ceil(shortAmt / 100) * 100);
+      closeModalById("cartModal");
+      window.openTopupPage();
+      const amtInput = document.getElementById("wTopupAmt");
+      if (amtInput) amtInput.value = String(suggestedAmt);
     };
 
     window.renderWalletUI = function() {
@@ -2766,16 +2946,30 @@
 
       const hintEl = document.getElementById("cWalletHint");
       const subHintEl = document.getElementById("cWalletSubHint");
+      const shortCta = document.getElementById("cWalletShortAction");
+      const shortTxt = document.getElementById("cWalletShortTxt");
+      const isWalletMode = (document.getElementById("cCheckoutSource")?.value || "WALLET") === "WALLET";
+      const submitBtn = document.getElementById("cSubmitBtn");
+
       if (hintEl) hintEl.textContent = `${window.tStr("walletBalanceLbl")}: ${fmt}`;
       if (subHintEl) {
         const { total } = window.getCartTotals();
         if (bal >= total) {
           subHintEl.style.color = "#4ade80";
           subHintEl.textContent = window.SZ.lang === "en" ? "✓ Sufficient Wallet balance." : "✓ လက်ကျန်ငွေ လုံလောက်ပါသည်။ Wallet ထဲမှ ဖြတ်တောက်မည်။";
+          if (shortCta) shortCta.style.display = "none";
+          if (submitBtn && !window.SZ.isSubmittingOrder) submitBtn.disabled = false;
         } else {
+          const diffFmt = window.formatPrice(total - bal);
           subHintEl.style.color = "#fbbf24";
-          subHintEl.textContent = window.SZ.lang === "en" ? `Short by ${window.formatPrice(total - bal)}` : `လက်ကျန်ငွေ ${window.formatPrice(total - bal)} လိုနေပါသည်။`;
+          subHintEl.textContent = window.SZ.lang === "en" ? `Short by ${diffFmt}` : `လက်ကျန်ငွေ ${diffFmt} လိုနေပါသည်။`;
+          if (shortCta) shortCta.style.display = "flex";
+          if (shortTxt) shortTxt.textContent = window.SZ.lang === "en" ? `Need ${diffFmt} more` : `${diffFmt} ထပ်ဖြည့်ရန်လိုသည်`;
+          if (submitBtn && isWalletMode) submitBtn.disabled = true;
         }
+      }
+      if (submitBtn && !isWalletMode && !window.SZ.isSubmittingOrder) {
+        submitBtn.disabled = false;
       }
     };
 
@@ -2805,6 +2999,16 @@
       document.getElementById("wthPillPending")?.classList.toggle("active", f === "pending");
       document.getElementById("wthPillApproved")?.classList.toggle("active", f === "approved");
       if (typeof window.renderWalletHistory === "function") window.renderWalletHistory();
+    };
+
+    /* === FEATURE 3: ORDER SEARCH / FILTER === */
+    window.setOrderStatusFilter = function(f) {
+      window.SZ.orderStatusFilter = f;
+      document.getElementById("ordPillAll")?.classList.toggle("active", f === "all");
+      document.getElementById("ordPillPending")?.classList.toggle("active", f === "pending");
+      document.getElementById("ordPillDone")?.classList.toggle("active", f === "done");
+      document.getElementById("ordPillReject")?.classList.toggle("active", f === "reject");
+      if (typeof window.renderOrders === "function") window.renderOrders();
     };
 
     window.toggleCheckoutSlipBox = function() {
@@ -3383,6 +3587,7 @@
     });
 
     window.submitWalletTopup = async function() {
+      if (state.isSubmittingTopup) return;
       if (!requireLoggedIn()) return;
       const amtInput = document.getElementById("wTopupAmt");
       const rawAmtStr = String(amtInput?.value || "").trim();
@@ -3390,6 +3595,10 @@
       if (!rawAmtStr || !amt || amt <= 0) return showToast(tStr("walletNeedAmt"));
       if (amt < 5000) return showToast(tStr("walletMinAmtError"));
       if (!state.walletSlipBase64) return showToast(tStr("walletNeedSlip"));
+
+      const btn = document.getElementById("wTopupSubmitBtn");
+      state.isSubmittingTopup = true;
+      if (btn) btn.disabled = true;
 
       const method = document.getElementById("wPayMethod")?.value || "WavePay";
       const txId = "WLT-" + Date.now().toString().slice(-8);
@@ -3425,6 +3634,9 @@
         window.openWalletHistoryPage();
       } catch (err) {
         showToast(err.message || "Error");
+      } finally {
+        state.isSubmittingTopup = false;
+        if (btn) btn.disabled = false;
       }
     };
 
@@ -3636,7 +3848,7 @@
         if (s.includes("malaysia") || s === "my") return "Malaysia Server";
         if (s.includes("singapore") || s === "sg") return "Singapore Server";
         if (s.includes("philippines") || s === "ph") return "Philippines Server";
-        if (s.includes("indonesia") || s.includes("indo") || s === "id") return "Indonesia Server";
+        if (s.includes("indonesia") || s === "indo" || s === "id") return "Indonesia Server";
         if (s.includes("russia") || s === "ru") return "Russia Server";
         if (s.includes("turkey") || s === "tr") return "Turkey Server";
         return "Global Server";
@@ -3786,6 +3998,9 @@
       document.getElementById("pmPubgBox").style.display = p.game === "PUBG" ? "block" : "none";
       document.getElementById("pmPubgIdLabel").textContent = isRisk ? tStr("pubgRiskId") : tStr("pubgId");
 
+      // Render Saved / Recent ID Quick-Fill Chips
+      window.renderSavedIdChips(p.game);
+
       const ignLbl = document.getElementById("pmIgnLabel");
       const ignInp = document.getElementById("pmIgn");
       const ignActionRow = document.getElementById("szIgnActionRow");
@@ -3831,6 +4046,9 @@
       const ign = document.getElementById("pmIgn").value.trim();
       if (!playerId) { showToast("ID ထည့်ပါ"); return null; }
       if (p.game === "MLBB" && !serverId) { showToast("Server ID ထည့်ပါ"); return null; }
+
+      // Save ID for future Quick-Fill
+      window.saveRecentGameId(p.game, playerId, serverId, ign);
       return { p, playerId, serverId, ign, isRisk, ignVerified: Boolean(state.ignVerified) };
     }
 
@@ -3907,6 +4125,7 @@
     });
 
     window.submitCartOrder = async function() {
+      if (state.isSubmittingOrder) return;
       if (!requireLoggedIn()) return;
       if (!state.cart.length) return showToast(tStr("cartEmpty"));
       const useWallet = (document.getElementById("cCheckoutSource")?.value || "WALLET") === "WALLET";
@@ -3916,90 +4135,99 @@
       if (useWallet && Number(state.walletBalance || 0) < total) return showToast(tStr("walletInsufficient"));
       if (state.storePaused) { renderStoreMaintenanceBanner(); return showToast(state.storePauseMsg); }
 
-      const paymentMethod = useWallet ? "SafeZone Wallet" : document.getElementById("cPayMethod").value;
-      const slipRef = useWallet ? "WALLET-PAY" : document.getElementById("cSlipRef").value.trim();
-      const orderId = "SZ-" + Date.now().toString().slice(-8);
-      const first = state.cart[0];
-      const pkgSummary = state.cart.map(c => `${c.name} [${c.server || ""}] x${c.qty}`).join(", ");
-      const slipB64 = state.slipBase64 || "";
-      const slipType = state.slipMime || "image/jpeg";
-      const immediateSlipDataUrl = !useWallet && slipB64
-        ? (slipB64.startsWith("data:") ? slipB64 : `data:${slipType};base64,${slipB64}`)
-        : "";
+      const submitBtn = document.getElementById("cSubmitBtn");
+      state.isSubmittingOrder = true;
+      if (submitBtn) submitBtn.disabled = true;
 
-      const payload = {
-        orderId,
-        kind: "PACKAGE_ORDER",
-        cardTier: cardName,
-        discountPercent: discountPct,
-        autoDiscountApplied,
-        game: first.game,
-        server: first.server || "",
-        packageName: pkgSummary,
-        items: state.cart.map(x => ({ ...x })),
-        playerId: first.playerId,
-        serverId: first.serverId,
-        ign: first.ign || "",
-        isRiskId: state.cart.some(c => Boolean(c.isRiskId)),
-        subtotal,
-        discount,
-        finalPrice: total,
-        price: total,
-        paymentMethod,
-        paidViaWallet: useWallet,
-        slipRef,
-        slipUrl: immediateSlipDataUrl,
-        status: "Pending",
-        customerName: state.displayName || getFallbackNameFromUser(state.user),
-        userUid: state.user.uid,
-        userEmail: state.user.email || "",
-        createdAt: Date.now()
-      };
+      try {
+        const paymentMethod = useWallet ? "SafeZone Wallet" : document.getElementById("cPayMethod").value;
+        const slipRef = useWallet ? "WALLET-PAY" : document.getElementById("cSlipRef").value.trim();
+        const orderId = "SZ-" + Date.now().toString().slice(-8);
+        const first = state.cart[0];
+        const pkgSummary = state.cart.map(c => `${c.name} [${c.server || ""}] x${c.qty}`).join(", ");
+        const slipB64 = state.slipBase64 || "";
+        const slipType = state.slipMime || "image/jpeg";
+        const immediateSlipDataUrl = !useWallet && slipB64
+          ? (slipB64.startsWith("data:") ? slipB64 : `data:${slipType};base64,${slipB64}`)
+          : "";
 
-      if (useWallet && total > 0) {
-        const nextBal = Math.max(0, Number(state.walletBalance || 0) - total);
-        state.walletBalance = nextBal;
-        window.renderWalletUI();
-        await update(ref(db, `users/${state.user.uid}`), { walletBalance: nextBal }).catch(() => {});
-        await set(ref(db, `walletTransactions/${state.user.uid}/SPEND-${orderId}`), {
-          txId: "SPEND-" + orderId,
-          type: "SPEND",
-          amount: total,
+        const payload = {
           orderId,
-          status: "Done",
+          kind: "PACKAGE_ORDER",
+          cardTier: cardName,
+          discountPercent: discountPct,
+          autoDiscountApplied,
+          game: first.game,
+          server: first.server || "",
+          packageName: pkgSummary,
+          items: state.cart.map(x => ({ ...x })),
+          playerId: first.playerId,
+          serverId: first.serverId,
+          ign: first.ign || "",
+          isRiskId: state.cart.some(c => Boolean(c.isRiskId)),
+          subtotal,
+          discount,
+          finalPrice: total,
+          price: total,
+          paymentMethod,
+          paidViaWallet: useWallet,
+          slipRef,
+          slipUrl: immediateSlipDataUrl,
+          status: "Pending",
+          customerName: state.displayName || getFallbackNameFromUser(state.user),
           userUid: state.user.uid,
+          userEmail: state.user.email || "",
           createdAt: Date.now()
-        }).catch(() => {});
-      }
+        };
 
-      state.orders = [payload, ...state.orders.filter(x => x.orderId !== orderId)];
-      saveOrdersToLocalCache();
-      window.renderOrders();
-      window.renderBadge();
+        if (useWallet && total > 0) {
+          const nextBal = Math.max(0, Number(state.walletBalance || 0) - total);
+          state.walletBalance = nextBal;
+          window.renderWalletUI();
+          await update(ref(db, `users/${state.user.uid}`), { walletBalance: nextBal }).catch(() => {});
+          await set(ref(db, `walletTransactions/${state.user.uid}/SPEND-${orderId}`), {
+            txId: "SPEND-" + orderId,
+            type: "SPEND",
+            amount: total,
+            orderId,
+            status: "Done",
+            userUid: state.user.uid,
+            createdAt: Date.now()
+          }).catch(() => {});
+        }
 
-      state.cart = [];
-      state.slipBase64 = "";
-      window.saveCartToStorage();
-      if (document.getElementById("cSlipFile")) document.getElementById("cSlipFile").value = "";
-      if (document.getElementById("cSlipPreview")) { document.getElementById("cSlipPreview").src = ""; document.getElementById("cSlipPreview").style.display = "none"; }
-      if (document.getElementById("cSlipRef")) document.getElementById("cSlipRef").value = "";
-      window.renderCartModal();
-      closeModalById("cartModal");
-      window.navigateTo("order");
-      showToast(useWallet ? tStr("walletPaidSuccess") : "✓");
+        state.orders = [payload, ...state.orders.filter(x => x.orderId !== orderId)];
+        saveOrdersToLocalCache();
+        window.renderOrders();
+        window.renderBadge();
 
-      await set(ref(db, `orders/${orderId}`), payload).catch(() => {});
+        state.cart = [];
+        state.slipBase64 = "";
+        window.saveCartToStorage();
+        if (document.getElementById("cSlipFile")) document.getElementById("cSlipFile").value = "";
+        if (document.getElementById("cSlipPreview")) { document.getElementById("cSlipPreview").src = ""; document.getElementById("cSlipPreview").style.display = "none"; }
+        if (document.getElementById("cSlipRef")) document.getElementById("cSlipRef").value = "";
+        window.renderCartModal();
+        closeModalById("cartModal");
+        window.navigateTo("order");
+        showToast(useWallet ? tStr("walletPaidSuccess") : "✓");
 
-      if (!useWallet && APPS_SCRIPT_URL) {
-        fetch(APPS_SCRIPT_URL, {
-          method: "POST",
-          body: JSON.stringify({ orderId, slipBase64: slipB64, slipMimeType: slipType, order: payload })
-        })
-          .then(r => r.json().catch(() => ({})))
-          .then(j => {
-            if (j?.driveUrl) update(ref(db, `orders/${orderId}`), { slipUrl: j.driveUrl }).catch(() => {});
+        await set(ref(db, `orders/${orderId}`), payload).catch(() => {});
+
+        if (!useWallet && APPS_SCRIPT_URL) {
+          fetch(APPS_SCRIPT_URL, {
+            method: "POST",
+            body: JSON.stringify({ orderId, slipBase64: slipB64, slipMimeType: slipType, order: payload })
           })
-          .catch(() => {});
+            .then(r => r.json().catch(() => ({})))
+            .then(j => {
+              if (j?.driveUrl) update(ref(db, `orders/${orderId}`), { slipUrl: j.driveUrl }).catch(() => {});
+            })
+            .catch(() => {});
+        }
+      } finally {
+        state.isSubmittingOrder = false;
+        if (submitBtn) submitBtn.disabled = false;
       }
     };
 
@@ -4076,8 +4304,8 @@
       window.renderWalletUI();
     });
 
-    window.openOrderDetail = function(idx) {
-      const o = state.orders[idx];
+    window.openOrderDetailById = function(orderId) {
+      const o = state.orders.find(x => String(x.orderId) === String(orderId));
       if (!o) return;
       const stMeta = getOrderStatusMeta(o.status);
       const reason = getOrderReason(o);
@@ -4106,13 +4334,38 @@
       if (!state.user) { box.innerHTML = `<div class="muted">${esc(tStr("loginRequiredHint"))}</div>`; return; }
       if (!state.orders.length) { box.innerHTML = `<div class="muted">${esc(tStr("noOrd"))}</div>`; return; }
 
-      box.innerHTML = state.orders.map((o, idx) => {
+      const q = String(document.getElementById("orderSearchInput")?.value || "").trim().toLowerCase();
+      const statusFilter = state.orderStatusFilter || "all";
+
+      const filteredOrders = state.orders.filter(o => {
+        const stMeta = getOrderStatusMeta(o.status);
+        if (statusFilter !== "all" && stMeta.kind !== statusFilter) return false;
+        if (!q) return true;
+        const hay = [
+          o.orderId,
+          window.getCleanDisplayOrderId(o.orderId),
+          o.playerId,
+          o.serverId,
+          o.ign,
+          o.packageName,
+          o.game,
+          o.server
+        ].map(x => String(x || "").toLowerCase()).join(" ");
+        return hay.includes(q);
+      });
+
+      if (!filteredOrders.length) {
+        box.innerHTML = `<div class="muted">${esc(tStr("noMatchOrd"))}</div>`;
+        return;
+      }
+
+      box.innerHTML = filteredOrders.map(o => {
         const stMeta = getOrderStatusMeta(o.status);
         const reason = getOrderReason(o);
         const totVal = Number(o.finalPrice ?? o.price ?? 0);
         const cleanId = window.getCleanDisplayOrderId(o.orderId || "");
         return `
-          <div class="order-item-card" onclick="openOrderDetail(${idx})">
+          <div class="order-item-card" onclick="openOrderDetailById('${escAttr(o.orderId)}')">
             <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
               <strong>#${esc(cleanId)}</strong>
               <span class="status-pill ${stMeta.cls}">${esc(stMeta.label)}</span>
