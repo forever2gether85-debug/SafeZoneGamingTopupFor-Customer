@@ -305,6 +305,7 @@
       background: rgba(11, 13, 23, 0.55);
       border: 1px solid rgba(165, 180, 252, 0.45);
       color: #e0e7ff;
+      cursor: pointer;
     }
     .sz-card-badge.silver {
       background: rgba(148, 163, 184, 0.25);
@@ -343,7 +344,6 @@
       flex-shrink: 0;
     }
 
-    /* Card Type Tier List inside Modal */
     .sz-tier-item {
       padding: 10px 12px;
       border-radius: 12px;
@@ -358,6 +358,198 @@
     .sz-tier-item.current {
       border-color: var(--accent-secondary);
       background: rgba(34, 197, 94, 0.1);
+    }
+
+    /* Top-Up Screen & History Screen Styling (ဆန်းပြားပြီး ရှင်းလင်းသော ဒီဇိုင်း) */
+    .topup-hero-banner {
+      background: linear-gradient(135deg, #2563eb 0%, #4f46e5 65%, #0284c7 100%);
+      border-radius: 16px;
+      padding: 12px 14px;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+      box-shadow: 0 10px 24px rgba(37, 99, 235, 0.28);
+    }
+    .topup-hero-title {
+      font-size: 15px;
+      font-weight: 800;
+      margin: 0;
+    }
+    .topup-hero-sub {
+      font-size: 11px;
+      opacity: 0.9;
+      margin-top: 2px;
+    }
+    .topup-log-pill-btn {
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      color: #ffffff;
+      border-radius: 10px;
+      padding: 7px 11px;
+      font-size: 11.5px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-family: inherit;
+      white-space: nowrap;
+    }
+    .topup-log-pill-btn:active { transform: scale(0.97); }
+
+    .pay-channel-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 15px;
+      padding: 11px 12px;
+      margin-bottom: 10px;
+      box-shadow: var(--shadow-card);
+      transition: border-color 0.18s ease, transform 0.15s ease;
+    }
+    .pay-channel-card.selected {
+      border-color: var(--accent-sky);
+      box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.35), var(--shadow-card);
+    }
+    .pay-channel-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .pay-channel-left {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-width: 0;
+      cursor: pointer;
+      flex: 1;
+    }
+    .pay-logo-box {
+      width: 48px;
+      height: 48px;
+      border-radius: 13px;
+      overflow: hidden;
+      background: var(--bg-card-2);
+      border: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .pay-logo-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .pay-acc-num {
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: 0.2px;
+    }
+    .pay-acc-holder {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--accent-sky);
+      margin-top: 1px;
+    }
+    .pay-acc-provider {
+      font-size: 10.5px;
+      color: var(--text-muted);
+    }
+    .qr-view-strip {
+      margin-top: 9px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .qr-view-btn {
+      width: 100%;
+      padding: 7px 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border-accent);
+      background: rgba(99, 102, 241, 0.12);
+      color: var(--text-main);
+      font-size: 11.5px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-family: inherit;
+    }
+    .qr-view-btn:active { transform: scale(0.98); }
+
+    .upload-drop-zone {
+      border: 2px dashed rgba(99, 102, 241, 0.5);
+      background: rgba(99, 102, 241, 0.06);
+      border-radius: 14px;
+      padding: 14px 12px;
+      text-align: center;
+      cursor: pointer;
+      display: block;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+    .upload-drop-zone:hover {
+      border-color: var(--accent-sky);
+      background: rgba(56, 189, 248, 0.08);
+    }
+    .upload-cloud-ico {
+      width: 38px;
+      height: 38px;
+      margin: 0 auto 6px auto;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--accent-primary), var(--accent-sky));
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .upload-main-txt {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--accent-sky);
+    }
+
+    /* TopUp Order History Page */
+    .wth-header-card {
+      background: linear-gradient(135deg, #1d4ed8 0%, #4338ca 100%);
+      border-radius: 16px;
+      padding: 13px 14px;
+      color: #ffffff;
+      margin-bottom: 12px;
+      box-shadow: 0 10px 24px rgba(29, 78, 216, 0.25);
+    }
+    .wth-filter-pills {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
+      margin-bottom: 12px;
+    }
+    .wth-pill-btn {
+      padding: 8px 6px;
+      border-radius: 999px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-card);
+      color: var(--text-main);
+      font-size: 11.5px;
+      font-weight: 800;
+      cursor: pointer;
+      font-family: inherit;
+      text-align: center;
+    }
+    .wth-pill-btn.active {
+      background: linear-gradient(135deg, #2563eb, #4f46e5);
+      border-color: transparent;
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.35);
     }
 
     .notice-strip {
@@ -1149,6 +1341,14 @@
     <symbol id="i-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
       <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
     </symbol>
+    <symbol id="i-qr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/>
+      <rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v7h-6"/>
+    </symbol>
+    <symbol id="i-cloud-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M16 16l-4-4-4 4"/><path d="M12 12v9"/>
+      <path d="M20.39 18.39A5 5 0 0 0 18 9h-1.26A8 8 0 1 0 3 16.3"/>
+    </symbol>
   </svg>
 
   <div class="app-frame">
@@ -1166,7 +1366,7 @@
       </div>
 
       <div class="quick-icon-row">
-        <button type="button" class="quick-tile-btn" onclick="openWalletModal('topup')">
+        <button type="button" class="quick-tile-btn" onclick="openTopupPage()">
           <span class="quick-icon-box"><svg class="ico"><use href="#i-wallet"/></svg></span>
           <span data-i18n="topupWalletBtn">ငွေဖြည့်</span>
         </button>
@@ -1205,9 +1405,8 @@
 
     <div id="toast" class="toast"></div>
 
-    <!-- HOME VIEW: 1. SafeZone Card + Wallet Top-Up နေရာသက်သက် | 2. Game & Package နေရာသက်သက် -->
+    <!-- HOME VIEW -->
     <section id="view-home" class="page-view active">
-      <!-- SafeZone Card + Wallet Top-Up Block -->
       <div class="sz-wallet-card-box">
         <div class="sz-wallet-top-row">
           <div>
@@ -1223,10 +1422,10 @@
         <div class="sz-wallet-bottom-row">
           <div id="homeCardHint" class="muted" style="font-size:10.5px;"></div>
           <div class="wallet-actions-row">
-            <button type="button" class="btn btn-success btn-sm" onclick="openWalletModal('topup')">
+            <button type="button" class="btn btn-success btn-sm" onclick="openTopupPage()">
               + <span data-i18n="topupWalletBtn">ငွေဖြည့်</span>
             </button>
-            <button type="button" class="btn btn-secondary btn-sm" onclick="openWalletModal('history')">
+            <button type="button" class="btn btn-secondary btn-sm" onclick="openWalletHistoryPage()">
               <span data-i18n="walletHistoryBtn">မှတ်တမ်း</span>
             </button>
           </div>
@@ -1245,7 +1444,6 @@
         <div id="bannerIndicatorBar" class="banner-indicator-bar-wrap"></div>
       </div>
 
-      <!-- Game & Package Section -->
       <div class="sec-bar-title">
         <div class="sec-bar-left" data-i18n="popularGames">Package ဝယ်ယူရန် (ဂိမ်းရွေးပါ)</div>
         <div class="sec-bar-right">
@@ -1278,6 +1476,153 @@
         <button type="button" class="btn btn-primary btn-sm" onclick="openCartModal()">
           <svg class="ico"><use href="#i-cart"/></svg>
           <span data-i18n="openCart">Cart</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- DEDICATED TOP-UP VIEW (ပုံ ၁ ပုံစံအတိုင်း ဆန်းပြားပြီး ရှင်းလင်းသော ငွေဖြည့် စာမျက်နှာ) -->
+    <section id="view-topup" class="page-view">
+      <div class="topup-hero-banner">
+        <div style="display:flex; align-items:center; gap:9px;">
+          <button type="button" class="back-arrow-btn" style="background:rgba(255,255,255,0.16); color:#fff; border-color:rgba(255,255,255,0.28);" onclick="handleBackAction()" aria-label="Back">
+            <svg class="ico"><use href="#i-back"/></svg>
+          </button>
+          <div>
+            <h2 class="topup-hero-title" data-i18n="topupPageTitle">ငွေဖြည့်မည်</h2>
+            <div class="topup-hero-sub" id="topupHeroBal">Balance: 0 ကျပ်</div>
+          </div>
+        </div>
+        <button type="button" class="topup-log-pill-btn" onclick="openWalletHistoryPage()">
+          <svg class="ico" style="width:14px;height:14px;"><use href="#i-order"/></svg>
+          <span data-i18n="walletHistoryBtn">မှတ်တမ်း</span>
+        </button>
+      </div>
+
+      <div class="card">
+        <label class="label" data-i18n="currencySelectLbl">ငွေလွှဲအမျိုးအစားရွေးပါ</label>
+        <select id="topupCurrencySelect" class="ctrl">
+          <option value="MMK">မြန်မာကျပ် 🇲🇲</option>
+        </select>
+      </div>
+
+      <div class="sec-bar-title" style="margin-bottom:8px;">
+        <div class="sec-bar-left" data-i18n="payAccountLbl">ငွေလွှဲနံပါတ်</div>
+      </div>
+
+      <!-- WavePay Card -->
+      <div id="payCardWave" class="pay-channel-card selected" onclick="selectTopupChannel('WavePay')">
+        <div class="pay-channel-top">
+          <div class="pay-channel-left">
+            <div class="pay-logo-box">
+              <img src="./wavepay.jpg" alt="WavePay" onerror="this.parentElement.innerHTML='<strong style=color:#facc15>WAVE</strong>'" />
+            </div>
+            <div style="min-width:0;">
+              <div class="pay-acc-num">09779877940</div>
+              <div class="pay-acc-holder">Thet Tun Zaw</div>
+              <div class="pay-acc-provider">WavePay • Instant Top-Up</div>
+            </div>
+          </div>
+          <button type="button" class="btn btn-primary btn-sm" onclick="event.stopPropagation(); copyText('09779877940')">Copy</button>
+        </div>
+        <div class="qr-view-strip">
+          <button type="button" class="qr-view-btn" onclick="event.stopPropagation(); openQrModal('wave')">
+            <svg class="ico" style="width:15px;height:15px;"><use href="#i-qr"/></svg>
+            <span data-i18n="viewQrBtn">QR ကြည့်ရန်</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- KBZPay Card -->
+      <div id="payCardKbz" class="pay-channel-card" onclick="selectTopupChannel('KBZPay')">
+        <div class="pay-channel-top">
+          <div class="pay-channel-left">
+            <div class="pay-logo-box">
+              <img src="./kpay.jpg" alt="KBZPay" onerror="this.parentElement.innerHTML='<strong style=color:#38bdf8>KBZ</strong>'" />
+            </div>
+            <div style="min-width:0;">
+              <div class="pay-acc-num">09779877940</div>
+              <div class="pay-acc-holder">Thet Tun Zaw</div>
+              <div class="pay-acc-provider">KBZPay • Instant Top-Up</div>
+            </div>
+          </div>
+          <button type="button" class="btn btn-primary btn-sm" onclick="event.stopPropagation(); copyText('09779877940')">Copy</button>
+        </div>
+        <div class="qr-view-strip">
+          <button type="button" class="qr-view-btn" onclick="event.stopPropagation(); openQrModal('kpay')">
+            <svg class="ico" style="width:15px;height:15px;"><use href="#i-qr"/></svg>
+            <span data-i18n="viewQrBtn">QR ကြည့်ရန်</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:12px;">
+        <div class="row-2">
+          <div class="field">
+            <label class="label" data-i18n="walletAmtLbl">ပမာဏ (Min 5,000)</label>
+            <input id="wTopupAmt" type="number" class="ctrl" placeholder="5000" min="5000" step="100" />
+          </div>
+          <div class="field">
+            <label class="label" data-i18n="slipRef">နောက်ဆုံး ဂဏန်း / Ref</label>
+            <input id="wSlipRef" type="text" class="ctrl" placeholder="1234" />
+          </div>
+        </div>
+
+        <input id="wPayMethod" type="hidden" value="WavePay" />
+
+        <div class="field" style="margin-bottom:12px;">
+          <label class="label" data-i18n="paymentScreenshotLbl">Payment Screenshot ( ငွေလွှဲ Id ပါတဲ့ပုံ )</label>
+          <label for="wSlipFile" class="upload-drop-zone">
+            <div class="upload-cloud-ico">
+              <svg class="ico" style="width:20px;height:20px;"><use href="#i-cloud-up"/></svg>
+            </div>
+            <div class="upload-main-txt" data-i18n="tapUploadSlip">ငွေလွှဲပုံထည့်ရန်နှိပ်ပါ</div>
+            <div id="wSlipFileName" class="muted" style="font-size:10.5px; margin-top:2px;">JPG / PNG</div>
+          </label>
+          <input id="wSlipFile" type="file" accept="image/*" style="display:none;" />
+          <img id="wSlipPreview" style="display:none; width:100%; max-height:180px; object-fit:contain; border-radius:11px; margin-top:8px; border:1px solid var(--border-subtle);" />
+        </div>
+
+        <button type="button" class="btn btn-success btn-block" style="height:42px; font-size:13px;" onclick="submitWalletTopup()" data-i18n="submitWalletTopup">
+          ငွေဖြည့်ရန် တင်မည်
+        </button>
+      </div>
+    </section>
+
+    <!-- DEDICATED TOP-UP HISTORY VIEW (ပုံ ၂ ပုံစံအတိုင်း သီးသန့် ငွေဖြည့် မှတ်တမ်း စာမျက်နှာ) -->
+    <section id="view-wallethistory" class="page-view">
+      <div class="wth-header-card">
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:10px;">
+          <div style="display:flex; align-items:center; gap:9px;">
+            <button type="button" class="back-arrow-btn" style="background:rgba(255,255,255,0.16); color:#fff; border-color:rgba(255,255,255,0.28);" onclick="handleBackAction()" aria-label="Back">
+              <svg class="ico"><use href="#i-back"/></svg>
+            </button>
+            <div>
+              <div style="font-size:15.5px; font-weight:800;">TopUp Order History</div>
+              <div id="wthRecentCount" style="font-size:11px; opacity:0.9;">နောက်ဆုံး 0 ခု</div>
+            </div>
+          </div>
+          <div id="wthBalanceChip" style="background:rgba(255,255,255,0.16); padding:5px 9px; border-radius:10px; font-size:11.5px; font-weight:800;">
+            0 ကျပ်
+          </div>
+        </div>
+
+        <select id="wthDateFilter" class="ctrl" style="background-color:#ffffff !important; color:#0f172a !important; font-weight:700;" onchange="renderWalletHistory()">
+          <option value="all">📅 ရက်စွဲ အားလုံး</option>
+          <option value="today">📅 ယနေ့</option>
+          <option value="7d">📅 နောက်ဆုံး ၇ ရက်</option>
+        </select>
+      </div>
+
+      <div class="wth-filter-pills">
+        <button id="wthPillAll" type="button" class="wth-pill-btn active" onclick="setWthStatusFilter('all')">အားလုံး</button>
+        <button id="wthPillPending" type="button" class="wth-pill-btn" onclick="setWthStatusFilter('pending')">စစ်ဆေးဆဲ</button>
+        <button id="wthPillApproved" type="button" class="wth-pill-btn" onclick="setWthStatusFilter('approved')">အတည်ပြုပြီး</button>
+      </div>
+
+      <div class="card" style="text-align:center; padding:16px 12px;">
+        <div id="walletTxList"></div>
+        <button type="button" class="btn btn-primary btn-block" style="margin-top:12px; height:42px; font-size:13px;" onclick="openTopupPage()">
+          + <span data-i18n="topupMoreBtn">ငွေထပ်ဖြည့်မည်</span>
         </button>
       </div>
     </section>
@@ -1399,7 +1744,7 @@
           <span id="menuCardTierValue" style="font-weight:800; color:var(--accent-sky); font-size:12px;">SZ Member</span>
         </button>
 
-        <button type="button" class="menu-row-item" onclick="openWalletModal('topup')">
+        <button type="button" class="menu-row-item" onclick="openTopupPage()">
           <span class="menu-row-left">
             <span class="menu-ico-sq"><svg class="ico"><use href="#i-wallet"/></svg></span>
             <span data-i18n="walletTopupMenu">Wallet ငွေဖြည့် (Top-Up)</span>
@@ -1407,7 +1752,7 @@
           <span id="menuWalletValue" style="font-weight:800; color:#4ade80; font-size:12px;">0 ကျပ်</span>
         </button>
 
-        <button type="button" class="menu-row-item" onclick="openWalletModal('history')">
+        <button type="button" class="menu-row-item" onclick="openWalletHistoryPage()">
           <span class="menu-row-left">
             <span class="menu-ico-sq"><svg class="ico"><use href="#i-order"/></svg></span>
             <span data-i18n="walletHistoryMenu">Wallet ငွေစာရင်း မှတ်တမ်း</span>
@@ -1507,7 +1852,22 @@
     </section>
   </div>
 
-  <!-- SafeZone Card Type Modal (ကိုယ်ပိုင် Card ၃ ဆင့်) -->
+  <!-- QR Code Viewer Modal (wavepay.qr.jpg / kpay.qr.jpg) -->
+  <div id="qrCodeModal" class="modal-bg">
+    <div class="modal-box" style="text-align:center;">
+      <button class="close-x" onclick="closeModalById('qrCodeModal')">×</button>
+      <span id="qrModalBadge" class="tag-pill">QR CODE</span>
+      <h3 id="qrModalTitle" style="margin:4px 0 4px 0; font-size:15.5px; font-weight:800;"></h3>
+      <div class="muted" style="margin-bottom:10px;">09779877940 • Thet Tun Zaw</div>
+      <img id="qrModalImg" src="./wavepay.qr.jpg" alt="QR Code" style="width:100%; max-width:270px; height:auto; border-radius:14px; border:1px solid var(--border-subtle); background:#ffffff; padding:6px; display:block; margin:0 auto 12px auto;" onerror="this.alt='QR image not found'" />
+      <div style="display:flex; gap:8px;">
+        <button type="button" class="btn btn-secondary" style="flex:1;" onclick="copyText('09779877940')">Copy Number</button>
+        <button type="button" class="btn btn-primary" style="flex:1;" onclick="closeModalById('qrCodeModal')">OK</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SafeZone Card Type Modal -->
   <div id="cardTypeModal" class="modal-bg">
     <div class="modal-box">
       <button class="close-x" onclick="closeModalById('cardTypeModal')">×</button>
@@ -1516,68 +1876,6 @@
       <div id="cardSpendSummary" class="muted" style="margin-bottom:10px;"></div>
       <div id="cardTierListBox"></div>
       <button type="button" class="btn btn-primary btn-block" onclick="closeModalById('cardTypeModal')">OK</button>
-    </div>
-  </div>
-
-  <!-- Wallet & Top-Up Modal -->
-  <div id="walletModal" class="modal-bg">
-    <div class="modal-box">
-      <button class="close-x" onclick="closeModalById('walletModal')">×</button>
-      <span class="tag-pill">WALLET</span>
-      <h3 style="margin:4px 0 6px 0; font-size:15.5px; font-weight:800;" data-i18n="walletTitle">SafeZone Wallet</h3>
-
-      <div style="background:var(--bg-card-2); border:1px solid var(--border-accent); border-radius:12px; padding:10px 12px; margin-bottom:10px; display:flex; justify-content:space-between; align-items:center;">
-        <span class="muted" style="font-weight:700;" data-i18n="walletBalanceLbl">လက်ကျန်ငွေ</span>
-        <strong id="walletModalBal" style="font-size:16px; color:#4ade80;">0 ကျပ်</strong>
-      </div>
-
-      <div class="row-2" style="margin-bottom:10px;">
-        <button id="wTabTopup" type="button" class="btn btn-primary btn-sm" onclick="switchWalletTab('topup')" data-i18n="topupWalletBtn">ငွေဖြည့်</button>
-        <button id="wTabHist" type="button" class="btn btn-secondary btn-sm" onclick="switchWalletTab('history')" data-i18n="walletHistoryBtn">မှတ်တမ်း</button>
-      </div>
-
-      <div id="walletTopupPane">
-        <div class="pay-box">
-          <div style="font-size:11px; font-weight:700; color:var(--accent-sky);">KBZPay / WavePay • Thet Tun Zaw</div>
-          <div style="display:flex; justify-content:space-between; align-items:center; margin-top:4px;">
-            <strong style="font-size:14.5px;">09779877940</strong>
-            <button type="button" class="btn btn-secondary btn-sm" onclick="copyText('09779877940')" data-i18n="copy">ကူးယူရန်</button>
-          </div>
-        </div>
-
-        <div class="field">
-          <label class="label" data-i18n="walletAmtLbl">ဖြည့်သွင်းမည့် ပမာဏ (အနည်းဆုံး 5,000 MMK)</label>
-          <input id="wTopupAmt" type="number" class="ctrl" placeholder="5000" min="5000" step="100" />
-        </div>
-
-        <div class="row-2">
-          <div class="field">
-            <label class="label" data-i18n="payMethod">ငွေပေးချေမှု</label>
-            <select id="wPayMethod" class="ctrl">
-              <option value="KBZPay">KBZPay</option>
-              <option value="WavePay">WavePay</option>
-            </select>
-          </div>
-          <div class="field">
-            <label class="label" data-i18n="slipRef">နောက်ဆုံး ဂဏန်း / Ref</label>
-            <input id="wSlipRef" type="text" class="ctrl" placeholder="1234" />
-          </div>
-        </div>
-
-        <div class="field">
-          <label class="label" data-i18n="slipUpload">ငွေလွှဲ Slip ပုံ</label>
-          <input id="wSlipFile" type="file" accept="image/*" class="ctrl" />
-          <img id="wSlipPreview" style="display:none; width:100%; max-height:150px; object-fit:contain; border-radius:10px; margin-top:8px;" />
-        </div>
-
-        <button type="button" class="btn btn-success btn-block" onclick="submitWalletTopup()" data-i18n="submitWalletTopup">
-          ငွေဖြည့်ရန် တင်မည်
-        </button>
-      </div>
-
-      <div id="walletHistoryPane" style="display:none;">
-        <div id="walletTxList"></div>
-      </div>
     </div>
   </div>
 
@@ -1742,8 +2040,8 @@
           <div class="field">
             <label class="label" data-i18n="payMethod">ငွေပေးချေမှု</label>
             <select id="cPayMethod" class="ctrl">
-              <option value="KBZPay">KBZPay</option>
               <option value="WavePay">WavePay</option>
+              <option value="KBZPay">KBZPay</option>
             </select>
           </div>
           <div class="field">
@@ -1780,7 +2078,6 @@
     const HOME_GAME_IMAGES = { MLBB: `${IMAGE_BASE_PATH}MLBB.jpg`, PUBG: `${IMAGE_BASE_PATH}PUBG.jpg` };
     const PACKAGE_COVER_IMAGES = { MLBB: `${IMAGE_BASE_PATH}mlbbcv.jpg`, PUBG: `${IMAGE_BASE_PATH}pubgcv.jpg` };
 
-    /* SafeZone ရဲ့ ကိုယ်ပိုင် Card Type ၃ ဆင့် (စုစုပေါင်း ဝယ်ယူငွေပေါ် မူတည်၍) */
     const SAFEZONE_CARD_TIERS = [
       { id: "member", name: "SZ Member", badgeClass: "", minSpend: 0, discountPct: 0, descMy: "စတင်အဆင့် • ပုံမှန်ဈေးနှုန်း", descEn: "Starter • Standard price" },
       { id: "silver", name: "SZ Silver", badgeClass: "silver", minSpend: 100000, discountPct: 1, descMy: "စုစုပေါင်း ၁၀၀,၀၀၀ ကျပ် ပြည့်လျှင် • 1% Discount", descEn: "100,000 MMK total spend • 1% Discount" },
@@ -1823,15 +2120,21 @@
         topupWalletBtn: "ငွေဖြည့်",
         walletHistoryBtn: "မှတ်တမ်း",
         walletHistoryMenu: "Wallet ငွေစာရင်း မှတ်တမ်း",
-        walletTitle: "SafeZone Wallet (ငွေဖြည့်)",
-        walletAmtLbl: "ဖြည့်သွင်းမည့် ပမာဏ (အနည်းဆုံး 5,000 MMK)",
+        topupPageTitle: "ငွေဖြည့်မည်",
+        currencySelectLbl: "ငွေလွှဲအမျိုးအစားရွေးပါ",
+        payAccountLbl: "ငွေလွှဲနံပါတ်",
+        viewQrBtn: "QR ကြည့်ရန်",
+        paymentScreenshotLbl: "Payment Screenshot ( ငွေလွှဲ Id ပါတဲ့ပုံ )",
+        tapUploadSlip: "ငွေလွှဲပုံထည့်ရန်နှိပ်ပါ",
+        topupMoreBtn: "ငွေထပ်ဖြည့်မည်",
+        walletAmtLbl: "ပမာဏ (Min 5,000)",
         submitWalletTopup: "ငွေဖြည့်ရန် တင်မည်",
         walletTopupSubmitted: "ငွေဖြည့်တောင်းဆိုမှု ပို့ပြီးပါပြီ",
         walletNeedAmt: "အနည်းဆုံး 5,000 ကျပ် နှင့်အထက် ထည့်ပါ",
         walletNeedSlip: "ငွေလွှဲ Slip ပုံ တင်ပေးပါ",
         walletInsufficient: "Wallet လက်ကျန်ငွေ မလုံလောက်ပါ",
         walletPaidSuccess: "Wallet ဖြင့် ငွေချေပြီး အော်ဒါတင်ပြီးပါပြီ ✓",
-        noWalletTx: "Wallet မှတ်တမ်း မရှိသေးပါ။",
+        noWalletTx: "ငွေဖြည့်မှတ်တမ်း မရှိသေးပါ",
         checkoutSourceLbl: "ငွေပေးချေမည့် နည်းလမ်း",
         popularGames: "Package ဝယ်ယူရန် (ဂိမ်းရွေးပါ)",
         mlbbImgPlaceholder: "MLBB ပုံ",
@@ -1855,7 +2158,7 @@
         inboxFullTitle: "စာများ",
         topupBadge: "ငွေဖြည့်မှု",
         maintBadge: "အသိပေးစာ",
-        defaultTopupInfo: "KBZPay / WavePay (09779877940) မှ ငွေဖြည့်နိုင်ပါသည်။",
+        defaultTopupInfo: "WavePay / KBZPay (09779877940) မှ ငွေဖြည့်နိုင်ပါသည်။",
         defaultMaintInfo: "ဝန်ဆောင်မှု ပုံမှန် အလုပ်လုပ်နေပါသည်။",
         noInboxYet: "စာများ မရှိသေးပါ။",
         chatTitle: "Admin Chat",
@@ -1917,17 +2220,23 @@
         walletTopupMenu: "Wallet Top-Up",
         walletBalanceLbl: "SAFEZONE WALLET BALANCE",
         topupWalletBtn: "Top Up",
-        walletHistoryBtn: "Log",
+        walletHistoryBtn: "History",
         walletHistoryMenu: "Wallet Transaction Log",
-        walletTitle: "SafeZone Wallet",
-        walletAmtLbl: "Amount (Min 5,000 MMK)",
-        submitWalletTopup: "Submit Top-Up",
+        topupPageTitle: "ငွေဖြည့်မည်",
+        currencySelectLbl: "Currency",
+        payAccountLbl: "Payment Accounts",
+        viewQrBtn: "QR ကြည့်ရန်",
+        paymentScreenshotLbl: "Payment Screenshot ( ငွေလွှဲ Id ပါတဲ့ပုံ )",
+        tapUploadSlip: "ငွေလွှဲပုံထည့်ရန်နှိပ်ပါ",
+        topupMoreBtn: "ငွေထပ်ဖြည့်မည်",
+        walletAmtLbl: "Amount (Min 5,000)",
+        submitWalletTopup: "ငွေဖြည့်ရန် တင်မည်",
         walletTopupSubmitted: "Top-up request sent",
         walletNeedAmt: "Minimum amount is 5,000 MMK",
         walletNeedSlip: "Attach payment slip photo",
         walletInsufficient: "Insufficient Wallet balance",
         walletPaidSuccess: "Paid with Wallet ✓",
-        noWalletTx: "No wallet transactions yet.",
+        noWalletTx: "ငွေဖြည့်မှတ်တမ်း မရှိသေးပါ",
         checkoutSourceLbl: "Payment Method",
         popularGames: "Packages (Select Game)",
         mlbbImgPlaceholder: "MLBB",
@@ -1951,7 +2260,7 @@
         inboxFullTitle: "Inbox",
         topupBadge: "Top-Up",
         maintBadge: "Notice",
-        defaultTopupInfo: "Top up via KBZPay / WavePay (09779877940).",
+        defaultTopupInfo: "Top up via WavePay / KBZPay (09779877940).",
         defaultMaintInfo: "Service is running normally.",
         noInboxYet: "No notices yet.",
         chatTitle: "Admin Chat",
@@ -2035,20 +2344,19 @@
     window.resolveWalletTxStatus = tx => {
       const raw = String(tx?.status || "").trim().toLowerCase();
       const type = String(tx?.type || "").trim().toLowerCase();
-      if (type === "spend") return { cls: "st-approved", label: "Done" };
+      if (type === "spend") return { key: "approved", cls: "st-approved", label: "အတည်ပြုပြီး" };
       if (raw.includes("reject") || raw.includes("cancel") || raw.includes("fail")) {
-        return { cls: "st-rejected", label: tx.status || "Rejected" };
+        return { key: "rejected", cls: "st-rejected", label: tx.status || "Rejected" };
       }
       if (raw.includes("approv") || raw.includes("done") || raw.includes("confirm") || raw.includes("success") || raw.includes("complete")) {
-        return { cls: "st-approved", label: "Done" };
+        return { key: "approved", cls: "st-approved", label: "အတည်ပြုပြီး" };
       }
       if (type === "admin_credit" || type === "credit" || type === "approve" || type === "bonus") {
-        return { cls: "st-approved", label: "Done" };
+        return { key: "approved", cls: "st-approved", label: "အတည်ပြုပြီး" };
       }
-      return { cls: "st-pending", label: "Pending" };
+      return { key: "pending", cls: "st-pending", label: "စစ်ဆေးဆဲ" };
     };
 
-    /* စုစုပေါင်း ဝယ်ယူပြီးသား ငွေပေါ်မူတည်ပြီး SafeZone Card Tier တွက်ခြင်း */
     window.getUserTotalSpend = function() {
       const fromOrders = (window.SZ?.orders || []).reduce((sum, o) => {
         const low = String(o.status || "Pending").toLowerCase();
@@ -2097,6 +2405,24 @@
       document.getElementById("cardTypeModal")?.classList.add("open");
     };
 
+    window.selectTopupChannel = function(methodName) {
+      const hid = document.getElementById("wPayMethod");
+      if (hid) hid.value = methodName;
+      document.getElementById("payCardWave")?.classList.toggle("selected", methodName === "WavePay");
+      document.getElementById("payCardKbz")?.classList.toggle("selected", methodName === "KBZPay");
+    };
+
+    window.openQrModal = function(kind) {
+      const isKbz = kind === "kpay";
+      const badge = document.getElementById("qrModalBadge");
+      const title = document.getElementById("qrModalTitle");
+      const img = document.getElementById("qrModalImg");
+      if (badge) badge.textContent = isKbz ? "KBZPAY QR" : "WAVEPAY QR";
+      if (title) title.textContent = isKbz ? "KBZPay QR Code" : "WavePay QR Code";
+      if (img) img.src = isKbz ? "./kpay.qr.jpg" : "./wavepay.qr.jpg";
+      document.getElementById("qrCodeModal")?.classList.add("open");
+    };
+
     window.SZ = {
       lang: localStorage.getItem("sz_lang") || "my",
       theme: localStorage.getItem("sz_theme") || "dark",
@@ -2105,6 +2431,7 @@
       walletTxs: [],
       walletSlipBase64: "",
       walletSlipMime: "image/jpeg",
+      wthStatusFilter: "all",
       tab: "home",
       game: "MLBB",
       pkgStage: "servers",
@@ -2147,10 +2474,12 @@
     window.renderWalletUI = function() {
       const bal = Math.max(0, Number(window.SZ?.walletBalance || 0));
       const fmt = window.formatPrice(bal);
-      ["homeWalletBalance", "walletModalBal"].forEach(id => {
-        const el = document.getElementById(id);
-        if (el) el.textContent = fmt;
-      });
+      const homeEl = document.getElementById("homeWalletBalance");
+      if (homeEl) homeEl.textContent = fmt;
+      const topupHeroBal = document.getElementById("topupHeroBal");
+      if (topupHeroBal) topupHeroBal.textContent = `Balance: ${fmt}`;
+      const wthBalChip = document.getElementById("wthBalanceChip");
+      if (wthBalChip) wthBalChip.textContent = fmt;
       const profEl = document.getElementById("profileWalletSub");
       const menuEl = document.getElementById("menuWalletValue");
       if (profEl) profEl.textContent = `Wallet: ${fmt}`;
@@ -2163,9 +2492,7 @@
       const profCardEl = document.getElementById("profileCardSub");
       const menuCardEl = document.getElementById("menuCardTierValue");
 
-      if (cardBadge) {
-        cardBadge.className = `sz-card-badge ${current.badgeClass || ""}`;
-      }
+      if (cardBadge) cardBadge.className = `sz-card-badge ${current.badgeClass || ""}`;
       if (cardNameEl) cardNameEl.textContent = `${current.name} • ${current.discountPct}%`;
       if (profCardEl) profCardEl.textContent = `${current.name} • ${current.discountPct}% Discount`;
       if (menuCardEl) menuCardEl.textContent = current.name;
@@ -2190,30 +2517,33 @@
       }
     };
 
-    window.switchWalletTab = function(tabName) {
-      const isHist = tabName === "history";
-      document.getElementById("wTabTopup")?.classList.toggle("btn-primary", !isHist);
-      document.getElementById("wTabTopup")?.classList.toggle("btn-secondary", isHist);
-      document.getElementById("wTabHist")?.classList.toggle("btn-primary", isHist);
-      document.getElementById("wTabHist")?.classList.toggle("btn-secondary", !isHist);
-      if (document.getElementById("walletTopupPane")) {
-        document.getElementById("walletTopupPane").style.display = isHist ? "none" : "block";
-      }
-      if (document.getElementById("walletHistoryPane")) {
-        document.getElementById("walletHistoryPane").style.display = isHist ? "block" : "none";
-      }
-      if (isHist && typeof window.renderWalletHistory === "function") window.renderWalletHistory();
-    };
-
-    window.openWalletModal = function(initialTab = "topup") {
+    window.openTopupPage = function() {
       if (!window.SZ.user) {
         showToast(tStr("mustLoginToBuy"));
         window.navigateTo("menu");
         return;
       }
       window.renderWalletUI();
-      window.switchWalletTab(initialTab);
-      document.getElementById("walletModal")?.classList.add("open");
+      window.navigateTo("topup");
+    };
+
+    window.openWalletHistoryPage = function() {
+      if (!window.SZ.user) {
+        showToast(tStr("mustLoginToBuy"));
+        window.navigateTo("menu");
+        return;
+      }
+      window.renderWalletUI();
+      if (typeof window.renderWalletHistory === "function") window.renderWalletHistory();
+      window.navigateTo("wallethistory");
+    };
+
+    window.setWthStatusFilter = function(f) {
+      window.SZ.wthStatusFilter = f;
+      document.getElementById("wthPillAll")?.classList.toggle("active", f === "all");
+      document.getElementById("wthPillPending")?.classList.toggle("active", f === "pending");
+      document.getElementById("wthPillApproved")?.classList.toggle("active", f === "approved");
+      if (typeof window.renderWalletHistory === "function") window.renderWalletHistory();
     };
 
     window.toggleCheckoutSlipBox = function() {
@@ -2272,6 +2602,8 @@
           s.pkgStage = "servers";
           s.selectedServer[s.game] = "";
           window.renderPackageView();
+        } else if (s.tab === "wallethistory") {
+          applyTabOnly("topup");
         } else if (s.tab !== "home") {
           applyTabOnly("home");
         }
@@ -2282,9 +2614,11 @@
 
     function applyTabOnly(tab) {
       window.SZ.tab = tab;
-      ["home", "package", "order", "giveaway", "inbox", "menu"].forEach(t => {
+      ["home", "topup", "wallethistory", "package", "order", "giveaway", "inbox", "menu"].forEach(t => {
         document.getElementById("view-" + t)?.classList.toggle("active", t === tab);
       });
+      if (tab === "topup" || tab === "wallethistory") window.renderWalletUI();
+      if (tab === "wallethistory" && typeof window.renderWalletHistory === "function") window.renderWalletHistory();
       if (tab === "order") {
         if (typeof window.renderOrders === "function") window.renderOrders();
         if (typeof window.markSeen === "function") window.markSeen();
@@ -2306,6 +2640,11 @@
         s.pkgStage = "servers";
         s.selectedServer[s.game] = "";
         window.renderPackageView();
+        syncHistoryState(false);
+        return;
+      }
+      if (s.tab === "wallethistory") {
+        applyTabOnly("topup");
         syncHistoryState(false);
         return;
       }
@@ -2781,6 +3120,8 @@
     document.getElementById("wSlipFile")?.addEventListener("change", async e => {
       const f = e.target.files?.[0];
       if (!f) return;
+      const nameEl = document.getElementById("wSlipFileName");
+      if (nameEl) nameEl.textContent = f.name || "Selected";
       const c = await compressSlipImage(f, 1280, 0.82);
       state.walletSlipMime = c.mime;
       state.walletSlipBase64 = c.base64;
@@ -2794,7 +3135,7 @@
       if (!amt || amt < 5000) return showToast(tStr("walletNeedAmt"));
       if (!state.walletSlipBase64) return showToast(tStr("walletNeedSlip"));
 
-      const method = document.getElementById("wPayMethod")?.value || "KBZPay";
+      const method = document.getElementById("wPayMethod")?.value || "WavePay";
       const refCode = document.getElementById("wSlipRef")?.value.trim() || "";
       const txId = "WLT-" + Date.now().toString().slice(-8);
       const slipUrl = state.walletSlipBase64.startsWith("data:")
@@ -2822,10 +3163,12 @@
         document.getElementById("wTopupAmt").value = "";
         document.getElementById("wSlipRef").value = "";
         document.getElementById("wSlipFile").value = "";
+        const nameEl = document.getElementById("wSlipFileName");
+        if (nameEl) nameEl.textContent = "JPG / PNG";
         const prev = document.getElementById("wSlipPreview");
         if (prev) { prev.src = ""; prev.style.display = "none"; }
         showToast(tStr("walletTopupSubmitted"));
-        window.switchWalletTab("history");
+        window.openWalletHistoryPage();
       } catch (err) {
         showToast(err.message || "Error");
       }
@@ -2834,37 +3177,47 @@
     window.renderWalletHistory = function() {
       const box = document.getElementById("walletTxList");
       if (!box) return;
-      const list = (state.walletTxs || []).filter(tx => {
+      const allTopups = (state.walletTxs || []).filter(tx => {
         const t = String(tx.type || "").toLowerCase();
-        return t !== "order" && t !== "package_order";
+        return t !== "spend" && t !== "order" && t !== "package_order";
       });
-      if (!list.length) {
-        box.innerHTML = `<div class="muted">${esc(tStr("noWalletTx"))}</div>`;
+
+      const dateSel = document.getElementById("wthDateFilter")?.value || "all";
+      const statusSel = state.wthStatusFilter || "all";
+      const now = Date.now();
+      const startOfToday = new Date();
+      startOfToday.setHours(0, 0, 0, 0);
+
+      const filtered = allTopups.filter(tx => {
+        const ts = Number(tx.createdAt || 0);
+        if (dateSel === "today" && ts < startOfToday.getTime()) return false;
+        if (dateSel === "7d" && (now - ts) > 7 * 86400000) return false;
+        const st = window.resolveWalletTxStatus(tx);
+        if (statusSel !== "all" && st.key !== statusSel) return false;
+        return true;
+      });
+
+      const recEl = document.getElementById("wthRecentCount");
+      if (recEl) recEl.textContent = `နောက်ဆုံး ${filtered.length} ခု`;
+
+      if (!filtered.length) {
+        box.innerHTML = `<div style="padding:18px 8px; font-weight:700; color:var(--text-muted); font-size:13px;">${esc(tStr("noWalletTx"))}</div>`;
         return;
       }
-      box.innerHTML = list.map(tx => {
-        const typeLow = String(tx.type || "").toLowerCase();
-        const isSpend = typeLow === "spend";
-        const stMeta = window.resolveWalletTxStatus(tx);
-        const sign = isSpend ? "-" : "+";
-        const titleLabel = isSpend
-          ? (state.lang === "en" ? "Package Payment" : "Package ဝယ်ယူမှု ဖြတ်တောက်ခြင်း")
-          : (typeLow === "admin_credit" || typeLow === "credit"
-              ? (state.lang === "en" ? "Wallet Credit" : "Wallet ငွေထည့်ပေးခြင်း")
-              : (state.lang === "en" ? "Wallet Top-Up" : "Wallet ငွေဖြည့်မှု"));
-        const shortId = String(tx.txId || "").startsWith("-") ? "" : ` • #${tx.txId}`;
 
+      box.innerHTML = filtered.map(tx => {
+        const stMeta = window.resolveWalletTxStatus(tx);
         return `
-          <div style="padding:10px; border-radius:11px; background:var(--bg-card-2); border:1px solid var(--border-subtle); margin-bottom:8px;">
+          <div style="padding:11px 12px; border-radius:12px; background:var(--bg-card-2); border:1px solid var(--border-subtle); margin-bottom:8px; text-align:left;">
             <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
-              <strong style="font-size:12px;">${esc(titleLabel)}${esc(shortId)}</strong>
+              <strong style="font-size:12.5px;">${esc(tx.paymentMethod || "Wallet")} • #${esc(tx.txId || "")}</strong>
               <span class="status-pill ${stMeta.cls}">${esc(stMeta.label)}</span>
             </div>
-            <div style="font-size:13.5px; font-weight:800; color:${isSpend ? "#fda4af" : "#4ade80"}; margin-top:4px;">
-              ${sign}${esc(formatPrice(tx.amount || 0))}
+            <div style="font-size:14px; font-weight:800; color:#4ade80; margin-top:4px;">
+              +${esc(formatPrice(tx.amount || 0))}
             </div>
             <div class="muted" style="font-size:10.5px; margin-top:2px;">
-              ${tx.createdAt ? esc(new Date(tx.createdAt).toLocaleString()) : ""}
+              ${tx.slipRef ? `Ref: ${esc(tx.slipRef)} • ` : ""}${tx.createdAt ? esc(new Date(tx.createdAt).toLocaleString()) : ""}
             </div>
           </div>
         `;
