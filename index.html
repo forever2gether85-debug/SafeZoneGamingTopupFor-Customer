@@ -278,35 +278,86 @@
       line-height: 1.5;
     }
 
-    .wallet-summary-bar {
-      background: linear-gradient(135deg, rgba(79, 70, 229, 0.24), rgba(14, 165, 233, 0.14));
+    /* SafeZone Card + Wallet Top-Up Block (သီးသန့် နေရာ) */
+    .sz-wallet-card-box {
+      background: linear-gradient(135deg, rgba(79, 70, 229, 0.28), rgba(14, 165, 233, 0.16));
       border: 1px solid var(--border-accent);
-      border-radius: 15px;
-      padding: 12px 13px;
+      border-radius: 16px;
+      padding: 13px 14px;
       margin-bottom: 12px;
+      box-shadow: var(--shadow-card);
+    }
+    .sz-wallet-top-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      box-shadow: var(--shadow-card);
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .sz-card-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 10.5px;
+      font-weight: 800;
+      background: rgba(11, 13, 23, 0.55);
+      border: 1px solid rgba(165, 180, 252, 0.45);
+      color: #e0e7ff;
+    }
+    .sz-card-badge.silver {
+      background: rgba(148, 163, 184, 0.25);
+      border-color: rgba(226, 232, 240, 0.65);
+      color: #f8fafc;
+    }
+    .sz-card-badge.gold {
+      background: rgba(245, 158, 11, 0.25);
+      border-color: rgba(251, 191, 36, 0.7);
+      color: #fde68a;
     }
     .wallet-bal-lbl {
-      font-size: 10.5px;
+      font-size: 10px;
       color: var(--text-muted);
       font-weight: 700;
     }
     .wallet-bal-val {
-      font-size: 17px;
+      font-size: 18px;
       font-weight: 800;
       color: #4ade80;
       margin-top: 2px;
     }
     [data-theme="light"] .wallet-bal-val { color: #15803d; }
 
+    .sz-wallet-bottom-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 8px;
+      border-top: 1px solid rgba(148, 163, 184, 0.18);
+    }
     .wallet-actions-row {
       display: flex;
       gap: 6px;
       flex-shrink: 0;
+    }
+
+    /* Card Type Tier List inside Modal */
+    .sz-tier-item {
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: var(--bg-card-2);
+      border: 1px solid var(--border-subtle);
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .sz-tier-item.current {
+      border-color: var(--accent-secondary);
+      background: rgba(34, 197, 94, 0.1);
     }
 
     .notice-strip {
@@ -1086,9 +1137,6 @@
     <symbol id="i-refresh" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
       <path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/>
     </symbol>
-    <symbol id="i-image" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-      <rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="M21 15l-5-5L5 20"/>
-    </symbol>
     <symbol id="i-back" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
       <path d="M19 12H5M12 19l-7-7 7-7"/>
     </symbol>
@@ -1120,7 +1168,7 @@
       <div class="quick-icon-row">
         <button type="button" class="quick-tile-btn" onclick="openWalletModal('topup')">
           <span class="quick-icon-box"><svg class="ico"><use href="#i-wallet"/></svg></span>
-          <span data-i18n="walletShort">Wallet</span>
+          <span data-i18n="topupWalletBtn">ငွေဖြည့်</span>
         </button>
 
         <button type="button" class="quick-tile-btn" onclick="navigateTo('order')">
@@ -1157,20 +1205,31 @@
 
     <div id="toast" class="toast"></div>
 
-    <!-- HOME VIEW (Simple & Clean) -->
+    <!-- HOME VIEW: 1. SafeZone Card + Wallet Top-Up နေရာသက်သက် | 2. Game & Package နေရာသက်သက် -->
     <section id="view-home" class="page-view active">
-      <div class="wallet-summary-bar">
-        <div>
-          <div class="wallet-bal-lbl" data-i18n="walletBalanceLbl">SAFEZONE WALLET BALANCE</div>
-          <div id="homeWalletBalance" class="wallet-bal-val">0 ကျပ်</div>
+      <!-- SafeZone Card + Wallet Top-Up Block -->
+      <div class="sz-wallet-card-box">
+        <div class="sz-wallet-top-row">
+          <div>
+            <div class="wallet-bal-lbl" data-i18n="walletBalanceLbl">SAFEZONE WALLET BALANCE</div>
+            <div id="homeWalletBalance" class="wallet-bal-val">0 ကျပ်</div>
+          </div>
+          <button type="button" id="homeCardTierBadge" class="sz-card-badge" onclick="openCardTypeModal()">
+            <span>🪪</span>
+            <span id="homeCardTierName">SZ Member • 0%</span>
+          </button>
         </div>
-        <div class="wallet-actions-row">
-          <button type="button" class="btn btn-success btn-sm" onclick="openWalletModal('topup')">
-            + <span data-i18n="topupWalletBtn">ငွေဖြည့်</span>
-          </button>
-          <button type="button" class="btn btn-secondary btn-sm" onclick="openWalletModal('history')">
-            <span data-i18n="walletHistoryBtn">Wallet မှတ်တမ်း</span>
-          </button>
+
+        <div class="sz-wallet-bottom-row">
+          <div id="homeCardHint" class="muted" style="font-size:10.5px;"></div>
+          <div class="wallet-actions-row">
+            <button type="button" class="btn btn-success btn-sm" onclick="openWalletModal('topup')">
+              + <span data-i18n="topupWalletBtn">ငွေဖြည့်</span>
+            </button>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="openWalletModal('history')">
+              <span data-i18n="walletHistoryBtn">မှတ်တမ်း</span>
+            </button>
+          </div>
         </div>
       </div>
 
@@ -1186,8 +1245,9 @@
         <div id="bannerIndicatorBar" class="banner-indicator-bar-wrap"></div>
       </div>
 
+      <!-- Game & Package Section -->
       <div class="sec-bar-title">
-        <div class="sec-bar-left" data-i18n="popularGames">ဂိမ်းရွေးချယ်ရန်</div>
+        <div class="sec-bar-left" data-i18n="popularGames">Package ဝယ်ယူရန် (ဂိမ်းရွေးပါ)</div>
         <div class="sec-bar-right">
           <span id="syncStatusTxt" class="muted" style="font-size:10.5px;"></span>
           <button type="button" class="tiny-refresh-btn" onclick="triggerRefreshAll()" title="Refresh">
@@ -1227,7 +1287,7 @@
       <div id="pkgDynamicArea"></div>
     </section>
 
-    <!-- PACKAGE ORDER HISTORY VIEW (Package orders only) -->
+    <!-- PACKAGE ORDER HISTORY VIEW -->
     <section id="view-order" class="page-view">
       <div class="sub-page-header">
         <button type="button" class="back-arrow-btn" onclick="handleBackAction()" aria-label="Back">
@@ -1295,6 +1355,7 @@
         <div style="min-width:0; flex:1;">
           <div id="profileDisplayName" style="font-weight:700; font-size:14.5px; word-break:break-word;">ဧည့်သည်</div>
           <div id="profileEmailSub" class="muted" style="word-break:break-all;"></div>
+          <div id="profileCardSub" class="muted" style="color:var(--accent-sky); font-weight:700; margin-top:2px;">SZ Member • 0%</div>
           <div id="profileWalletSub" class="muted" style="color:#4ade80; font-weight:800; margin-top:2px;">Wallet: 0 ကျပ်</div>
         </div>
       </div>
@@ -1330,10 +1391,18 @@
       </div>
 
       <div class="menu-group-card">
+        <button type="button" class="menu-row-item" onclick="openCardTypeModal()">
+          <span class="menu-row-left">
+            <span class="menu-ico-sq">🪪</span>
+            <span data-i18n="cardTypeMenu">SafeZone Card Type</span>
+          </span>
+          <span id="menuCardTierValue" style="font-weight:800; color:var(--accent-sky); font-size:12px;">SZ Member</span>
+        </button>
+
         <button type="button" class="menu-row-item" onclick="openWalletModal('topup')">
           <span class="menu-row-left">
             <span class="menu-ico-sq"><svg class="ico"><use href="#i-wallet"/></svg></span>
-            <span data-i18n="walletMenu">SafeZone Wallet</span>
+            <span data-i18n="walletTopupMenu">Wallet ငွေဖြည့် (Top-Up)</span>
           </span>
           <span id="menuWalletValue" style="font-weight:800; color:#4ade80; font-size:12px;">0 ကျပ်</span>
         </button>
@@ -1438,7 +1507,19 @@
     </section>
   </div>
 
-  <!-- Wallet Modal -->
+  <!-- SafeZone Card Type Modal (ကိုယ်ပိုင် Card ၃ ဆင့်) -->
+  <div id="cardTypeModal" class="modal-bg">
+    <div class="modal-box">
+      <button class="close-x" onclick="closeModalById('cardTypeModal')">×</button>
+      <span class="tag-pill">SAFÉZONE CARD</span>
+      <h3 style="margin:4px 0 6px 0; font-size:15.5px; font-weight:800;" data-i18n="cardTypeTitle">SafeZone Card Type</h3>
+      <div id="cardSpendSummary" class="muted" style="margin-bottom:10px;"></div>
+      <div id="cardTierListBox"></div>
+      <button type="button" class="btn btn-primary btn-block" onclick="closeModalById('cardTypeModal')">OK</button>
+    </div>
+  </div>
+
+  <!-- Wallet & Top-Up Modal -->
   <div id="walletModal" class="modal-bg">
     <div class="modal-box">
       <button class="close-x" onclick="closeModalById('walletModal')">×</button>
@@ -1452,7 +1533,7 @@
 
       <div class="row-2" style="margin-bottom:10px;">
         <button id="wTabTopup" type="button" class="btn btn-primary btn-sm" onclick="switchWalletTab('topup')" data-i18n="topupWalletBtn">ငွေဖြည့်</button>
-        <button id="wTabHist" type="button" class="btn btn-secondary btn-sm" onclick="switchWalletTab('history')" data-i18n="walletHistoryBtn">Wallet မှတ်တမ်း</button>
+        <button id="wTabHist" type="button" class="btn btn-secondary btn-sm" onclick="switchWalletTab('history')" data-i18n="walletHistoryBtn">မှတ်တမ်း</button>
       </div>
 
       <div id="walletTopupPane">
@@ -1626,7 +1707,7 @@
           <span id="cSubtotal">0 ကျပ်</span>
         </div>
         <div style="display:flex; justify-content:space-between; font-size:12px; color:#4ade80; margin-top:4px;">
-          <span data-i18n="discount">လျှော့ဈေး</span>
+          <span id="cDiscountLbl">Card Discount (0%)</span>
           <span id="cDiscount">- 0 ကျပ်</span>
         </div>
         <div style="display:flex; justify-content:space-between; font-size:14.5px; font-weight:700; margin-top:6px;">
@@ -1699,6 +1780,13 @@
     const HOME_GAME_IMAGES = { MLBB: `${IMAGE_BASE_PATH}MLBB.jpg`, PUBG: `${IMAGE_BASE_PATH}PUBG.jpg` };
     const PACKAGE_COVER_IMAGES = { MLBB: `${IMAGE_BASE_PATH}mlbbcv.jpg`, PUBG: `${IMAGE_BASE_PATH}pubgcv.jpg` };
 
+    /* SafeZone ရဲ့ ကိုယ်ပိုင် Card Type ၃ ဆင့် (စုစုပေါင်း ဝယ်ယူငွေပေါ် မူတည်၍) */
+    const SAFEZONE_CARD_TIERS = [
+      { id: "member", name: "SZ Member", badgeClass: "", minSpend: 0, discountPct: 0, descMy: "စတင်အဆင့် • ပုံမှန်ဈေးနှုန်း", descEn: "Starter • Standard price" },
+      { id: "silver", name: "SZ Silver", badgeClass: "silver", minSpend: 100000, discountPct: 1, descMy: "စုစုပေါင်း ၁၀၀,၀၀၀ ကျပ် ပြည့်လျှင် • 1% Discount", descEn: "100,000 MMK total spend • 1% Discount" },
+      { id: "gold",   name: "SZ Gold",   badgeClass: "gold",   minSpend: 500000, discountPct: 2, descMy: "စုစုပေါင်း ၅၀၀,၀၀၀ ကျပ် ပြည့်လျှင် • 2% Discount", descEn: "500,000 MMK total spend • 2% Discount" }
+    ];
+
     const SERVER_META = {
       MLBB: [
         { name: "Global Server",      flag: "🌐", code: "GL",   img: `${IMAGE_BASE_PATH}MLBB.bg.jpg.jpg` },
@@ -1724,17 +1812,18 @@
         helloLabel: "မင်္ဂလာ",
         guestName: "ဧည့်သည်",
         guestAccount: "Guest အကောင့်",
-        defaultNotice: "SafeZone Gaming Store မှ ကြိုဆိုပါသည်။ Wallet ဖြည့်ပြီး ဖြစ်စေ၊ Slip တင်ပြီး ဖြစ်စေ ဝယ်ယူနိုင်ပါသည်။",
+        defaultNotice: "SafeZone Gaming Store မှ ကြိုဆိုပါသည်။ SafeZone Card နဲ့ Wallet ဖြင့် လွယ်ကူစွာ ဝယ်ယူနိုင်ပါသည်။",
         defaultSlideTag: "အသစ်ထွက်",
         defaultSlideTitle: "SafeZone MLBB & PUBG Top-Up",
         defaultSlideDesc: "ရိုးရှင်း လွယ်ကူ မြန်ဆန်သော ဝန်ဆောင်မှု။",
-        walletShort: "Wallet",
+        cardTypeMenu: "SafeZone Card Type",
+        cardTypeTitle: "SafeZone Card အဆင့်များ",
+        walletTopupMenu: "Wallet ငွေဖြည့် (Top-Up)",
         walletBalanceLbl: "SAFEZONE WALLET BALANCE",
         topupWalletBtn: "ငွေဖြည့်",
-        walletHistoryBtn: "Wallet မှတ်တမ်း",
+        walletHistoryBtn: "မှတ်တမ်း",
         walletHistoryMenu: "Wallet ငွေစာရင်း မှတ်တမ်း",
-        walletMenu: "SafeZone Wallet",
-        walletTitle: "SafeZone Wallet",
+        walletTitle: "SafeZone Wallet (ငွေဖြည့်)",
         walletAmtLbl: "ဖြည့်သွင်းမည့် ပမာဏ (အနည်းဆုံး 5,000 MMK)",
         submitWalletTopup: "ငွေဖြည့်ရန် တင်မည်",
         walletTopupSubmitted: "ငွေဖြည့်တောင်းဆိုမှု ပို့ပြီးပါပြီ",
@@ -1744,16 +1833,14 @@
         walletPaidSuccess: "Wallet ဖြင့် ငွေချေပြီး အော်ဒါတင်ပြီးပါပြီ ✓",
         noWalletTx: "Wallet မှတ်တမ်း မရှိသေးပါ။",
         checkoutSourceLbl: "ငွေပေးချေမည့် နည်းလမ်း",
-        popularGames: "ဂိမ်းရွေးချယ်ရန်",
+        popularGames: "Package ဝယ်ယူရန် (ဂိမ်းရွေးပါ)",
         mlbbImgPlaceholder: "MLBB ပုံ",
         pubgImgPlaceholder: "PUBG ပုံ",
-        serverImgPlaceholder: "Server ပုံ",
         mlbbServerHeading: "Mobile Legends",
         mlbbServerCopy: "Server ကို ရွေးချယ်ပါ။",
         pubgServerHeading: "PUBG MOBILE",
         pubgServerCopy: "Server / Package အမျိုးအစားကို ရွေးချယ်ပါ။",
         emptyServerPkgs: "Package မရှိသေးပါ။",
-        loadingPkgs: "ခေါ်ယူနေပါသည်...",
         refreshingNoti: "ပြန်လည်ရယူနေပါသည်...",
         refreshedNoti: "Update ဖြစ်သွားပါပြီ ✓",
         refreshFailNoti: "ပြန်ယူရာတွင် အမှားရှိနေပါသည်",
@@ -1771,7 +1858,6 @@
         defaultTopupInfo: "KBZPay / WavePay (09779877940) မှ ငွေဖြည့်နိုင်ပါသည်။",
         defaultMaintInfo: "ဝန်ဆောင်မှု ပုံမှန် အလုပ်လုပ်နေပါသည်။",
         noInboxYet: "စာများ မရှိသေးပါ။",
-        newAdminChatToast: "Admin မှ စာအသစ် ပို့လိုက်ပါသည်",
         chatTitle: "Admin Chat",
         chatDesc: "သိလိုတာရှိရင် ဒီမှာ မေးနိုင်ပါတယ်။",
         chatPlaceholder: "စာရေးရန်...",
@@ -1812,7 +1898,6 @@
         ignPlaceholder: "in-game name check လုပ်ရန်",
         buyBtn: "ဝယ်ယူမည်",
         subtotal: "စုစုပေါင်း",
-        discount: "လျှော့ဈေး",
         total: "ကျသင့်ငွေ",
         payMethod: "ငွေပေးချေမှု",
         slipRef: "နောက်ဆုံး ဂဏန်း / Ref",
@@ -1823,16 +1908,17 @@
         helloLabel: "Hello,",
         guestName: "Guest",
         guestAccount: "Guest Account",
-        defaultNotice: "Welcome to SafeZone Gaming Store. Pay with Wallet or attach a payment slip.",
+        defaultNotice: "Welcome to SafeZone Gaming Store. Top up Wallet and enjoy SafeZone Card perks.",
         defaultSlideTag: "FEATURED",
         defaultSlideTitle: "SafeZone MLBB & PUBG Top-Up",
         defaultSlideDesc: "Simple and fast top-up service.",
-        walletShort: "Wallet",
+        cardTypeMenu: "SafeZone Card Type",
+        cardTypeTitle: "SafeZone Card Tiers",
+        walletTopupMenu: "Wallet Top-Up",
         walletBalanceLbl: "SAFEZONE WALLET BALANCE",
         topupWalletBtn: "Top Up",
-        walletHistoryBtn: "Wallet Log",
+        walletHistoryBtn: "Log",
         walletHistoryMenu: "Wallet Transaction Log",
-        walletMenu: "SafeZone Wallet",
         walletTitle: "SafeZone Wallet",
         walletAmtLbl: "Amount (Min 5,000 MMK)",
         submitWalletTopup: "Submit Top-Up",
@@ -1843,16 +1929,14 @@
         walletPaidSuccess: "Paid with Wallet ✓",
         noWalletTx: "No wallet transactions yet.",
         checkoutSourceLbl: "Payment Method",
-        popularGames: "Games",
+        popularGames: "Packages (Select Game)",
         mlbbImgPlaceholder: "MLBB",
         pubgImgPlaceholder: "PUBG",
-        serverImgPlaceholder: "Server",
         mlbbServerHeading: "Mobile Legends",
         mlbbServerCopy: "Select a server.",
         pubgServerHeading: "PUBG MOBILE",
         pubgServerCopy: "Select a server or package type.",
         emptyServerPkgs: "No packages yet.",
-        loadingPkgs: "Loading...",
         refreshingNoti: "Refreshing...",
         refreshedNoti: "Updated ✓",
         refreshFailNoti: "Refresh failed",
@@ -1870,7 +1954,6 @@
         defaultTopupInfo: "Top up via KBZPay / WavePay (09779877940).",
         defaultMaintInfo: "Service is running normally.",
         noInboxYet: "No notices yet.",
-        newAdminChatToast: "New message from Admin",
         chatTitle: "Admin Chat",
         chatDesc: "Send a message to admin.",
         chatPlaceholder: "Type message...",
@@ -1911,7 +1994,6 @@
         ignPlaceholder: "in-game name check လုပ်ရန်",
         buyBtn: "Buy Now",
         subtotal: "Subtotal",
-        discount: "Discount",
         total: "Total",
         payMethod: "Payment",
         slipRef: "Last Digits / Ref",
@@ -1950,7 +2032,6 @@
       });
     };
 
-    /* Wallet transaction status helper: Admin credit/approve လုပ်ထားရင် Done ပြပေးခြင်း */
     window.resolveWalletTxStatus = tx => {
       const raw = String(tx?.status || "").trim().toLowerCase();
       const type = String(tx?.type || "").trim().toLowerCase();
@@ -1965,6 +2046,55 @@
         return { cls: "st-approved", label: "Done" };
       }
       return { cls: "st-pending", label: "Pending" };
+    };
+
+    /* စုစုပေါင်း ဝယ်ယူပြီးသား ငွေပေါ်မူတည်ပြီး SafeZone Card Tier တွက်ခြင်း */
+    window.getUserTotalSpend = function() {
+      const fromOrders = (window.SZ?.orders || []).reduce((sum, o) => {
+        const low = String(o.status || "Pending").toLowerCase();
+        if (low.includes("reject") || low.includes("cancel") || low.includes("fail")) return sum;
+        return sum + Number(o.finalPrice ?? o.price ?? 0);
+      }, 0);
+      const fromWalletSpend = (window.SZ?.walletTxs || []).reduce((sum, tx) => {
+        return String(tx.type || "").toLowerCase() === "spend" ? sum + Number(tx.amount || 0) : sum;
+      }, 0);
+      return Math.max(fromOrders, fromWalletSpend);
+    };
+
+    window.getCurrentCardTier = function() {
+      const spend = window.getUserTotalSpend();
+      let current = SAFEZONE_CARD_TIERS[0];
+      for (const tier of SAFEZONE_CARD_TIERS) {
+        if (spend >= tier.minSpend) current = tier;
+      }
+      const next = SAFEZONE_CARD_TIERS.find(t => t.minSpend > spend) || null;
+      return { current, next, spend };
+    };
+
+    window.openCardTypeModal = function() {
+      const { current, next, spend } = window.getCurrentCardTier();
+      const sumEl = document.getElementById("cardSpendSummary");
+      if (sumEl) {
+        sumEl.textContent = window.SZ.lang === "en"
+          ? `Total Spend: ${window.formatPrice(spend)}${next ? ` • Next: ${next.name} at ${window.formatPrice(next.minSpend)}` : " • Max Card"}`
+          : `စုစုပေါင်း ဝယ်ယူငွေ: ${window.formatPrice(spend)}${next ? ` • နောက်တစ်ဆင့် (${next.name}): ${window.formatPrice(next.minSpend)}` : " • အမြင့်ဆုံး Card"}`;
+      }
+      const listBox = document.getElementById("cardTierListBox");
+      if (listBox) {
+        listBox.innerHTML = SAFEZONE_CARD_TIERS.map(tier => {
+          const isCur = tier.id === current.id;
+          return `
+            <div class="sz-tier-item ${isCur ? "current" : ""}">
+              <div>
+                <div style="font-weight:800; font-size:13px;">${esc(tier.name)} ${isCur ? `<span style="color:#4ade80; font-size:11px;">(Current)</span>` : ""}</div>
+                <div class="muted" style="font-size:11px; margin-top:2px;">${esc(window.SZ.lang === "en" ? tier.descEn : tier.descMy)}</div>
+              </div>
+              <span class="tag-pill" style="margin:0;">${tier.discountPct}% OFF</span>
+            </div>
+          `;
+        }).join("");
+      }
+      document.getElementById("cardTypeModal")?.classList.add("open");
     };
 
     window.SZ = {
@@ -1985,12 +2115,9 @@
       canCheckIgn: true,
       ignVerified: false,
       cart: [],
-      discountPercent: 0,
-      discountAmount: 0,
       slides: [],
       inboxNotices: [],
       adminPushNotices: [],
-      customTickerText: "",
       slideIndex: 0,
       giveaways: [],
       orders: [],
@@ -2008,6 +2135,15 @@
       popupShownKey: ""
     };
 
+    window.getCartTotals = function() {
+      const subtotal = (window.SZ?.cart || []).reduce((s, i) => s + i.price * i.qty, 0);
+      const { current } = window.getCurrentCardTier();
+      const pct = current.discountPct || 0;
+      const rawDiscount = Math.round((subtotal * pct) / 100);
+      const discount = Math.min(subtotal, Math.round(rawDiscount / 100) * 100);
+      return { subtotal, discount, total: Math.max(0, subtotal - discount), cardName: current.name, discountPct: pct };
+    };
+
     window.renderWalletUI = function() {
       const bal = Math.max(0, Number(window.SZ?.walletBalance || 0));
       const fmt = window.formatPrice(bal);
@@ -2020,20 +2156,36 @@
       if (profEl) profEl.textContent = `Wallet: ${fmt}`;
       if (menuEl) menuEl.textContent = fmt;
 
+      const { current, next } = window.getCurrentCardTier();
+      const cardBadge = document.getElementById("homeCardTierBadge");
+      const cardNameEl = document.getElementById("homeCardTierName");
+      const cardHintEl = document.getElementById("homeCardHint");
+      const profCardEl = document.getElementById("profileCardSub");
+      const menuCardEl = document.getElementById("menuCardTierValue");
+
+      if (cardBadge) {
+        cardBadge.className = `sz-card-badge ${current.badgeClass || ""}`;
+      }
+      if (cardNameEl) cardNameEl.textContent = `${current.name} • ${current.discountPct}%`;
+      if (profCardEl) profCardEl.textContent = `${current.name} • ${current.discountPct}% Discount`;
+      if (menuCardEl) menuCardEl.textContent = current.name;
+      if (cardHintEl) {
+        cardHintEl.textContent = next
+          ? (window.SZ.lang === "en" ? `Next: ${next.name} (${window.formatPrice(next.minSpend)})` : `${next.name} အတွက် ${window.formatPrice(next.minSpend)}`)
+          : (window.SZ.lang === "en" ? "SafeZone Gold Card Active" : "SafeZone Gold Card ရရှိပြီး");
+      }
+
       const hintEl = document.getElementById("cWalletHint");
       const subHintEl = document.getElementById("cWalletSubHint");
       if (hintEl) hintEl.textContent = `${window.tStr("walletBalanceLbl")}: ${fmt}`;
       if (subHintEl) {
-        const subtotal = (window.SZ?.cart || []).reduce((s, i) => s + i.price * i.qty, 0);
-        const pct = Math.round((subtotal * (window.SZ?.discountPercent || 0)) / 100);
-        const discount = Math.min(subtotal, pct + (window.SZ?.discountAmount || 0));
-        const total = Math.max(0, subtotal - discount);
+        const { total } = window.getCartTotals();
         if (bal >= total) {
           subHintEl.style.color = "#4ade80";
-          subHintEl.textContent = "✓ လက်ကျန်ငွေ လုံလောက်ပါသည်။ Wallet ထဲမှ တိုက်ရိုက် ဖြတ်တောက်မည်။";
+          subHintEl.textContent = window.SZ.lang === "en" ? "✓ Sufficient Wallet balance." : "✓ လက်ကျန်ငွေ လုံလောက်ပါသည်။ Wallet ထဲမှ ဖြတ်တောက်မည်။";
         } else {
           subHintEl.style.color = "#fbbf24";
-          subHintEl.textContent = `လက်ကျန်ငွေ ${window.formatPrice(total - bal)} လိုနေပါသည်။`;
+          subHintEl.textContent = window.SZ.lang === "en" ? `Short by ${window.formatPrice(total - bal)}` : `လက်ကျန်ငွေ ${window.formatPrice(total - bal)} လိုနေပါသည်။`;
         }
       }
     };
@@ -2095,18 +2247,16 @@
 
     let suppressPopstate = false;
     function syncHistoryState(push = true) {
-      if (suppressPopstate) return;
-      if (push) {
-        try {
-          history.pushState({
-            szApp: true,
-            tab: window.SZ.tab,
-            game: window.SZ.game,
-            pkgStage: window.SZ.pkgStage,
-            server: window.SZ.selectedServer[window.SZ.game] || ""
-          }, "");
-        } catch (_) {}
-      }
+      if (suppressPopstate || !push) return;
+      try {
+        history.pushState({
+          szApp: true,
+          tab: window.SZ.tab,
+          game: window.SZ.game,
+          pkgStage: window.SZ.pkgStage,
+          server: window.SZ.selectedServer[window.SZ.game] || ""
+        }, "");
+      } catch (_) {}
     }
 
     window.addEventListener("popstate", () => {
@@ -2229,7 +2379,6 @@
 
     window.openAdminChatModal = function() {
       window.SZ.unreadAdminChatCount = 0;
-      if (typeof window.markAdminChatSeen === "function") window.markAdminChatSeen();
       updateProfileUI();
       if (typeof window.renderBadge === "function") window.renderBadge();
       document.getElementById("adminChatModal")?.classList.add("open");
@@ -2349,9 +2498,7 @@
       }
 
       if (stripTxt) {
-        const baseText = String(window.SZ.customTickerText || "").trim() ||
-          slides.map(s => [s.title || s.name, s.description || s.desc].filter(Boolean).join(" — ")).filter(Boolean).join(" • ") ||
-          tStr("defaultNotice");
+        const baseText = slides.map(s => [s.title || s.name, s.description || s.desc].filter(Boolean).join(" — ")).filter(Boolean).join(" • ") || tStr("defaultNotice");
         stripTxt.textContent = `${baseText}     •     ${baseText}`;
       }
     };
@@ -2567,7 +2714,6 @@
 
     state.storePaused = false;
     state.storePauseMsg = "ဆိုင်ခဏ ပြင်ဆင်နေပါသည်။";
-    state.oosList = [];
 
     function renderStoreMaintenanceBanner() {
       let el = document.getElementById("szMaintenanceBanner");
@@ -2685,7 +2831,6 @@
       }
     };
 
-    /* Wallet မှတ်တမ်း: ရိုးရှင်းပြီး ရှင်းလင်းစွာ ပြခြင်း (Package order များ မပါ) */
     window.renderWalletHistory = function() {
       const box = document.getElementById("walletTxList");
       if (!box) return;
@@ -3107,16 +3252,9 @@
       window.renderCartModal();
     };
 
-    function getCartTotals() {
-      const subtotal = state.cart.reduce((s, i) => s + i.price * i.qty, 0);
-      const pct = Math.round((subtotal * (state.discountPercent || 0)) / 100);
-      const discount = Math.min(subtotal, pct + (state.discountAmount || 0));
-      return { subtotal, discount, total: Math.max(0, subtotal - discount) };
-    }
-
     window.renderCartModal = function() {
       const totalQty = state.cart.reduce((s, i) => s + i.qty, 0);
-      const { subtotal, discount, total } = getCartTotals();
+      const { subtotal, discount, total, cardName, discountPct } = window.getCartTotals();
       const homeSum = document.getElementById("homeCartSummary");
       if (homeSum) homeSum.textContent = tStr("cartSummaryFmt").replace("{qty}", String(totalQty)).replace("{total}", formatPrice(total));
 
@@ -3140,6 +3278,7 @@
       }
 
       if (document.getElementById("cSubtotal")) document.getElementById("cSubtotal").textContent = formatPrice(subtotal);
+      if (document.getElementById("cDiscountLbl")) document.getElementById("cDiscountLbl").textContent = `${cardName} (${discountPct}%)`;
       if (document.getElementById("cDiscount")) document.getElementById("cDiscount").textContent = `- ${formatPrice(discount)}`;
       if (document.getElementById("cTotal")) document.getElementById("cTotal").textContent = formatPrice(total);
       window.renderWalletUI();
@@ -3159,7 +3298,7 @@
       if (!requireLoggedIn()) return;
       if (!state.cart.length) return showToast(tStr("cartEmpty"));
       const useWallet = (document.getElementById("cCheckoutSource")?.value || "WALLET") === "WALLET";
-      const { subtotal, discount, total } = getCartTotals();
+      const { subtotal, discount, total, cardName } = window.getCartTotals();
 
       if (!useWallet && !state.slipBase64) return showToast(tStr("slipUpload"));
       if (useWallet && Number(state.walletBalance || 0) < total) return showToast(tStr("walletInsufficient"));
@@ -3179,6 +3318,7 @@
       const payload = {
         orderId,
         kind: "PACKAGE_ORDER",
+        cardTier: cardName,
         game: first.game,
         server: first.server || "",
         packageName: pkgSummary,
@@ -3303,7 +3443,6 @@
       }
     });
 
-    /* Package Orders များသီးသန့် (Wallet topup record များ မရောစေရန် filter လုပ်ထားခြင်း) */
     onValue(ref(db, "orders"), snap => {
       const v = snap.val() || {};
       const remoteList = Object.entries(v)
@@ -3336,6 +3475,7 @@
       saveOrdersToLocalCache();
       window.renderOrders();
       window.renderBadge();
+      window.renderWalletUI();
     });
 
     window.openOrderDetail = function(idx) {
@@ -3507,6 +3647,7 @@
             .filter(Boolean)
             .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
           window.renderWalletHistory();
+          window.renderWalletUI();
         });
 
         banUnsub = onValue(ref(db, `users/${u.uid}/banned`), snap => {
