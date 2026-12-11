@@ -25,6 +25,8 @@
       --border-accent: rgba(99, 102, 241, 0.5);
       --header-glass: rgba(18, 22, 38, 0.96);
       --shadow-card: 0 8px 20px rgba(4, 6, 14, 0.45);
+      --card-max-w: 410px;
+      --card-pad: 16px;
     }
 
     [data-theme="light"] {
@@ -80,8 +82,8 @@
     }
 
     .ico {
-      width: 18px;
-      height: 18px;
+      width: 17px;
+      height: 17px;
       display: inline-block;
       vertical-align: middle;
       flex-shrink: 0;
@@ -99,35 +101,25 @@
       z-index: 40;
       background: var(--header-glass);
       border-bottom: 1px solid var(--border-subtle);
-      padding: 9px 10px;
+      padding: 8px 9px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 6px;
+      gap: 5px;
     }
 
     .profile-left {
       display: flex;
       align-items: center;
-      gap: 7px;
+      gap: 6px;
       cursor: pointer;
       min-width: 0;
-      max-width: 128px;
+      max-width: 108px;
     }
 
     .brand-logo-avatar {
-      width: 36px;
-      height: 36px;
-      border-radius: 50%;
-      object-fit: cover;
-      border: 2px solid var(--accent-sky);
-      background: var(--bg-card-2);
-      flex-shrink: 0;
-    }
-
-    .brand-logo-lg {
-      width: 52px;
-      height: 52px;
+      width: 34px;
+      height: 34px;
       border-radius: 50%;
       object-fit: cover;
       border: 2px solid var(--accent-sky);
@@ -136,7 +128,7 @@
     }
 
     .hello-sub {
-      font-size: 9.5px;
+      font-size: 9px;
       color: var(--text-muted);
       display: flex;
       align-items: center;
@@ -155,9 +147,9 @@
     .conn-dot.offline { background: var(--accent-danger); }
 
     .hello-name {
-      font-size: 10.5px;
+      font-size: 10px;
       font-weight: 700;
-      max-width: 82px;
+      max-width: 68px;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -166,10 +158,41 @@
     .quick-icon-row {
       display: flex;
       align-items: center;
-      gap: 4px;
+      gap: 3px;
       position: relative;
       flex-shrink: 0;
     }
+
+    .top-wallet-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 7px;
+      border-radius: 10px;
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      background: linear-gradient(135deg, rgba(37, 99, 235, 0.3), rgba(14, 165, 233, 0.16));
+      color: var(--text-main);
+      cursor: pointer;
+      font-family: inherit;
+      line-height: 1.1;
+    }
+    .top-wallet-pill-txt {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+    .top-wallet-pill-txt small {
+      font-size: 8px;
+      color: var(--accent-sky);
+      font-weight: 700;
+    }
+    .top-wallet-pill-txt strong {
+      font-size: 9.5px;
+      font-weight: 800;
+      color: #4ade80;
+      white-space: nowrap;
+    }
+    [data-theme="light"] .top-wallet-pill-txt strong { color: #15803d; }
 
     .quick-tile-btn {
       position: relative;
@@ -177,22 +200,22 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 2.5px;
+      gap: 2px;
       background: transparent;
       border: none;
       color: var(--text-main);
-      font-size: 9px;
+      font-size: 8.5px;
       font-weight: 600;
       cursor: pointer;
-      padding: 2px 3px;
+      padding: 2px 2px;
       font-family: inherit;
       white-space: nowrap;
     }
 
     .quick-icon-box {
-      width: 30px;
-      height: 30px;
-      border-radius: 9px;
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
       background: var(--bg-card-2);
       border: 1px solid var(--border-subtle);
       display: flex;
@@ -205,13 +228,13 @@
       position: absolute;
       top: -2px;
       right: 0;
-      min-width: 15px;
-      height: 15px;
+      min-width: 14px;
+      height: 14px;
       padding: 0 3px;
       border-radius: 999px;
       background: var(--accent-danger);
       color: #ffffff;
-      font-size: 9px;
+      font-size: 8.5px;
       font-weight: 700;
       display: none;
       align-items: center;
@@ -221,8 +244,8 @@
 
     .lang-popover {
       position: absolute;
-      top: 44px;
-      right: 30px;
+      top: 42px;
+      right: 28px;
       background: var(--bg-card-2);
       border: 1px solid var(--border-accent);
       border-radius: 12px;
@@ -277,6 +300,188 @@
       font-size: 12px;
       line-height: 1.5;
     }
+
+    /* Sleek Member / Profile Card (First Image Vibe + Adjustable Size) */
+    .sz-member-card-wrap {
+      width: 100%;
+      max-width: var(--card-max-w, 410px);
+      margin: 0 auto 12px auto;
+    }
+
+    .sz-member-card {
+      position: relative;
+      overflow: hidden;
+      padding: var(--card-pad, 16px);
+      border-radius: 20px;
+      background: linear-gradient(135deg, #1d4ed8 0%, #2563eb 52%, #0284c7 100%);
+      color: #ffffff;
+      box-shadow: 0 14px 28px rgba(37, 99, 235, 0.28);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+    }
+
+    .sz-card-glow {
+      position: absolute;
+      width: 170px;
+      height: 170px;
+      right: -45px;
+      top: -50px;
+      border-radius: 999px;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.3) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .sz-member-card.silver {
+      background: linear-gradient(135deg, #334155 0%, #64748b 55%, #0ea5e9 100%);
+    }
+
+    .sz-member-card.gold {
+      background: linear-gradient(135deg, #92400e 0%, #d97706 52%, #f59e0b 100%);
+    }
+
+    .sz-card-top {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .sz-card-eyebrow {
+      display: inline-block;
+      font-size: 10px;
+      letter-spacing: 1.3px;
+      font-weight: 800;
+      opacity: 0.92;
+    }
+
+    .sz-balance-row {
+      margin-top: 5px;
+    }
+
+    .sz-balance-label {
+      display: block;
+      font-size: 11px;
+      opacity: 0.9;
+    }
+
+    .sz-balance-amount {
+      display: block;
+      font-size: clamp(19px, 5vw, 24px);
+      font-weight: 800;
+      line-height: 1.25;
+      margin-top: 2px;
+    }
+
+    .sz-tier-badge {
+      background: rgba(15, 23, 42, 0.36);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 10.5px;
+      font-weight: 800;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .sz-progress-track {
+      position: relative;
+      z-index: 1;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.25);
+      margin-top: 12px;
+      overflow: hidden;
+    }
+
+    .sz-progress-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: #ffffff;
+      transition: width 0.3s ease;
+    }
+
+    .sz-progress-meta {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      justify-content: space-between;
+      font-size: 10.5px;
+      opacity: 0.92;
+      margin-top: 5px;
+    }
+
+    .sz-card-bottom {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .sz-card-brand-row {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+    }
+
+    .brand-logo-lg {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid rgba(255, 255, 255, 0.65);
+      background: var(--bg-card-2);
+      flex-shrink: 0;
+    }
+
+    .sz-user-name {
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .sz-user-sub {
+      font-size: 11px;
+      opacity: 0.9;
+      margin-top: 1px;
+      word-break: break-all;
+    }
+
+    .sz-sim-chip {
+      width: 34px;
+      height: 24px;
+      border-radius: 6px;
+      background: linear-gradient(135deg, #fde68a, #f59e0b);
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      flex-shrink: 0;
+    }
+
+    .sz-card-actions {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 9px;
+    }
+
+    .sz-mini-btn {
+      padding: 8px 8px;
+      border-radius: 12px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-card);
+      color: var(--text-main);
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .sz-mini-btn:active { transform: scale(0.98); }
 
     .sz-wallet-card-box {
       background: linear-gradient(135deg, rgba(79, 70, 229, 0.28), rgba(14, 165, 233, 0.16));
@@ -1401,7 +1606,7 @@
   </svg>
 
   <div class="app-frame">
-    <!-- Top Header Bar -->
+    <!-- Top Header Bar with Wallet Pill -->
     <header class="home-profile-bar">
       <div class="profile-left" onclick="navigateTo('menu')">
         <img id="headerBrandLogo" class="brand-logo-avatar" src="./SZGSLogo.jpg" alt="SafeZone Gaming Store" onerror="this.style.display='none'" />
@@ -1415,9 +1620,12 @@
       </div>
 
       <div class="quick-icon-row">
-        <button type="button" class="quick-tile-btn" onclick="openTopupPage()">
-          <span class="quick-icon-box"><svg class="ico"><use href="#i-wallet"/></svg></span>
-          <span data-i18n="topupWalletBtn">ငွေဖြည့်</span>
+        <button type="button" class="top-wallet-pill" onclick="openTopupPage()" aria-label="Wallet">
+          <svg class="ico" style="width:14px;height:14px;color:#38bdf8;"><use href="#i-wallet"/></svg>
+          <span class="top-wallet-pill-txt">
+            <small>Wallet</small>
+            <strong id="topBarWalletBalance">0 ကျပ်</strong>
+          </span>
         </button>
 
         <button type="button" class="quick-tile-btn" onclick="navigateTo('order')">
@@ -1558,7 +1766,6 @@
         <div class="sec-bar-left" data-i18n="payAccountLbl">ငွေလွှဲနံပါတ်</div>
       </div>
 
-      <!-- WavePay Card -->
       <div id="payCardWave" class="pay-channel-card selected" onclick="selectTopupChannel('WavePay')">
         <div class="pay-channel-top">
           <div class="pay-channel-left">
@@ -1581,7 +1788,6 @@
         </div>
       </div>
 
-      <!-- KBZPay Card -->
       <div id="payCardKbz" class="pay-channel-card" onclick="selectTopupChannel('KBZPay')">
         <div class="pay-channel-top">
           <div class="pay-channel-left">
@@ -1749,13 +1955,48 @@
         </button>
       </div>
 
-      <div class="card" style="display:flex; align-items:center; gap:12px;">
-        <img id="profileBigLogo" class="brand-logo-lg" src="./SZGSLogo.jpg" alt="SafeZone Gaming Store" onerror="this.style.display='none'" />
-        <div style="min-width:0; flex:1;">
-          <div id="profileDisplayName" style="font-weight:700; font-size:14.5px; word-break:break-word;">ဧည့်သည်</div>
-          <div id="profileEmailSub" class="muted" style="word-break:break-all;"></div>
-          <div id="profileCardSub" class="muted" style="color:var(--accent-sky); font-weight:700; margin-top:2px;">SZ Member • 0%</div>
-          <div id="profileWalletSub" class="muted" style="color:#4ade80; font-weight:800; margin-top:2px;">Wallet: 0 ကျပ်</div>
+      <!-- Sleek Member / Profile Card -->
+      <div class="sz-member-card-wrap">
+        <div id="menuMemberCard" class="sz-member-card">
+          <div class="sz-card-glow"></div>
+
+          <div class="sz-card-top">
+            <div>
+              <span class="sz-card-eyebrow">MEMBER CARD</span>
+              <div class="sz-balance-row">
+                <span class="sz-balance-label" data-i18n="walletBalanceLbl">SAFEZONE WALLET BALANCE</span>
+                <strong id="profileWalletSub" class="sz-balance-amount">0 ကျပ်</strong>
+              </div>
+            </div>
+            <button type="button" id="profileCardSub" class="sz-tier-badge" onclick="openCardTypeModal()">
+              ★ SZ Member • 0%
+            </button>
+          </div>
+
+          <div class="sz-progress-track">
+            <div id="memberCardProgressFill" class="sz-progress-fill" style="width: 10%;"></div>
+          </div>
+          <div class="sz-progress-meta">
+            <span id="memberCardProgressLeft">SZ Member → SZ Silver</span>
+            <span id="memberCardProgressRight">0 / 100,000 ကျပ်</span>
+          </div>
+
+          <div class="sz-card-bottom">
+            <div class="sz-card-brand-row">
+              <img id="profileBigLogo" class="brand-logo-lg" src="./SZGSLogo.jpg" alt="SafeZone Gaming Store" onerror="this.style.display='none'" />
+              <div style="min-width:0;">
+                <div id="profileDisplayName" class="sz-user-name">ဧည့်သည်</div>
+                <div id="profileEmailSub" class="sz-user-sub"></div>
+              </div>
+            </div>
+            <div class="sz-sim-chip" aria-hidden="true"></div>
+          </div>
+        </div>
+
+        <div class="sz-card-actions">
+          <button type="button" class="sz-mini-btn" onclick="openTopupPage()">+ <span data-i18n="topupWalletBtn">ငွေဖြည့်</span></button>
+          <button type="button" class="sz-mini-btn" onclick="navigateTo('order')"><span data-i18n="navOrder">အော်ဒါ</span></button>
+          <button type="button" class="sz-mini-btn" onclick="openWalletHistoryPage()"><span data-i18n="walletHistoryBtn">မှတ်တမ်း</span></button>
         </div>
       </div>
 
@@ -2546,28 +2787,52 @@
     window.renderWalletUI = function() {
       const bal = Math.max(0, Number(window.SZ?.walletBalance || 0));
       const fmt = window.formatPrice(bal);
+
+      const topBarBalEl = document.getElementById("topBarWalletBalance");
+      if (topBarBalEl) topBarBalEl.textContent = fmt;
+
       const homeEl = document.getElementById("homeWalletBalance");
       if (homeEl) homeEl.textContent = fmt;
+
       const profEl = document.getElementById("profileWalletSub");
       const menuEl = document.getElementById("menuWalletValue");
-      if (profEl) profEl.textContent = `Wallet: ${fmt}`;
+      if (profEl) profEl.textContent = fmt;
       if (menuEl) menuEl.textContent = fmt;
 
-      const { current, next } = window.getCurrentCardTier();
+      const { current, next, spend } = window.getCurrentCardTier();
       const cardBadge = document.getElementById("homeCardTierBadge");
       const cardNameEl = document.getElementById("homeCardTierName");
       const cardHintEl = document.getElementById("homeCardHint");
       const profCardEl = document.getElementById("profileCardSub");
       const menuCardEl = document.getElementById("menuCardTierValue");
+      const memberCardEl = document.getElementById("menuMemberCard");
+      const progFill = document.getElementById("memberCardProgressFill");
+      const progLeft = document.getElementById("memberCardProgressLeft");
+      const progRight = document.getElementById("memberCardProgressRight");
 
       if (cardBadge) cardBadge.className = `sz-card-badge ${current.badgeClass || ""}`;
       if (cardNameEl) cardNameEl.textContent = `${current.name} • ${current.discountPct}%`;
-      if (profCardEl) profCardEl.textContent = `${current.name} • ${current.discountPct}% Discount`;
+      if (profCardEl) profCardEl.textContent = `★ ${current.name} • ${current.discountPct}%`;
       if (menuCardEl) menuCardEl.textContent = current.name;
+      if (memberCardEl) memberCardEl.className = `sz-member-card ${current.badgeClass || ""}`;
+
       if (cardHintEl) {
         cardHintEl.textContent = next
           ? (window.SZ.lang === "en" ? `Next: ${next.name} (${window.formatPrice(next.minSpend)})` : `${next.name} အတွက် ${window.formatPrice(next.minSpend)}`)
           : (window.SZ.lang === "en" ? "SafeZone Gold Card Active" : "SafeZone Gold Card ရရှိပြီး");
+      }
+
+      if (progFill && progLeft && progRight) {
+        if (next) {
+          const pct = Math.max(6, Math.min(100, Math.round((spend / next.minSpend) * 100)));
+          progFill.style.width = `${pct}%`;
+          progLeft.textContent = `${current.name} → ${next.name}`;
+          progRight.textContent = `${spend.toLocaleString()} / ${next.minSpend.toLocaleString()}`;
+        } else {
+          progFill.style.width = "100%";
+          progLeft.textContent = `${current.name} (MAX)`;
+          progRight.textContent = `${spend.toLocaleString()}`;
+        }
       }
 
       const hintEl = document.getElementById("cWalletHint");
