@@ -483,21 +483,6 @@
     }
     .sz-mini-btn:active { transform: scale(0.98); }
 
-    .sz-wallet-card-box {
-      background: linear-gradient(135deg, rgba(79, 70, 229, 0.28), rgba(14, 165, 233, 0.16));
-      border: 1px solid var(--border-accent);
-      border-radius: 16px;
-      padding: 13px 14px;
-      margin-bottom: 12px;
-      box-shadow: var(--shadow-card);
-    }
-    .sz-wallet-top-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 8px;
-    }
     .sz-card-badge {
       display: inline-flex;
       align-items: center;
@@ -533,20 +518,6 @@
       margin-top: 2px;
     }
     [data-theme="light"] .wallet-bal-val { color: #15803d; }
-
-    .sz-wallet-bottom-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      padding-top: 8px;
-      border-top: 1px solid rgba(148, 163, 184, 0.18);
-    }
-    .wallet-actions-row {
-      display: flex;
-      gap: 6px;
-      flex-shrink: 0;
-    }
 
     .sz-tier-item {
       padding: 10px 12px;
@@ -1664,31 +1635,6 @@
 
     <!-- HOME VIEW -->
     <section id="view-home" class="page-view active">
-      <div class="sz-wallet-card-box">
-        <div class="sz-wallet-top-row">
-          <div>
-            <div class="wallet-bal-lbl" data-i18n="walletBalanceLbl">SAFEZONE WALLET BALANCE</div>
-            <div id="homeWalletBalance" class="wallet-bal-val">0 ကျပ်</div>
-          </div>
-          <button type="button" id="homeCardTierBadge" class="sz-card-badge" onclick="openCardTypeModal()">
-            <span>🪪</span>
-            <span id="homeCardTierName">SZ Member • 0%</span>
-          </button>
-        </div>
-
-        <div class="sz-wallet-bottom-row">
-          <div id="homeCardHint" class="muted" style="font-size:10.5px;"></div>
-          <div class="wallet-actions-row">
-            <button type="button" class="btn btn-success btn-sm" onclick="openTopupPage()">
-              + <span data-i18n="topupWalletBtn">ငွေဖြည့်</span>
-            </button>
-            <button type="button" class="btn btn-secondary btn-sm" onclick="openWalletHistoryPage()">
-              <span data-i18n="walletHistoryBtn">မှတ်တမ်း</span>
-            </button>
-          </div>
-        </div>
-      </div>
-
       <div class="notice-strip" aria-hidden="true">
         <svg class="ico" style="color:var(--accent-sky);"><use href="#i-megaphone"/></svg>
         <div class="notice-marquee-viewport">
@@ -2791,18 +2737,12 @@
       const topBarBalEl = document.getElementById("topBarWalletBalance");
       if (topBarBalEl) topBarBalEl.textContent = fmt;
 
-      const homeEl = document.getElementById("homeWalletBalance");
-      if (homeEl) homeEl.textContent = fmt;
-
       const profEl = document.getElementById("profileWalletSub");
       const menuEl = document.getElementById("menuWalletValue");
       if (profEl) profEl.textContent = fmt;
       if (menuEl) menuEl.textContent = fmt;
 
       const { current, next, spend } = window.getCurrentCardTier();
-      const cardBadge = document.getElementById("homeCardTierBadge");
-      const cardNameEl = document.getElementById("homeCardTierName");
-      const cardHintEl = document.getElementById("homeCardHint");
       const profCardEl = document.getElementById("profileCardSub");
       const menuCardEl = document.getElementById("menuCardTierValue");
       const memberCardEl = document.getElementById("menuMemberCard");
@@ -2810,17 +2750,12 @@
       const progLeft = document.getElementById("memberCardProgressLeft");
       const progRight = document.getElementById("memberCardProgressRight");
 
-      if (cardBadge) cardBadge.className = `sz-card-badge ${current.badgeClass || ""}`;
-      if (cardNameEl) cardNameEl.textContent = `${current.name} • ${current.discountPct}%`;
-      if (profCardEl) profCardEl.textContent = `★ ${current.name} • ${current.discountPct}%`;
+      if (profCardEl) {
+        profCardEl.className = `sz-tier-badge ${current.badgeClass || ""}`;
+        profCardEl.textContent = `★ ${current.name} • ${current.discountPct}%`;
+      }
       if (menuCardEl) menuCardEl.textContent = current.name;
       if (memberCardEl) memberCardEl.className = `sz-member-card ${current.badgeClass || ""}`;
-
-      if (cardHintEl) {
-        cardHintEl.textContent = next
-          ? (window.SZ.lang === "en" ? `Next: ${next.name} (${window.formatPrice(next.minSpend)})` : `${next.name} အတွက် ${window.formatPrice(next.minSpend)}`)
-          : (window.SZ.lang === "en" ? "SafeZone Gold Card Active" : "SafeZone Gold Card ရရှိပြီး");
-      }
 
       if (progFill && progLeft && progRight) {
         if (next) {
