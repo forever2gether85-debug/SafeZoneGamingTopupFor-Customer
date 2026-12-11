@@ -2366,9 +2366,9 @@
         mlbbImgPlaceholder: "MLBB ပုံ",
         pubgImgPlaceholder: "PUBG ပုံ",
         mlbbServerHeading: "Mobile Legends",
-        mlbbServerCopy: "Server ကို ရွေးချယ်ပါ။",
+        mlbbServerCopy: "Server ကို ရွေးပါ → Package နှိပ်၍ User ID, Server ID နဲ့ IGN ဖြည့်ပြီး Wallet (သို့မဟုတ် Slip) ဖြင့် ဝယ်ယူပါ။",
         pubgServerHeading: "PUBG MOBILE",
-        pubgServerCopy: "Server / Package အမျိုးအစားကို ရွေးချယ်ပါ။",
+        pubgServerCopy: "Server / Package ရွေးပြီး ID ဖြည့်၍ ဝယ်ယူပါ (Risk ID များကို သေချာစစ်ဆေးရွေးချယ်ပါ)။",
         emptyServerPkgs: "Package မရှိသေးပါ။",
         refreshingNoti: "ပြန်လည်ရယူနေပါသည်...",
         refreshedNoti: "Update ဖြစ်သွားပါပြီ ✓",
@@ -2475,9 +2475,9 @@
         mlbbImgPlaceholder: "MLBB",
         pubgImgPlaceholder: "PUBG",
         mlbbServerHeading: "Mobile Legends",
-        mlbbServerCopy: "Select a server.",
+        mlbbServerCopy: "Pick a server → tap a package, enter User ID, Server ID & IGN, then pay via Wallet or Slip.",
         pubgServerHeading: "PUBG MOBILE",
-        pubgServerCopy: "Select a server or package type.",
+        pubgServerCopy: "Pick a server or type → enter ID and pay (check Risk ID items carefully).",
         emptyServerPkgs: "No packages yet.",
         refreshingNoti: "Refreshing...",
         refreshedNoti: "Updated ✓",
@@ -2710,7 +2710,6 @@
       popupShownKey: ""
     };
 
-    // Auto 1% (Silver >= 100,000) / 2% (Gold >= 500,000) Tier Discount calculation
     window.getCartTotals = function() {
       const subtotal = (window.SZ?.cart || []).reduce((s, i) => s + i.price * i.qty, 0);
       const { current } = window.getCurrentCardTier();
