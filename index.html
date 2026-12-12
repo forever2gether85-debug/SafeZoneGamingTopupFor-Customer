@@ -3406,12 +3406,10 @@
     function renderNoticeStrip() {
       const el = document.getElementById("noticeStripText");
       if (!el) return;
-      const tickerList = Array.isArray(window.SZ.tickerTexts) ? window.SZ.tickerTexts.filter(Boolean) : [];
-      const pushTexts = (window.SZ.adminPushNotices || []).map(x => x.title).filter(Boolean);
-      const annTexts = (window.SZ.announcementNotices || []).map(x => x.title || x.description).filter(Boolean);
-      const inboxTexts = (window.SZ.inboxNotices || []).map(x => x.title || x.description).filter(Boolean);
-      const combined = [...tickerList, ...pushTexts, ...annTexts, ...inboxTexts];
-      el.textContent = combined.length ? combined.join("   •   ") : tStr("defaultNotice");
+      const tickerList = Array.isArray(window.SZ.tickerTexts)
+        ? window.SZ.tickerTexts.map(x => String(x || "").trim()).filter(Boolean)
+        : [];
+      el.textContent = tickerList.length ? tickerList.join("   •   ") : tStr("defaultNotice");
     }
 
     window.setSlide = function(idx) {
@@ -3780,23 +3778,35 @@
     });
 
     const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxHyePuNprzJEsGC5zFG8XlEvnQoC8nNWA3lYMdLsjskvgDyp-SDI-Voa-fXmMuFA9N5w/exec";
-    async function uploadSlipToAppsScript(base64, mimeType, fileName, orderPayload = null) {
-      if (!base64 || !APPS_SCRIPT_URL.startsWith("https://")) return "";
+    async function uploadSlipToAppsScript(base64, mimeType, fileName, metaPayload = null) {
+      const cleanB64 = String(base64 || "").trim();
+      const cleanMime = mimeType || "image/jpeg";
+      const fallbackDataUrl = cleanB64 ? `data:${cleanMime};base64,${cleanB64}` : "";
+
+      if (!cleanB64 || !APPS_SCRIPT_URL.startsWith("https://")) {
+        return fallbackDataUrl;
+      }
+
       try {
         const res = await fetch(APPS_SCRIPT_URL, {
           method: "POST",
           body: JSON.stringify({
-            slipBase64: base64,
-            slipMimeType: mimeType || "image/jpeg",
+            action: "upload_slip",
+            slipBase64: cleanB64,
+            slipMimeType: cleanMime,
             fileName: fileName || "slip.jpg",
-            orderId: orderPayload?.orderId || "",
-            order: orderPayload || null
+            orderId: metaPayload?.orderId || metaPayload?.txId || "",
+            recordType: metaPayload?.recordType || "game_order",
+            order: metaPayload || null
           })
         });
-        const data = await res.json();
-        return data.driveUrl || data.url || data.fileUrl || "";
+        const text = await res.text();
+        let data = {};
+        try { data = JSON.parse(text); } catch (_) { data = {}; }
+        const uploadedUrl = String(data.driveUrl || data.url || data.fileUrl || data.imageUrl || "").trim();
+        return uploadedUrl || fallbackDataUrl;
       } catch (_) {
-        return "";
+        return fallbackDataUrl;
       }
     }
 
@@ -3818,23 +3828,24 @@
       try {
         const txId = "WLT-" + Date.now().toString().slice(-8);
         const customerName = window.SZ.displayName || getFallbackNameFromUser(window.SZ.user);
-        let slipUrl = await uploadSlipToAppsScript(window.SZ.walletSlipBase64, window.SZ.walletSlipMime, `${txId}.jpg`, {
-          orderId: txId,
-          game: "WALLET TOP-UP",
-          packageName: `Wallet +${amt.toLocaleString()} MMK`,
-          playerId: window.SZ.user.uid,
-          serverId: customerName,
-          priceText: formatPrice(amt),
-          price: amt,
-          paymentMethod: method,
-          slipRef: txId
-        });
-        if (!slipUrl) {
-          slipUrl = `data:${window.SZ.walletSlipMime || "image/jpeg"};base64,${window.SZ.walletSlipBase64}`;
-        }
+        const slipUrl = await uploadSlipToAppsScript(
+          window.SZ.walletSlipBase64,
+          window.SZ.walletSlipMime,
+          `${txId}.jpg`,
+          {
+            txId,
+            recordType: "wallet_topup",
+            amount: amt,
+            priceText: formatPrice(amt),
+            paymentMethod: method,
+            customerName,
+            userUid: window.SZ.user.uid
+          }
+        );
 
         const payload = {
           txId,
+          recordType: "wallet_topup",
           type: "TOPUP",
           amount: amt,
           paymentMethod: method,
@@ -3965,6 +3976,7 @@
 
         const orderAlertInfo = {
           orderId,
+          recordType: "game_order",
           game: firstItem.game,
           server: firstItem.server || "Global",
           packageName: summaryNames,
@@ -3979,16 +3991,19 @@
 
         let slipUrl = "";
         if (checkoutSource === "SLIP") {
-          slipUrl = await uploadSlipToAppsScript(window.SZ.slipBase64, window.SZ.slipMime, `${orderId}.jpg`, orderAlertInfo);
-          if (!slipUrl) {
-            slipUrl = `data:${window.SZ.slipMime || "image/jpeg"};base64,${window.SZ.slipBase64}`;
-          }
+          slipUrl = await uploadSlipToAppsScript(
+            window.SZ.slipBase64,
+            window.SZ.slipMime,
+            `${orderId}.jpg`,
+            orderAlertInfo
+          );
         } else {
           await uploadSlipToAppsScript("", "image/jpeg", "", orderAlertInfo);
         }
 
         const payload = {
           orderId,
+          orderCategory: "game_package",
           game: firstItem.game,
           server: firstItem.server || "Global",
           packageName: summaryNames,
@@ -4047,7 +4062,11 @@
     window.renderOrders = function() {
       const box = document.getElementById("orderList");
       if (!box) return;
-      const list = window.SZ.orders || [];
+      const list = (window.SZ.orders || []).filter(o => {
+        const cat = String(o.orderCategory || "").toLowerCase();
+        const gm = String(o.game || "").toUpperCase();
+        return cat !== "wallet_topup" && gm !== "WALLET TOP-UP";
+      });
       const statusFilter = window.SZ.orderStatusFilter || "all";
       const q = String(document.getElementById("orderSearchInput")?.value || "").trim().toLowerCase();
 
@@ -4093,7 +4112,12 @@
     };
 
     window.openOrderDetailModal = function(idx) {
-      const o = (window.SZ.orders || [])[idx];
+      const list = (window.SZ.orders || []).filter(o => {
+        const cat = String(o.orderCategory || "").toLowerCase();
+        const gm = String(o.game || "").toUpperCase();
+        return cat !== "wallet_topup" && gm !== "WALLET TOP-UP";
+      });
+      const o = list[idx];
       if (!o) return;
       const st = normalizeOrderState(o.status);
       const amt = Number(o.finalPrice ?? o.price ?? 0);
@@ -4413,6 +4437,7 @@
       await set(ref(db, `orders/${payload.orderId}`), payload);
       await set(ref(db, `walletTransactions/${uid}/${payload.orderId}`), {
         txId: payload.orderId,
+        recordType: "wallet_spend",
         type: "SPEND",
         amount: amt,
         status: "Approved",
@@ -4459,6 +4484,9 @@
       const myOrders = [];
       Object.entries(v).forEach(([k, o]) => {
         if (!o || typeof o !== "object") return;
+        const cat = String(o.orderCategory || "").toLowerCase();
+        const gm = String(o.game || "").toUpperCase();
+        if (cat === "wallet_topup" || gm === "WALLET TOP-UP") return;
         if (o.userUid === u.uid || (u.email && o.userEmail === u.email)) {
           myOrders.push({ ...o, orderId: o.orderId || k });
         }
@@ -4590,48 +4618,43 @@
     }
 
     onAuthStateChanged(auth, async u => {
-      if (u && isSigningUpNow) return;
       window.SZ.user = u || null;
+      document.getElementById("authLoggedOut").style.display = u ? "none" : "block";
+      document.getElementById("authLoggedInBox").style.display = u ? "block" : "none";
+
       if (u) {
-        window.SZ.displayName = getDefaultName(u);
-        document.getElementById("authLoggedOut").style.display = "none";
-        document.getElementById("authLoggedInBox").style.display = "block";
+        const nameToUse = isSigningUpNow && pendingSignupName ? pendingSignupName : (u.displayName || getDefaultName(u));
+        window.SZ.displayName = nameToUse;
         updateProfileUI();
-        attachUserListeners(u);
-        try { await syncUserProfileToDb(u, pendingSignupName); } catch (_) {}
-        pendingSignupName = "";
-        updateProfileUI();
+        await syncUserProfileToDb(u, nameToUse);
+        if (isSigningUpNow) { isSigningUpNow = false; pendingSignupName = ""; }
       } else {
         window.SZ.displayName = "";
-        document.getElementById("authLoggedOut").style.display = "block";
-        document.getElementById("authLoggedInBox").style.display = "none";
-        attachUserListeners(null);
+        updateProfileUI();
       }
+      attachUserListeners(u);
     });
 
     window.submitAuth = async function() {
       const email = document.getElementById("authEmail")?.value.trim() || "";
       const pass = document.getElementById("authPass")?.value || "";
-      const rawName = document.getElementById("signupNameInput")?.value.trim() || "";
-      if (!email || !pass) return showToast(tStr("enterEmailFirst"));
+      if (!email || !pass) return showToast("Email နဲ့ စကားဝှက် ဖြည့်ပေးပါ။");
+
+      const btn = document.getElementById("authSubmitBtn");
+      if (btn) btn.disabled = true;
       try {
         if (window.SZ.authMode === "signup") {
+          const typedName = document.getElementById("signupNameInput")?.value.trim() || "";
+          const fallbackName = typedName || email.split("@")[0].trim() || "User";
           isSigningUpNow = true;
-          pendingSignupName = rawName || email.split("@")[0].trim() || "User";
+          pendingSignupName = fallbackName;
           const cred = await createUserWithEmailAndPassword(auth, email, pass);
           if (cred.user) {
-            try { await updateProfile(cred.user, { displayName: pendingSignupName }); } catch (_) {}
-            window.SZ.user = cred.user;
-            window.SZ.displayName = pendingSignupName;
-            document.getElementById("authLoggedOut").style.display = "none";
-            document.getElementById("authLoggedInBox").style.display = "block";
-            updateProfileUI();
-            attachUserListeners(cred.user);
-            await syncUserProfileToDb(cred.user, pendingSignupName);
+            await updateProfile(cred.user, { displayName: fallbackName }).catch(() => {});
+            window.SZ.displayName = fallbackName;
+            await syncUserProfileToDb(cred.user, fallbackName);
             updateProfileUI();
           }
-          isSigningUpNow = false;
-          pendingSignupName = "";
           showToast("အကောင့်ဖွင့်ပြီးပါပြီ ✓");
         } else {
           await signInWithEmailAndPassword(auth, email, pass);
@@ -4641,6 +4664,8 @@
         isSigningUpNow = false;
         pendingSignupName = "";
         showToast(e.message || "Auth error");
+      } finally {
+        if (btn) btn.disabled = false;
       }
     };
 
@@ -4658,164 +4683,116 @@
     window.logoutUser = async function() {
       try {
         await signOut(auth);
-        showToast("Logout ဖြစ်သွားပါပြီ");
-      } catch (_) {}
+        showToast("Logout ပြီးပါပြီ ✓");
+        window.navigateTo("home");
+      } catch (e) {
+        showToast(e.message || "Logout error");
+      }
     };
 
     window.saveProfileName = async function() {
       const u = window.SZ.user;
       if (!u) return;
-      const newName = document.getElementById("editNameInput")?.value.trim() || getDefaultName(u);
+      const newName = document.getElementById("editNameInput")?.value.trim() || "";
+      if (!newName) return showToast(tStr("namePlaceholder"));
       try {
-        try { await updateProfile(u, { displayName: newName }); } catch (_) {}
+        await updateProfile(u, { displayName: newName }).catch(() => {});
         await syncUserProfileToDb(u, newName);
+        window.SZ.displayName = newName;
         updateProfileUI();
         closeModalById("editProfileModal");
-        showToast("သိမ်းဆည်းပြီးပါပြီ ✓");
+        showToast("✓");
       } catch (e) {
-        showToast(e.message || "Update failed");
+        showToast(e.message || "Save error");
       }
     };
 
-    window.openAdminChatModal = function() {
-      if (!window.SZ.user) return showToast(tStr("mustLoginToBuy"));
-      if (window.SZ.isBanned) return showToast(tStr("accountBannedMsg"));
-      const seenChatKey = `sz_last_seen_admin_chat_${window.SZ.user.uid}`;
-      localStorage.setItem(seenChatKey, String(Date.now()));
-      window.SZ.unreadAdminChatCount = 0;
-      updateProfileUI();
-      document.getElementById("adminChatModal")?.classList.add("open");
-      const box = document.getElementById("chatBox");
-      if (box) box.scrollTop = box.scrollHeight;
-    };
-
-    window.sendChat = async function() {
-      if (!window.SZ.user) return showToast(tStr("mustLoginToBuy"));
-      if (window.SZ.isBanned) return showToast(tStr("accountBannedMsg"));
-      const inp = document.getElementById("chatInput");
-      const text = inp?.value.trim() || "";
-      if (!text) return;
-      const senderName = window.SZ.displayName || getDefaultName(window.SZ.user);
-      try {
-        await push(ref(db, `chats/${currentChatThreadId}`), {
-          sender: "user",
-          senderName,
-          userUid: window.SZ.user.uid,
-          text,
-          createdAt: Date.now()
-        });
-        await set(ref(db, `chatThreads/${currentChatThreadId}`), {
-          userUid: window.SZ.user.uid,
-          userEmail: window.SZ.user.email || "",
-          senderName,
-          lastMessage: text,
-          updatedAt: Date.now()
-        });
-        if (inp) inp.value = "";
-      } catch (e) {
-        showToast(e.message || "Send failed");
-      }
-    };
-
-    function bindPublicListeners() {
-      setConnDot("online");
-      window.SZ.dbConnected = true;
-
-      onValue(ref(db, "packages"), snap => {
-        const v = snap.val();
-        if (v && typeof v === "object") {
-          const list = [];
-          Object.entries(v).forEach(([k, item]) => {
-            if (item && typeof item === "object") {
-              const gRaw = String(item.game || "MLBB").toUpperCase();
-              const game = gRaw === "PUBG" ? "PUBG" : "MLBB";
-              const cost = parseNumVal(item.cost);
-              const profit = parseNumVal(item.profit);
-              const price = parseNumVal(item.price) || (cost + profit);
-              list.push({
-                id: item.id || k,
-                game,
-                server: item.server || "Global Server",
-                name: item.name || "Package",
-                cost,
-                profit,
-                price,
-                imageUrl: item.imageUrl || ""
-              });
-            }
-          });
-          if (list.length) {
-            window.SZ.packages = list;
-            window.SZ.hasDbPackages = true;
-            renderHomeGameCards();
-            if (window.SZ.tab === "package") renderPackageView();
-          }
-        }
-      }, () => {});
-
-      onValue(ref(db, "outOfStock"), snap => {
-        const v = snap.val() || {};
-        window.SZ.outOfStockSet = new Set(Object.keys(v).filter(k => Boolean(v[k])));
-        if (window.SZ.tab === "package") renderPackageView();
-      }, () => {});
-
-      onValue(ref(db, "slides"), snap => {
-        const v = snap.val() || {};
-        window.SZ.slides = Object.values(v).filter(x => x && typeof x === "object");
-        renderSlides();
-      }, () => {});
-
-      onValue(ref(db, "notices"), snap => {
-        const v = snap.val() || {};
-        const arr = Object.values(v).filter(x => x && typeof x === "object");
-        window.SZ.inboxNotices = arr;
-        renderNoticeStrip();
-        refreshBellBadge();
-        if (window.SZ.tab === "inbox") renderInboxFullList();
-      }, () => {});
-
-      onValue(ref(db, "announcements"), snap => {
-        const v = snap.val() || {};
-        window.SZ.announcementNotices = Object.values(v).filter(x => x && typeof x === "object");
-        renderNoticeStrip();
-        refreshBellBadge();
-        if (window.SZ.tab === "inbox") renderInboxFullList();
-      }, () => {});
-
-      onValue(ref(db, "adminPushNotices"), snap => {
-        const v = snap.val() || {};
-        window.SZ.adminPushNotices = Object.values(v).filter(x => x && typeof x === "object");
-        renderNoticeStrip();
-        refreshBellBadge();
-        if (window.SZ.tab === "inbox") renderInboxFullList();
-      }, () => {});
-
-      onValue(ref(db, "ticker"), snap => {
-        const v = snap.val();
-        if (Array.isArray(v)) window.SZ.tickerTexts = v.filter(Boolean);
-        else if (v && typeof v === "object") window.SZ.tickerTexts = Object.values(v).filter(Boolean);
-        else if (typeof v === "string" && v.trim()) window.SZ.tickerTexts = [v.trim()];
-        renderNoticeStrip();
-      }, () => {});
-
-      onValue(ref(db, "popup"), snap => {
-        const p = snap.val();
-        if (!p || !p.active || !p.title) return;
-        const key = `${p.title}__${p.description || ""}__${p.imageUrl || ""}`;
-        if (window.SZ.popupShownKey === key) return;
-        window.SZ.popupShownKey = key;
-        document.getElementById("popTag").textContent = p.tag || "UPDATE";
-        document.getElementById("popTitle").textContent = p.title;
-        document.getElementById("popDesc").textContent = p.description || "";
-        const img = document.getElementById("popImg");
-        if (p.imageUrl) { img.src = p.imageUrl; img.style.display = "block"; }
-        else { img.style.display = "none"; img.src = ""; }
-        document.getElementById("popupModal")?.classList.add("open");
-      }, () => {});
+    function parseListNode(val) {
+      if (!val) return [];
+      if (Array.isArray(val)) return val.filter(Boolean);
+      if (typeof val === "object") return Object.values(val).filter(Boolean);
+      return [];
     }
 
-    bindPublicListeners();
-    window.loadDefaultCsvPackages(true);
+    function applyConfigSnapshot(cfg) {
+      if (!cfg || typeof cfg !== "object") return;
+
+      const rawTicker = cfg.ticker;
+      if (Array.isArray(rawTicker)) {
+        window.SZ.tickerTexts = rawTicker.filter(x => x !== null && x !== undefined).map(x => typeof x === "object" ? String(x.text || x.title || "") : String(x));
+      } else if (rawTicker && typeof rawTicker === "object") {
+        window.SZ.tickerTexts = Object.values(rawTicker).filter(x => x !== null && x !== undefined).map(x => typeof x === "object" ? String(x.text || x.title || "") : String(x));
+      } else if (typeof rawTicker === "string" && rawTicker.trim()) {
+        window.SZ.tickerTexts = [rawTicker.trim()];
+      } else {
+        window.SZ.tickerTexts = [];
+      }
+      renderNoticeStrip();
+
+      const rawSlides = parseListNode(cfg.banners || cfg.slides);
+      window.SZ.slides = rawSlides.filter(s => s && s.active !== false);
+      renderSlides();
+
+      window.SZ.inboxNotices = parseListNode(cfg.notices);
+      window.SZ.announcementNotices = parseListNode(cfg.announcements);
+      window.SZ.adminPushNotices = parseListNode(cfg.adminPushNotices);
+      renderInboxFullList();
+      refreshBellBadge();
+
+      const pop = cfg.popup || cfg.popupNotice || null;
+      if (pop && pop.active && (pop.title || pop.description || pop.imageUrl)) {
+        const key = `${pop.title || ""}__${pop.description || ""}__${pop.imageUrl || ""}`;
+        if (window.SZ.popupShownKey !== key) {
+          window.SZ.popupShownKey = key;
+          document.getElementById("popTag").textContent = pop.tag || "UPDATE";
+          document.getElementById("popTitle").textContent = pop.title || "";
+          document.getElementById("popDesc").textContent = pop.description || "";
+          const pImg = document.getElementById("popImg");
+          if (pop.imageUrl) { pImg.src = pop.imageUrl; pImg.style.display = "block"; }
+          else { pImg.style.display = "none"; pImg.src = ""; }
+          document.getElementById("popupModal")?.classList.add("open");
+        }
+      }
+    }
+
+    onValue(ref(db, ".info/connected"), snap => {
+      const ok = Boolean(snap.val());
+      window.SZ.dbConnected = ok;
+      setConnDot(ok ? "online" : "offline");
+    });
+
+    onValue(ref(db, "config"), snap => applyConfigSnapshot(snap.val() || {}), () => setConnDot("offline"));
+
+    onValue(ref(db, "packages"), snap => {
+      const v = snap.val();
+      const list = [];
+      if (Array.isArray(v)) {
+        v.forEach((p, i) => { if (p && typeof p === "object") list.push({ ...p, id: p.id || `pkg_${i}` }); });
+      } else if (v && typeof v === "object") {
+        Object.entries(v).forEach(([k, p]) => { if (p && typeof p === "object") list.push({ ...p, id: p.id || k }); });
+      }
+      if (list.length) {
+        window.SZ.packages = list;
+        window.SZ.hasDbPackages = true;
+      } else {
+        window.SZ.hasDbPackages = false;
+        window.loadDefaultCsvPackages(false);
+      }
+      renderHomeGameCards();
+      if (window.SZ.tab === "package") renderPackageView();
+    }, () => {});
+
+    onValue(ref(db, "outOfStock"), snap => {
+      const v = snap.val() || {};
+      const nextSet = new Set();
+      if (Array.isArray(v)) {
+        v.forEach((flag, idx) => { if (flag) nextSet.add(String(idx)); });
+      } else if (typeof v === "object") {
+        Object.entries(v).forEach(([k, flag]) => { if (flag) nextSet.add(String(k)); });
+      }
+      window.SZ.outOfStockSet = nextSet;
+      if (window.SZ.tab === "package") renderPackageView();
+    }, () => {});
 
     window.triggerRefreshAll = async function() {
       const ico = document.getElementById("homeRefreshIco");
@@ -4823,27 +4800,63 @@
       if (ico) ico.classList.add("spinning");
       if (statusEl) statusEl.textContent = tStr("refreshingNoti");
       try {
-        await window.loadDefaultCsvPackages(true);
-        if (window.SZ.user) await syncUserProfileToDb(window.SZ.user);
-        renderHomeGameCards();
-        renderNoticeStrip();
-        renderSlides();
-        renderCartSummary();
-        if (window.SZ.tab === "package") renderPackageView();
-        if (window.SZ.tab === "order") renderOrders();
-        if (window.SZ.tab === "inbox") renderInboxFullList();
-        if (window.SZ.tab === "wallethistory") renderWalletHistory();
-        if (statusEl) {
-          statusEl.textContent = tStr("refreshedNoti");
-          setTimeout(() => { if (statusEl) statusEl.textContent = ""; }, 2000);
+        const [cfgSnap, pkgSnap] = await Promise.all([get(ref(db, "config")), get(ref(db, "packages"))]);
+        if (cfgSnap.exists()) applyConfigSnapshot(cfgSnap.val());
+        const pv = pkgSnap.val();
+        const list = [];
+        if (Array.isArray(pv)) {
+          pv.forEach((p, i) => { if (p && typeof p === "object") list.push({ ...p, id: p.id || `pkg_${i}` }); });
+        } else if (pv && typeof pv === "object") {
+          Object.entries(pv).forEach(([k, p]) => { if (p && typeof p === "object") list.push({ ...p, id: p.id || k }); });
         }
+        if (list.length) {
+          window.SZ.packages = list;
+          window.SZ.hasDbPackages = true;
+        } else {
+          await window.loadDefaultCsvPackages(true);
+        }
+        renderHomeGameCards();
+        if (window.SZ.tab === "package") renderPackageView();
+        if (statusEl) statusEl.textContent = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
         showToast(tStr("refreshedNoti"));
       } catch (_) {
-        if (statusEl) statusEl.textContent = "";
         showToast(tStr("refreshFailNoti"));
       } finally {
-        if (ico) setTimeout(() => ico.classList.remove("spinning"), 450);
+        if (ico) ico.classList.remove("spinning");
       }
+    };
+
+    window.openAdminChatModal = function() {
+      if (!window.SZ.user) return showToast(tStr("mustLoginToBuy"));
+      currentChatThreadId = window.SZ.user.uid;
+      localStorage.setItem(`sz_last_seen_admin_chat_${window.SZ.user.uid}`, String(Date.now()));
+      window.SZ.unreadAdminChatCount = 0;
+      updateProfileUI();
+      document.getElementById("adminChatModal")?.classList.add("open");
+    };
+
+    window.sendChat = async function() {
+      const inp = document.getElementById("chatInput");
+      const txt = inp?.value.trim() || "";
+      if (!txt || !window.SZ.user) return;
+      const threadId = window.SZ.user.uid;
+      const nowTs = Date.now();
+      await push(ref(db, `chats/${threadId}`), {
+        sender: "user",
+        senderName: window.SZ.displayName || getDefaultName(window.SZ.user),
+        userEmail: window.SZ.user.email || "",
+        text: txt,
+        createdAt: nowTs
+      });
+      await update(ref(db, `chatThreads/${threadId}`), {
+        userUid: threadId,
+        userEmail: window.SZ.user.email || "",
+        userName: window.SZ.displayName || getDefaultName(window.SZ.user),
+        lastMessage: txt,
+        lastSender: "user",
+        updatedAt: nowTs
+      });
+      inp.value = "";
     };
   </script>
 </body>
