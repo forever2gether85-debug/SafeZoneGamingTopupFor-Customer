@@ -2922,7 +2922,8 @@
     window.resolveWalletTxStatus = tx => {
       const raw = String(tx?.status || "").trim().toLowerCase();
       const type = String(tx?.type || "").trim().toLowerCase();
-      if (type === "spend") return { key: "approved", cls: "st-approved", label: "အတည်ပြုပြီး" };
+      if (type === "refund") return { key: "approved", cls: "st-approved", label: "ပြန်အမ်းငွေ (Refund)" };
+      if (type === "spend") return { key: "approved", cls: "st-approved", label: "ပေးချေပြီး (Deducted)" };
       if (raw.includes("reject") || raw.includes("cancel") || raw.includes("fail")) {
         return { key: "rejected", cls: "st-rejected", label: tx.status || "Rejected" };
       }
@@ -3034,6 +3035,7 @@
       slides: [],
       tickerTexts: [],
       inboxNotices: [],
+      announcementNotices: [],
       adminPushNotices: [],
       slideIndex: 0,
       orders: [],
@@ -3260,7 +3262,10 @@
         if (typeof window.renderOrders === "function") window.renderOrders();
         if (typeof window.markSeen === "function") window.markSeen();
       }
-      if (tab === "inbox" && typeof window.markBellSeen === "function") window.markBellSeen();
+      if (tab === "inbox") {
+        if (typeof window.renderInboxFullList === "function") window.renderInboxFullList();
+        if (typeof window.markBellSeen === "function") window.markBellSeen();
+      }
       if (tab === "package" && typeof window.renderPackageView === "function") window.renderPackageView();
       window.scrollTo({ top: 0, behavior: "instant" });
     }
@@ -3401,8 +3406,9 @@
       if (!el) return;
       const tickerList = Array.isArray(window.SZ.tickerTexts) ? window.SZ.tickerTexts.filter(Boolean) : [];
       const pushTexts = (window.SZ.adminPushNotices || []).map(x => x.title).filter(Boolean);
+      const annTexts = (window.SZ.announcementNotices || []).map(x => x.title || x.description).filter(Boolean);
       const inboxTexts = (window.SZ.inboxNotices || []).map(x => x.title || x.description).filter(Boolean);
-      const combined = [...tickerList, ...pushTexts, ...inboxTexts];
+      const combined = [...tickerList, ...pushTexts, ...annTexts, ...inboxTexts];
       el.textContent = combined.length ? combined.join("   •   ") : tStr("defaultNotice");
     }
 
@@ -4128,18 +4134,69 @@
     };
 
     function buildInboxItems() {
-      const items = [];
-      (window.SZ.adminPushNotices || []).forEach((n, i) => {
-        items.push({ key: `push_${i}_${n.title || ""}`, kind: "maint", badge: tStr("maintBadge"), title: n.title || tStr("maintBadge"), desc: n.description || "", imageUrl: n.imageUrl || "", ts: n.createdAt || 0 });
-      });
+      const rawItems = [];
+      const seenTitles = new Set();
+
       (window.SZ.inboxNotices || []).forEach((n, i) => {
-        items.push({ key: `in_${i}_${n.title || ""}`, kind: "maint", badge: tStr("maintBadge"), title: n.title || tStr("maintBadge"), desc: n.description || "", imageUrl: n.imageUrl || "", ts: n.createdAt || 0 });
+        if (n.active === false) return;
+        const title = String(n.title || tStr("maintBadge")).trim();
+        const desc = String(n.description || n.message || "").trim();
+        const sig = `${title}__${desc}`;
+        if (seenTitles.has(sig)) return;
+        seenTitles.add(sig);
+        rawItems.push({
+          key: `in_${i}_${title}`,
+          kind: "maint",
+          badge: tStr("maintBadge"),
+          title,
+          desc,
+          imageUrl: n.imageUrl || "",
+          ts: Number(n.createdAt || n.updatedAt || 0)
+        });
       });
-      if (!items.length) {
-        items.push({ key: "def_topup", kind: "topup", badge: tStr("topupBadge"), title: "WavePay / KBZPay", desc: tStr("defaultTopupInfo"), imageUrl: "", ts: 0 });
-        items.push({ key: "def_maint", kind: "maint", badge: tStr("maintBadge"), title: "SafeZone Status", desc: tStr("defaultMaintInfo"), imageUrl: "", ts: 0 });
+
+      (window.SZ.announcementNotices || []).forEach((n, i) => {
+        if (n.active === false) return;
+        const title = String(n.title || tStr("maintBadge")).trim();
+        const desc = String(n.description || n.message || "").trim();
+        const sig = `${title}__${desc}`;
+        if (seenTitles.has(sig)) return;
+        seenTitles.add(sig);
+        rawItems.push({
+          key: `ann_${i}_${title}`,
+          kind: "maint",
+          badge: tStr("maintBadge"),
+          title,
+          desc,
+          imageUrl: n.imageUrl || "",
+          ts: Number(n.createdAt || n.updatedAt || 0)
+        });
+      });
+
+      (window.SZ.adminPushNotices || []).forEach((n, i) => {
+        const title = String(n.title || tStr("maintBadge")).trim();
+        const desc = String(n.description || n.message || "").trim();
+        const sig = `${title}__${desc}`;
+        if (seenTitles.has(sig)) return;
+        seenTitles.add(sig);
+        rawItems.push({
+          key: `push_${i}_${title}`,
+          kind: "maint",
+          badge: tStr("maintBadge"),
+          title,
+          desc,
+          imageUrl: n.imageUrl || "",
+          ts: Number(n.createdAt || n.updatedAt || 0)
+        });
+      });
+
+      rawItems.sort((a, b) => (b.ts || 0) - (a.ts || 0));
+
+      if (!rawItems.length) {
+        rawItems.push({ key: "def_topup", kind: "topup", badge: tStr("topupBadge"), title: "WavePay / KBZPay", desc: tStr("defaultTopupInfo"), imageUrl: "", ts: 0 });
+        rawItems.push({ key: "def_maint", kind: "maint", badge: tStr("maintBadge"), title: "SafeZone Status", desc: tStr("defaultMaintInfo"), imageUrl: "", ts: 0 });
       }
-      window.SZ.inboxItems = items;
+      window.SZ.inboxItems = rawItems;
     }
 
     window.renderInboxFullList = function() {
@@ -4450,6 +4507,7 @@
 
       unsubWalletTx = onValue(ref(db, `walletTransactions/${u.uid}`), snap => {
         const v = snap.val() || {};
+        mergedWalletTxMap = {};
         Object.entries(v).forEach(([k, item]) => {
           if (item && typeof item === "object") {
             const key = `tx_${item.txId || k}`;
@@ -4509,6 +4567,20 @@
           }).join("");
           box.scrollTop = box.scrollHeight;
         }
+
+        const seenChatKey = `sz_last_seen_admin_chat_${u.uid}`;
+        const lastSeenTs = Number(localStorage.getItem(seenChatKey) || 0);
+        const isChatOpen = document.getElementById("adminChatModal")?.classList.contains("open");
+        const adminMsgs = msgs.filter(m => String(m.sender || "").toLowerCase() === "admin");
+
+        if (isChatOpen) {
+          const latestAdminTs = adminMsgs.reduce((max, m) => Math.max(max, Number(m.createdAt || 0)), lastSeenTs);
+          if (latestAdminTs > 0) localStorage.setItem(seenChatKey, String(latestAdminTs));
+          window.SZ.unreadAdminChatCount = 0;
+        } else {
+          window.SZ.unreadAdminChatCount = adminMsgs.filter(m => Number(m.createdAt || 0) > lastSeenTs).length;
+        }
+        updateProfileUI();
       });
     }
 
@@ -4521,7 +4593,9 @@
         document.getElementById("authLoggedInBox").style.display = "block";
         updateProfileUI();
         attachUserListeners(u);
-        try { await syncUserProfileToDb(u); } catch (_) {}
+        try { await syncUserProfileToDb(u, pendingSignupName); } catch (_) {}
+        pendingSignupName = "";
+        updateProfileUI();
       } else {
         window.SZ.displayName = "";
         document.getElementById("authLoggedOut").style.display = "block";
@@ -4533,33 +4607,31 @@
     window.submitAuth = async function() {
       const email = document.getElementById("authEmail")?.value.trim() || "";
       const pass = document.getElementById("authPass")?.value || "";
-      const typedName = document.getElementById("signupNameInput")?.value.trim() || "";
-      if (!email || !pass) return showToast("Email နဲ့ စကားဝှက် ထည့်ပေးပါ။");
-
+      const rawName = document.getElementById("signupNameInput")?.value.trim() || "";
+      if (!email || !pass) return showToast(tStr("enterEmailFirst"));
       try {
         if (window.SZ.authMode === "signup") {
+          const finalName = rawName || email.split("@")[0].trim() || "User";
           isSigningUpNow = true;
-          pendingSignupName = typedName || email.split("@")[0].trim() || "User";
+          pendingSignupName = finalName;
           const cred = await createUserWithEmailAndPassword(auth, email, pass);
-          try { await updateProfile(cred.user, { displayName: pendingSignupName }); } catch (_) {}
+          await updateProfile(cred.user, { displayName: finalName }).catch(() => {});
+          await syncUserProfileToDb(cred.user, finalName);
+          isSigningUpNow = false;
           window.SZ.user = cred.user;
-          window.SZ.displayName = pendingSignupName;
+          window.SZ.displayName = finalName;
           document.getElementById("authLoggedOut").style.display = "none";
           document.getElementById("authLoggedInBox").style.display = "block";
           updateProfileUI();
           attachUserListeners(cred.user);
-          await syncUserProfileToDb(cred.user, pendingSignupName);
-          isSigningUpNow = false;
-          pendingSignupName = "";
           showToast("အကောင့်ဖွင့်ပြီးပါပြီ ✓");
         } else {
           await signInWithEmailAndPassword(auth, email, pass);
-          showToast("Login ဝင်ပြီးပါပြီ ✓");
+          showToast("Login အောင်မြင်ပါသည် ✓");
         }
       } catch (e) {
         isSigningUpNow = false;
-        pendingSignupName = "";
-        showToast(e.message || "Auth error");
+        showToast(e.message || "Auth Error");
       }
     };
 
@@ -4570,193 +4642,222 @@
         await sendPasswordResetEmail(auth, email);
         showToast(tStr("resetSentMsg"));
       } catch (e) {
-        showToast(e.message || "Reset failed");
+        showToast(e.message || "Error");
+      }
+    };
+
+    window.saveProfileName = async function() {
+      if (!window.SZ.user) return;
+      const newName = document.getElementById("editNameInput")?.value.trim() || "";
+      if (!newName) return;
+      try {
+        await updateProfile(window.SZ.user, { displayName: newName }).catch(() => {});
+        await update(ref(db, `users/${window.SZ.user.uid}`), {
+          displayName: newName,
+          email: window.SZ.user.email || "",
+          uid: window.SZ.user.uid
+        });
+        window.SZ.displayName = newName;
+        updateProfileUI();
+        closeModalById("editProfileModal");
+        showToast("သိမ်းဆည်းပြီးပါပြီ ✓");
+      } catch (e) {
+        showToast(e.message || "Error");
       }
     };
 
     window.logoutUser = async function() {
-      await signOut(auth);
-      showToast("Logout ပြီးပါပြီ");
-    };
-
-    window.saveProfileName = async function() {
-      const u = auth.currentUser;
-      const newName = document.getElementById("editNameInput")?.value.trim() || "";
-      if (!u || !newName) return;
       try {
-        await updateProfile(u, { displayName: newName });
-        await syncUserProfileToDb(u, newName);
-        updateProfileUI();
-        closeModalById("editProfileModal");
-        showToast(tStr("saveChanges") + " ✓");
+        await signOut(auth);
+        showToast("Logout လုပ်ပြီးပါပြီ");
       } catch (e) {
-        showToast(e.message || "Update failed");
+        showToast(e.message || "Error");
       }
     };
 
     window.openAdminChatModal = function() {
-      if (!window.SZ.user) return showToast(tStr("mustLoginToBuy"));
+      if (!window.SZ.user) {
+        showToast(tStr("mustLoginToBuy"));
+        window.navigateTo("menu");
+        return;
+      }
+      const seenChatKey = `sz_last_seen_admin_chat_${window.SZ.user.uid}`;
+      localStorage.setItem(seenChatKey, String(Date.now()));
+      window.SZ.unreadAdminChatCount = 0;
+      updateProfileUI();
       document.getElementById("adminChatModal")?.classList.add("open");
     };
 
     window.sendChat = async function() {
-      if (!window.SZ.user) return showToast(tStr("mustLoginToBuy"));
       const inp = document.getElementById("chatInput");
-      const text = inp?.value.trim() || "";
-      if (!text) return;
-      inp.value = "";
-      await push(ref(db, `chats/${window.SZ.user.uid}`), {
-        sender: "customer",
-        text,
-        createdAt: Date.now()
-      });
+      const txt = inp?.value.trim() || "";
+      if (!txt) return;
+      const u = window.SZ.user;
+      if (!u) return showToast(tStr("mustLoginToBuy"));
+      const senderName = window.SZ.displayName || getDefaultName(u);
+      try {
+        await push(ref(db, `chats/${currentChatThreadId}`), {
+          sender: "customer",
+          senderName,
+          userUid: u.uid,
+          userEmail: u.email || "",
+          text: txt,
+          createdAt: Date.now()
+        });
+        await update(ref(db, `chatThreads/${u.uid}`), {
+          uid: u.uid,
+          customerName: senderName,
+          email: u.email || "",
+          lastMessage: txt,
+          updatedAt: Date.now(),
+          unreadByAdmin: true
+        });
+        inp.value = "";
+      } catch (e) {
+        showToast(e.message || "Send failed");
+      }
     };
 
-    function parseTickerList(val) {
-      if (!val) return [];
-      if (Array.isArray(val)) {
-        return val.map(x => (typeof x === "string" ? x.trim() : String(x?.text || x?.title || x?.message || "").trim())).filter(Boolean);
-      }
-      if (typeof val === "string") {
-        return val.split(/\r?\n|\s*\|\s*/).map(s => s.trim()).filter(Boolean);
-      }
-      if (typeof val === "object") {
-        return Object.values(val).map(x => (typeof x === "string" ? x.trim() : String(x?.text || x?.title || x?.message || "").trim())).filter(Boolean);
-      }
-      return [];
-    }
-
-    function parseNoticeArray(val) {
-      if (!val) return [];
-      const arr = Array.isArray(val) ? val : (typeof val === "object" ? Object.values(val) : []);
-      return arr.filter(x => x && typeof x === "object" && (x.title || x.description));
-    }
-
     onValue(ref(db, ".info/connected"), snap => {
-      const connected = Boolean(snap.val());
-      window.SZ.dbConnected = connected;
-      setConnDot(connected ? "online" : "offline");
-    }, () => {
-      window.SZ.dbConnected = false;
-      setConnDot("offline");
+      const ok = Boolean(snap.val());
+      window.SZ.dbConnected = ok;
+      setConnDot(ok ? "online" : "offline");
     });
 
-    onValue(ref(db, "homeBanners"), snap => {
+    function normalizePackageEntry(k, item) {
+      if (!item || typeof item !== "object") return null;
+      const gRaw = String(item.game || item.category || "").toUpperCase();
+      const game = gRaw.includes("PUBG") ? "PUBG" : "MLBB";
+      const cost = Number(item.cost ?? item.basePrice ?? item.buyPrice ?? 0);
+      const profit = Number(item.profit ?? item.margin ?? 0);
+      const explicitPrice = Number(item.price ?? item.sellPrice ?? item.amount ?? 0);
+      const finalPrice = explicitPrice > 0 ? explicitPrice : (cost + profit);
+      return {
+        ...item,
+        id: item.id || k,
+        game,
+        server: item.server || item.region || "Global Server",
+        name: item.name || item.title || item.packageName || k,
+        cost,
+        profit,
+        price: finalPrice
+      };
+    }
+
+    onValue(ref(db, "packages"), snap => {
       const v = snap.val();
-      const arr = Array.isArray(v) ? v : (v && typeof v === "object" ? Object.values(v) : []);
-      window.SZ.slides = arr.filter(s => s && typeof s === "object" && (s.title || s.imageUrl));
-      window.setSlide(0);
-    }, err => {
-      console.warn("homeBanners read:", err?.message || err);
+      if (v && typeof v === "object") {
+        const dbPkgs = Object.entries(v).map(([k, item]) => normalizePackageEntry(k, item)).filter(Boolean);
+        if (dbPkgs.length) {
+          window.SZ.packages = dbPkgs;
+          window.SZ.hasDbPackages = true;
+        } else {
+          window.SZ.hasDbPackages = false;
+          window.loadDefaultCsvPackages(true);
+        }
+      } else {
+        window.SZ.hasDbPackages = false;
+        window.loadDefaultCsvPackages(true);
+      }
+      renderHomeGameCards();
+      if (window.SZ.tab === "package") renderPackageView();
+    }, () => {
+      window.SZ.hasDbPackages = false;
+      window.loadDefaultCsvPackages(true);
+    });
+
+    onValue(ref(db, "outOfStock"), snap => {
+      const v = snap.val() || {};
+      window.SZ.outOfStockSet = new Set(Object.keys(v).filter(k => Boolean(v[k])));
+      if (window.SZ.tab === "package") renderPackageView();
+    });
+
+    onValue(ref(db, "slides"), snap => {
+      const v = snap.val() || {};
+      window.SZ.slides = Object.values(v).filter(x => x && typeof x === "object");
+      renderSlides();
+    });
+
+    onValue(ref(db, "tickerNotices"), snap => {
+      const v = snap.val() || {};
+      window.SZ.tickerTexts = Object.values(v).map(x => typeof x === "string" ? x : (x?.text || x?.title || "")).filter(Boolean);
+      renderNoticeStrip();
     });
 
     onValue(ref(db, "inboxNotices"), snap => {
-      window.SZ.inboxNotices = parseNoticeArray(snap.val());
+      const v = snap.val() || {};
+      window.SZ.inboxNotices = Object.values(v).filter(x => x && typeof x === "object");
       renderNoticeStrip();
       refreshBellBadge();
-      if (window.SZ.tab === "inbox") window.renderInboxFullList();
-    }, err => {
-      console.warn("inboxNotices read:", err?.message || err);
+      if (window.SZ.tab === "inbox") renderInboxFullList();
     });
 
-    onValue(ref(db, "popup"), snap => {
+    onValue(ref(db, "announcements"), snap => {
+      const v = snap.val() || {};
+      window.SZ.announcementNotices = Object.values(v).filter(x => x && typeof x === "object");
+      renderNoticeStrip();
+      refreshBellBadge();
+      if (window.SZ.tab === "inbox") renderInboxFullList();
+    });
+
+    onValue(ref(db, "maintenance"), snap => {
+      const v = snap.val() || {};
+      const list = Array.isArray(v) ? v : (v.title || v.description ? [v] : Object.values(v));
+      window.SZ.adminPushNotices = list.filter(x => x && typeof x === "object" && x.active !== false);
+      renderNoticeStrip();
+      refreshBellBadge();
+      if (window.SZ.tab === "inbox") renderInboxFullList();
+    });
+
+    onValue(ref(db, "popupNotice"), snap => {
       const p = snap.val();
-      if (!p || typeof p !== "object" || !p.enabled || !p.title) return;
-      const pKey = `${p.title}_${p.description || ""}_${p.imageUrl || ""}`;
-      if (window.SZ.popupShownKey === pKey) return;
-      window.SZ.popupShownKey = pKey;
+      if (!p || !p.active) return;
+      const key = `${p.title || ""}_${p.updatedAt || ""}`;
+      if (window.SZ.popupShownKey === key) return;
+      window.SZ.popupShownKey = key;
       document.getElementById("popTag").textContent = p.tag || "UPDATE";
-      document.getElementById("popTitle").textContent = p.title;
+      document.getElementById("popTitle").textContent = p.title || "";
       document.getElementById("popDesc").textContent = p.description || "";
       const img = document.getElementById("popImg");
       if (p.imageUrl) { img.src = p.imageUrl; img.style.display = "block"; }
       else { img.style.display = "none"; img.src = ""; }
       document.getElementById("popupModal")?.classList.add("open");
-    }, err => {
-      console.warn("popup read:", err?.message || err);
-    });
-
-    onValue(ref(db, "maintenance"), snap => {
-      const m = snap.val();
-      const list = [];
-      if (m && typeof m === "object") {
-        if (m.enabled || m.title || m.message || m.description) {
-          list.push({
-            title: m.title || (m.enabled ? "Maintenance Notice" : "Service Notice"),
-            description: m.message || m.description || "",
-            imageUrl: m.imageUrl || "",
-            createdAt: m.updatedAt || Date.now()
-          });
-        }
-        Object.values(m).forEach(item => {
-          if (item && typeof item === "object" && (item.title || item.message || item.description)) {
-            list.push({
-              title: item.title || "Notice",
-              description: item.message || item.description || "",
-              imageUrl: item.imageUrl || "",
-              createdAt: item.createdAt || item.updatedAt || 0
-            });
-          }
-        });
-      }
-      window.SZ.adminPushNotices = list;
-      renderNoticeStrip();
-      refreshBellBadge();
-      if (window.SZ.tab === "inbox") window.renderInboxFullList();
-    }, err => {
-      console.warn("maintenance read:", err?.message || err);
-    });
-
-    onValue(ref(db, "ticker"), snap => {
-      const list = parseTickerList(snap.val());
-      if (list.length) {
-        window.SZ.tickerTexts = list;
-        renderNoticeStrip();
-      }
-    }, err => {
-      console.warn("ticker read:", err?.message || err);
-    });
-
-    onValue(ref(db, "topTickers"), snap => {
-      const list = parseTickerList(snap.val());
-      if (list.length) {
-        window.SZ.tickerTexts = list;
-        renderNoticeStrip();
-      }
-    }, err => {
-      console.warn("topTickers read:", err?.message || err);
-    });
-
-    onValue(ref(db, "outOfStockPackages"), snap => {
-      const v = snap.val();
-      const s = new Set();
-      if (Array.isArray(v)) {
-        v.forEach((flag, idx) => { if (flag) s.add(String(idx)); });
-      } else if (v && typeof v === "object") {
-        Object.entries(v).forEach(([k, flag]) => { if (flag) s.add(String(k)); });
-      }
-      window.SZ.outOfStockSet = s;
-      if (window.SZ.tab === "package") window.renderPackageView();
-    }, err => {
-      console.warn("outOfStockPackages read:", err?.message || err);
     });
 
     window.triggerRefreshAll = async function() {
       const ico = document.getElementById("homeRefreshIco");
-      const statusEl = document.getElementById("syncStatusTxt");
+      const st = document.getElementById("syncStatusTxt");
       ico?.classList.add("spinning");
-      if (statusEl) statusEl.textContent = tStr("refreshingNoti");
+      if (st) st.textContent = tStr("refreshingNoti");
       try {
-        await window.loadDefaultCsvPackages(true);
-        if (window.SZ.user) await syncUserProfileToDb(window.SZ.user);
-        if (statusEl) statusEl.textContent = tStr("refreshedNoti");
+        const [pkgSnap, slideSnap, oosSnap] = await Promise.all([
+          get(ref(db, "packages")),
+          get(ref(db, "slides")),
+          get(ref(db, "outOfStock"))
+        ]);
+        const pv = pkgSnap.val();
+        if (pv && typeof pv === "object") {
+          const dbPkgs = Object.entries(pv).map(([k, item]) => normalizePackageEntry(k, item)).filter(Boolean);
+          if (dbPkgs.length) {
+            window.SZ.packages = dbPkgs;
+            window.SZ.hasDbPackages = true;
+          } else {
+            await window.loadDefaultCsvPackages(true);
+          }
+        } else {
+          await window.loadDefaultCsvPackages(true);
+        }
+        window.SZ.slides = Object.values(slideSnap.val() || {}).filter(x => x && typeof x === "object");
+        window.SZ.outOfStockSet = new Set(Object.keys(oosSnap.val() || {}).filter(k => Boolean(oosSnap.val()[k])));
+        renderHomeGameCards();
+        renderSlides();
+        if (window.SZ.tab === "package") renderPackageView();
         showToast(tStr("refreshedNoti"));
-        setTimeout(() => { if (statusEl) statusEl.textContent = ""; }, 2000);
       } catch (_) {
-        if (statusEl) statusEl.textContent = "";
         showToast(tStr("refreshFailNoti"));
       } finally {
         ico?.classList.remove("spinning");
+        if (st) st.textContent = "";
       }
     };
   </script>
