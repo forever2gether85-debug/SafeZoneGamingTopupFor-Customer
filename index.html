@@ -2811,6 +2811,17 @@
     window.esc = s => String(s || "").replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
     window.escAttr = s => String(s || "").replace(/"/g, "&quot;");
 
+    function normalizeOrderState(statusRaw) {
+      const low = String(statusRaw || "Pending").trim().toLowerCase();
+      if (low.includes("done") || low.includes("approv") || low.includes("complet") || low.includes("success")) {
+        return { key: "done", cls: "st-approved", label: "Done" };
+      }
+      if (low.includes("reject") || low.includes("cancel") || low.includes("fail") || low.includes("deny")) {
+        return { key: "reject", cls: "st-rejected", label: "Rejected" };
+      }
+      return { key: "pending", cls: "st-pending", label: "Pending" };
+    }
+
     function getSavedIdsStorageKey() {
       return `sz_saved_ids_${window.SZ?.user?.uid || "guest"}`;
     }
@@ -2938,8 +2949,8 @@
 
     window.getUserTotalSpend = function() {
       const fromOrders = (window.SZ?.orders || []).reduce((sum, o) => {
-        const low = String(o.status || "Pending").toLowerCase();
-        if (low.includes("reject") || low.includes("cancel") || low.includes("fail")) return sum;
+        const st = normalizeOrderState(o.status);
+        if (st.key === "reject") return sum;
         return sum + Number(o.finalPrice ?? o.price ?? 0);
       }, 0);
       const fromWalletSpend = (window.SZ?.walletTxs || []).reduce((sum, tx) => {
@@ -4050,14 +4061,8 @@
       const q = String(document.getElementById("orderSearchInput")?.value || "").trim().toLowerCase();
 
       const filtered = list.filter(o => {
-        const low = String(o.status || "Pending").toLowerCase();
-        const isDone = low.includes("done") || low.includes("approv") || low.includes("complet") || low.includes("success");
-        const isReject = low.includes("reject") || low.includes("cancel") || low.includes("fail") || low.includes("deny");
-        const isPending = !isDone && !isReject;
-
-        if (statusFilter === "pending" && !isPending) return false;
-        if (statusFilter === "done" && !isDone) return false;
-        if (statusFilter === "reject" && !isReject) return false;
+        const st = normalizeOrderState(o.status);
+        if (statusFilter !== "all" && st.key !== statusFilter) return false;
 
         if (!q) return true;
         const hay = [o.orderId, o.playerId, o.serverId, o.ign, o.packageName, o.game, o.server].join(" ").toLowerCase();
@@ -4070,15 +4075,12 @@
       }
 
       box.innerHTML = filtered.map((o, idx) => {
-        const low = String(o.status || "Pending").toLowerCase();
-        const isDone = low.includes("done") || low.includes("approv") || low.includes("complet") || low.includes("success");
-        const isReject = low.includes("reject") || low.includes("cancel") || low.includes("fail") || low.includes("deny");
-        const cls = isDone ? "st-approved" : isReject ? "st-rejected" : "st-pending";
+        const st = normalizeOrderState(o.status);
         const reasonText = o.reason || o.rejectReason || o.doneReason || o.note || "";
         const amt = Number(o.finalPrice ?? o.price ?? 0);
         const cleanId = window.getCleanDisplayOrderId(o.orderId);
         const reasonBoxHtml = reasonText
-          ? `<div class="order-reason-box ${isDone ? "done-box" : isReject ? "reject-box" : ""}">${esc(tStr("reasonLabel"))}: ${esc(reasonText)}</div>`
+          ? `<div class="order-reason-box ${st.key === "done" ? "done-box" : st.key === "reject" ? "reject-box" : ""}">${esc(tStr("reasonLabel"))}: ${esc(reasonText)}</div>`
           : "";
         return `
           <div class="order-item-card" onclick="openOrderDetailModal(${idx})">
@@ -4087,7 +4089,7 @@
                 <div style="font-weight:800; font-size:13px;">#${esc(cleanId)} • ${esc(o.game || "")}</div>
                 <div class="muted" style="font-size:11px; margin-top:2px;">ID: ${esc(o.playerId || "-")}${o.serverId && o.serverId !== "-" ? ` (${esc(o.serverId)})` : ""}${o.ign ? ` • ${esc(o.ign)}` : ""}</div>
               </div>
-              <span class="status-pill ${cls}">${esc(o.status || "Pending")}</span>
+              <span class="status-pill ${st.cls}">${esc(st.label)}</span>
             </div>
             <div style="margin-top:8px; font-weight:700; font-size:12.5px;">${esc(o.packageName || "-")}</div>
             <div style="display:flex; justify-content:space-between; align-items:center; margin-top:6px;">
@@ -4103,15 +4105,12 @@
     window.openOrderDetailModal = function(idx) {
       const o = (window.SZ.orders || [])[idx];
       if (!o) return;
-      const low = String(o.status || "Pending").toLowerCase();
-      const isDone = low.includes("done") || low.includes("approv") || low.includes("complet") || low.includes("success");
-      const isReject = low.includes("reject") || low.includes("cancel") || low.includes("fail") || low.includes("deny");
-      const cls = isDone ? "st-approved" : isReject ? "st-rejected" : "st-pending";
+      const st = normalizeOrderState(o.status);
       const amt = Number(o.finalPrice ?? o.price ?? 0);
       const reasonText = o.reason || o.rejectReason || o.doneReason || o.note || "";
       const cleanId = window.getCleanDisplayOrderId(o.orderId);
 
-      document.getElementById("odStatusRow").innerHTML = `<span class="status-pill ${cls}">${esc(o.status || "Pending")}</span>`;
+      document.getElementById("odStatusRow").innerHTML = `<span class="status-pill ${st.cls}">${esc(st.label)}</span>`;
       document.getElementById("odOrderId").textContent = `Order #${cleanId}`;
       document.getElementById("odBody").innerHTML = `
         <div class="detail-kv-row"><span class="detail-kv-label">Game</span><span class="detail-kv-val">${esc(o.game || "-")} ${o.server ? `(${esc(o.server)})` : ""}</span></div>
@@ -4120,13 +4119,13 @@
         ${o.ign ? `<div class="detail-kv-row"><span class="detail-kv-label">IGN</span><span class="detail-kv-val">${esc(o.ign)}</span></div>` : ""}
         <div class="detail-kv-row"><span class="detail-kv-label">Payment</span><span class="detail-kv-val">${esc(o.paymentMethod || "-")}</span></div>
         <div class="detail-kv-row"><span class="detail-kv-label">Total</span><span class="detail-kv-val" style="color:#4ade80;">${esc(formatPrice(amt))}</span></div>
-        ${reasonText ? `<div class="order-reason-box ${isDone ? "done-box" : isReject ? "reject-box" : ""}" style="margin-top:10px;">${esc(tStr("reasonLabel"))}: ${esc(reasonText)}</div>` : ""}
+        ${reasonText ? `<div class="order-reason-box ${st.key === "done" ? "done-box" : st.key === "reject" ? "reject-box" : ""}" style="margin-top:10px;">${esc(tStr("reasonLabel"))}: ${esc(reasonText)}</div>` : ""}
       `;
       document.getElementById("orderDetailModal")?.classList.add("open");
     };
 
     window.markSeen = function() {
-      const sig = (window.SZ.orders || []).map(o => `${o.orderId}:${o.status}`).join("|");
+      const sig = (window.SZ.orders || []).map(o => `${o.orderId}:${normalizeOrderState(o.status).key}`).join("|");
       window.SZ.seenOrderSig = sig;
       localStorage.setItem("sz_seen_order_sig", sig);
       const badge = document.getElementById("orderNotiBadge");
@@ -4537,8 +4536,9 @@
 
       unsubOrders = onValue(ref(db, "orders"), snap => {
         const v = snap.val() || {};
-        const myOrders = Object.values(v)
-          .filter(o => o && typeof o === "object" && (o.userUid === u.uid || (u.email && o.userEmail === u.email)))
+        const myOrders = Object.entries(v)
+          .map(([k, o]) => (o && typeof o === "object" ? { ...o, orderId: o.orderId || k } : null))
+          .filter(o => o && (o.userUid === u.uid || (u.email && o.userEmail === u.email)))
           .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
 
         const prevSig = window.SZ.seenOrderSig;
@@ -4624,14 +4624,15 @@
           document.getElementById("authLoggedInBox").style.display = "block";
           updateProfileUI();
           attachUserListeners(cred.user);
-          showToast("အကောင့်ဖွင့်ပြီးပါပြီ ✓");
+          showToast("✓");
         } else {
           await signInWithEmailAndPassword(auth, email, pass);
-          showToast("Login အောင်မြင်ပါသည် ✓");
+          showToast("✓");
         }
       } catch (e) {
         isSigningUpNow = false;
-        showToast(e.message || "Auth Error");
+        pendingSignupName = "";
+        showToast(e.message || "Auth error");
       }
     };
 
@@ -4642,80 +4643,63 @@
         await sendPasswordResetEmail(auth, email);
         showToast(tStr("resetSentMsg"));
       } catch (e) {
-        showToast(e.message || "Error");
+        showToast(e.message || "Reset error");
       }
     };
 
     window.saveProfileName = async function() {
-      if (!window.SZ.user) return;
-      const newName = document.getElementById("editNameInput")?.value.trim() || "";
-      if (!newName) return;
+      const u = window.SZ.user;
+      if (!u) return;
+      const newName = document.getElementById("editNameInput")?.value.trim() || getDefaultName(u);
       try {
-        await updateProfile(window.SZ.user, { displayName: newName }).catch(() => {});
-        await update(ref(db, `users/${window.SZ.user.uid}`), {
-          displayName: newName,
-          email: window.SZ.user.email || "",
-          uid: window.SZ.user.uid
-        });
+        await updateProfile(u, { displayName: newName }).catch(() => {});
+        await update(ref(db, `users/${u.uid}`), { displayName: newName });
         window.SZ.displayName = newName;
         updateProfileUI();
         closeModalById("editProfileModal");
-        showToast("သိမ်းဆည်းပြီးပါပြီ ✓");
+        showToast("✓");
       } catch (e) {
-        showToast(e.message || "Error");
+        showToast(e.message || "Update failed");
       }
     };
 
     window.logoutUser = async function() {
       try {
         await signOut(auth);
-        showToast("Logout လုပ်ပြီးပါပြီ");
+        showToast("✓");
       } catch (e) {
-        showToast(e.message || "Error");
+        showToast(e.message || "Logout error");
       }
     };
 
     window.openAdminChatModal = function() {
-      if (!window.SZ.user) {
-        showToast(tStr("mustLoginToBuy"));
-        window.navigateTo("menu");
-        return;
-      }
+      if (!window.SZ.user) return showToast(tStr("mustLoginToBuy"));
+      if (window.SZ.isBanned) return showToast(tStr("accountBannedMsg"));
       const seenChatKey = `sz_last_seen_admin_chat_${window.SZ.user.uid}`;
       localStorage.setItem(seenChatKey, String(Date.now()));
       window.SZ.unreadAdminChatCount = 0;
       updateProfileUI();
       document.getElementById("adminChatModal")?.classList.add("open");
+      const box = document.getElementById("chatBox");
+      if (box) box.scrollTop = box.scrollHeight;
     };
 
     window.sendChat = async function() {
+      if (!window.SZ.user) return showToast(tStr("mustLoginToBuy"));
+      if (window.SZ.isBanned) return showToast(tStr("accountBannedMsg"));
       const inp = document.getElementById("chatInput");
       const txt = inp?.value.trim() || "";
       if (!txt) return;
-      const u = window.SZ.user;
-      if (!u) return showToast(tStr("mustLoginToBuy"));
-      const senderName = window.SZ.displayName || getDefaultName(u);
-      try {
-        await push(ref(db, `chats/${currentChatThreadId}`), {
-          sender: "customer",
-          senderName,
-          userUid: u.uid,
-          userEmail: u.email || "",
-          text: txt,
-          createdAt: Date.now()
-        });
-        await update(ref(db, `chatThreads/${u.uid}`), {
-          uid: u.uid,
-          customerName: senderName,
-          email: u.email || "",
-          lastMessage: txt,
-          updatedAt: Date.now(),
-          unreadByAdmin: true
-        });
-        inp.value = "";
-      } catch (e) {
-        showToast(e.message || "Send failed");
-      }
+      const senderName = window.SZ.displayName || getDefaultName(window.SZ.user);
+      await push(ref(db, `chats/${currentChatThreadId}`), {
+        sender: "user",
+        senderName,
+        userUid: window.SZ.user.uid,
+        userEmail: window.SZ.user.email || "",
+        text: txt,
+        createdAt: Date.now()
+      });
+      if (inp) inp.value = "";
     };
 
     onValue(ref(db, ".info/connected"), snap => {
@@ -4724,104 +4708,127 @@
       setConnDot(ok ? "online" : "offline");
     });
 
-    function normalizePackageEntry(k, item) {
-      if (!item || typeof item !== "object") return null;
-      const gRaw = String(item.game || item.category || "").toUpperCase();
-      const game = gRaw.includes("PUBG") ? "PUBG" : "MLBB";
-      const cost = Number(item.cost ?? item.basePrice ?? item.buyPrice ?? 0);
-      const profit = Number(item.profit ?? item.margin ?? 0);
-      const explicitPrice = Number(item.price ?? item.sellPrice ?? item.amount ?? 0);
-      const finalPrice = explicitPrice > 0 ? explicitPrice : (cost + profit);
-      return {
-        ...item,
-        id: item.id || k,
-        game,
-        server: item.server || item.region || "Global Server",
-        name: item.name || item.title || item.packageName || k,
-        cost,
-        profit,
-        price: finalPrice
+    function mergeDbPackages(rawVal) {
+      if (!rawVal || typeof rawVal !== "object") return [];
+      const out = [];
+      const pushPkg = (key, g, item) => {
+        if (!item || typeof item !== "object") return;
+        const game = (item.game || g || "").toString().toUpperCase() === "PUBG" ? "PUBG" : "MLBB";
+        const name = item.name || item.packageName || item.title || "";
+        const price = Number(item.price ?? item.cost ?? 0);
+        if (!name || price <= 0) return;
+        out.push({
+          id: String(item.id || key),
+          game,
+          server: item.server || item.category || "Global Server",
+          name,
+          cost: Number(item.cost ?? price),
+          profit: Number(item.profit ?? 0),
+          price,
+          imageUrl: item.imageUrl || ""
+        });
       };
+
+      if (rawVal.MLBB || rawVal.PUBG) {
+        ["MLBB", "PUBG"].forEach(g => {
+          const grp = rawVal[g];
+          if (grp && typeof grp === "object") {
+            Object.entries(grp).forEach(([k, v]) => pushPkg(k, g, v));
+          }
+        });
+      }
+      Object.entries(rawVal).forEach(([k, v]) => {
+        if (k === "MLBB" || k === "PUBG") return;
+        if (v && typeof v === "object" && (v.name || v.price || v.game)) {
+          pushPkg(k, v.game, v);
+        }
+      });
+      return out;
     }
 
     onValue(ref(db, "packages"), snap => {
-      const v = snap.val();
-      if (v && typeof v === "object") {
-        const dbPkgs = Object.entries(v).map(([k, item]) => normalizePackageEntry(k, item)).filter(Boolean);
-        if (dbPkgs.length) {
-          window.SZ.packages = dbPkgs;
-          window.SZ.hasDbPackages = true;
-        } else {
-          window.SZ.hasDbPackages = false;
-          window.loadDefaultCsvPackages(true);
-        }
+      const dbPkgs = mergeDbPackages(snap.val());
+      if (dbPkgs.length > 0) {
+        window.SZ.packages = dbPkgs;
+        window.SZ.hasDbPackages = true;
       } else {
+        window.SZ.packages = DEFAULT_CSV_PACKAGES.map(x => ({ ...x }));
         window.SZ.hasDbPackages = false;
-        window.loadDefaultCsvPackages(true);
       }
       renderHomeGameCards();
       if (window.SZ.tab === "package") renderPackageView();
-    }, () => {
-      window.SZ.hasDbPackages = false;
-      window.loadDefaultCsvPackages(true);
     });
 
     onValue(ref(db, "outOfStock"), snap => {
       const v = snap.val() || {};
-      window.SZ.outOfStockSet = new Set(Object.keys(v).filter(k => Boolean(v[k])));
+      const set = new Set();
+      Object.entries(v).forEach(([k, val]) => {
+        if (val === true) set.add(String(k));
+        else if (val && typeof val === "object" && val.outOfStock) set.add(String(val.id || k));
+      });
+      window.SZ.outOfStockSet = set;
       if (window.SZ.tab === "package") renderPackageView();
     });
 
-    onValue(ref(db, "slides"), snap => {
+    onValue(ref(db, "banners"), snap => {
       const v = snap.val() || {};
-      window.SZ.slides = Object.values(v).filter(x => x && typeof x === "object");
+      const list = Object.values(v).filter(x => x && typeof x === "object" && x.active !== false);
+      window.SZ.slides = list;
       renderSlides();
     });
 
-    onValue(ref(db, "tickerNotices"), snap => {
+    onValue(ref(db, "announcements"), snap => {
       const v = snap.val() || {};
-      window.SZ.tickerTexts = Object.values(v).map(x => typeof x === "string" ? x : (x?.text || x?.title || "")).filter(Boolean);
+      const list = Object.values(v).filter(x => x && typeof x === "object" && x.active !== false);
+      window.SZ.announcementNotices = list;
+      renderNoticeStrip();
+      refreshBellBadge();
+    });
+
+    onValue(ref(db, "tickerTexts"), snap => {
+      const v = snap.val();
+      window.SZ.tickerTexts = Array.isArray(v) ? v.filter(Boolean) : (v && typeof v === "object" ? Object.values(v).filter(Boolean) : []);
       renderNoticeStrip();
     });
 
     onValue(ref(db, "inboxNotices"), snap => {
       const v = snap.val() || {};
-      window.SZ.inboxNotices = Object.values(v).filter(x => x && typeof x === "object");
+      window.SZ.inboxNotices = Object.values(v).filter(x => x && typeof x === "object" && x.active !== false);
       renderNoticeStrip();
       refreshBellBadge();
       if (window.SZ.tab === "inbox") renderInboxFullList();
     });
 
-    onValue(ref(db, "announcements"), snap => {
+    onValue(ref(db, "adminPushNotices"), snap => {
       const v = snap.val() || {};
-      window.SZ.announcementNotices = Object.values(v).filter(x => x && typeof x === "object");
+      window.SZ.adminPushNotices = Object.values(v).filter(x => x && typeof x === "object");
       renderNoticeStrip();
       refreshBellBadge();
       if (window.SZ.tab === "inbox") renderInboxFullList();
     });
 
     onValue(ref(db, "maintenance"), snap => {
-      const v = snap.val() || {};
-      const list = Array.isArray(v) ? v : (v.title || v.description ? [v] : Object.values(v));
-      window.SZ.adminPushNotices = list.filter(x => x && typeof x === "object" && x.active !== false);
-      renderNoticeStrip();
-      refreshBellBadge();
-      if (window.SZ.tab === "inbox") renderInboxFullList();
-    });
-
-    onValue(ref(db, "popupNotice"), snap => {
-      const p = snap.val();
-      if (!p || !p.active) return;
-      const key = `${p.title || ""}_${p.updatedAt || ""}`;
-      if (window.SZ.popupShownKey === key) return;
-      window.SZ.popupShownKey = key;
-      document.getElementById("popTag").textContent = p.tag || "UPDATE";
-      document.getElementById("popTitle").textContent = p.title || "";
-      document.getElementById("popDesc").textContent = p.description || "";
-      const img = document.getElementById("popImg");
-      if (p.imageUrl) { img.src = p.imageUrl; img.style.display = "block"; }
-      else { img.style.display = "none"; img.src = ""; }
-      document.getElementById("popupModal")?.classList.add("open");
+      const m = snap.val();
+      if (m && typeof m === "object") {
+        if (m.message) {
+          window.SZ.inboxNotices = [{ title: "Maintenance Notice", description: m.message, createdAt: m.updatedAt || Date.now() }, ...(window.SZ.inboxNotices || [])];
+          renderNoticeStrip();
+          refreshBellBadge();
+        }
+        if (m.popupEnabled && (m.popupTitle || m.popupMessage || m.popupImage)) {
+          const pKey = `${m.popupTitle || ""}|${m.popupMessage || ""}|${m.popupImage || ""}|${m.updatedAt || ""}`;
+          if (window.SZ.popupShownKey !== pKey) {
+            window.SZ.popupShownKey = pKey;
+            document.getElementById("popTag").textContent = "NOTICE";
+            document.getElementById("popTitle").textContent = m.popupTitle || "SafeZone Notice";
+            document.getElementById("popDesc").textContent = m.popupMessage || "";
+            const pImg = document.getElementById("popImg");
+            if (m.popupImage) { pImg.src = m.popupImage; pImg.style.display = "block"; }
+            else { pImg.style.display = "none"; pImg.src = ""; }
+            document.getElementById("popupModal")?.classList.add("open");
+          }
+        }
+      }
     });
 
     window.triggerRefreshAll = async function() {
@@ -4829,35 +4836,69 @@
       const st = document.getElementById("syncStatusTxt");
       ico?.classList.add("spinning");
       if (st) st.textContent = tStr("refreshingNoti");
+      showToast(tStr("refreshingNoti"));
       try {
-        const [pkgSnap, slideSnap, oosSnap] = await Promise.all([
+        await window.loadDefaultCsvPackages(true);
+        const [pkgSnap, oosSnap, banSnap, annSnap, inbSnap, pushSnap] = await Promise.all([
           get(ref(db, "packages")),
-          get(ref(db, "slides")),
-          get(ref(db, "outOfStock"))
+          get(ref(db, "outOfStock")),
+          get(ref(db, "banners")),
+          get(ref(db, "announcements")),
+          get(ref(db, "inboxNotices")),
+          get(ref(db, "adminPushNotices"))
         ]);
-        const pv = pkgSnap.val();
-        if (pv && typeof pv === "object") {
-          const dbPkgs = Object.entries(pv).map(([k, item]) => normalizePackageEntry(k, item)).filter(Boolean);
-          if (dbPkgs.length) {
-            window.SZ.packages = dbPkgs;
-            window.SZ.hasDbPackages = true;
-          } else {
-            await window.loadDefaultCsvPackages(true);
-          }
-        } else {
-          await window.loadDefaultCsvPackages(true);
+
+        const dbPkgs = mergeDbPackages(pkgSnap.val());
+        if (dbPkgs.length > 0) {
+          window.SZ.packages = dbPkgs;
+          window.SZ.hasDbPackages = true;
         }
-        window.SZ.slides = Object.values(slideSnap.val() || {}).filter(x => x && typeof x === "object");
-        window.SZ.outOfStockSet = new Set(Object.keys(oosSnap.val() || {}).filter(k => Boolean(oosSnap.val()[k])));
         renderHomeGameCards();
+
+        const oosObj = oosSnap.val() || {};
+        const oosSet = new Set();
+        Object.entries(oosObj).forEach(([k, val]) => { if (val === true) oosSet.add(String(k)); });
+        window.SZ.outOfStockSet = oosSet;
+
+        const banObj = banSnap.val() || {};
+        window.SZ.slides = Object.values(banObj).filter(x => x && typeof x === "object" && x.active !== false);
         renderSlides();
+
+        const annObj = annSnap.val() || {};
+        window.SZ.announcementNotices = Object.values(annObj).filter(x => x && typeof x === "object" && x.active !== false);
+
+        const inbObj = inbSnap.val() || {};
+        window.SZ.inboxNotices = Object.values(inbObj).filter(x => x && typeof x === "object" && x.active !== false);
+
+        const pushObj = pushSnap.val() || {};
+        window.SZ.adminPushNotices = Object.values(pushObj).filter(x => x && typeof x === "object");
+
+        renderNoticeStrip();
+        refreshBellBadge();
         if (window.SZ.tab === "package") renderPackageView();
+        if (window.SZ.tab === "inbox") renderInboxFullList();
+
+        if (window.SZ.user) {
+          const uSnap = await get(ref(db, `users/${window.SZ.user.uid}`));
+          if (uSnap.exists()) {
+            const uVal = uSnap.val() || {};
+            window.SZ.displayName = uVal.displayName || getDefaultName(window.SZ.user);
+            window.SZ.walletBalance = Math.max(0, Number(uVal.walletBalance ?? uVal.balance ?? 0));
+            window.SZ.isBanned = Boolean(uVal.banned);
+            updateProfileUI();
+          }
+        }
+
+        if (st) st.textContent = tStr("refreshedNoti");
         showToast(tStr("refreshedNoti"));
       } catch (_) {
+        if (st) st.textContent = tStr("refreshFailNoti");
         showToast(tStr("refreshFailNoti"));
       } finally {
-        ico?.classList.remove("spinning");
-        if (st) st.textContent = "";
+        setTimeout(() => {
+          ico?.classList.remove("spinning");
+          if (st) st.textContent = "";
+        }, 1200);
       }
     };
   </script>
