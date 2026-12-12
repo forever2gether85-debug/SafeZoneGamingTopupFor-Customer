@@ -1788,7 +1788,7 @@
       <div id="pkgDynamicArea"></div>
     </section>
 
-    <!-- PACKAGE ORDER HISTORY VIEW (WITH SEARCH & FILTER) -->
+    <!-- PACKAGE ORDER HISTORY VIEW -->
     <section id="view-order" class="page-view">
       <div class="sub-page-header">
         <button type="button" class="back-arrow-btn" onclick="handleBackAction()" aria-label="Back">
@@ -1843,7 +1843,6 @@
         </button>
       </div>
 
-      <!-- Sleek Member / Profile Card -->
       <div class="sz-member-card-wrap">
         <div id="menuMemberCard" class="sz-member-card">
           <div class="sz-card-glow"></div>
@@ -1918,7 +1917,6 @@
         </button>
       </div>
 
-      <!-- Profile Menu -->
       <div class="menu-group-card">
         <button type="button" class="menu-row-item" onclick="openCardTypeModal()">
           <span class="menu-row-left">
@@ -2102,7 +2100,7 @@
     </div>
   </div>
 
-  <!-- Package Modal (WITH SAVED / RECENT ID QUICK-FILL) -->
+  <!-- Package Modal -->
   <div id="pkgDetailModal" class="modal-bg">
     <div class="modal-box">
       <button class="close-x" onclick="closeModalById('pkgDetailModal')">×</button>
@@ -2113,7 +2111,6 @@
       <h3 id="pmTitle" style="margin:4px 0; font-size:16px; font-weight:700;"></h3>
       <div id="pmPrice" style="font-size:14.5px; font-weight:700; color:#4ade80; margin-bottom:9px;"></div>
 
-      <!-- Recent / Saved IDs Quick-Fill Strip -->
       <div id="savedIdsSection" style="display:none; margin-bottom:8px;">
         <div class="muted" style="font-size:10.5px; font-weight:700; margin-bottom:4px;" data-i18n="savedIdsLbl">
           သိမ်းထားသော ID များ (နှိပ်၍ အမြန်ဖြည့်ရန်)
@@ -2168,7 +2165,7 @@
     </div>
   </div>
 
-  <!-- Cart & Checkout Modal (WITH WALLET INSUFFICIENT DIRECT TOPUP CTA) -->
+  <!-- Cart & Checkout Modal -->
   <div id="cartModal" class="modal-bg">
     <div class="modal-box">
       <button class="close-x" onclick="closeModalById('cartModal')">×</button>
@@ -2539,7 +2536,7 @@
           if (resp.ok) {
             const txt = await resp.text();
             const remotePkgs = window.parsePackagesFromCsvText(txt);
-            if (remotePkgs.length && !window.SZ.hasDbPackages) {
+            if (remotePkgs.length) {
               window.SZ.packages = remotePkgs;
               renderHomeGameCards();
               if (window.SZ.tab === "package") renderPackageView();
@@ -3035,6 +3032,7 @@
       ignVerified: false,
       cart: [],
       slides: [],
+      tickerTexts: [],
       inboxNotices: [],
       adminPushNotices: [],
       slideIndex: 0,
@@ -3401,9 +3399,10 @@
     function renderNoticeStrip() {
       const el = document.getElementById("noticeStripText");
       if (!el) return;
+      const tickerList = Array.isArray(window.SZ.tickerTexts) ? window.SZ.tickerTexts.filter(Boolean) : [];
       const pushTexts = (window.SZ.adminPushNotices || []).map(x => x.title).filter(Boolean);
       const inboxTexts = (window.SZ.inboxNotices || []).map(x => x.title || x.description).filter(Boolean);
-      const combined = [...pushTexts, ...inboxTexts];
+      const combined = [...tickerList, ...pushTexts, ...inboxTexts];
       el.textContent = combined.length ? combined.join("   •   ") : tStr("defaultNotice");
     }
 
@@ -3772,16 +3771,22 @@
       reader.readAsDataURL(f);
     });
 
-    const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbz8Q_l18-V9F7m49s0n-F7v75m-uK7X4-p_y9-z01/exec";
-    async function uploadSlipToAppsScript(base64, mimeType, fileName) {
+    const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxHyePuNprzJEsGC5zFG8XlEvnQoC8nNWA3lYMdLsjskvgDyp-SDI-Voa-fXmMuFA9N5w/exec";
+    async function uploadSlipToAppsScript(base64, mimeType, fileName, orderPayload = null) {
       if (!base64 || !APPS_SCRIPT_URL.startsWith("https://")) return "";
       try {
         const res = await fetch(APPS_SCRIPT_URL, {
           method: "POST",
-          body: JSON.stringify({ base64, mimeType: mimeType || "image/jpeg", fileName: fileName || "slip.jpg" })
+          body: JSON.stringify({
+            slipBase64: base64,
+            slipMimeType: mimeType || "image/jpeg",
+            fileName: fileName || "slip.jpg",
+            orderId: orderPayload?.orderId || "",
+            order: orderPayload || null
+          })
         });
         const data = await res.json();
-        return data.url || data.fileUrl || "";
+        return data.driveUrl || data.url || data.fileUrl || "";
       } catch (_) {
         return "";
       }
@@ -3804,7 +3809,18 @@
 
       try {
         const txId = "WLT-" + Date.now().toString().slice(-8);
-        let slipUrl = await uploadSlipToAppsScript(window.SZ.walletSlipBase64, window.SZ.walletSlipMime, `${txId}.jpg`);
+        const customerName = window.SZ.displayName || getFallbackNameFromUser(window.SZ.user);
+        let slipUrl = await uploadSlipToAppsScript(window.SZ.walletSlipBase64, window.SZ.walletSlipMime, `${txId}.jpg`, {
+          orderId: txId,
+          game: "WALLET TOP-UP",
+          packageName: `Wallet +${amt.toLocaleString()} MMK`,
+          playerId: window.SZ.user.uid,
+          serverId: customerName,
+          priceText: formatPrice(amt),
+          price: amt,
+          paymentMethod: method,
+          slipRef: txId
+        });
         if (!slipUrl) {
           slipUrl = `data:${window.SZ.walletSlipMime || "image/jpeg"};base64,${window.SZ.walletSlipBase64}`;
         }
@@ -3817,7 +3833,7 @@
           status: "Pending",
           userUid: window.SZ.user.uid,
           userEmail: window.SZ.user.email || "",
-          customerName: window.SZ.displayName || getFallbackNameFromUser(window.SZ.user),
+          customerName,
           slipUrl,
           createdAt: Date.now()
         };
@@ -3932,20 +3948,36 @@
 
       try {
         const orderId = "SZ-" + Date.now().toString().slice(-8);
-        let slipUrl = "";
-
-        if (checkoutSource === "SLIP") {
-          slipUrl = await uploadSlipToAppsScript(window.SZ.slipBase64, window.SZ.slipMime, `${orderId}.jpg`);
-          if (!slipUrl) {
-            slipUrl = `data:${window.SZ.slipMime || "image/jpeg"};base64,${window.SZ.slipBase64}`;
-          }
-        }
-
         const firstItem = window.SZ.cart[0];
         const summaryNames = window.SZ.cart.map(i => `${i.name} x${i.qty}`).join(", ");
         const hasAnyRiskId = window.SZ.cart.some(i => Boolean(i.isRiskId));
         const totalCost = window.SZ.cart.reduce((s, i) => s + Number(i.cost || 0) * Number(i.qty || 1), 0);
         const totalProfit = window.SZ.cart.reduce((s, i) => s + Number(i.profit || 0) * Number(i.qty || 1), 0);
+        const customerName = window.SZ.displayName || getFallbackNameFromUser(window.SZ.user);
+
+        const orderAlertInfo = {
+          orderId,
+          game: firstItem.game,
+          server: firstItem.server || "Global",
+          packageName: summaryNames,
+          playerId: firstItem.playerId,
+          serverId: firstItem.serverId || "-",
+          priceText: formatPrice(total),
+          price: total,
+          paymentMethod: checkoutSource === "WALLET" ? "SafeZone Wallet" : payMethod,
+          slipRef: checkoutSource === "WALLET" ? "WALLET" : slipRef,
+          customerName
+        };
+
+        let slipUrl = "";
+        if (checkoutSource === "SLIP") {
+          slipUrl = await uploadSlipToAppsScript(window.SZ.slipBase64, window.SZ.slipMime, `${orderId}.jpg`, orderAlertInfo);
+          if (!slipUrl) {
+            slipUrl = `data:${window.SZ.slipMime || "image/jpeg"};base64,${window.SZ.slipBase64}`;
+          }
+        } else {
+          await uploadSlipToAppsScript("", "image/jpeg", "", orderAlertInfo);
+        }
 
         const payload = {
           orderId,
@@ -3972,7 +4004,7 @@
           status: "Pending",
           userUid: window.SZ.user.uid,
           userEmail: window.SZ.user.email || "",
-          customerName: window.SZ.displayName || getFallbackNameFromUser(window.SZ.user),
+          customerName,
           createdAt: Date.now()
         };
 
@@ -4188,7 +4220,7 @@
     import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, createUserWithEmailAndPassword, sendPasswordResetEmail, signOut, updateProfile } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
     import { getDatabase, ref, onValue, set, update, push, get } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
 
-    const IGN_LOOKUP_API = "https://script.google.com/macros/s/AKfycbxl5s746i917qY_d6n4H-N4A9_n_N5t8W_E6v9R2a_L3p0B1o/exec";
+    const IGN_LOOKUP_API = "https://script.google.com/macros/s/AKfycbxHyePuNprzJEsGC5zFG8XlEvnQoC8nNWA3lYMdLsjskvgDyp-SDI-Voa-fXmMuFA9N5w/exec";
 
     function normalizeIgnText(val) {
       if (!val) return "";
@@ -4246,7 +4278,7 @@
       if (resultEl) { resultEl.style.color = "#38bdf8"; resultEl.textContent = "Checking IGN..."; }
 
       try {
-        const url = `${IGN_LOOKUP_API}?game=${encodeURIComponent(game)}&userId=${encodeURIComponent(userId)}&serverId=${encodeURIComponent(serverId)}`;
+        const url = `${IGN_LOOKUP_API}?action=check_ign&game=${encodeURIComponent(game)}&userId=${encodeURIComponent(userId)}&zoneId=${encodeURIComponent(serverId)}&serverId=${encodeURIComponent(serverId)}`;
         const resp = await fetch(url, { cache: "no-store" });
         const data = await resp.json();
         const foundIgn = extractIgnFromApiResponse(data);
@@ -4558,141 +4590,182 @@
         closeModalById("editProfileModal");
         showToast(tStr("saveChanges") + " ✓");
       } catch (e) {
-        showToast(e.message || "Save failed");
+        showToast(e.message || "Update failed");
       }
     };
 
     window.openAdminChatModal = function() {
+      if (!window.SZ.user) return showToast(tStr("mustLoginToBuy"));
       document.getElementById("adminChatModal")?.classList.add("open");
-      const box = document.getElementById("chatBox");
-      if (box) box.scrollTop = box.scrollHeight;
     };
 
     window.sendChat = async function() {
+      if (!window.SZ.user) return showToast(tStr("mustLoginToBuy"));
       const inp = document.getElementById("chatInput");
-      const txt = inp?.value.trim() || "";
-      if (!txt) return;
+      const text = inp?.value.trim() || "";
+      if (!text) return;
       inp.value = "";
-      await push(ref(db, `chats/${currentChatThreadId}`), {
+      await push(ref(db, `chats/${window.SZ.user.uid}`), {
         sender: "customer",
-        userUid: window.SZ.user?.uid || "guest",
-        userEmail: window.SZ.user?.email || "",
-        customerName: window.SZ.displayName || getFallbackNameFromUser(window.SZ.user),
-        text: txt,
+        text,
         createdAt: Date.now()
       });
     };
 
-    function parsePublicData(raw) {
-      const pkgs = [];
-      const outSet = new Set();
-      let slides = [];
-      let inbox = [];
-      let adminPush = [];
-      let popup = null;
-      let maint = null;
-
-      if (raw && typeof raw === "object") {
-        const pSrc = raw.packages || {};
-        Object.entries(pSrc).forEach(([k, val]) => {
-          if (!val || typeof val !== "object") return;
-          const id = String(val.id || k);
-          const gRaw = String(val.game || val.category || "MLBB").toUpperCase();
-          const game = gRaw.includes("PUBG") ? "PUBG" : "MLBB";
-          const cost = parseNumVal(val.cost);
-          const profit = parseNumVal(val.profit);
-          const rawPrice = parseNumVal(val.price);
-          const finalPrice = rawPrice > 0 ? rawPrice : (cost + profit);
-          pkgs.push({ ...val, id, game, cost, profit, price: finalPrice });
-          if (val.outOfStock || val.soldOut || String(val.stock || "").toLowerCase() === "out") outSet.add(id);
-        });
-
-        if (raw.homeBanners && typeof raw.homeBanners === "object") {
-          slides = Object.values(raw.homeBanners).filter(b => b && typeof b === "object" && b.active !== false);
-        } else if (Array.isArray(raw.slides)) {
-          slides = raw.slides.filter(Boolean);
-        }
-
-        if (raw.inboxNotices && typeof raw.inboxNotices === "object") {
-          inbox = Object.values(raw.inboxNotices).filter(x => x && typeof x === "object");
-        }
-        if (raw.adminPushNotices && typeof raw.adminPushNotices === "object") {
-          adminPush = Object.values(raw.adminPushNotices).filter(x => x && typeof x === "object");
-        }
-        if (raw.popup && typeof raw.popup === "object" && raw.popup.enabled !== false) popup = raw.popup;
-        if (raw.maintenance && typeof raw.maintenance === "object" && raw.maintenance.enabled) maint = raw.maintenance;
+    function parseTickerList(val) {
+      if (!val) return [];
+      if (Array.isArray(val)) {
+        return val.map(x => (typeof x === "string" ? x.trim() : String(x?.text || x?.title || x?.message || "").trim())).filter(Boolean);
       }
-
-      return { pkgs, outSet, slides, inbox, adminPush, popup, maint };
+      if (typeof val === "string") {
+        return val.split(/\r?\n|\s*\|\s*/).map(s => s.trim()).filter(Boolean);
+      }
+      if (typeof val === "object") {
+        return Object.values(val).map(x => (typeof x === "string" ? x.trim() : String(x?.text || x?.title || x?.message || "").trim())).filter(Boolean);
+      }
+      return [];
     }
 
-    function applyPublicSnapshot(raw) {
-      const { pkgs, outSet, slides, inbox, adminPush, popup, maint } = parsePublicData(raw);
-      if (pkgs.length) {
-        window.SZ.packages = pkgs;
-        window.SZ.hasDbPackages = true;
-      } else {
-        window.SZ.packages = DEFAULT_CSV_PACKAGES.map(x => ({ ...x }));
-        window.SZ.hasDbPackages = false;
+    function applyHomeBannersSnap(val) {
+      const slides = [];
+      if (val && typeof val === "object") {
+        Object.entries(val).forEach(([k, item]) => {
+          if (item && typeof item === "object" && item.active !== false) {
+            slides.push({
+              id: k,
+              tag: item.tag || tStr("defaultSlideTag"),
+              title: item.title || "",
+              description: item.description || "",
+              imageUrl: item.imageUrl || "",
+              createdAt: Number(item.createdAt || 0)
+            });
+          }
+        });
       }
-      window.SZ.outOfStockSet = outSet;
-      window.SZ.slides = slides;
-      window.SZ.inboxNotices = inbox;
-      window.SZ.adminPushNotices = adminPush;
-
-      renderHomeGameCards();
-      renderNoticeStrip();
+      window.SZ.slides = slides.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
       renderSlides();
+    }
+
+    function applyInboxNoticesSnap(val) {
+      const list = [];
+      if (val && typeof val === "object") {
+        Object.entries(val).forEach(([k, item]) => {
+          if (item && typeof item === "object") {
+            list.push({
+              id: k,
+              title: item.title || "",
+              description: item.description || "",
+              imageUrl: item.imageUrl || "",
+              createdAt: Number(item.createdAt || 0)
+            });
+          }
+        });
+      }
+      window.SZ.inboxNotices = list.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+      renderNoticeStrip();
       refreshBellBadge();
       if (window.SZ.tab === "inbox") window.renderInboxFullList();
-      if (window.SZ.tab === "package") window.renderPackageView();
+    }
 
-      if (maint && maint.message) {
-        showToast(maint.message);
-      }
-
-      if (popup && (popup.title || popup.description || popup.imageUrl)) {
-        const pKey = `${popup.title || ""}|${popup.description || ""}|${popup.imageUrl || ""}`;
-        if (pKey && pKey !== window.SZ.popupShownKey) {
+    function applyPopupSnap(pop) {
+      if (pop && pop.active && (pop.title || pop.description || pop.imageUrl)) {
+        const pKey = `${pop.tag || ""}|${pop.title || ""}|${pop.description || ""}|${pop.imageUrl || ""}`;
+        if (window.SZ.popupShownKey !== pKey) {
           window.SZ.popupShownKey = pKey;
-          document.getElementById("popTag").textContent = popup.tag || "UPDATE";
-          document.getElementById("popTitle").textContent = popup.title || "";
-          document.getElementById("popDesc").textContent = popup.description || "";
+          document.getElementById("popTag").textContent = pop.tag || "UPDATE";
+          document.getElementById("popTitle").textContent = pop.title || "";
+          document.getElementById("popDesc").textContent = pop.description || "";
           const pImg = document.getElementById("popImg");
-          if (popup.imageUrl) { pImg.src = popup.imageUrl; pImg.style.display = "block"; }
+          if (pop.imageUrl) { pImg.src = pop.imageUrl; pImg.style.display = "block"; }
           else { pImg.style.display = "none"; pImg.src = ""; }
           document.getElementById("popupModal")?.classList.add("open");
         }
       }
     }
 
-    onValue(ref(db, "publicData"), snap => {
-      setConnDot("online");
-      window.SZ.dbConnected = true;
-      applyPublicSnapshot(snap.val() || {});
-    }, () => {
-      setConnDot("offline");
-      window.SZ.dbConnected = false;
+    function applyOutOfStockSnap(oos) {
+      const s = new Set();
+      if (Array.isArray(oos)) oos.forEach((v, idx) => { if (v) s.add(String(idx)); });
+      else if (oos && typeof oos === "object") Object.entries(oos).forEach(([k, v]) => { if (v) s.add(String(k)); });
+      window.SZ.outOfStockSet = s;
+      if (window.SZ.tab === "package") window.renderPackageView();
+    }
+
+    onValue(ref(db, ".info/connected"), snap => {
+      const connected = Boolean(snap.val());
+      window.SZ.dbConnected = connected;
+      setConnDot(connected ? "online" : "offline");
+    });
+
+    onValue(ref(db, "homeBanners"), snap => applyHomeBannersSnap(snap.val()));
+    onValue(ref(db, "inboxNotices"), snap => applyInboxNoticesSnap(snap.val()));
+    onValue(ref(db, "popup"), snap => applyPopupSnap(snap.val()));
+    onValue(ref(db, "outOfStockPackages"), snap => applyOutOfStockSnap(snap.val()));
+
+    onValue(ref(db, "ticker"), snap => {
+      window.SZ.tickerTexts = parseTickerList(snap.val());
+      renderNoticeStrip();
+    });
+
+    onValue(ref(db, "topTickers"), snap => {
+      const topList = parseTickerList(snap.val());
+      if (topList.length) {
+        window.SZ.tickerTexts = topList;
+        renderNoticeStrip();
+      }
+    });
+
+    onValue(ref(db, "maintenance"), snap => {
+      const m = snap.val();
+      if (m && m.active) {
+        window.SZ.adminPushNotices = [{
+          title: tStr("maintBadge"),
+          description: m.message || "ဆိုင်ခဏ ပြင်ဆင်နေပါသည်။",
+          createdAt: m.updatedAt || Date.now()
+        }];
+      } else {
+        window.SZ.adminPushNotices = [];
+      }
+      renderNoticeStrip();
+      refreshBellBadge();
+      if (window.SZ.tab === "inbox") window.renderInboxFullList();
     });
 
     window.triggerRefreshAll = async function() {
       const ico = document.getElementById("homeRefreshIco");
-      ico?.classList.add("spinning");
+      if (ico) ico.classList.add("spinning");
       showToast(tStr("refreshingNoti"));
       try {
-        const snap = await get(ref(db, "publicData"));
-        setConnDot("online");
-        window.SZ.dbConnected = true;
-        applyPublicSnapshot(snap.val() || {});
-        if (!window.SZ.hasDbPackages) {
-          await window.loadDefaultCsvPackages(true);
+        await window.loadDefaultCsvPackages(true);
+        const [bnSnap, inSnap, popSnap, mntSnap, tkSnap, oosSnap] = await Promise.all([
+          get(ref(db, "homeBanners")).catch(() => null),
+          get(ref(db, "inboxNotices")).catch(() => null),
+          get(ref(db, "popup")).catch(() => null),
+          get(ref(db, "maintenance")).catch(() => null),
+          get(ref(db, "ticker")).catch(() => null),
+          get(ref(db, "outOfStockPackages")).catch(() => null)
+        ]);
+        if (bnSnap) applyHomeBannersSnap(bnSnap.val());
+        if (inSnap) applyInboxNoticesSnap(inSnap.val());
+        if (popSnap) applyPopupSnap(popSnap.val());
+        if (mntSnap) {
+          const m = mntSnap.val();
+          window.SZ.adminPushNotices = (m && m.active)
+            ? [{ title: tStr("maintBadge"), description: m.message || "ဆိုင်ခဏ ပြင်ဆင်နေပါသည်။", createdAt: m.updatedAt || Date.now() }]
+            : [];
         }
+        if (tkSnap && tkSnap.val() != null) {
+          window.SZ.tickerTexts = parseTickerList(tkSnap.val());
+        }
+        if (oosSnap) applyOutOfStockSnap(oosSnap.val());
+
+        renderNoticeStrip();
+        refreshBellBadge();
         showToast(tStr("refreshedNoti"));
       } catch (_) {
-        setConnDot("offline");
         showToast(tStr("refreshFailNoti"));
       } finally {
-        setTimeout(() => ico?.classList.remove("spinning"), 450);
+        if (ico) ico.classList.remove("spinning");
       }
     };
   </script>
