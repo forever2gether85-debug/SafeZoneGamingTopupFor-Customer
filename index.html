@@ -1469,8 +1469,45 @@
       display: none;
       max-width: 90%;
       text-align: center;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.55);
     }
     .toast.show { display: block; }
+
+    /* Maintenance Full-Screen Lock Overlay */
+    .maint-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 95;
+      background: rgba(8, 10, 20, 0.96);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      text-align: center;
+    }
+    .maint-overlay.show { display: flex; }
+    .maint-card {
+      width: 100%;
+      max-width: 380px;
+      background: var(--bg-card);
+      border: 1px solid rgba(244, 63, 94, 0.45);
+      border-radius: 20px;
+      padding: 24px 18px;
+      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.7);
+    }
+    .maint-icon-ring {
+      width: 58px;
+      height: 58px;
+      margin: 0 auto 12px auto;
+      border-radius: 50%;
+      background: rgba(244, 63, 94, 0.16);
+      border: 1px solid rgba(244, 63, 94, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+    }
   </style>
 </head>
 <body>
@@ -1525,6 +1562,26 @@
       <path d="M20.39 18.39A5 5 0 0 0 18 9h-1.26A8 8 0 1 0 3 16.3"/>
     </symbol>
   </svg>
+
+  <!-- Maintenance Lock Screen Overlay -->
+  <div id="maintenanceOverlay" class="maint-overlay" role="dialog" aria-modal="true">
+    <div class="maint-card">
+      <div class="maint-icon-ring">🛠️</div>
+      <span class="tag-pill" style="background:rgba(244,63,94,0.22); color:#fda4af;">STORE PAUSED</span>
+      <h3 style="margin:6px 0 8px 0; font-size:17px; font-weight:800; color:#f8fafc;">SafeZone Gaming Store</h3>
+      <p id="maintenanceMsgText" style="margin:0 0 16px 0; font-size:13.5px; color:#cbd5e1; line-height:1.6;">
+        ဆိုင်ခဏ ပြင်ဆင်နေပါသည်။
+      </p>
+      <div style="display:flex; gap:8px; justify-content:center;">
+        <a class="btn btn-primary btn-sm" href="https://t.me/safezonegamingofficial" target="_blank" rel="noopener" style="text-decoration:none;">
+          ✈ Telegram Admin
+        </a>
+        <button type="button" class="btn btn-secondary btn-sm" onclick="triggerRefreshAll()">
+          Refresh
+        </button>
+      </div>
+    </div>
+  </div>
 
   <div class="app-frame">
     <header class="home-profile-bar">
@@ -2631,6 +2688,7 @@
         inboxFullTitle: "စာများ",
         topupBadge: "ငွေဖြည့်မှု",
         maintBadge: "အသိပေးစာ",
+        walletAdjBadge: "Wallet စာရင်း",
         defaultTopupInfo: "WavePay / KBZPay (09779877940) မှ ငွေဖြည့်နိုင်ပါသည်။",
         defaultMaintInfo: "ဝန်ဆောင်မှု ပုံမှန် အလုပ်လုပ်နေပါသည်။",
         noInboxYet: "စာများ မရှိသေးပါ။",
@@ -2745,6 +2803,7 @@
         inboxFullTitle: "Inbox",
         topupBadge: "Top-Up",
         maintBadge: "Notice",
+        walletAdjBadge: "Wallet Update",
         defaultTopupInfo: "Top up via WavePay / KBZPay (09779877940).",
         defaultMaintInfo: "Service is running normally.",
         noInboxYet: "No notices yet.",
@@ -2924,8 +2983,15 @@
     window.resolveWalletTxStatus = tx => {
       const raw = String(tx?.status || "").trim().toLowerCase();
       const type = String(tx?.type || "").trim().toLowerCase();
+      const txId = String(tx?.txId || "").toUpperCase();
+      const pm = String(tx?.paymentMethod || "").toLowerCase();
       if (type === "refund") return { key: "approved", cls: "st-approved", label: "ပြန်အမ်းငွေ (Refund)" };
-      if (type === "spend") return { key: "approved", cls: "st-approved", label: "ပေးချေပြီး (Deducted)" };
+      if (type === "spend") {
+        if (txId.startsWith("ADJ-") || pm.includes("admin")) {
+          return { key: "approved", cls: "st-approved", label: "Admin မှ နှုတ်ယူပြီး" };
+        }
+        return { key: "approved", cls: "st-approved", label: "ပေးချေပြီး (Deducted)" };
+      }
       if (raw.includes("reject") || raw.includes("cancel") || raw.includes("fail")) {
         return { key: "rejected", cls: "st-rejected", label: tx.status || "Rejected" };
       }
@@ -2945,6 +3011,8 @@
         return sum + Number(o.finalPrice ?? o.price ?? 0);
       }, 0);
       const fromWalletSpend = (window.SZ?.walletTxs || []).reduce((sum, tx) => {
+        const isAdj = String(tx.txId || "").toUpperCase().startsWith("ADJ-") || String(tx.paymentMethod || "").toLowerCase().includes("admin");
+        if (isAdj) return sum;
         return String(tx.type || "").toLowerCase() === "spend" ? sum + Number(tx.amount || 0) : sum;
       }, 0);
       return Math.max(fromOrders, fromWalletSpend);
@@ -3035,10 +3103,16 @@
       ignVerified: false,
       cart: [],
       slides: [],
+      rootBanners: [],
+      cfgBanners: [],
       tickerTexts: [],
-      inboxNotices: [],
-      announcementNotices: [],
+      rootInboxNotices: [],
+      cfgInboxNotices: [],
+      rootAnnouncements: [],
+      cfgAnnouncements: [],
       adminPushNotices: [],
+      walletAdjNotices: [],
+      maintenance: { active: false, message: "" },
       slideIndex: 0,
       orders: [],
       inboxItems: [],
@@ -3295,13 +3369,13 @@
       syncHistoryState(false);
     };
 
-    window.showToast = function(msg) {
+    window.showToast = function(msg, durationMs = 2600) {
       const el = document.getElementById("toast");
       if (!el) return;
       el.textContent = msg;
       el.classList.add("show");
       clearTimeout(window.__toastT);
-      window.__toastT = setTimeout(() => el.classList.remove("show"), 2400);
+      window.__toastT = setTimeout(() => el.classList.remove("show"), durationMs);
     };
 
     window.copyText = function(t) {
@@ -3410,6 +3484,14 @@
         ? window.SZ.tickerTexts.map(x => String(x || "").trim()).filter(Boolean)
         : [];
       el.textContent = tickerList.length ? tickerList.join("   •   ") : tStr("defaultNotice");
+    }
+
+    function rebuildMergedSlides() {
+      const combined = [...(window.SZ.rootBanners || []), ...(window.SZ.cfgBanners || [])]
+        .filter(s => s && typeof s === "object" && s.active !== false);
+      combined.sort((a, b) => Number(b.createdAt || 0) - Number(a.createdAt || 0));
+      window.SZ.slides = combined;
+      renderSlides();
     }
 
     window.setSlide = function(idx) {
@@ -3571,6 +3653,10 @@
     window.closeModalById = id => document.getElementById(id)?.classList.remove("open");
 
     window.openPackageModal = function(pkgId) {
+      if (window.SZ.maintenance?.active) {
+        showToast(window.SZ.maintenance.message || "ဆိုင်ခဏ ပြင်ဆင်နေပါသည်။");
+        return;
+      }
       if (!window.SZ.user) {
         showToast(tStr("mustLoginToBuy"));
         window.navigateTo("menu");
@@ -3678,6 +3764,10 @@
     }
 
     window.openCartModal = function() {
+      if (window.SZ.maintenance?.active) {
+        showToast(window.SZ.maintenance.message || "ဆိုင်ခဏ ပြင်ဆင်နေပါသည်။");
+        return;
+      }
       if (!window.SZ.user) {
         showToast(tStr("mustLoginToBuy"));
         window.navigateTo("menu");
@@ -3812,6 +3902,7 @@
 
     window.submitWalletTopup = async function() {
       if (window.SZ.isSubmittingTopup) return;
+      if (window.SZ.maintenance?.active) return showToast(window.SZ.maintenance.message || "ဆိုင်ခဏ ပြင်ဆင်နေပါသည်။");
       if (!window.SZ.user) return showToast(tStr("mustLoginToBuy"));
       if (window.SZ.isBanned) return showToast(tStr("accountBannedMsg"));
 
@@ -3945,6 +4036,7 @@
 
     window.submitCartOrder = async function() {
       if (window.SZ.isSubmittingOrder) return;
+      if (window.SZ.maintenance?.active) return showToast(window.SZ.maintenance.message || "ဆိုင်ခဏ ပြင်ဆင်နေပါသည်။");
       if (!window.SZ.user) return showToast(tStr("mustLoginToBuy"));
       if (window.SZ.isBanned) return showToast(tStr("accountBannedMsg"));
       if (!window.SZ.cart.length) return showToast(tStr("cartEmpty"));
@@ -4150,33 +4242,56 @@
       const rawItems = [];
       const seenTitles = new Set();
 
-      (window.SZ.inboxNotices || []).forEach((n, i) => {
-        if (n.active === false) return;
+      const allNoticeSources = [
+        ...(window.SZ.rootInboxNotices || []),
+        ...(window.SZ.cfgInboxNotices || []),
+        ...(window.SZ.rootAnnouncements || []),
+        ...(window.SZ.cfgAnnouncements || []),
+        ...(window.SZ.adminPushNotices || [])
+      ];
+
+      allNoticeSources.forEach((n, i) => {
+        if (!n || typeof n !== "object" || n.active === false) return;
         const title = String(n.title || tStr("maintBadge")).trim();
         const desc = String(n.description || n.message || "").trim();
         const sig = `${title}__${desc}`;
         if (seenTitles.has(sig)) return;
         seenTitles.add(sig);
-        rawItems.push({ key: `in_${i}_${title}`, kind: "maint", badge: tStr("maintBadge"), title, desc, imageUrl: n.imageUrl || "", ts: Number(n.createdAt || n.updatedAt || 0) });
+        rawItems.push({
+          key: `notice_${n.id || i}_${title}`,
+          kind: "maint",
+          badge: tStr("maintBadge"),
+          title,
+          desc,
+          imageUrl: n.imageUrl || "",
+          ts: Number(n.createdAt || n.updatedAt || 0)
+        });
       });
 
-      (window.SZ.announcementNotices || []).forEach((n, i) => {
-        if (n.active === false) return;
-        const title = String(n.title || tStr("maintBadge")).trim();
-        const desc = String(n.description || n.message || "").trim();
-        const sig = `${title}__${desc}`;
-        if (seenTitles.has(sig)) return;
-        seenTitles.add(sig);
-        rawItems.push({ key: `ann_${i}_${title}`, kind: "maint", badge: tStr("maintBadge"), title, desc, imageUrl: n.imageUrl || "", ts: Number(n.createdAt || n.updatedAt || 0) });
-      });
-
-      (window.SZ.adminPushNotices || []).forEach((n, i) => {
-        const title = String(n.title || tStr("maintBadge")).trim();
-        const desc = String(n.description || n.message || "").trim();
-        const sig = `${title}__${desc}`;
-        if (seenTitles.has(sig)) return;
-        seenTitles.add(sig);
-        rawItems.push({ key: `push_${i}_${title}`, kind: "maint", badge: tStr("maintBadge"), title, desc, imageUrl: n.imageUrl || "", ts: Number(n.createdAt || n.updatedAt || 0) });
+      // Include Admin Wallet Adjustments & Refunds inside Inbox as well
+      (window.SZ.walletAdjNotices || []).forEach((tx, i) => {
+        const isSpend = String(tx.type || "").toLowerCase() === "spend";
+        const isRefund = String(tx.type || "").toLowerCase() === "refund";
+        const sign = isSpend ? "-" : "+";
+        const title = isSpend
+          ? `Wallet မှ ${formatPrice(tx.amount || 0)} နှုတ်ယူပြီးပါပြီ`
+          : isRefund
+          ? `Wallet ပြန်အမ်းငွေ +${formatPrice(tx.amount || 0)}`
+          : `Wallet ငွေ +${formatPrice(tx.amount || 0)} ထည့်သွင်းပြီးပါပြီ`;
+        const desc = [
+          tx.paymentMethod ? `By: ${tx.paymentMethod}` : "",
+          tx.note ? `မှတ်ချက်: ${tx.note}` : "",
+          tx.createdAt ? `အချိန်: ${new Date(Number(tx.createdAt)).toLocaleString()}` : ""
+        ].filter(Boolean).join("\n");
+        rawItems.push({
+          key: `wlt_adj_${tx.txId || i}`,
+          kind: isSpend ? "maint" : "topup",
+          badge: `${sign}${formatPrice(tx.amount || 0)}`,
+          title,
+          desc,
+          imageUrl: "",
+          ts: Number(tx.createdAt || 0)
+        });
       });
 
       rawItems.sort((a, b) => (b.ts || 0) - (a.ts || 0));
@@ -4197,7 +4312,7 @@
         <div class="inbox-item-card" onclick="openInboxDetailModal(${idx})">
           <span class="inbox-type-badge ${it.kind === "topup" ? "badge-topup" : "badge-maint"}">${esc(it.badge)}</span>
           <div style="font-weight:700; font-size:13px;">${esc(it.title)}</div>
-          ${it.desc ? `<div class="muted" style="margin-top:3px;">${esc(it.desc)}</div>` : ""}
+          ${it.desc ? `<div class="muted" style="margin-top:3px; white-space:pre-line;">${esc(it.desc)}</div>` : ""}
           ${it.imageUrl ? `<img class="inbox-thumb-img" src="${escAttr(it.imageUrl)}" alt="" onerror="this.style.display='none'" />` : ""}
         </div>
       `).join("");
@@ -4226,7 +4341,7 @@
       if (badge) { badge.textContent = "0"; badge.classList.remove("show"); }
     };
 
-    function refreshBellBadge() {
+    window.refreshBellBadge = function() {
       buildInboxItems();
       const latestKey = window.SZ.inboxItems.map(x => x.key).join("|");
       const badge = document.getElementById("bellBadge");
@@ -4234,7 +4349,7 @@
       const hasUnread = Boolean(latestKey && latestKey !== window.SZ.lastSeenNotiKey);
       badge.textContent = hasUnread ? "1" : "0";
       badge.classList.toggle("show", hasUnread);
-    }
+    };
 
     window.setAuthMode = function(mode) {
       window.SZ.authMode = mode === "signup" ? "signup" : "login";
@@ -4381,6 +4496,8 @@
 
     let walletRebuildTimer = null;
     let orderRenderTimer = null;
+    let initialWalletTxLoaded = false;
+    let knownWalletTxIds = new Set();
 
     function getDefaultName(u) {
       if (!u) return tStr("guestName");
@@ -4403,8 +4520,19 @@
           .filter(x => x && typeof x === "object")
           .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
         window.SZ.walletTxs = arr;
+
+        // Collect Admin Wallet Adjustments (ADJ-*) and Refunds (REFUND-*) for Inbox & Notifications
+        window.SZ.walletAdjNotices = arr.filter(tx => {
+          const id = String(tx.txId || "").toUpperCase();
+          const pm = String(tx.paymentMethod || "").toLowerCase();
+          const tp = String(tx.type || "").toLowerCase();
+          return id.startsWith("ADJ-") || id.startsWith("REFUND-") || pm.includes("admin") || tp === "refund";
+        });
+
         window.renderWalletUI();
         if (window.SZ.tab === "wallethistory") window.renderWalletHistory();
+        if (window.SZ.tab === "inbox") window.renderInboxFullList();
+        if (typeof window.refreshBellBadge === "function") window.refreshBellBadge();
       });
     }
 
@@ -4467,204 +4595,64 @@
         window.SZ.isBanned = Boolean(existing.banned);
 
         await set(uRef, {
-          ...existing,
           uid: u.uid,
           email: u.email || "",
           displayName: cleanName,
           walletBalance: window.SZ.walletBalance,
-          banned: window.SZ.isBanned,
-          lastSeenAt: Date.now(),
-          createdAt: existing.createdAt || Date.now()
+          banned: Boolean(existing.banned),
+          createdAt: existing.createdAt || Date.now(),
+          lastSeenAt: Date.now()
         });
+        await set(ref(db, `customerIds/${u.uid}`), {
+          uid: u.uid,
+          email: u.email || "",
+          displayName: cleanName,
+          walletBalance: window.SZ.walletBalance,
+          lastSeenAt: Date.now()
+        });
+        window.applyLang();
       } catch (_) {}
     }
 
-    function processOrdersSnapshot(snap, u) {
-      const v = snap.val() || {};
-      const myOrders = [];
-      Object.entries(v).forEach(([k, o]) => {
-        if (!o || typeof o !== "object") return;
-        const cat = String(o.orderCategory || "").toLowerCase();
-        const gm = String(o.game || "").toUpperCase();
-        if (cat === "wallet_topup" || gm === "WALLET TOP-UP") return;
-        if (o.userUid === u.uid || (u.email && o.userEmail === u.email)) {
-          myOrders.push({ ...o, orderId: o.orderId || k });
-        }
-      });
-      myOrders.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
-
-      const prevSig = window.SZ.seenOrderSig;
-      const nextSig = myOrders.map(o => `${o.orderId}:${normalizeOrderState(o.status).key}`).join("|");
-      scheduleOrdersSync(myOrders);
-
-      const badge = document.getElementById("orderNotiBadge");
-      if (badge) {
-        const unread = Boolean(prevSig && nextSig !== prevSig && window.SZ.tab !== "order");
-        badge.textContent = unread ? "1" : "0";
-        badge.classList.toggle("show", unread);
+    window.saveProfileName = async function() {
+      if (!window.SZ.user) return;
+      const newName = document.getElementById("editNameInput")?.value.trim() || getDefaultName(window.SZ.user);
+      try {
+        await updateProfile(window.SZ.user, { displayName: newName });
+        await syncUserProfileToDb(window.SZ.user, newName);
+        closeModalById("editProfileModal");
+        showToast("✓");
+      } catch (e) {
+        showToast(e.message || "Update failed");
       }
-    }
-
-    function attachUserListeners(u) {
-      if (unsubOrders) { unsubOrders(); unsubOrders = null; }
-      if (unsubChat) { unsubChat(); unsubChat = null; }
-      if (unsubUserProfile) { unsubUserProfile(); unsubUserProfile = null; }
-      if (unsubWalletTx) { unsubWalletTx(); unsubWalletTx = null; }
-      if (unsubWalletTopups) { unsubWalletTopups(); unsubWalletTopups = null; }
-      mergedWalletTxMap = {};
-
-      if (!u) {
-        window.SZ.orders = [];
-        window.SZ.walletBalance = 0;
-        window.SZ.walletTxs = [];
-        window.SZ.isBanned = false;
-        window.SZ.unreadAdminChatCount = 0;
-        currentChatThreadId = "guest_thread";
-        window.loadCartFromStorage();
-        updateProfileUI();
-        renderCartSummary();
-        window.renderOrders();
-        window.renderWalletHistory();
-        return;
-      }
-
-      currentChatThreadId = u.uid;
-      window.loadCartFromStorage();
-      renderCartSummary();
-
-      unsubUserProfile = onValue(ref(db, `users/${u.uid}`), snap => {
-        const val = snap.val() || {};
-        window.SZ.displayName = val.displayName || getDefaultName(u);
-        window.SZ.walletBalance = Math.max(0, Number(val.walletBalance ?? val.balance ?? 0));
-        window.SZ.isBanned = Boolean(val.banned);
-        updateProfileUI();
-        if (document.getElementById("cartModal")?.classList.contains("open")) renderCartModal();
-      }, () => {});
-
-      unsubWalletTx = onValue(ref(db, `walletTransactions/${u.uid}`), snap => {
-        const v = snap.val() || {};
-        const nextMap = {};
-        Object.entries(v).forEach(([k, item]) => {
-          if (item && typeof item === "object") {
-            const id = item.txId || k;
-            const existingTopup = mergedWalletTxMap[`tx_${id}`];
-            nextMap[`tx_${id}`] = {
-              ...item,
-              txId: id,
-              userUid: item.userUid || u.uid,
-              status: existingTopup?.status || item.status || "Pending"
-            };
-          }
-        });
-        mergedWalletTxMap = nextMap;
-        scheduleWalletUiSync();
-      }, () => {});
-
-      unsubWalletTopups = onValue(ref(db, `walletTopups/${u.uid}`), snap => {
-        const v = snap.val() || {};
-        Object.entries(v).forEach(([k, item]) => {
-          if (item && typeof item === "object") {
-            const id = item.txId || k;
-            const key = `tx_${id}`;
-            const prev = mergedWalletTxMap[key] || {};
-            mergedWalletTxMap[key] = {
-              ...prev,
-              ...item,
-              txId: id,
-              userUid: item.userUid || u.uid,
-              status: item.status || prev.status || "Pending"
-            };
-          }
-        });
-        scheduleWalletUiSync();
-      }, () => {});
-
-      const indexedOrdersQuery = query(ref(db, "orders"), orderByChild("userUid"), equalTo(u.uid));
-      unsubOrders = onValue(
-        indexedOrdersQuery,
-        snap => processOrdersSnapshot(snap, u),
-        () => {
-          if (unsubOrders) { unsubOrders(); }
-          unsubOrders = onValue(ref(db, "orders"), snap => processOrdersSnapshot(snap, u), () => {});
-        }
-      );
-
-      unsubChat = onValue(ref(db, `chats/${currentChatThreadId}`), snap => {
-        const v = snap.val() || {};
-        const msgs = Object.values(v).filter(x => x && typeof x === "object").sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
-        const box = document.getElementById("chatBox");
-        if (box) {
-          box.innerHTML = msgs.map(m => {
-            const isMe = String(m.sender || "").toLowerCase() !== "admin";
-            return `<div class="msg ${isMe ? "me" : "admin"}"><div>${esc(m.text || m.message || "")}</div></div>`;
-          }).join("");
-          box.scrollTop = box.scrollHeight;
-        }
-
-        const seenChatKey = `sz_last_seen_admin_chat_${u.uid}`;
-        const lastSeenTs = Number(localStorage.getItem(seenChatKey) || 0);
-        const isChatOpen = document.getElementById("adminChatModal")?.classList.contains("open");
-        const adminMsgs = msgs.filter(m => String(m.sender || "").toLowerCase() === "admin");
-
-        if (isChatOpen) {
-          const latestAdminTs = adminMsgs.reduce((max, m) => Math.max(max, Number(m.createdAt || 0)), lastSeenTs);
-          if (latestAdminTs > 0) localStorage.setItem(seenChatKey, String(latestAdminTs));
-          window.SZ.unreadAdminChatCount = 0;
-        } else {
-          window.SZ.unreadAdminChatCount = adminMsgs.filter(m => Number(m.createdAt || 0) > lastSeenTs).length;
-        }
-        updateProfileUI();
-      }, () => {});
-    }
-
-    onAuthStateChanged(auth, async u => {
-      window.SZ.user = u || null;
-      document.getElementById("authLoggedOut").style.display = u ? "none" : "block";
-      document.getElementById("authLoggedInBox").style.display = u ? "block" : "none";
-
-      if (u) {
-        const nameToUse = isSigningUpNow && pendingSignupName ? pendingSignupName : (u.displayName || getDefaultName(u));
-        window.SZ.displayName = nameToUse;
-        updateProfileUI();
-        await syncUserProfileToDb(u, nameToUse);
-        if (isSigningUpNow) { isSigningUpNow = false; pendingSignupName = ""; }
-      } else {
-        window.SZ.displayName = "";
-        updateProfileUI();
-      }
-      attachUserListeners(u);
-    });
+    };
 
     window.submitAuth = async function() {
       const email = document.getElementById("authEmail")?.value.trim() || "";
       const pass = document.getElementById("authPass")?.value || "";
-      if (!email || !pass) return showToast("Email နဲ့ စကားဝှက် ဖြည့်ပေးပါ။");
+      const customName = document.getElementById("signupNameInput")?.value.trim() || "";
+      if (!email || !pass) return showToast("Email နဲ့ စကားဝှက် ထည့်ပါ။");
 
       const btn = document.getElementById("authSubmitBtn");
       if (btn) btn.disabled = true;
+
       try {
         if (window.SZ.authMode === "signup") {
-          const typedName = document.getElementById("signupNameInput")?.value.trim() || "";
-          const fallbackName = typedName || email.split("@")[0].trim() || "User";
           isSigningUpNow = true;
-          pendingSignupName = fallbackName;
+          pendingSignupName = customName || email.split("@")[0].trim() || "User";
           const cred = await createUserWithEmailAndPassword(auth, email, pass);
-          if (cred.user) {
-            await updateProfile(cred.user, { displayName: fallbackName }).catch(() => {});
-            window.SZ.displayName = fallbackName;
-            await syncUserProfileToDb(cred.user, fallbackName);
-            updateProfileUI();
-          }
+          await updateProfile(cred.user, { displayName: pendingSignupName });
+          await syncUserProfileToDb(cred.user, pendingSignupName);
           showToast("အကောင့်ဖွင့်ပြီးပါပြီ ✓");
         } else {
-          await signInWithEmailAndPassword(auth, email, pass);
+          const cred = await signInWithEmailAndPassword(auth, email, pass);
+          await syncUserProfileToDb(cred.user);
           showToast("Login ဝင်ပြီးပါပြီ ✓");
         }
       } catch (e) {
-        isSigningUpNow = false;
-        pendingSignupName = "";
-        showToast(e.message || "Auth error");
+        showToast(e.message || "Auth Error");
       } finally {
+        isSigningUpNow = false;
         if (btn) btn.disabled = false;
       }
     };
@@ -4676,188 +4664,378 @@
         await sendPasswordResetEmail(auth, email);
         showToast(tStr("resetSentMsg"));
       } catch (e) {
-        showToast(e.message || "Error");
+        showToast(e.message || "Reset failed");
       }
     };
 
     window.logoutUser = async function() {
-      try {
-        await signOut(auth);
-        showToast("Logout ပြီးပါပြီ ✓");
-        window.navigateTo("home");
-      } catch (e) {
-        showToast(e.message || "Logout error");
-      }
-    };
-
-    window.saveProfileName = async function() {
-      const u = window.SZ.user;
-      if (!u) return;
-      const newName = document.getElementById("editNameInput")?.value.trim() || "";
-      if (!newName) return showToast(tStr("namePlaceholder"));
-      try {
-        await updateProfile(u, { displayName: newName }).catch(() => {});
-        await syncUserProfileToDb(u, newName);
-        window.SZ.displayName = newName;
-        updateProfileUI();
-        closeModalById("editProfileModal");
-        showToast("✓");
-      } catch (e) {
-        showToast(e.message || "Save error");
-      }
-    };
-
-    function parseListNode(val) {
-      if (!val) return [];
-      if (Array.isArray(val)) return val.filter(Boolean);
-      if (typeof val === "object") return Object.values(val).filter(Boolean);
-      return [];
-    }
-
-    function applyConfigSnapshot(cfg) {
-      if (!cfg || typeof cfg !== "object") return;
-
-      const rawTicker = cfg.ticker;
-      if (Array.isArray(rawTicker)) {
-        window.SZ.tickerTexts = rawTicker.filter(x => x !== null && x !== undefined).map(x => typeof x === "object" ? String(x.text || x.title || "") : String(x));
-      } else if (rawTicker && typeof rawTicker === "object") {
-        window.SZ.tickerTexts = Object.values(rawTicker).filter(x => x !== null && x !== undefined).map(x => typeof x === "object" ? String(x.text || x.title || "") : String(x));
-      } else if (typeof rawTicker === "string" && rawTicker.trim()) {
-        window.SZ.tickerTexts = [rawTicker.trim()];
-      } else {
-        window.SZ.tickerTexts = [];
-      }
-      renderNoticeStrip();
-
-      const rawSlides = parseListNode(cfg.banners || cfg.slides);
-      window.SZ.slides = rawSlides.filter(s => s && s.active !== false);
-      renderSlides();
-
-      window.SZ.inboxNotices = parseListNode(cfg.notices);
-      window.SZ.announcementNotices = parseListNode(cfg.announcements);
-      window.SZ.adminPushNotices = parseListNode(cfg.adminPushNotices);
-      renderInboxFullList();
-      refreshBellBadge();
-
-      const pop = cfg.popup || cfg.popupNotice || null;
-      if (pop && pop.active && (pop.title || pop.description || pop.imageUrl)) {
-        const key = `${pop.title || ""}__${pop.description || ""}__${pop.imageUrl || ""}`;
-        if (window.SZ.popupShownKey !== key) {
-          window.SZ.popupShownKey = key;
-          document.getElementById("popTag").textContent = pop.tag || "UPDATE";
-          document.getElementById("popTitle").textContent = pop.title || "";
-          document.getElementById("popDesc").textContent = pop.description || "";
-          const pImg = document.getElementById("popImg");
-          if (pop.imageUrl) { pImg.src = pop.imageUrl; pImg.style.display = "block"; }
-          else { pImg.style.display = "none"; pImg.src = ""; }
-          document.getElementById("popupModal")?.classList.add("open");
-        }
-      }
-    }
-
-    onValue(ref(db, ".info/connected"), snap => {
-      const ok = Boolean(snap.val());
-      window.SZ.dbConnected = ok;
-      setConnDot(ok ? "online" : "offline");
-    });
-
-    onValue(ref(db, "config"), snap => applyConfigSnapshot(snap.val() || {}), () => setConnDot("offline"));
-
-    onValue(ref(db, "packages"), snap => {
-      const v = snap.val();
-      const list = [];
-      if (Array.isArray(v)) {
-        v.forEach((p, i) => { if (p && typeof p === "object") list.push({ ...p, id: p.id || `pkg_${i}` }); });
-      } else if (v && typeof v === "object") {
-        Object.entries(v).forEach(([k, p]) => { if (p && typeof p === "object") list.push({ ...p, id: p.id || k }); });
-      }
-      if (list.length) {
-        window.SZ.packages = list;
-        window.SZ.hasDbPackages = true;
-      } else {
-        window.SZ.hasDbPackages = false;
-        window.loadDefaultCsvPackages(false);
-      }
-      renderHomeGameCards();
-      if (window.SZ.tab === "package") renderPackageView();
-    }, () => {});
-
-    onValue(ref(db, "outOfStock"), snap => {
-      const v = snap.val() || {};
-      const nextSet = new Set();
-      if (Array.isArray(v)) {
-        v.forEach((flag, idx) => { if (flag) nextSet.add(String(idx)); });
-      } else if (typeof v === "object") {
-        Object.entries(v).forEach(([k, flag]) => { if (flag) nextSet.add(String(k)); });
-      }
-      window.SZ.outOfStockSet = nextSet;
-      if (window.SZ.tab === "package") renderPackageView();
-    }, () => {});
-
-    window.triggerRefreshAll = async function() {
-      const ico = document.getElementById("homeRefreshIco");
-      const statusEl = document.getElementById("syncStatusTxt");
-      if (ico) ico.classList.add("spinning");
-      if (statusEl) statusEl.textContent = tStr("refreshingNoti");
-      try {
-        const [cfgSnap, pkgSnap] = await Promise.all([get(ref(db, "config")), get(ref(db, "packages"))]);
-        if (cfgSnap.exists()) applyConfigSnapshot(cfgSnap.val());
-        const pv = pkgSnap.val();
-        const list = [];
-        if (Array.isArray(pv)) {
-          pv.forEach((p, i) => { if (p && typeof p === "object") list.push({ ...p, id: p.id || `pkg_${i}` }); });
-        } else if (pv && typeof pv === "object") {
-          Object.entries(pv).forEach(([k, p]) => { if (p && typeof p === "object") list.push({ ...p, id: p.id || k }); });
-        }
-        if (list.length) {
-          window.SZ.packages = list;
-          window.SZ.hasDbPackages = true;
-        } else {
-          await window.loadDefaultCsvPackages(true);
-        }
-        renderHomeGameCards();
-        if (window.SZ.tab === "package") renderPackageView();
-        if (statusEl) statusEl.textContent = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
-        showToast(tStr("refreshedNoti"));
-      } catch (_) {
-        showToast(tStr("refreshFailNoti"));
-      } finally {
-        if (ico) ico.classList.remove("spinning");
-      }
+      await signOut(auth);
+      showToast("Logout ✓");
     };
 
     window.openAdminChatModal = function() {
-      if (!window.SZ.user) return showToast(tStr("mustLoginToBuy"));
-      currentChatThreadId = window.SZ.user.uid;
-      localStorage.setItem(`sz_last_seen_admin_chat_${window.SZ.user.uid}`, String(Date.now()));
-      window.SZ.unreadAdminChatCount = 0;
-      updateProfileUI();
       document.getElementById("adminChatModal")?.classList.add("open");
+      const lastTs = Number(window.SZ.__latestAdminMsgTs || 0);
+      if (lastTs > 0) {
+        localStorage.setItem(`sz_chat_seen_${currentChatThreadId}`, String(lastTs));
+        window.SZ.unreadAdminChatCount = 0;
+        window.applyLang();
+      }
     };
 
     window.sendChat = async function() {
       const inp = document.getElementById("chatInput");
-      const txt = inp?.value.trim() || "";
-      if (!txt || !window.SZ.user) return;
-      const threadId = window.SZ.user.uid;
-      const nowTs = Date.now();
-      await push(ref(db, `chats/${threadId}`), {
-        sender: "user",
-        senderName: window.SZ.displayName || getDefaultName(window.SZ.user),
-        userEmail: window.SZ.user.email || "",
-        text: txt,
-        createdAt: nowTs
-      });
-      await update(ref(db, `chatThreads/${threadId}`), {
-        userUid: threadId,
-        userEmail: window.SZ.user.email || "",
-        userName: window.SZ.displayName || getDefaultName(window.SZ.user),
-        lastMessage: txt,
-        lastSender: "user",
-        updatedAt: nowTs
-      });
+      const text = inp?.value.trim() || "";
+      if (!text) return;
+      const uid = window.SZ.user?.uid || "guest_thread";
       inp.value = "";
+      try {
+        await push(ref(db, `chats/${uid}`), {
+          sender: "customer",
+          senderName: window.SZ.displayName || "Customer",
+          text,
+          createdAt: Date.now()
+        });
+      } catch (e) {
+        showToast(e.message || "Send failed");
+      }
     };
+
+    function bindChatListener(uid) {
+      if (typeof unsubChat === "function") unsubChat();
+      currentChatThreadId = uid || "guest_thread";
+      unsubChat = onValue(ref(db, `chats/${currentChatThreadId}`), snap => {
+        const val = snap.val() || {};
+        const msgs = Object.values(val)
+          .filter(x => x && typeof x === "object")
+          .sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
+
+        const seenTs = Number(localStorage.getItem(`sz_chat_seen_${currentChatThreadId}`) || 0);
+        let unread = 0;
+        let maxAdminTs = 0;
+
+        msgs.forEach(m => {
+          const isAdmin = String(m.sender || "").toLowerCase() === "admin";
+          const ts = Number(m.createdAt || 0);
+          if (isAdmin) {
+            if (ts > maxAdminTs) maxAdminTs = ts;
+            if (ts > seenTs) unread++;
+          }
+        });
+
+        window.SZ.__latestAdminMsgTs = maxAdminTs;
+        const chatOpen = document.getElementById("adminChatModal")?.classList.contains("open");
+        if (chatOpen && maxAdminTs > 0) {
+          localStorage.setItem(`sz_chat_seen_${currentChatThreadId}`, String(maxAdminTs));
+          unread = 0;
+        }
+        window.SZ.unreadAdminChatCount = unread;
+
+        const box = document.getElementById("chatBox");
+        if (box) {
+          box.innerHTML = msgs.map(m => {
+            const isAdmin = String(m.sender || "").toLowerCase() === "admin";
+            const senderLabel = isAdmin ? (m.adminName || "Admin") : (window.SZ.displayName || "Me");
+            return `
+              <div class="msg ${isAdmin ? "admin" : "me"}">
+                <div>${esc(m.text || m.message || "")}</div>
+                <div class="msg-meta">${esc(senderLabel)}</div>
+              </div>
+            `;
+          }).join("");
+          box.scrollTop = box.scrollHeight;
+        }
+        window.applyLang();
+      });
+    }
+
+    function bindOrdersListener(u) {
+      if (typeof unsubOrders === "function") unsubOrders();
+      if (!u) {
+        window.SZ.orders = [];
+        window.renderOrders();
+        window.renderWalletUI();
+        return;
+      }
+      const qOrders = query(ref(db, "orders"), orderByChild("userUid"), equalTo(u.uid));
+      unsubOrders = onValue(qOrders, snap => {
+        const val = snap.val() || {};
+        const myOrders = Object.entries(val)
+          .map(([k, o]) => (o && typeof o === "object" ? { ...o, orderId: o.orderId || k } : null))
+          .filter(Boolean)
+          .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+
+        const sig = myOrders.map(o => `${o.orderId}:${normalizeOrderState(o.status).key}`).join("|");
+        const badge = document.getElementById("orderNotiBadge");
+        if (badge && sig !== window.SZ.seenOrderSig && myOrders.length > 0 && window.SZ.tab !== "order") {
+          badge.textContent = "!";
+          badge.classList.add("show");
+        }
+
+        scheduleOrdersSync(myOrders);
+      });
+    }
+
+    function bindWalletListeners(u) {
+      if (typeof unsubWalletTx === "function") unsubWalletTx();
+      if (typeof unsubWalletTopups === "function") unsubWalletTopups();
+      mergedWalletTxMap = {};
+      initialWalletTxLoaded = false;
+      knownWalletTxIds = new Set();
+
+      if (!u) {
+        window.SZ.walletTxs = [];
+        window.SZ.walletAdjNotices = [];
+        window.renderWalletUI();
+        return;
+      }
+
+      unsubWalletTx = onValue(ref(db, `walletTransactions/${u.uid}`), snap => {
+        const val = snap.val() || {};
+        const incomingKeys = Object.keys(val);
+
+        if (!initialWalletTxLoaded) {
+          incomingKeys.forEach(k => knownWalletTxIds.add(k));
+          initialWalletTxLoaded = true;
+        } else {
+          incomingKeys.forEach(k => {
+            if (!knownWalletTxIds.has(k)) {
+              knownWalletTxIds.add(k);
+              const tx = val[k];
+              if (tx && typeof tx === "object") {
+                const txIdUp = String(tx.txId || k).toUpperCase();
+                const pmLow = String(tx.paymentMethod || "").toLowerCase();
+                const isAdminAdj = txIdUp.startsWith("ADJ-") || pmLow.includes("admin");
+                if (isAdminAdj) {
+                  const isDeduct = String(tx.type || "").toLowerCase() === "spend";
+                  const msg = isDeduct
+                    ? `Admin မှ Wallet ထဲမှ ${formatPrice(tx.amount || 0)} နှုတ်ယူလိုက်ပါသည်။${tx.note ? ` (${tx.note})` : ""}`
+                    : `Admin မှ Wallet ထဲသို့ +${formatPrice(tx.amount || 0)} ထည့်ပေးလိုက်ပါသည်။${tx.note ? ` (${tx.note})` : ""}`;
+                  showToast(msg, 4500);
+                }
+              }
+            }
+          });
+        }
+
+        Object.keys(mergedWalletTxMap).forEach(k => {
+          if (mergedWalletTxMap[k]?.__src === "tx" && !val[k]) delete mergedWalletTxMap[k];
+        });
+        Object.entries(val).forEach(([k, item]) => {
+          if (item && typeof item === "object") {
+            mergedWalletTxMap[k] = { ...item, txId: item.txId || k, __src: "tx" };
+          }
+        });
+        scheduleWalletUiSync();
+      });
+
+      unsubWalletTopups = onValue(ref(db, `walletTopups/${u.uid}`), snap => {
+        const val = snap.val() || {};
+        Object.entries(val).forEach(([k, item]) => {
+          if (item && typeof item === "object") {
+            const prev = mergedWalletTxMap[k] || {};
+            mergedWalletTxMap[k] = { ...prev, ...item, txId: item.txId || k };
+          }
+        });
+        scheduleWalletUiSync();
+      });
+    }
+
+    onValue(ref(db, ".info/connected"), snap => {
+      window.SZ.dbConnected = Boolean(snap.val());
+      setConnDot(window.SZ.dbConnected ? "online" : "offline");
+      const syncEl = document.getElementById("syncStatusTxt");
+      if (syncEl) syncEl.textContent = window.SZ.dbConnected ? "Online" : "Offline";
+    });
+
+    onValue(ref(db, "packages"), snap => {
+      const val = snap.val();
+      if (!val || typeof val !== "object") {
+        window.SZ.hasDbPackages = false;
+        window.loadDefaultCsvPackages(false);
+        return;
+      }
+      const list = Object.entries(val)
+        .map(([id, p]) => (p && typeof p === "object" ? { id, ...p } : null))
+        .filter(Boolean);
+      if (list.length) {
+        window.SZ.hasDbPackages = true;
+        window.SZ.packages = list;
+        renderHomeGameCards();
+        if (window.SZ.tab === "package") window.renderPackageView();
+      } else {
+        window.SZ.hasDbPackages = false;
+        window.loadDefaultCsvPackages(false);
+      }
+    });
+
+    onValue(ref(db, "outOfStock"), snap => {
+      const val = snap.val() || {};
+      window.SZ.outOfStockSet = new Set(Object.keys(val).filter(k => Boolean(val[k])));
+      if (window.SZ.tab === "package") window.renderPackageView();
+    });
+
+    // 1. Ticker Sync (Connected directly to Admin's root `ticker` node)
+    onValue(ref(db, "ticker"), snap => {
+      const v = snap.val();
+      if (typeof v === "string") {
+        window.SZ.tickerTexts = v.trim() ? [v.trim()] : [];
+      } else if (v && typeof v === "object") {
+        const txt = String(v.text || "").trim();
+        window.SZ.tickerTexts = txt ? [txt] : [];
+      } else {
+        window.SZ.tickerTexts = [];
+      }
+      renderNoticeStrip();
+    });
+
+    // 2. Maintenance Lock Sync (Connected directly to Admin's root `maintenance` node)
+    onValue(ref(db, "maintenance"), snap => {
+      const m = snap.val();
+      const active = Boolean(m && typeof m === "object" && m.active);
+      const message = String(m?.message || "ဆိုင်ခဏ ပြင်ဆင်နေပါသည်။").trim();
+      window.SZ.maintenance = { active, message };
+      const overlay = document.getElementById("maintenanceOverlay");
+      const msgEl = document.getElementById("maintenanceMsgText");
+      if (msgEl) msgEl.textContent = message;
+      if (overlay) overlay.classList.toggle("show", active);
+    });
+
+    // 3. Home Banners Sync (Connected to Admin's root `homeBanners` + fallback `config/banners`)
+    onValue(ref(db, "homeBanners"), snap => {
+      const v = snap.val() || {};
+      window.SZ.rootBanners = Object.entries(v)
+        .map(([id, item]) => (item && typeof item === "object" ? { id, ...item } : null))
+        .filter(Boolean);
+      rebuildMergedSlides();
+    });
+
+    onValue(ref(db, "config/banners"), snap => {
+      const v = snap.val() || {};
+      window.SZ.cfgBanners = Object.entries(v)
+        .map(([id, item]) => (item && typeof item === "object" ? { id, ...item } : null))
+        .filter(Boolean);
+      rebuildMergedSlides();
+    });
+
+    // 4. Inbox Notices & Announcements Sync (Connected to Admin's root `inboxNotices` & `announcements`)
+    onValue(ref(db, "inboxNotices"), snap => {
+      const v = snap.val() || {};
+      window.SZ.rootInboxNotices = Object.entries(v)
+        .map(([id, item]) => (item && typeof item === "object" ? { id, ...item } : null))
+        .filter(Boolean);
+      if (window.SZ.tab === "inbox") window.renderInboxFullList();
+      window.refreshBellBadge();
+    });
+
+    onValue(ref(db, "announcements"), snap => {
+      const v = snap.val() || {};
+      window.SZ.rootAnnouncements = Object.entries(v)
+        .map(([id, item]) => (item && typeof item === "object" ? { id, ...item } : null))
+        .filter(Boolean);
+      if (window.SZ.tab === "inbox") window.renderInboxFullList();
+      window.refreshBellBadge();
+    });
+
+    onValue(ref(db, "config/notices"), snap => {
+      const v = snap.val() || {};
+      window.SZ.cfgInboxNotices = Object.entries(v)
+        .map(([id, item]) => (item && typeof item === "object" ? { id, ...item } : null))
+        .filter(Boolean);
+      if (window.SZ.tab === "inbox") window.renderInboxFullList();
+      window.refreshBellBadge();
+    });
+
+    onValue(ref(db, "config/announcements"), snap => {
+      const v = snap.val() || {};
+      window.SZ.cfgAnnouncements = Object.entries(v)
+        .map(([id, item]) => (item && typeof item === "object" ? { id, ...item } : null))
+        .filter(Boolean);
+      if (window.SZ.tab === "inbox") window.renderInboxFullList();
+      window.refreshBellBadge();
+    });
+
+    // 5. Popup Alert Sync (Connected directly to Admin's root `popup` node)
+    onValue(ref(db, "popup"), snap => {
+      const p = snap.val();
+      if (!p || typeof p !== "object" || !p.active) return;
+      const key = `${p.tag || ""}_${p.title || ""}_${p.description || ""}_${p.updatedAt || ""}`;
+      if (window.SZ.popupShownKey === key) return;
+      window.SZ.popupShownKey = key;
+      document.getElementById("popTag").textContent = p.tag || "UPDATE";
+      document.getElementById("popTitle").textContent = p.title || "";
+      document.getElementById("popDesc").textContent = p.description || "";
+      const img = document.getElementById("popImg");
+      if (p.imageUrl) { img.src = p.imageUrl; img.style.display = "block"; }
+      else { img.style.display = "none"; img.src = ""; }
+      document.getElementById("popupModal")?.classList.add("open");
+    });
+
+    window.triggerRefreshAll = async function() {
+      const ico = document.getElementById("homeRefreshIco");
+      ico?.classList.add("spinning");
+      showToast(tStr("refreshingNoti"));
+      try {
+        if (!window.SZ.hasDbPackages) {
+          await window.loadDefaultCsvPackages(true);
+        }
+        if (window.SZ.user) {
+          const uSnap = await get(ref(db, `users/${window.SZ.user.uid}`));
+          if (uSnap.exists()) {
+            const d = uSnap.val() || {};
+            window.SZ.walletBalance = Math.max(0, Number(d.walletBalance ?? d.balance ?? 0));
+            window.SZ.isBanned = Boolean(d.banned);
+          }
+        }
+        window.applyLang();
+        showToast(tStr("refreshedNoti"));
+      } catch (_) {
+        showToast(tStr("refreshFailNoti"));
+      } finally {
+        setTimeout(() => ico?.classList.remove("spinning"), 450);
+      }
+    };
+
+    onAuthStateChanged(auth, async u => {
+      window.SZ.user = u || null;
+      window.loadCartFromStorage();
+      renderCartSummary();
+
+      if (typeof unsubUserProfile === "function") unsubUserProfile();
+
+      if (u) {
+        document.getElementById("authLoggedOut").style.display = "none";
+        document.getElementById("authLoggedInBox").style.display = "block";
+        const initialName = isSigningUpNow && pendingSignupName ? pendingSignupName : getDefaultName(u);
+        window.SZ.displayName = initialName;
+        window.applyLang();
+
+        await syncUserProfileToDb(u, isSigningUpNow ? pendingSignupName : "");
+
+        unsubUserProfile = onValue(ref(db, `users/${u.uid}`), snap => {
+          if (!snap.exists()) return;
+          const d = snap.val() || {};
+          if (d.displayName) window.SZ.displayName = d.displayName;
+          window.SZ.walletBalance = Math.max(0, Number(d.walletBalance ?? d.balance ?? 0));
+          window.SZ.isBanned = Boolean(d.banned);
+          window.applyLang();
+        });
+
+        bindOrdersListener(u);
+        bindWalletListeners(u);
+        bindChatListener(u.uid);
+      } else {
+        window.SZ.displayName = "";
+        window.SZ.walletBalance = 0;
+        window.SZ.isBanned = false;
+        document.getElementById("authLoggedOut").style.display = "block";
+        document.getElementById("authLoggedInBox").style.display = "none";
+        window.applyLang();
+        bindOrdersListener(null);
+        bindWalletListeners(null);
+        bindChatListener("guest_thread");
+      }
+    });
   </script>
 </body>
 </html>
